@@ -1,0 +1,820 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-09T12:06:09.283Z",
+  "screen": {
+    "id": "4532:23962",
+    "name": "Booking Details - Completed"
+  },
+  "assets": [
+    {
+      "ref": "svg-4532_23989",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "3d1196d7fa43",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-3d1196d7fa43.svg",
+      "pngFileName": "assets/png/vector-3d1196d7fa43@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-3d1196d7fa43.svg",
+        "png": "assets/png/vector-3d1196d7fa43@2x.png"
+      },
+      "nodeId": "4532:23989",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 994,
+      "pngByteLength": 694
+    },
+    {
+      "ref": "svg-4532_24000",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "b70fbf7e3473",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-b70fbf7e3473.svg",
+      "pngFileName": "assets/png/vector-b70fbf7e3473@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-b70fbf7e3473.svg",
+        "png": "assets/png/vector-b70fbf7e3473@2x.png"
+      },
+      "nodeId": "4532:24000",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 10,
+      "height": 10,
+      "byteLength": 426,
+      "pngByteLength": 696
+    },
+    {
+      "ref": "svg-4532_24001",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "d48122593ddd",
+      "originalName": "Stroke 3",
+      "originalFileName": "Stroke 3.svg",
+      "fileName": "assets/svg/stroke_3-d48122593ddd.svg",
+      "pngFileName": "assets/png/stroke_3-d48122593ddd@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/stroke_3-d48122593ddd.svg",
+        "png": "assets/png/stroke_3-d48122593ddd@2x.png"
+      },
+      "nodeId": "4532:24001",
+      "nodeName": "Stroke 3",
+      "nodeType": "VECTOR",
+      "width": 4.444444179534912,
+      "height": 3.232323169708252,
+      "byteLength": 263,
+      "pngByteLength": 333
+    },
+    {
+      "ref": "composed-4532_23999",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "91545be85616",
+      "originalName": "clock",
+      "originalFileName": "clock.svg",
+      "fileName": "assets/composed/svg/clock-91545be85616.svg",
+      "pngFileName": "assets/composed/png/clock-91545be85616@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/clock-91545be85616.svg",
+        "png": "assets/composed/png/clock-91545be85616@2x.png"
+      },
+      "nodeId": "4532:23999",
+      "nodeName": "clock",
+      "nodeType": "GROUP",
+      "width": 12,
+      "height": 12,
+      "byteLength": 467,
+      "childVectorRefs": [
+        "svg-4532_24000",
+        "svg-4532_24001"
+      ],
+      "compositionStats": {
+        "total": 3,
+        "vectors": 3,
+        "shapes": 3,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 866
+    },
+    {
+      "ref": "composed-4532_23998",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "6fe4a3719710",
+      "originalName": "vuesax/linear/clock",
+      "originalFileName": "vuesax/linear/clock.svg",
+      "fileName": "assets/composed/svg/vuesax_linear_clock-6fe4a3719710.svg",
+      "pngFileName": "assets/composed/png/vuesax_linear_clock-6fe4a3719710@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/vuesax_linear_clock-6fe4a3719710.svg",
+        "png": "assets/composed/png/vuesax_linear_clock-6fe4a3719710@2x.png"
+      },
+      "nodeId": "4532:23998",
+      "nodeName": "vuesax/linear/clock",
+      "nodeType": "GROUP",
+      "width": 12,
+      "height": 12,
+      "byteLength": 501,
+      "childVectorRefs": [
+        "svg-4532_24000",
+        "svg-4532_24001"
+      ],
+      "compositionStats": {
+        "total": 4,
+        "vectors": 3,
+        "shapes": 3,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 866
+    },
+    {
+      "ref": "composed-4532_23997",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "27882db6bcbc",
+      "originalName": "clock",
+      "originalFileName": "clock.svg",
+      "fileName": "assets/composed/svg/clock-27882db6bcbc.svg",
+      "pngFileName": "assets/composed/png/clock-27882db6bcbc@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/clock-27882db6bcbc.svg",
+        "png": "assets/composed/png/clock-27882db6bcbc@2x.png"
+      },
+      "nodeId": "4532:23997",
+      "nodeName": "clock",
+      "nodeType": "FRAME",
+      "width": 12,
+      "height": 12,
+      "byteLength": 523,
+      "childVectorRefs": [
+        "svg-4532_24000",
+        "svg-4532_24001"
+      ],
+      "compositionStats": {
+        "total": 5,
+        "vectors": 3,
+        "shapes": 3,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 866
+    },
+    {
+      "ref": "raster-1-c0944a2003",
+      "kind": "raster",
+      "semanticRole": "image",
+      "assetId": "c0944a20038b",
+      "originalName": "Frame 2",
+      "fileName": "assets/images/original/image-1-c0944a2003.jpg",
+      "originalFileName": "assets/images/original/image-1-c0944a2003.jpg",
+      "pngFileName": "assets/images/rendered_png/frame_2-c0944a20038b@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "original": "assets/images/original/image-1-c0944a2003.jpg",
+        "png": "assets/images/rendered_png/frame_2-c0944a20038b@2x.png"
+      },
+      "nodeId": "4532:24005",
+      "nodeName": "Frame 2",
+      "imageHash": "c0944a20038b159b590afb7756d4daa6f530a74d",
+      "imageTransform": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "cropRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "alignment": "custom",
+      "mime": "image/jpeg",
+      "byteLength": 124004,
+      "pixelSize": {
+        "width": 1024,
+        "height": 1024
+      },
+      "pngByteLength": 12101
+    },
+    {
+      "ref": "svg-4532_24014",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "4f22f6eb70d3",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-4f22f6eb70d3.svg",
+      "pngFileName": "assets/png/vector-4f22f6eb70d3@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-4f22f6eb70d3.svg",
+        "png": "assets/png/vector-4f22f6eb70d3@2x.png"
+      },
+      "nodeId": "4532:24014",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 32.727272033691406,
+      "height": 31.09090805053711,
+      "byteLength": 1052,
+      "pngByteLength": 2394
+    },
+    {
+      "ref": "svg-4532_24015",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "0356d4d0e9d3",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-0356d4d0e9d3.svg",
+      "pngFileName": "assets/png/vector-0356d4d0e9d3@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-0356d4d0e9d3.svg",
+        "png": "assets/png/vector-0356d4d0e9d3@2x.png"
+      },
+      "nodeId": "4532:24015",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 32.727272033691406,
+      "height": 31.09090805053711,
+      "byteLength": 1052,
+      "pngByteLength": 2394
+    },
+    {
+      "ref": "svg-4532_24016",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "394fffe117c9",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-394fffe117c9.svg",
+      "pngFileName": "assets/png/vector-394fffe117c9@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-394fffe117c9.svg",
+        "png": "assets/png/vector-394fffe117c9@2x.png"
+      },
+      "nodeId": "4532:24016",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 32.727272033691406,
+      "height": 31.09090805053711,
+      "byteLength": 1052,
+      "pngByteLength": 2394
+    },
+    {
+      "ref": "svg-4532_24017",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "537bc36632f8",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-537bc36632f8.svg",
+      "pngFileName": "assets/png/vector-537bc36632f8@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-537bc36632f8.svg",
+        "png": "assets/png/vector-537bc36632f8@2x.png"
+      },
+      "nodeId": "4532:24017",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 32.727272033691406,
+      "height": 31.09090805053711,
+      "byteLength": 1052,
+      "pngByteLength": 2394
+    },
+    {
+      "ref": "svg-4532_24018",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "f20a6c1a3936",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-f20a6c1a3936.svg",
+      "pngFileName": "assets/png/vector-f20a6c1a3936@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-f20a6c1a3936.svg",
+        "png": "assets/png/vector-f20a6c1a3936@2x.png"
+      },
+      "nodeId": "4532:24018",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 32.727272033691406,
+      "height": 31.09090805053711,
+      "byteLength": 797,
+      "pngByteLength": 1085
+    },
+    {
+      "ref": "composed-4532_24013",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "3af6f80f677b",
+      "originalName": "Frame 1261154763",
+      "originalFileName": "Frame 1261154763.svg",
+      "fileName": "assets/composed/svg/frame_1261154763-3af6f80f677b.svg",
+      "pngFileName": "assets/composed/png/frame_1261154763-3af6f80f677b@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/frame_1261154763-3af6f80f677b.svg",
+        "png": "assets/composed/png/frame_1261154763-3af6f80f677b@2x.png"
+      },
+      "nodeId": "4532:24013",
+      "nodeName": "Frame 1261154763",
+      "nodeType": "FRAME",
+      "width": 211.6363525390625,
+      "height": 31.09090805053711,
+      "byteLength": 4534,
+      "childVectorRefs": [
+        "svg-4532_24014",
+        "svg-4532_24015",
+        "svg-4532_24016",
+        "svg-4532_24017",
+        "svg-4532_24018"
+      ],
+      "compositionStats": {
+        "total": 5,
+        "vectors": 5,
+        "shapes": 5,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 9112
+    },
+    {
+      "ref": "composed-4532_24012",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "cfb73bf7bc94",
+      "originalName": "Frame 1261154767",
+      "originalFileName": "Frame 1261154767.svg",
+      "fileName": "assets/composed/svg/frame_1261154767-cfb73bf7bc94.svg",
+      "pngFileName": "assets/composed/png/frame_1261154767-cfb73bf7bc94@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/frame_1261154767-cfb73bf7bc94.svg",
+        "png": "assets/composed/png/frame_1261154767-cfb73bf7bc94@2x.png"
+      },
+      "nodeId": "4532:24012",
+      "nodeName": "Frame 1261154767",
+      "nodeType": "FRAME",
+      "width": 322,
+      "height": 31.09090805053711,
+      "byteLength": 4568,
+      "childVectorRefs": [
+        "svg-4532_24014",
+        "svg-4532_24015",
+        "svg-4532_24016",
+        "svg-4532_24017",
+        "svg-4532_24018"
+      ],
+      "compositionStats": {
+        "total": 6,
+        "vectors": 5,
+        "shapes": 5,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 9363
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "4532:23989",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Booking Details - Completed / Frame 1000003334 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-30d5309d70b3",
+      "file": "shared/assets/images/Frame-2-30d5309d.jpg",
+      "relativeFromScreen": "../../shared/assets/images/Frame-2-30d5309d.jpg",
+      "kind": "raster",
+      "semanticRole": "image",
+      "mime": "image/jpeg",
+      "byteLength": 124004,
+      "usedAt": [
+        {
+          "nodeId": "4532:24005",
+          "nodeName": "Frame 2",
+          "nodeType": "FRAME",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "usage": "image-fill",
+          "x": 0,
+          "y": 0,
+          "width": 40,
+          "height": 40,
+          "fillIndex": 1,
+          "imageHash": "c0944a20038b159b590afb7756d4daa6f530a74d"
+        }
+      ]
+    },
+    {
+      "id": "shared-5bcb21c3d15a",
+      "file": "shared/assets/png/Frame-2-5bcb21c3.png",
+      "relativeFromScreen": "../../shared/assets/png/Frame-2-5bcb21c3.png",
+      "kind": "raster",
+      "semanticRole": "image",
+      "mime": "image/png",
+      "byteLength": 12101,
+      "usedAt": [
+        {
+          "nodeId": "4532:24005",
+          "nodeName": "Frame 2",
+          "nodeType": "FRAME",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "usage": "image-fill",
+          "x": 0,
+          "y": 0,
+          "width": 40,
+          "height": 40,
+          "fillIndex": 1,
+          "imageHash": "c0944a20038b159b590afb7756d4daa6f530a74d"
+        }
+      ]
+    },
+    {
+      "id": "shared-b70fbf7e3473",
+      "file": "shared/assets/svg/Vector-b70fbf7e.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-b70fbf7e.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 426,
+      "usedAt": [
+        {
+          "nodeId": "4532:24000",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock / vuesax/linear/clock / clock / Vector",
+          "usage": "vector",
+          "x": 1,
+          "y": 1,
+          "width": 10,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "id": "shared-5826e12178c6",
+      "file": "shared/assets/png/Vector-5826e121.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-5826e121.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 696,
+      "usedAt": [
+        {
+          "nodeId": "4532:24000",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock / vuesax/linear/clock / clock / Vector",
+          "usage": "vector",
+          "x": 1,
+          "y": 1,
+          "width": 10,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "id": "shared-d48122593ddd",
+      "file": "shared/assets/svg/Stroke-3-d4812259.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Stroke-3-d4812259.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 263,
+      "usedAt": [
+        {
+          "nodeId": "4532:24001",
+          "nodeName": "Stroke 3",
+          "nodeType": "VECTOR",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock / vuesax/linear/clock / clock / Stroke 3",
+          "usage": "vector",
+          "x": 4,
+          "y": 4.5,
+          "width": 4.444444179534912,
+          "height": 3.232323169708252
+        }
+      ]
+    },
+    {
+      "id": "shared-5ac7d1791a8b",
+      "file": "shared/assets/png/Stroke-3-5ac7d179.png",
+      "relativeFromScreen": "../../shared/assets/png/Stroke-3-5ac7d179.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 333,
+      "usedAt": [
+        {
+          "nodeId": "4532:24001",
+          "nodeName": "Stroke 3",
+          "nodeType": "VECTOR",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock / vuesax/linear/clock / clock / Stroke 3",
+          "usage": "vector",
+          "x": 4,
+          "y": 4.5,
+          "width": 4.444444179534912,
+          "height": 3.232323169708252
+        }
+      ]
+    },
+    {
+      "id": "shared-91545be85616",
+      "file": "shared/assets/composed/clock-91545be8.svg",
+      "relativeFromScreen": "../../shared/assets/composed/clock-91545be8.svg",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/svg+xml",
+      "byteLength": 467,
+      "usedAt": [
+        {
+          "nodeId": "4532:23999",
+          "nodeName": "clock",
+          "nodeType": "GROUP",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock / vuesax/linear/clock / clock",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-dc1881b6a1a9",
+      "file": "shared/assets/png/clock-dc1881b6.png",
+      "relativeFromScreen": "../../shared/assets/png/clock-dc1881b6.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 866,
+      "usedAt": [
+        {
+          "nodeId": "4532:23999",
+          "nodeName": "clock",
+          "nodeType": "GROUP",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock / vuesax/linear/clock / clock",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 12
+        },
+        {
+          "nodeId": "4532:23998",
+          "nodeName": "vuesax/linear/clock",
+          "nodeType": "GROUP",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock / vuesax/linear/clock",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 12
+        },
+        {
+          "nodeId": "4532:23997",
+          "nodeName": "clock",
+          "nodeType": "FRAME",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock",
+          "usage": "composed-graphic",
+          "x": 4,
+          "y": 3.5,
+          "width": 12,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-6fe4a3719710",
+      "file": "shared/assets/composed/vuesax-linear-clock-6fe4a371.svg",
+      "relativeFromScreen": "../../shared/assets/composed/vuesax-linear-clock-6fe4a371.svg",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/svg+xml",
+      "byteLength": 501,
+      "usedAt": [
+        {
+          "nodeId": "4532:23998",
+          "nodeName": "vuesax/linear/clock",
+          "nodeType": "GROUP",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock / vuesax/linear/clock",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-27882db6bcbc",
+      "file": "shared/assets/composed/clock-27882db6.svg",
+      "relativeFromScreen": "../../shared/assets/composed/clock-27882db6.svg",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/svg+xml",
+      "byteLength": 523,
+      "usedAt": [
+        {
+          "nodeId": "4532:23997",
+          "nodeName": "clock",
+          "nodeType": "FRAME",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock",
+          "usage": "composed-graphic",
+          "x": 4,
+          "y": 3.5,
+          "width": 12,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-410724888164",
+      "file": "shared/assets/png/Vector-41072488.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-41072488.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 2394,
+      "usedAt": [
+        {
+          "nodeId": "4532:24014",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154767 / Frame 1261154763 / Vector",
+          "usage": "vector",
+          "x": 0,
+          "y": 0,
+          "width": 32.727272033691406,
+          "height": 31.09090805053711
+        },
+        {
+          "nodeId": "4532:24015",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154767 / Frame 1261154763 / Vector",
+          "usage": "vector",
+          "x": 44.727272033691406,
+          "y": 0,
+          "width": 32.727272033691406,
+          "height": 31.09090805053711
+        },
+        {
+          "nodeId": "4532:24016",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154767 / Frame 1261154763 / Vector",
+          "usage": "vector",
+          "x": 89.45454406738281,
+          "y": 0,
+          "width": 32.727272033691406,
+          "height": 31.09090805053711
+        },
+        {
+          "nodeId": "4532:24017",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154767 / Frame 1261154763 / Vector",
+          "usage": "vector",
+          "x": 134.18182373046875,
+          "y": 0,
+          "width": 32.727272033691406,
+          "height": 31.09090805053711
+        }
+      ]
+    },
+    {
+      "id": "shared-f20a6c1a3936",
+      "file": "shared/assets/svg/Vector-f20a6c1a.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-f20a6c1a.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 797,
+      "usedAt": [
+        {
+          "nodeId": "4532:24018",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154767 / Frame 1261154763 / Vector",
+          "usage": "vector",
+          "x": 178.90908813476562,
+          "y": 0,
+          "width": 32.727272033691406,
+          "height": 31.09090805053711
+        }
+      ]
+    },
+    {
+      "id": "shared-a60bb9ef1cb0",
+      "file": "shared/assets/png/Vector-a60bb9ef.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-a60bb9ef.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 1085,
+      "usedAt": [
+        {
+          "nodeId": "4532:24018",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154767 / Frame 1261154763 / Vector",
+          "usage": "vector",
+          "x": 178.90908813476562,
+          "y": 0,
+          "width": 32.727272033691406,
+          "height": 31.09090805053711
+        }
+      ]
+    },
+    {
+      "id": "shared-e234ee271448",
+      "file": "shared/assets/png/Frame-1261154763-e234ee27.png",
+      "relativeFromScreen": "../../shared/assets/png/Frame-1261154763-e234ee27.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 9112,
+      "usedAt": [
+        {
+          "nodeId": "4532:24013",
+          "nodeName": "Frame 1261154763",
+          "nodeType": "FRAME",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154767 / Frame 1261154763",
+          "usage": "composed-graphic",
+          "x": 55.18182373046875,
+          "y": 0,
+          "width": 211.6363525390625,
+          "height": 31.09090805053711
+        }
+      ]
+    },
+    {
+      "id": "shared-5614ca013f90",
+      "file": "shared/assets/png/Frame-1261154767-5614ca01.png",
+      "relativeFromScreen": "../../shared/assets/png/Frame-1261154767-5614ca01.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 9363,
+      "usedAt": [
+        {
+          "nodeId": "4532:24012",
+          "nodeName": "Frame 1261154767",
+          "nodeType": "FRAME",
+          "layerPath": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154767",
+          "usage": "composed-graphic",
+          "x": 14,
+          "y": 45,
+          "width": 322,
+          "height": 31.09090805053711
+        }
+      ]
+    }
+  ]
+}

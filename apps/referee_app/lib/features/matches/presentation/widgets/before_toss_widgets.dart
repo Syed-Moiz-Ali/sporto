@@ -23,7 +23,10 @@ class BeforeTossMatch {
     required this.durationText,
     this.expectedOtp,
     this.matchId,
+    this.bookingId,
     this.isBooking = false,
+    this.player1Name,
+    this.player2Name,
   });
 
   final String tournament;
@@ -39,7 +42,20 @@ class BeforeTossMatch {
   final String durationText;
   final String? expectedOtp;
   final String? matchId;
+  final String? bookingId;
   final bool isBooking;
+  final String? player1Name;
+  final String? player2Name;
+
+  String get displayPlayer1 =>
+      (player1Name?.trim().isNotEmpty == true)
+          ? player1Name!.trim()
+          : (teamA.trim().isNotEmpty ? teamA.trim() : 'Player 1');
+
+  String get displayPlayer2 =>
+      (player2Name?.trim().isNotEmpty == true)
+          ? player2Name!.trim()
+          : (teamB.trim().isNotEmpty ? teamB.trim() : 'Player 2');
 
   factory BeforeTossMatch.fromResponse(RefereeMatchResponse match) {
     return BeforeTossMatch(
@@ -60,7 +76,20 @@ class BeforeTossMatch {
       durationText: requestDurationText(match),
       expectedOtp: _extractOtp(match.raw),
       matchId: '${match.id}',
+      bookingId: _extractBookingId(match.raw),
       isBooking: _isBooking(match.raw),
+      player1Name: _extractPlayerName(match.raw, const [
+        'player1_name',
+        'player_1_name',
+        'team_a_captain',
+        'captain_a_name',
+      ]),
+      player2Name: _extractPlayerName(match.raw, const [
+        'player2_name',
+        'player_2_name',
+        'team_b_captain',
+        'captain_b_name',
+      ]),
     );
   }
 
@@ -94,6 +123,19 @@ class BeforeTossMatch {
     return tournamentId == null && raw['match_id'] != null;
   }
 
+  static String? _extractBookingId(Map<String, dynamic> raw) {
+    final direct = raw['booking_id'];
+    if (direct != null && direct.toString().trim().isNotEmpty) {
+      return direct.toString().trim();
+    }
+    final booking = raw['booking'];
+    if (booking is Map && booking['id'] != null) {
+      final id = booking['id'].toString().trim();
+      if (id.isNotEmpty) return id;
+    }
+    return null;
+  }
+
   static String? _extractOtp(Map<String, dynamic> raw) {
     const keys = [
       'match_otp',
@@ -117,6 +159,27 @@ class BeforeTossMatch {
       final nested = raw[nestedKey];
       if (nested is Map) {
         final found = _extractOtp(Map<String, dynamic>.from(nested));
+        if (found != null) return found;
+      }
+    }
+    return null;
+  }
+
+  static String? _extractPlayerName(
+    Map<String, dynamic> raw,
+    List<String> keys,
+  ) {
+    for (final key in keys) {
+      final value = raw[key];
+      if (value is String && value.trim().isNotEmpty) return value.trim();
+    }
+    for (final nestedKey in const ['match', 'booking', 'assignment']) {
+      final nested = raw[nestedKey];
+      if (nested is Map) {
+        final found = _extractPlayerName(
+          Map<String, dynamic>.from(nested),
+          keys,
+        );
         if (found != null) return found;
       }
     }

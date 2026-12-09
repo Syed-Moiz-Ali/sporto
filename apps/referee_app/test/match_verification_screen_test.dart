@@ -39,7 +39,10 @@ void main() {
     );
   }
 
-  Widget createStartWidget({String? expectedOtp}) {
+  Widget createStartWidget({
+    String? expectedOtp,
+    String sourceLabel = 'by User',
+  }) {
     final data = BeforeTossMatch.fromEntity(dummyMatch);
     return MaterialApp(
       theme: SportoTheme.darkTheme,
@@ -52,7 +55,7 @@ void main() {
           teamB: data.teamB,
           sport: data.sport,
           code: data.code,
-          sourceLabel: data.sourceLabel,
+          sourceLabel: sourceLabel,
           dateText: data.dateText,
           startTimeText: data.startTimeText,
           durationText: data.durationText,
@@ -102,7 +105,7 @@ void main() {
     });
   });
 
-  testWidgets('START MATCH goes straight to toss in the entity flow',
+  testWidgets('START MATCH goes to StartMatchScreen OTP gate in the entity flow',
       (tester) async {
     final router = GoRouter(
       initialLocation: '/',
@@ -115,9 +118,9 @@ void main() {
           ),
         ),
         GoRoute(
-          path: '/conduct-toss',
+          path: '/start-match',
           builder: (context, state) =>
-              const Scaffold(body: Text('CONDUCT TOSS')),
+              const Scaffold(body: Text('START MATCH OTP GATE')),
         ),
       ],
     );
@@ -134,11 +137,12 @@ void main() {
     await tester.tap(find.text('START MATCH'));
     await tester.pumpAndSettle();
 
-    expect(find.text('CONDUCT TOSS'), findsOneWidget);
+    expect(find.text('START MATCH OTP GATE'), findsOneWidget);
   });
 
-  group('Before Toss — Start Match OTP (Figma 02)', () {
-    testWidgets('renders Start Session card and OTP boxes', (tester) async {
+  group('Before Toss — Start Match Dual OTP (Figma 02 & 03)', () {
+    testWidgets('renders Start Session card and both player OTP cards',
+        (tester) async {
       await tester.pumpWidget(createStartWidget());
       await tester.pumpAndSettle();
 
@@ -147,39 +151,52 @@ void main() {
       expect(find.text('Start Session?'), findsOneWidget);
       expect(
         find.text(
-          'Enter the Start OTP shared by the organiser to start the session.',
+          'Collect the 6-digit OTP from both Player and enter it below.',
         ),
         findsOneWidget,
       );
-      expect(find.text('Enter 6-digit Start OTP'), findsOneWidget);
-      expect(find.text('|'), findsNWidgets(6));
-      expect(find.text("Haven't received the Start OTP?"), findsOneWidget);
-      expect(find.text('VERIFY START OTP'), findsOneWidget);
-      expect(find.text('Having trouble?'), findsOneWidget);
+      expect(find.text('Delhi Warriors'), findsNWidgets(2));
+      expect(find.text('Hyd Highlanders'), findsNWidgets(2));
+      expect(find.text('Enter OTP shared by Player 1'), findsOneWidget);
+      expect(find.text('Enter OTP shared by Player 2'), findsOneWidget);
+      expect(find.text('Enter Otp to verify'), findsNWidgets(2));
+      expect(find.text('Both OTPs are required'), findsOneWidget);
+      expect(find.text('Verify OTP & Start Match'), findsOneWidget);
+      expect(find.textContaining('Contact the teams'), findsOneWidget);
     });
 
-    testWidgets('accepts 6-digit input in the OTP boxes', (tester) async {
+    testWidgets(
+        'accepts 6-digit input per player and transitions to Otp Verified',
+        (tester) async {
       await tester.pumpWidget(createStartWidget());
       await tester.pumpAndSettle();
 
-      await tester.enterText(find.byType(TextField), '123456');
+      final fields = find.byType(TextField);
+      expect(fields, findsNWidgets(2));
+
+      await tester.enterText(fields.at(0), '225687');
       await tester.pump();
 
-      for (final digit in ['1', '2', '3', '4', '5', '6']) {
-        expect(find.text(digit), findsOneWidget);
-      }
+      expect(find.text('Otp Verified'), findsOneWidget);
+      expect(find.text('Enter Otp to verify'), findsOneWidget);
+
+      await tester.enterText(fields.at(1), '134908');
+      await tester.pump();
+
+      expect(find.text('Otp Verified'), findsNWidgets(2));
     });
 
     testWidgets('short OTP shows validation message', (tester) async {
       await tester.pumpWidget(createStartWidget());
       await tester.pumpAndSettle();
 
-      await tester.enterText(find.byType(TextField), '12');
-      await tester.tap(find.text('VERIFY START OTP'));
+      await tester.enterText(find.byType(TextField).at(0), '12');
+      await tester.ensureVisible(find.text('Verify OTP & Start Match'));
+      await tester.tap(find.text('Verify OTP & Start Match'));
       await tester.pump();
 
       expect(
-        find.text('Enter the 6-digit Start OTP shared by the organiser.'),
+        find.text('Enter the 6-digit OTP from both players.'),
         findsOneWidget,
       );
     });
@@ -196,6 +213,26 @@ void main() {
 
         expect(tester.takeException(), isNull);
       }
+    });
+  });
+
+  group('Before Toss — Start Match Partner OTP (by Partner)', () {
+    testWidgets('renders single 6-digit match OTP UI for by Partner',
+        (tester) async {
+      await tester.pumpWidget(createStartWidget(sourceLabel: 'by Partner'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Start Match'), findsOneWidget);
+      expect(find.text('Start Session?'), findsOneWidget);
+      expect(
+        find.text('Share this OTP with your referee to start the session.'),
+        findsOneWidget,
+      );
+      expect(find.text('Enter 6-digit match OTP'), findsOneWidget);
+      expect(find.text("Haven't received the OTP?"), findsOneWidget);
+      expect(find.text('Verify OTP & Start Match'), findsOneWidget);
+      expect(find.text('Having trouble?'), findsOneWidget);
+      expect(find.byType(TextField), findsOneWidget);
     });
   });
 }

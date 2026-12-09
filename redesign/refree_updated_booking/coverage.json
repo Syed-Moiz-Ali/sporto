@@ -1,0 +1,1066 @@
+{
+  "schema": "dev-export-coverage",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-09T12:09:24.302Z",
+  "summary": {
+    "CONSTRAINT_LAYOUT": 98,
+    "MULTIPLE_FILLS": 27,
+    "HIDDEN_LAYER_INCLUDED": 10,
+    "FIXED_TEXT_BOX": 9,
+    "MISSING_FONT": 1,
+    "HEURISTIC_COMPONENTS": 1
+  },
+  "globalWarnings": [
+    {
+      "code": "MIXED_FONT_WEIGHT",
+      "family": "Quicksand",
+      "message": "Font Quicksand has mixed weights across text runs. Resolve weights from styledSegments when rendering."
+    },
+    {
+      "code": "HEURISTIC_COMPONENTS",
+      "message": "150 repeated structures were detected heuristically. Review their props and variants in central-ui.json."
+    }
+  ],
+  "screens": [
+    {
+      "index": 1,
+      "screen": "Home - Schedule",
+      "name": "Home - Schedule",
+      "folder": "screens/01_Home-Schedule",
+      "json": "screens/01_Home-Schedule/Home-Schedule.json",
+      "warningCount": 55,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4383:7678",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / search-normal / vuesax/twotone/search-normal / search-normal / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4383:7679",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / search-normal / vuesax/twotone/search-normal / search-normal / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4383:7680",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / search-normal / vuesax/twotone/search-normal / search-normal / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4383:7686",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / mic / ri-mic-2-line / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4383:7687",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / mic / ri-mic-2-line / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4383:7688",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / mic / ri-mic-2-line / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4592:12337",
+          "path": "Home - Schedule / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4592:12353",
+          "path": "Home - Schedule / Frame 1261154190 / Section / Frame 1261154771",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4585:10935",
+          "path": "Home - Schedule / Frame 1261154190 / Frame 1261154792 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4585:10973",
+          "path": "Home - Schedule / Frame 1261154190 / Frame 1261154792 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4592:12386",
+          "path": "Home - Schedule / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7781;26:467",
+          "path": "Home - Schedule / Navbar / Home / Home / Group 1000006146 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7781;26:468",
+          "path": "Home - Schedule / Navbar / Home / Home / Group 1000006146 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "HIDDEN_LAYER_INCLUDED",
+          "nodeId": "4383:7782",
+          "path": "Home - Schedule / Navbar / Flash Reward",
+          "message": "Hidden layer is included. Keep it hidden in the frontend unless it is needed."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7782;3818:8933",
+          "path": "Home - Schedule / Navbar / Flash Reward / Frame 1171275181 / Flash Reward / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7782;3818:8934",
+          "path": "Home - Schedule / Navbar / Flash Reward / Frame 1171275181 / Flash Reward / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7782;3818:8935",
+          "path": "Home - Schedule / Navbar / Flash Reward / Frame 1171275181 / Flash Reward / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7782;3818:8936",
+          "path": "Home - Schedule / Navbar / Flash Reward / Frame 1171275181 / Flash Reward / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "HIDDEN_LAYER_INCLUDED",
+          "nodeId": "4383:7783",
+          "path": "Home - Schedule / Navbar / Promo",
+          "message": "Hidden layer is included. Keep it hidden in the frontend unless it is needed."
+        },
+        {
+          "code": "HIDDEN_LAYER_INCLUDED",
+          "nodeId": "I4383:7784;182:185",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar",
+          "message": "Hidden layer is included. Keep it hidden in the frontend unless it is needed."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;182:187",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;182:188",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;182:189",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;186:316",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;186:317",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;186:318",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;186:320",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;186:321",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;186:322",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;185:276",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;185:277",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;186:334",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 219 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;186:335",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 219 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;186:337",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 220 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;186:338",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 220 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7784;186:339",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 220 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "HIDDEN_LAYER_INCLUDED",
+          "nodeId": "I4383:7785;187:170",
+          "path": "Home - Schedule / Navbar / Scoring / Scoring / Group 1000006150 / Group 1000006150",
+          "message": "Hidden layer is included. Keep it hidden in the frontend unless it is needed."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:359",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:360",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:361",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:364",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:365",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:368",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:369",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:370",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "HIDDEN_LAYER_INCLUDED",
+          "nodeId": "I4383:7786;186:371",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar",
+          "message": "Hidden layer is included. Keep it hidden in the frontend unless it is needed."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:373",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:374",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:379",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 219 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:380",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 219 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:381",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 219 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:383",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 220 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:384",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 220 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7786;186:385",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 220 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4383:7787;189:262",
+          "path": "Home - Schedule / Navbar / Profile / Profile / Group 1000006151 / Selected Profile / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "screen": "Incoming Requests",
+      "name": "Incoming Requests",
+      "folder": "screens/02_Incoming-Requests",
+      "json": "screens/02_Incoming-Requests/Incoming-Requests.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "2958:4664",
+          "path": "Incoming Requests / Frame 1261154192 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "2958:4703",
+          "path": "Incoming Requests / Frame 1261154192 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "screen": "Incoming Requests Details",
+      "name": "Incoming Requests Details",
+      "folder": "screens/03_Incoming-Requests-Details",
+      "json": "screens/03_Incoming-Requests-Details/Incoming-Requests-Details.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "2958:5056",
+          "path": "Incoming Requests Details / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "2958:5132",
+          "path": "Incoming Requests Details / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "screen": "Incoming Requests Details",
+      "name": "Incoming Requests Details",
+      "folder": "screens/04_Incoming-Requests-Details",
+      "json": "screens/04_Incoming-Requests-Details/Incoming-Requests-Details.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "2958:5333",
+          "path": "Incoming Requests Details / Frame 1000003334 / Frame 1000003335 / Group 1000003334 / Group 3 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "2958:5469",
+          "path": "Incoming Requests Details / Frame 1261154190 / Frame 1261154777 / Frame 1261154776 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / ABC Sports Arena, Madhapur, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "screen": "BOOKING CONFIRMED",
+      "name": "BOOKING CONFIRMED",
+      "folder": "screens/05_BOOKING-CONFIRMED",
+      "json": "screens/05_BOOKING-CONFIRMED/BOOKING-CONFIRMED.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "2972:650",
+          "path": "BOOKING CONFIRMED / Frame 1000003334 / Frame 1000003335 / Group 1000003334 / Group 3 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "2972:2330",
+          "path": "BOOKING CONFIRMED / Frame 1261154190 / Frame 1261154777 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "screen": "Incoming Requests Details",
+      "name": "Incoming Requests Details",
+      "folder": "screens/06_Incoming-Requests-Details",
+      "json": "screens/06_Incoming-Requests-Details/Incoming-Requests-Details.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4219:9229",
+          "path": "Incoming Requests Details / Frame 1000003334 / Frame 1000003335 / Group 1000003334 / Group 3 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4219:9271",
+          "path": "Incoming Requests Details / Frame 1261154190 / Frame 1261154777 / Frame 1261154776 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / ABC Sports Arena, Madhapur, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "screen": "Incoming Requests Details",
+      "name": "Incoming Requests Details",
+      "folder": "screens/07_Incoming-Requests-Details",
+      "json": "screens/07_Incoming-Requests-Details/Incoming-Requests-Details.json",
+      "warningCount": 1,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4219:9110",
+          "path": "Incoming Requests Details / Frame 1261154190 / Frame 1261154778 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / ABC Sports Arena, Madhapur, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "screen": "Incoming Requests Details",
+      "name": "Incoming Requests Details",
+      "folder": "screens/08_Incoming-Requests-Details",
+      "json": "screens/08_Incoming-Requests-Details/Incoming-Requests-Details.json",
+      "warningCount": 6,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4219:9317",
+          "path": "Incoming Requests Details / Frame 1000003334 / Frame 1000003335 / Group 1000003334 / Group 3 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4219:9359",
+          "path": "Incoming Requests Details / Frame 1261154190 / Frame 1261154777 / Frame 1261154776 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / ABC Sports Arena, Madhapur, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4219:9434",
+          "path": "Incoming Requests Details / Select Team / Frame 1261154318 / Frame 1261154965 / Back / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4219:9435",
+          "path": "Incoming Requests Details / Select Team / Frame 1261154318 / Frame 1261154965 / Back / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4219:9438",
+          "path": "Incoming Requests Details / Select Team / Frame 1261154318 / Frame 1261154965 / Back / clock / vuesax/linear/clock / clock / Group 1000007030 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4219:9439",
+          "path": "Incoming Requests Details / Select Team / Frame 1261154318 / Frame 1261154965 / Back / clock / vuesax/linear/clock / clock / Group 1000007030 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "screen": "Incoming Requests Details",
+      "name": "Incoming Requests Details",
+      "folder": "screens/09_Incoming-Requests-Details",
+      "json": "screens/09_Incoming-Requests-Details/Incoming-Requests-Details.json",
+      "warningCount": 1,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4219:9177",
+          "path": "Incoming Requests Details / Frame 1261154968 / Frame 1261154190 / Frame 1261154778 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / ABC Sports Arena, Madhapur, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "screen": "Home - Schedule",
+      "name": "Home - Schedule",
+      "folder": "screens/10_Home-Schedule",
+      "json": "screens/10_Home-Schedule/Home-Schedule.json",
+      "warningCount": 55,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4592:12470",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / search-normal / vuesax/twotone/search-normal / search-normal / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4592:12471",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / search-normal / vuesax/twotone/search-normal / search-normal / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4592:12472",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / search-normal / vuesax/twotone/search-normal / search-normal / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4592:12478",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / mic / ri-mic-2-line / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4592:12479",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / mic / ri-mic-2-line / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4592:12480",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / mic / ri-mic-2-line / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4592:12499",
+          "path": "Home - Schedule / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4592:12515",
+          "path": "Home - Schedule / Frame 1261154190 / Section / Frame 1261154771",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4592:12625",
+          "path": "Home - Schedule / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4592:12549",
+          "path": "Home - Schedule / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4592:12587",
+          "path": "Home - Schedule / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12675;26:467",
+          "path": "Home - Schedule / Navbar / Home / Home / Group 1000006146 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12675;26:468",
+          "path": "Home - Schedule / Navbar / Home / Home / Group 1000006146 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "HIDDEN_LAYER_INCLUDED",
+          "nodeId": "4592:12676",
+          "path": "Home - Schedule / Navbar / Flash Reward",
+          "message": "Hidden layer is included. Keep it hidden in the frontend unless it is needed."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12676;3818:8933",
+          "path": "Home - Schedule / Navbar / Flash Reward / Frame 1171275181 / Flash Reward / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12676;3818:8934",
+          "path": "Home - Schedule / Navbar / Flash Reward / Frame 1171275181 / Flash Reward / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12676;3818:8935",
+          "path": "Home - Schedule / Navbar / Flash Reward / Frame 1171275181 / Flash Reward / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12676;3818:8936",
+          "path": "Home - Schedule / Navbar / Flash Reward / Frame 1171275181 / Flash Reward / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "HIDDEN_LAYER_INCLUDED",
+          "nodeId": "4592:12677",
+          "path": "Home - Schedule / Navbar / Promo",
+          "message": "Hidden layer is included. Keep it hidden in the frontend unless it is needed."
+        },
+        {
+          "code": "HIDDEN_LAYER_INCLUDED",
+          "nodeId": "I4592:12678;182:185",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar",
+          "message": "Hidden layer is included. Keep it hidden in the frontend unless it is needed."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;182:187",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;182:188",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;182:189",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;186:316",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;186:317",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;186:318",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;186:320",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;186:321",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;186:322",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;185:276",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;185:277",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;186:334",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 219 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;186:335",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 219 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;186:337",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 220 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;186:338",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 220 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12678;186:339",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 220 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "HIDDEN_LAYER_INCLUDED",
+          "nodeId": "I4592:12679;187:170",
+          "path": "Home - Schedule / Navbar / Scoring / Scoring / Group 1000006150 / Group 1000006150",
+          "message": "Hidden layer is included. Keep it hidden in the frontend unless it is needed."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:359",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:360",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:361",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:364",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:365",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:368",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:369",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:370",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "HIDDEN_LAYER_INCLUDED",
+          "nodeId": "I4592:12680;186:371",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar",
+          "message": "Hidden layer is included. Keep it hidden in the frontend unless it is needed."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:373",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:374",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:379",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 219 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:380",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 219 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:381",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 219 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:383",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 220 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:384",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 220 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12680;186:385",
+          "path": "Home - Schedule / Navbar / Matches / Matches / Calendar / Subtract / Group 221 / Group 220 / Line (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4592:12681;189:262",
+          "path": "Home - Schedule / Navbar / Profile / Profile / Group 1000006151 / Selected Profile / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "screen": "Incoming Requests Details",
+      "name": "Incoming Requests Details",
+      "folder": "screens/11_Incoming-Requests-Details",
+      "json": "screens/11_Incoming-Requests-Details/Incoming-Requests-Details.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4373:20908",
+          "path": "Incoming Requests Details / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4373:20913",
+          "path": "Incoming Requests Details / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "screen": "Incoming Requests Details",
+      "name": "Incoming Requests Details",
+      "folder": "screens/12_Incoming-Requests-Details",
+      "json": "screens/12_Incoming-Requests-Details/Incoming-Requests-Details.json",
+      "warningCount": 3,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4373:20825",
+          "path": "Incoming Requests Details / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4373:20827",
+          "path": "Incoming Requests Details / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 1261154667 / Dark Gray Wingback C",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4373:20834",
+          "path": "Incoming Requests Details / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "screen": "Verify Teams - Start Match",
+      "name": "Verify Teams - Start Match",
+      "folder": "screens/13_Verify-Teams-Start-Match",
+      "json": "screens/13_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+      "warningCount": 3,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4373:21051",
+          "path": "Verify Teams - Start Match / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4373:21053",
+          "path": "Verify Teams - Start Match / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 1261154667 / Dark Gray Wingback C",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4373:21060",
+          "path": "Verify Teams - Start Match / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "screen": "Incoming Requests Details",
+      "name": "Incoming Requests Details",
+      "folder": "screens/14_Incoming-Requests-Details",
+      "json": "screens/14_Incoming-Requests-Details/Incoming-Requests-Details.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4601:8230",
+          "path": "Incoming Requests Details / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4601:8239",
+          "path": "Incoming Requests Details / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "screen": "Incoming Requests Details",
+      "name": "Incoming Requests Details",
+      "folder": "screens/15_Incoming-Requests-Details",
+      "json": "screens/15_Incoming-Requests-Details/Incoming-Requests-Details.json",
+      "warningCount": 3,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4601:8143",
+          "path": "Incoming Requests Details / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4601:8145",
+          "path": "Incoming Requests Details / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 1261154667 / Dark Gray Wingback C",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4601:8156",
+          "path": "Incoming Requests Details / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "screen": "Verify Teams - Start Match",
+      "name": "Verify Teams - Start Match",
+      "folder": "screens/16_Verify-Teams-Start-Match",
+      "json": "screens/16_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+      "warningCount": 3,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4601:8312",
+          "path": "Verify Teams - Start Match / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4601:8314",
+          "path": "Verify Teams - Start Match / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 1261154667 / Dark Gray Wingback C",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4601:8321",
+          "path": "Verify Teams - Start Match / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    }
+  ]
+}

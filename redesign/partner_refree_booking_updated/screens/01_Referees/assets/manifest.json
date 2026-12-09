@@ -1,0 +1,2124 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-09T12:05:56.707Z",
+  "screen": {
+    "id": "4532:25631",
+    "name": "Referees"
+  },
+  "assets": [
+    {
+      "ref": "svg-4532_25658",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "f40a0728bfb8",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-f40a0728bfb8.svg",
+      "pngFileName": "assets/png/vector-f40a0728bfb8@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-f40a0728bfb8.svg",
+        "png": "assets/png/vector-f40a0728bfb8@2x.png"
+      },
+      "nodeId": "4532:25658",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 994,
+      "pngByteLength": 694
+    },
+    {
+      "ref": "raster-1-c0944a2003",
+      "kind": "raster",
+      "semanticRole": "image",
+      "assetId": "c0944a20038b",
+      "originalName": "Frame 2",
+      "fileName": "assets/images/original/image-1-c0944a2003.jpg",
+      "originalFileName": "assets/images/original/image-1-c0944a2003.jpg",
+      "pngFileName": "assets/images/rendered_png/frame_2-c0944a20038b@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "original": "assets/images/original/image-1-c0944a2003.jpg",
+        "png": "assets/images/rendered_png/frame_2-c0944a20038b@2x.png"
+      },
+      "nodeId": "4532:25681",
+      "nodeName": "Frame 2",
+      "imageHash": "c0944a20038b159b590afb7756d4daa6f530a74d",
+      "imageTransform": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "cropRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "alignment": "custom",
+      "mime": "image/jpeg",
+      "byteLength": 124004,
+      "pixelSize": {
+        "width": 1024,
+        "height": 1024
+      },
+      "pngByteLength": 17736
+    },
+    {
+      "ref": "svg-4532_25688",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "59ee755e7e81",
+      "originalName": "Ellipse 3",
+      "originalFileName": "Ellipse 3.svg",
+      "fileName": "assets/svg/ellipse_3-59ee755e7e81.svg",
+      "pngFileName": "assets/png/ellipse_3-59ee755e7e81@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_3-59ee755e7e81.svg",
+        "png": "assets/png/ellipse_3-59ee755e7e81@2x.png"
+      },
+      "nodeId": "4532:25688",
+      "nodeName": "Ellipse 3",
+      "nodeType": "ELLIPSE",
+      "width": 3,
+      "height": 3,
+      "byteLength": 165,
+      "pngByteLength": 229
+    },
+    {
+      "ref": "svg-I4532_25691_1_504",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "d9fc9d9e5b1b",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-d9fc9d9e5b1b.svg",
+      "pngFileName": "assets/png/vector-d9fc9d9e5b1b@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-d9fc9d9e5b1b.svg",
+        "png": "assets/png/vector-d9fc9d9e5b1b@2x.png"
+      },
+      "nodeId": "I4532:25691;1:504",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 10,
+      "height": 10,
+      "byteLength": 426,
+      "pngByteLength": 706
+    },
+    {
+      "ref": "svg-I4532_25691_1_505",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "0246fb6fc3ea",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-0246fb6fc3ea.svg",
+      "pngFileName": "assets/png/vector-0246fb6fc3ea@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-0246fb6fc3ea.svg",
+        "png": "assets/png/vector-0246fb6fc3ea@2x.png"
+      },
+      "nodeId": "I4532:25691;1:505",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 4.25,
+      "height": 2.8299999237060547,
+      "byteLength": 257,
+      "pngByteLength": 288
+    },
+    {
+      "ref": "composed-I4532_25691_1_503",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "6649049ca265",
+      "originalName": "tick-circle",
+      "originalFileName": "tick-circle.svg",
+      "fileName": "assets/composed/svg/tick_circle-6649049ca265.svg",
+      "pngFileName": "assets/composed/png/tick_circle-6649049ca265@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/tick_circle-6649049ca265.svg",
+        "png": "assets/composed/png/tick_circle-6649049ca265@2x.png"
+      },
+      "nodeId": "I4532:25691;1:503",
+      "nodeName": "tick-circle",
+      "nodeType": "GROUP",
+      "width": 12,
+      "height": 12,
+      "byteLength": 472,
+      "childVectorRefs": [
+        "svg-I4532_25691_1_504",
+        "svg-I4532_25691_1_505"
+      ],
+      "compositionStats": {
+        "total": 3,
+        "vectors": 3,
+        "shapes": 3,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 802
+    },
+    {
+      "ref": "composed-I4532_25691_1_502",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "b102f8b390c1",
+      "originalName": "vuesax/linear/tick-circle",
+      "originalFileName": "vuesax/linear/tick-circle.svg",
+      "fileName": "assets/composed/svg/vuesax_linear_tick_circle-b102f8b390c1.svg",
+      "pngFileName": "assets/composed/png/vuesax_linear_tick_circle-b102f8b390c1@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/vuesax_linear_tick_circle-b102f8b390c1.svg",
+        "png": "assets/composed/png/vuesax_linear_tick_circle-b102f8b390c1@2x.png"
+      },
+      "nodeId": "I4532:25691;1:502",
+      "nodeName": "vuesax/linear/tick-circle",
+      "nodeType": "GROUP",
+      "width": 12,
+      "height": 12,
+      "byteLength": 512,
+      "childVectorRefs": [
+        "svg-I4532_25691_1_504",
+        "svg-I4532_25691_1_505"
+      ],
+      "compositionStats": {
+        "total": 4,
+        "vectors": 3,
+        "shapes": 3,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 802
+    },
+    {
+      "ref": "svg-4532_25696",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "72ed81c08d17",
+      "originalName": "Ellipse 2",
+      "originalFileName": "Ellipse 2.svg",
+      "fileName": "assets/svg/ellipse_2-72ed81c08d17.svg",
+      "pngFileName": "assets/png/ellipse_2-72ed81c08d17@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_2-72ed81c08d17.svg",
+        "png": "assets/png/ellipse_2-72ed81c08d17@2x.png"
+      },
+      "nodeId": "4532:25696",
+      "nodeName": "Ellipse 2",
+      "nodeType": "ELLIPSE",
+      "width": 2,
+      "height": 2,
+      "byteLength": 159,
+      "pngByteLength": 191
+    },
+    {
+      "ref": "svg-4532_25698",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "72ed81c08d17",
+      "originalName": "Ellipse 3",
+      "originalFileName": "Ellipse 3.svg",
+      "fileName": "assets/svg/ellipse_3-72ed81c08d17.svg",
+      "pngFileName": "assets/png/ellipse_3-72ed81c08d17@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_3-72ed81c08d17.svg",
+        "png": "assets/png/ellipse_3-72ed81c08d17@2x.png"
+      },
+      "nodeId": "4532:25698",
+      "nodeName": "Ellipse 3",
+      "nodeType": "ELLIPSE",
+      "width": 2,
+      "height": 2,
+      "byteLength": 159,
+      "pngByteLength": 191
+    },
+    {
+      "ref": "svg-4532_25710",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "59ee755e7e81",
+      "originalName": "Ellipse 3",
+      "originalFileName": "Ellipse 3.svg",
+      "fileName": "assets/svg/ellipse_3-59ee755e7e81.svg",
+      "pngFileName": "assets/png/ellipse_3-59ee755e7e81@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_3-59ee755e7e81.svg",
+        "png": "assets/png/ellipse_3-59ee755e7e81@2x.png"
+      },
+      "nodeId": "4532:25710",
+      "nodeName": "Ellipse 3",
+      "nodeType": "ELLIPSE",
+      "width": 3,
+      "height": 3,
+      "byteLength": 165,
+      "pngByteLength": 229
+    },
+    {
+      "ref": "svg-4532_25716",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "f4ba3c396445",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-f4ba3c396445.svg",
+      "pngFileName": "assets/png/vector-f4ba3c396445@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-f4ba3c396445.svg",
+        "png": "assets/png/vector-f4ba3c396445@2x.png"
+      },
+      "nodeId": "4532:25716",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 10,
+      "height": 10,
+      "byteLength": 682,
+      "pngByteLength": 779
+    },
+    {
+      "ref": "svg-4532_25717",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "a5925a3f5138",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-a5925a3f5138.svg",
+      "pngFileName": "assets/png/vector-a5925a3f5138@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-a5925a3f5138.svg",
+        "png": "assets/png/vector-a5925a3f5138@2x.png"
+      },
+      "nodeId": "4532:25717",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 2.0399999618530273,
+      "height": 3.8350000381469727,
+      "byteLength": 554,
+      "pngByteLength": 269
+    },
+    {
+      "ref": "composed-4532_25715",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "9be7343e0519",
+      "originalName": "clock",
+      "originalFileName": "clock.svg",
+      "fileName": "assets/composed/svg/clock-9be7343e0519.svg",
+      "pngFileName": "assets/composed/png/clock-9be7343e0519@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/clock-9be7343e0519.svg",
+        "png": "assets/composed/png/clock-9be7343e0519@2x.png"
+      },
+      "nodeId": "4532:25715",
+      "nodeName": "clock",
+      "nodeType": "GROUP",
+      "width": 12,
+      "height": 12,
+      "byteLength": 985,
+      "childVectorRefs": [
+        "svg-4532_25716",
+        "svg-4532_25717"
+      ],
+      "compositionStats": {
+        "total": 3,
+        "vectors": 3,
+        "shapes": 3,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 918
+    },
+    {
+      "ref": "composed-4532_25714",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "b2249fe32b93",
+      "originalName": "vuesax/linear/clock",
+      "originalFileName": "vuesax/linear/clock.svg",
+      "fileName": "assets/composed/svg/vuesax_linear_clock-b2249fe32b93.svg",
+      "pngFileName": "assets/composed/png/vuesax_linear_clock-b2249fe32b93@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/vuesax_linear_clock-b2249fe32b93.svg",
+        "png": "assets/composed/png/vuesax_linear_clock-b2249fe32b93@2x.png"
+      },
+      "nodeId": "4532:25714",
+      "nodeName": "vuesax/linear/clock",
+      "nodeType": "GROUP",
+      "width": 12,
+      "height": 12,
+      "byteLength": 1019,
+      "childVectorRefs": [
+        "svg-4532_25716",
+        "svg-4532_25717"
+      ],
+      "compositionStats": {
+        "total": 4,
+        "vectors": 3,
+        "shapes": 3,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 918
+    },
+    {
+      "ref": "composed-4532_25713",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "b7a6c5d03923",
+      "originalName": "clock",
+      "originalFileName": "clock.svg",
+      "fileName": "assets/composed/svg/clock-b7a6c5d03923.svg",
+      "pngFileName": "assets/composed/png/clock-b7a6c5d03923@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/clock-b7a6c5d03923.svg",
+        "png": "assets/composed/png/clock-b7a6c5d03923@2x.png"
+      },
+      "nodeId": "4532:25713",
+      "nodeName": "clock",
+      "nodeType": "FRAME",
+      "width": 12,
+      "height": 12,
+      "byteLength": 1041,
+      "childVectorRefs": [
+        "svg-4532_25716",
+        "svg-4532_25717"
+      ],
+      "compositionStats": {
+        "total": 5,
+        "vectors": 3,
+        "shapes": 3,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 918
+    },
+    {
+      "ref": "svg-4532_25723",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "72ed81c08d17",
+      "originalName": "Ellipse 2",
+      "originalFileName": "Ellipse 2.svg",
+      "fileName": "assets/svg/ellipse_2-72ed81c08d17.svg",
+      "pngFileName": "assets/png/ellipse_2-72ed81c08d17@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_2-72ed81c08d17.svg",
+        "png": "assets/png/ellipse_2-72ed81c08d17@2x.png"
+      },
+      "nodeId": "4532:25723",
+      "nodeName": "Ellipse 2",
+      "nodeType": "ELLIPSE",
+      "width": 2,
+      "height": 2,
+      "byteLength": 159,
+      "pngByteLength": 191
+    },
+    {
+      "ref": "svg-4532_25725",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "72ed81c08d17",
+      "originalName": "Ellipse 3",
+      "originalFileName": "Ellipse 3.svg",
+      "fileName": "assets/svg/ellipse_3-72ed81c08d17.svg",
+      "pngFileName": "assets/png/ellipse_3-72ed81c08d17@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_3-72ed81c08d17.svg",
+        "png": "assets/png/ellipse_3-72ed81c08d17@2x.png"
+      },
+      "nodeId": "4532:25725",
+      "nodeName": "Ellipse 3",
+      "nodeType": "ELLIPSE",
+      "width": 2,
+      "height": 2,
+      "byteLength": 159,
+      "pngByteLength": 191
+    },
+    {
+      "ref": "svg-4532_25734",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "32fe2fb9a68d",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-32fe2fb9a68d.svg",
+      "pngFileName": "assets/png/vector-32fe2fb9a68d@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-32fe2fb9a68d.svg",
+        "png": "assets/png/vector-32fe2fb9a68d@2x.png"
+      },
+      "nodeId": "4532:25734",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 4,
+      "height": 8,
+      "byteLength": 1299,
+      "pngByteLength": 688
+    },
+    {
+      "ref": "svg-4532_25743",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "59ee755e7e81",
+      "originalName": "Ellipse 3",
+      "originalFileName": "Ellipse 3.svg",
+      "fileName": "assets/svg/ellipse_3-59ee755e7e81.svg",
+      "pngFileName": "assets/png/ellipse_3-59ee755e7e81@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_3-59ee755e7e81.svg",
+        "png": "assets/png/ellipse_3-59ee755e7e81@2x.png"
+      },
+      "nodeId": "4532:25743",
+      "nodeName": "Ellipse 3",
+      "nodeType": "ELLIPSE",
+      "width": 3,
+      "height": 3,
+      "byteLength": 165,
+      "pngByteLength": 229
+    },
+    {
+      "ref": "svg-4532_25745",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "59ee755e7e81",
+      "originalName": "Ellipse 4",
+      "originalFileName": "Ellipse 4.svg",
+      "fileName": "assets/svg/ellipse_4-59ee755e7e81.svg",
+      "pngFileName": "assets/png/ellipse_4-59ee755e7e81@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_4-59ee755e7e81.svg",
+        "png": "assets/png/ellipse_4-59ee755e7e81@2x.png"
+      },
+      "nodeId": "4532:25745",
+      "nodeName": "Ellipse 4",
+      "nodeType": "ELLIPSE",
+      "width": 3,
+      "height": 3,
+      "byteLength": 165,
+      "pngByteLength": 229
+    },
+    {
+      "ref": "svg-4532_25749",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "fc8d11066ca8",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-fc8d11066ca8.svg",
+      "pngFileName": "assets/png/vector-fc8d11066ca8@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-fc8d11066ca8.svg",
+        "png": "assets/png/vector-fc8d11066ca8@2x.png"
+      },
+      "nodeId": "4532:25749",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 12,
+      "height": 11,
+      "byteLength": 1059,
+      "pngByteLength": 672
+    },
+    {
+      "ref": "svg-4532_25751",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "72ed81c08d17",
+      "originalName": "Ellipse 2",
+      "originalFileName": "Ellipse 2.svg",
+      "fileName": "assets/svg/ellipse_2-72ed81c08d17.svg",
+      "pngFileName": "assets/png/ellipse_2-72ed81c08d17@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_2-72ed81c08d17.svg",
+        "png": "assets/png/ellipse_2-72ed81c08d17@2x.png"
+      },
+      "nodeId": "4532:25751",
+      "nodeName": "Ellipse 2",
+      "nodeType": "ELLIPSE",
+      "width": 2,
+      "height": 2,
+      "byteLength": 159,
+      "pngByteLength": 191
+    },
+    {
+      "ref": "svg-4532_25755",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "27a81f2729cf",
+      "originalName": "Ellipse 47",
+      "originalFileName": "Ellipse 47.svg",
+      "fileName": "assets/svg/ellipse_47-27a81f2729cf.svg",
+      "pngFileName": "assets/png/ellipse_47-27a81f2729cf@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_47-27a81f2729cf.svg",
+        "png": "assets/png/ellipse_47-27a81f2729cf@2x.png"
+      },
+      "nodeId": "4532:25755",
+      "nodeName": "Ellipse 47",
+      "nodeType": "ELLIPSE",
+      "width": 4,
+      "height": 4,
+      "byteLength": 885,
+      "pngByteLength": 3098
+    },
+    {
+      "ref": "svg-4532_25766",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "59ee755e7e81",
+      "originalName": "Ellipse 3",
+      "originalFileName": "Ellipse 3.svg",
+      "fileName": "assets/svg/ellipse_3-59ee755e7e81.svg",
+      "pngFileName": "assets/png/ellipse_3-59ee755e7e81@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_3-59ee755e7e81.svg",
+        "png": "assets/png/ellipse_3-59ee755e7e81@2x.png"
+      },
+      "nodeId": "4532:25766",
+      "nodeName": "Ellipse 3",
+      "nodeType": "ELLIPSE",
+      "width": 3,
+      "height": 3,
+      "byteLength": 165,
+      "pngByteLength": 229
+    },
+    {
+      "ref": "svg-4532_25768",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "59ee755e7e81",
+      "originalName": "Ellipse 4",
+      "originalFileName": "Ellipse 4.svg",
+      "fileName": "assets/svg/ellipse_4-59ee755e7e81.svg",
+      "pngFileName": "assets/png/ellipse_4-59ee755e7e81@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_4-59ee755e7e81.svg",
+        "png": "assets/png/ellipse_4-59ee755e7e81@2x.png"
+      },
+      "nodeId": "4532:25768",
+      "nodeName": "Ellipse 4",
+      "nodeType": "ELLIPSE",
+      "width": 3,
+      "height": 3,
+      "byteLength": 165,
+      "pngByteLength": 229
+    },
+    {
+      "ref": "svg-4532_25772",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "22de9f70522f",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-22de9f70522f.svg",
+      "pngFileName": "assets/png/vector-22de9f70522f@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-22de9f70522f.svg",
+        "png": "assets/png/vector-22de9f70522f@2x.png"
+      },
+      "nodeId": "4532:25772",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 12,
+      "height": 11,
+      "byteLength": 1059,
+      "pngByteLength": 672
+    },
+    {
+      "ref": "svg-4532_25774",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "72ed81c08d17",
+      "originalName": "Ellipse 2",
+      "originalFileName": "Ellipse 2.svg",
+      "fileName": "assets/svg/ellipse_2-72ed81c08d17.svg",
+      "pngFileName": "assets/png/ellipse_2-72ed81c08d17@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_2-72ed81c08d17.svg",
+        "png": "assets/png/ellipse_2-72ed81c08d17@2x.png"
+      },
+      "nodeId": "4532:25774",
+      "nodeName": "Ellipse 2",
+      "nodeType": "ELLIPSE",
+      "width": 2,
+      "height": 2,
+      "byteLength": 159,
+      "pngByteLength": 191
+    },
+    {
+      "ref": "svg-4532_25778",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "eafb85407584",
+      "originalName": "Ellipse 47",
+      "originalFileName": "Ellipse 47.svg",
+      "fileName": "assets/svg/ellipse_47-eafb85407584.svg",
+      "pngFileName": "assets/png/ellipse_47-eafb85407584@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_47-eafb85407584.svg",
+        "png": "assets/png/ellipse_47-eafb85407584@2x.png"
+      },
+      "nodeId": "4532:25778",
+      "nodeName": "Ellipse 47",
+      "nodeType": "ELLIPSE",
+      "width": 4,
+      "height": 4,
+      "byteLength": 885,
+      "pngByteLength": 3098
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "4532:25658",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1000003334 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-30d5309d70b3",
+      "file": "shared/assets/images/Frame-2-30d5309d.jpg",
+      "relativeFromScreen": "../../shared/assets/images/Frame-2-30d5309d.jpg",
+      "kind": "raster",
+      "semanticRole": "image",
+      "mime": "image/jpeg",
+      "byteLength": 124004,
+      "usedAt": [
+        {
+          "nodeId": "4532:25681",
+          "nodeName": "Frame 2",
+          "nodeType": "FRAME",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "usage": "image-fill",
+          "x": 0,
+          "y": 0,
+          "width": 50,
+          "height": 50,
+          "fillIndex": 1,
+          "imageHash": "c0944a20038b159b590afb7756d4daa6f530a74d"
+        },
+        {
+          "nodeId": "4532:25703",
+          "nodeName": "Frame 2",
+          "nodeType": "FRAME",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "usage": "image-fill",
+          "x": 0,
+          "y": 0,
+          "width": 50,
+          "height": 50,
+          "fillIndex": 1,
+          "imageHash": "c0944a20038b159b590afb7756d4daa6f530a74d"
+        },
+        {
+          "nodeId": "4532:25738",
+          "nodeName": "Frame 2",
+          "nodeType": "FRAME",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "usage": "image-fill",
+          "x": 0,
+          "y": 1.5,
+          "width": 50,
+          "height": 50,
+          "fillIndex": 1,
+          "imageHash": "c0944a20038b159b590afb7756d4daa6f530a74d"
+        },
+        {
+          "nodeId": "4532:25761",
+          "nodeName": "Frame 2",
+          "nodeType": "FRAME",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "usage": "image-fill",
+          "x": 0,
+          "y": 1.5,
+          "width": 50,
+          "height": 50,
+          "fillIndex": 1,
+          "imageHash": "c0944a20038b159b590afb7756d4daa6f530a74d"
+        }
+      ]
+    },
+    {
+      "id": "shared-7f61b1fb9438",
+      "file": "shared/assets/png/Frame-2-7f61b1fb.png",
+      "relativeFromScreen": "../../shared/assets/png/Frame-2-7f61b1fb.png",
+      "kind": "raster",
+      "semanticRole": "image",
+      "mime": "image/png",
+      "byteLength": 17736,
+      "usedAt": [
+        {
+          "nodeId": "4532:25681",
+          "nodeName": "Frame 2",
+          "nodeType": "FRAME",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "usage": "image-fill",
+          "x": 0,
+          "y": 0,
+          "width": 50,
+          "height": 50,
+          "fillIndex": 1,
+          "imageHash": "c0944a20038b159b590afb7756d4daa6f530a74d"
+        },
+        {
+          "nodeId": "4532:25703",
+          "nodeName": "Frame 2",
+          "nodeType": "FRAME",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "usage": "image-fill",
+          "x": 0,
+          "y": 0,
+          "width": 50,
+          "height": 50,
+          "fillIndex": 1,
+          "imageHash": "c0944a20038b159b590afb7756d4daa6f530a74d"
+        },
+        {
+          "nodeId": "4532:25738",
+          "nodeName": "Frame 2",
+          "nodeType": "FRAME",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "usage": "image-fill",
+          "x": 0,
+          "y": 1.5,
+          "width": 50,
+          "height": 50,
+          "fillIndex": 1,
+          "imageHash": "c0944a20038b159b590afb7756d4daa6f530a74d"
+        },
+        {
+          "nodeId": "4532:25761",
+          "nodeName": "Frame 2",
+          "nodeType": "FRAME",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "usage": "image-fill",
+          "x": 0,
+          "y": 1.5,
+          "width": 50,
+          "height": 50,
+          "fillIndex": 1,
+          "imageHash": "c0944a20038b159b590afb7756d4daa6f530a74d"
+        }
+      ]
+    },
+    {
+      "id": "shared-59ee755e7e81",
+      "file": "shared/assets/svg/Ellipse-3-59ee755e.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Ellipse-3-59ee755e.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 165,
+      "usedAt": [
+        {
+          "nodeId": "4532:25688",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25710",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25743",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25766",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25688",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25710",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25743",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25766",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25688",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25710",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25743",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25766",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25745",
+          "nodeName": "Ellipse 4",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 4",
+          "usage": "vector",
+          "x": 86,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25768",
+          "nodeName": "Ellipse 4",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 4",
+          "usage": "vector",
+          "x": 86,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25688",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25710",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25743",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25766",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25745",
+          "nodeName": "Ellipse 4",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 4",
+          "usage": "vector",
+          "x": 86,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25768",
+          "nodeName": "Ellipse 4",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 4",
+          "usage": "vector",
+          "x": 86,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        }
+      ]
+    },
+    {
+      "id": "shared-a41ca622aff9",
+      "file": "shared/assets/png/Ellipse-3-a41ca622.png",
+      "relativeFromScreen": "../../shared/assets/png/Ellipse-3-a41ca622.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 229,
+      "usedAt": [
+        {
+          "nodeId": "4532:25688",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25710",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25743",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25766",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25688",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25710",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25743",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25766",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25688",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25710",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25743",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25766",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25745",
+          "nodeName": "Ellipse 4",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 4",
+          "usage": "vector",
+          "x": 86,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25768",
+          "nodeName": "Ellipse 4",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 4",
+          "usage": "vector",
+          "x": 86,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25688",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25710",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 39,
+          "y": 5,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25743",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25766",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 3",
+          "usage": "vector",
+          "x": 45,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25745",
+          "nodeName": "Ellipse 4",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 4",
+          "usage": "vector",
+          "x": 86,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        },
+        {
+          "nodeId": "4532:25768",
+          "nodeName": "Ellipse 4",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Frame 1261154297 / Ellipse 4",
+          "usage": "vector",
+          "x": 86,
+          "y": 6,
+          "width": 3,
+          "height": 3
+        }
+      ]
+    },
+    {
+      "id": "shared-d9fc9d9e5b1b",
+      "file": "shared/assets/svg/Vector-d9fc9d9e.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-d9fc9d9e.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 426,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25691;1:504",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "usage": "vector",
+          "x": 1,
+          "y": 1,
+          "width": 10,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "id": "shared-acfb9505ae8b",
+      "file": "shared/assets/png/Vector-acfb9505.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-acfb9505.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 706,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25691;1:504",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "usage": "vector",
+          "x": 1,
+          "y": 1,
+          "width": 10,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "id": "shared-0246fb6fc3ea",
+      "file": "shared/assets/svg/Vector-0246fb6f.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-0246fb6f.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 257,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25691;1:505",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "usage": "vector",
+          "x": 3.875,
+          "y": 4.585000038146973,
+          "width": 4.25,
+          "height": 2.8299999237060547
+        }
+      ]
+    },
+    {
+      "id": "shared-949c372e80e7",
+      "file": "shared/assets/png/Vector-949c372e.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-949c372e.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 288,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25691;1:505",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "usage": "vector",
+          "x": 3.875,
+          "y": 4.585000038146973,
+          "width": 4.25,
+          "height": 2.8299999237060547
+        }
+      ]
+    },
+    {
+      "id": "shared-6649049ca265",
+      "file": "shared/assets/composed/tick-circle-6649049c.svg",
+      "relativeFromScreen": "../../shared/assets/composed/tick-circle-6649049c.svg",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/svg+xml",
+      "byteLength": 472,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25691;1:503",
+          "nodeName": "tick-circle",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / tick-circle / vuesax/linear/tick-circle / tick-circle",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-eda3ceb525aa",
+      "file": "shared/assets/png/tick-circle-eda3ceb5.png",
+      "relativeFromScreen": "../../shared/assets/png/tick-circle-eda3ceb5.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 802,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25691;1:503",
+          "nodeName": "tick-circle",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / tick-circle / vuesax/linear/tick-circle / tick-circle",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 12
+        },
+        {
+          "nodeId": "I4532:25691;1:502",
+          "nodeName": "vuesax/linear/tick-circle",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / tick-circle / vuesax/linear/tick-circle",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-b102f8b390c1",
+      "file": "shared/assets/composed/vuesax-linear-tick-circle-b102f8b3.svg",
+      "relativeFromScreen": "../../shared/assets/composed/vuesax-linear-tick-circle-b102f8b3.svg",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/svg+xml",
+      "byteLength": 512,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25691;1:502",
+          "nodeName": "vuesax/linear/tick-circle",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / tick-circle / vuesax/linear/tick-circle",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-72ed81c08d17",
+      "file": "shared/assets/svg/Ellipse-2-72ed81c0.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Ellipse-2-72ed81c0.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 159,
+      "usedAt": [
+        {
+          "nodeId": "4532:25696",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25723",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25751",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25774",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25698",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 3",
+          "usage": "vector",
+          "x": 109,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25725",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 3",
+          "usage": "vector",
+          "x": 109,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25696",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25723",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25751",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25774",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25698",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 3",
+          "usage": "vector",
+          "x": 109,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25725",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 3",
+          "usage": "vector",
+          "x": 109,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25696",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25723",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25751",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25774",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25696",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25723",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25751",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25774",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        }
+      ]
+    },
+    {
+      "id": "shared-37e576776dc0",
+      "file": "shared/assets/png/Ellipse-2-37e57677.png",
+      "relativeFromScreen": "../../shared/assets/png/Ellipse-2-37e57677.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 191,
+      "usedAt": [
+        {
+          "nodeId": "4532:25696",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25723",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25751",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25774",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25698",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 3",
+          "usage": "vector",
+          "x": 109,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25725",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 3",
+          "usage": "vector",
+          "x": 109,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25696",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25723",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25751",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25774",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25698",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 3",
+          "usage": "vector",
+          "x": 109,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25725",
+          "nodeName": "Ellipse 3",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 3",
+          "usage": "vector",
+          "x": 109,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25696",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25723",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25751",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25774",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25696",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25723",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 43,
+          "y": 5.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25751",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        },
+        {
+          "nodeId": "4532:25774",
+          "nodeName": "Ellipse 2",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Ellipse 2",
+          "usage": "vector",
+          "x": 36,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        }
+      ]
+    },
+    {
+      "id": "shared-6e9a109dbc03",
+      "file": "shared/assets/png/Vector-6e9a109d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-6e9a109d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 779,
+      "usedAt": [
+        {
+          "nodeId": "4532:25716",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "usage": "vector",
+          "x": 1.00048828125,
+          "y": 1.0001220703125,
+          "width": 10,
+          "height": 10
+        }
+      ]
+    },
+    {
+      "id": "shared-584b5d99b051",
+      "file": "shared/assets/png/Vector-584b5d99.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-584b5d99.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 269,
+      "usedAt": [
+        {
+          "nodeId": "4532:25717",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "usage": "vector",
+          "x": 5.8154296875,
+          "y": 3.755126953125,
+          "width": 2.0399999618530273,
+          "height": 3.8350000381469727
+        }
+      ]
+    },
+    {
+      "id": "shared-459eef278288",
+      "file": "shared/assets/png/clock-459eef27.png",
+      "relativeFromScreen": "../../shared/assets/png/clock-459eef27.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 918,
+      "usedAt": [
+        {
+          "nodeId": "4532:25715",
+          "nodeName": "clock",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 12
+        },
+        {
+          "nodeId": "4532:25714",
+          "nodeName": "vuesax/linear/clock",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 12,
+          "height": 12
+        },
+        {
+          "nodeId": "4532:25713",
+          "nodeName": "clock",
+          "nodeType": "FRAME",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock",
+          "usage": "composed-graphic",
+          "x": 4,
+          "y": 3.5,
+          "width": 12,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-eccc7f422aca",
+      "file": "shared/assets/png/Vector-eccc7f42.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-eccc7f42.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 688,
+      "usedAt": [
+        {
+          "nodeId": "4532:25734",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 43932 / Frame 1261154430 / Back / Vector",
+          "usage": "vector",
+          "x": 7,
+          "y": 3,
+          "width": 4,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "id": "shared-4ff168978031",
+      "file": "shared/assets/png/Vector-4ff16897.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-4ff16897.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 672,
+      "usedAt": [
+        {
+          "nodeId": "4532:25749",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Frame 1261154565 / Vector",
+          "usage": "vector",
+          "x": 0,
+          "y": 2,
+          "width": 12,
+          "height": 11
+        },
+        {
+          "nodeId": "4532:25772",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006156 / Container / Frame 1261154565 / Vector",
+          "usage": "vector",
+          "x": 0,
+          "y": 2,
+          "width": 12,
+          "height": 11
+        }
+      ]
+    },
+    {
+      "id": "shared-261298d7d573",
+      "file": "shared/assets/png/Ellipse-47-261298d7.png",
+      "relativeFromScreen": "../../shared/assets/png/Ellipse-47-261298d7.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 3098,
+      "usedAt": [
+        {
+          "nodeId": "4532:25755",
+          "nodeName": "Ellipse 47",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006157 / Frame 1261154582 / Ellipse 47",
+          "usage": "vector",
+          "x": 0,
+          "y": 4.5,
+          "width": 4,
+          "height": 4
+        },
+        {
+          "nodeId": "4532:25778",
+          "nodeName": "Ellipse 47",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006157 / Frame 1261154582 / Ellipse 47",
+          "usage": "vector",
+          "x": 0,
+          "y": 4.5,
+          "width": 4,
+          "height": 4
+        }
+      ]
+    }
+  ]
+}

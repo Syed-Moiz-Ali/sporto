@@ -1,0 +1,60 @@
+<svg width="92" height="92" viewBox="0 0 92 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-16" y="-18" width="124" height="124"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(10px);clip-path:url(#bgblur_0_4219_9396_clip_path);height:100%;width:100%"></div></foreignObject><g id="Back" filter="url(#filter0_d_4219_9396)" data-figma-bg-blur-radius="20">
+<rect x="4" y="2" width="84" height="84" rx="16" fill="url(#paint0_linear_4219_9396)" fill-opacity="0.06" shape-rendering="crispEdges"/>
+<g id="clock" filter="url(#filter1_d_4219_9396)">
+<g id="vuesax/linear/clock">
+<g id="clock_2">
+<path id="Vector" d="M55 69.1104C52.1881 70.1195 49.1579 70.6693 46 70.6693C31.28 70.6693 19.3334 58.7226 19.3334 44.0026C19.3334 29.2826 31.28 17.3359 46 17.3359C55.1298 17.3359 63.1927 21.9316 68 28.9342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_4219_9396)"/>
+<path id="Vector_2" d="M55.8934 52.4807L47.6268 47.5473C46.1868 46.694 45.0134 44.6407 45.0134 42.9607V32.0273" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint2_linear_4219_9396)"/>
+<g id="Group 1000007030">
+<path id="Vector_3" d="M66.0071 41.5V55.9444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint3_linear_4219_9396)"/>
+<path id="Vector_4" d="M65.9916 62.9453H66.0175" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint4_linear_4219_9396)"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_4219_9396" x="-16" y="-18" width="124" height="124" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="2"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_4219_9396"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4219_9396" result="shape"/>
+</filter>
+<clipPath id="bgblur_0_4219_9396_clip_path" transform="translate(16 18)"><rect x="4" y="2" width="84" height="84" rx="16"/>
+</clipPath><filter id="filter1_d_4219_9396" x="12" y="11" width="68" height="68" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="1"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_4219_9396"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4219_9396" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_4219_9396" x1="46" y1="2" x2="46" y2="86" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE6C6C"/>
+<stop offset="1" stop-color="#FE464B"/>
+</linearGradient>
+<linearGradient id="paint1_linear_4219_9396" x1="43.6667" y1="17.3359" x2="43.6667" y2="70.6693" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE6C6C"/>
+<stop offset="1" stop-color="#FE464B"/>
+</linearGradient>
+<linearGradient id="paint2_linear_4219_9396" x1="50.4534" y1="32.0273" x2="50.4534" y2="52.4807" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE6C6C"/>
+<stop offset="1" stop-color="#FE464B"/>
+</linearGradient>
+<linearGradient id="paint3_linear_4219_9396" x1="66.5071" y1="41.5" x2="66.5071" y2="55.9444" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE6C6C"/>
+<stop offset="1" stop-color="#FE464B"/>
+</linearGradient>
+<linearGradient id="paint4_linear_4219_9396" x1="66.0046" y1="62.9453" x2="66.0046" y2="65.8342" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE6C6C"/>
+<stop offset="1" stop-color="#FE464B"/>
+</linearGradient>
+</defs>
+</svg>

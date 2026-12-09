@@ -9,7 +9,8 @@ import '../../../../core/di/dependency_injector.dart';
 import '../widgets/before_toss_widgets.dart';
 import '../widgets/referee_request_widgets.dart';
 
-/// Figma `before_toss/02_Incoming_Requests_Details` — "Start Match" OTP gate.
+/// Figma `02_Incoming-Requests-Details` & `03_Incoming-Requests-Details` —
+/// "Start Match" dual-player OTP verification gate.
 class StartMatchScreen extends StatefulWidget {
   final BeforeTossMatch? match;
   final String? matchId;
@@ -29,9 +30,17 @@ class StartMatchScreen extends StatefulWidget {
 class _StartMatchScreenState extends State<StartMatchScreen> {
   late Future<({BeforeTossMatch match, RefereeMatchSessionResponse? session})>
       _future;
-  final TextEditingController _otpController = TextEditingController();
-  final FocusNode _otpFocus = FocusNode();
+  final TextEditingController _otp1Controller = TextEditingController();
+  final TextEditingController _otp2Controller = TextEditingController();
+  final FocusNode _otp1Focus = FocusNode();
+  final FocusNode _otp2Focus = FocusNode();
   bool _submitting = false;
+
+  bool get _player1Verified => _otp1Controller.text.trim().length == 6;
+  bool get _player2Verified => _otp2Controller.text.trim().length == 6;
+  bool get _bothVerified => _player1Verified && _player2Verified;
+  bool _isPartnerBooking(BeforeTossMatch match) =>
+      match.sourceLabel.trim().toLowerCase() == 'by partner';
 
   @override
   void initState() {
@@ -54,7 +63,7 @@ class _StartMatchScreenState extends State<StartMatchScreen> {
       match = BeforeTossMatch.fromResponse(response);
     }
     RefereeMatchSessionResponse? session;
-    final bookingId = widget.bookingId?.trim();
+    final bookingId = _effectiveBookingId(match);
     if (bookingId != null && bookingId.isNotEmpty) {
       try {
         final booking = await DependencyInjector
@@ -87,15 +96,32 @@ class _StartMatchScreenState extends State<StartMatchScreen> {
 
   @override
   void dispose() {
-    _otpController.dispose();
-    _otpFocus.dispose();
+    _otp1Controller.dispose();
+    _otp2Controller.dispose();
+    _otp1Focus.dispose();
+    _otp2Focus.dispose();
     super.dispose();
+  }
+
+  String? _effectiveBookingId(BeforeTossMatch? match) {
+    final fromWidget = widget.bookingId?.trim();
+    if (fromWidget != null && fromWidget.isNotEmpty) return fromWidget;
+    final fromMatch = match?.bookingId?.trim();
+    if (fromMatch != null && fromMatch.isNotEmpty) return fromMatch;
+    return null;
   }
 
   void _snack(String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  void _onOtp1Changed() {
+    setState(() {});
+    if (_player1Verified && !_player2Verified) {
+      _otp2Focus.requestFocus();
+    }
   }
 
   Future<void> _verify(
@@ -108,48 +134,68 @@ class _StartMatchScreenState extends State<StartMatchScreen> {
       return;
     }
     if (_submitting) return;
+    final bookingId = _effectiveBookingId(match);
     if (session?.sessionStatus == 'STARTED' || session?.isEnded == true) {
-      _openScoring(id);
+      _openScoring(id, bookingId: bookingId);
       return;
     }
-    final bookingId = widget.bookingId?.trim();
-    if (bookingId == null || bookingId.isEmpty) {
-      if (match.isBooking) {
-        _openScoring(id);
+    final isPartner = _isPartnerBooking(match);
+    final otp1 = _otp1Controller.text.trim();
+    final otp2 = _otp2Controller.text.trim();
+    if (isPartner) {
+      if (otp1.length != 6) {
+        _snack('Enter the 6-digit match OTP.');
+        _otp1Focus.requestFocus();
         return;
       }
-    }
-    final code = _otpController.text.trim();
-    if (code.length != 6) {
-      _snack('Enter the 6-digit Start OTP shared by the organiser.');
-      _otpFocus.requestFocus();
+    } else if (otp1.length != 6 || otp2.length != 6) {
+      _snack('Enter the 6-digit OTP from both players.');
+      if (otp1.length != 6) {
+        _otp1Focus.requestFocus();
+      } else {
+        _otp2Focus.requestFocus();
+      }
       return;
     }
     setState(() => _submitting = true);
     try {
       final remote = DependencyInjector.instance.refereeRemoteDataSource;
       if (bookingId != null && bookingId.isNotEmpty) {
-        await remote.verifyBookingStartOtp(bookingId, otp: code);
+        await remote.verifyBookingStartOtp(bookingId, otp: otp1);
       } else {
-        await remote.startMatchSession(id, otp: code);
+        await remote.startMatchSession(id, otp: otp1);
       }
       if (!mounted) return;
-      _openScoring(id);
+      if (bookingId != null &&
+          bookingId.isNotEmpty &&
+          session?.tossOtpVerified == true) {
+        _openScoring(id, bookingId: bookingId);
+      } else {
+        _openToss(id, match, bookingId: bookingId);
+      }
     } catch (error) {
       if (!mounted) return;
       _snack('Unable to start session: $error');
-      _otpController.clear();
-      _otpFocus.requestFocus();
+      _otp1Focus.requestFocus();
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
   }
 
-  void _openScoring(String id) {
-    final bookingId = widget.bookingId?.trim();
+  void _openToss(String id, BeforeTossMatch match, {String? bookingId}) {
+    final effectiveBookingId = bookingId ?? _effectiveBookingId(match);
+    context.pushReplacement(
+      '${AppRouter.conductTossRoute}?matchId=$id'
+      '${effectiveBookingId == null || effectiveBookingId.isEmpty ? '' : '&bookingId=$effectiveBookingId'}',
+      extra: match,
+    );
+  }
+
+  void _openScoring(String id, {String? bookingId}) {
+    final effectiveBookingId = bookingId ?? widget.bookingId?.trim();
     context.pushReplacement(
       '${AppRouter.liveScoringRoute}?matchId=$id'
-      '${bookingId == null || bookingId.isEmpty ? '' : '&bookingId=$bookingId'}',
+      '${effectiveBookingId == null || effectiveBookingId.isEmpty ? '' : '&bookingId=$effectiveBookingId'}',
     );
   }
 
@@ -169,8 +215,8 @@ class _StartMatchScreenState extends State<StartMatchScreen> {
           ),
         ),
         content: const Text(
-          'Ask the organiser to open the match in the partner app, issue the '
-          'Start OTP, and share the 6 digits with you.',
+          'Ask both players or team captains to share their 6-digit Start '
+          'OTP from the app, or contact the organiser in the partner app.',
           style: TextStyle(color: Color(0xFFA0A0A0), height: 1.4),
         ),
         actions: [
@@ -257,83 +303,199 @@ class _StartMatchScreenState extends State<StartMatchScreen> {
                   final session = payload.session;
                   final alreadyStarted = session?.sessionStatus == 'STARTED' ||
                       session?.isEnded == true;
-                  final bookingSession =
-                      widget.bookingId != null && widget.bookingId!.isNotEmpty;
-                  final skipOtp =
-                      alreadyStarted || (!bookingSession && match.isBooking);
-                  return SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.fromLTRB(
-                      20 * scale,
-                      10 * scale,
-                      20 * scale,
-                      40 * scale,
+                  final skipOtp = alreadyStarted;
+                  final isPartner = _isPartnerBooking(match);
+                  return ScrollConfiguration(
+                    behavior: ScrollConfiguration.of(context).copyWith(
+                      scrollbars: false,
                     ),
-                    child: Column(
-                      children: [
-                        BeforeTossSportCard(scale: scale, match: match),
-                        SizedBox(height: 20 * scale),
-                        BeforeTossMatchTicket(scale: scale, match: match),
-                        SizedBox(height: 20 * scale),
-                        if (!skipOtp) ...[
-                          _StartSessionCard(
-                            scale: scale,
-                            otpController: _otpController,
-                            otpFocus: _otpFocus,
-                            onChanged: () => setState(() {}),
-                            onSubmitted: () => _verify(match, session),
-                          ),
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: EdgeInsets.fromLTRB(
+                        20 * scale,
+                        10 * scale,
+                        20 * scale,
+                        40 * scale,
+                      ),
+                      child: Column(
+                        children: [
+                          BeforeTossSportCard(scale: scale, match: match),
                           SizedBox(height: 20 * scale),
-                          _OtpHelpCard(scale: scale),
+                          BeforeTossMatchTicket(scale: scale, match: match),
                           SizedBox(height: 20 * scale),
-                        ] else ...[
-                          _StartedCard(
-                            scale: scale,
-                            isBooking: match.isBooking,
-                            isEnded: session?.isEnded == true,
-                          ),
-                          SizedBox(height: 20 * scale),
-                        ],
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 10 * scale),
-                          child: BeforeTossPrimaryButton(
-                            scale: scale,
-                            label: _submitting
-                                ? 'Starting…'
-                                : skipOtp
-                                    ? 'CONTINUE TO SCORING'
-                                    : 'VERIFY START OTP',
-                            onTap: _submitting
-                                ? () {}
-                                : () => _verify(match, session),
-                          ),
-                        ),
-                        SizedBox(height: 20 * scale),
-                        GestureDetector(
-                          onTap: _showHelp,
-                          behavior: HitTestBehavior.opaque,
-                          child: Padding(
+                          if (!skipOtp && isPartner) ...[
+                            _PartnerStartSessionCard(
+                              scale: scale,
+                              otpController: _otp1Controller,
+                              otpFocus: _otp1Focus,
+                              onChanged: () => setState(() {}),
+                              onSubmitted: () => _verify(match, session),
+                            ),
+                            SizedBox(height: 20 * scale),
+                            _PartnerOtpHelpCard(scale: scale),
+                            SizedBox(height: 20 * scale),
+                          ] else if (!skipOtp) ...[
+                            _StartSessionCard(
+                              scale: scale,
+                              player1Name: match.displayPlayer1,
+                              player2Name: match.displayPlayer2,
+                              otp1Controller: _otp1Controller,
+                              otp2Controller: _otp2Controller,
+                              otp1Focus: _otp1Focus,
+                              otp2Focus: _otp2Focus,
+                              onOtp1Changed: _onOtp1Changed,
+                              onOtp2Changed: () => setState(() {}),
+                              onSubmitted: () => _verify(match, session),
+                            ),
+                            SizedBox(height: 20 * scale),
+                            _OtpHelpCard(scale: scale),
+                            SizedBox(height: 20 * scale),
+                          ] else ...[
+                            _StartedCard(
+                              scale: scale,
+                              isBooking: match.isBooking,
+                              isEnded: session?.isEnded == true,
+                            ),
+                            SizedBox(height: 20 * scale),
+                          ],
+                          Padding(
                             padding: EdgeInsets.symmetric(
-                              horizontal: 12 * scale,
-                              vertical: 6 * scale,
+                              horizontal: 10 * scale,
+                              vertical: 10 * scale,
                             ),
-                            child: Text(
-                              'Having trouble?',
-                              style: TextStyle(
-                                fontSize: 14 * scale,
-                                fontWeight: FontWeight.w500,
-                                color: const Color(0xFFA0A0A0),
+                            child: skipOtp
+                                ? BeforeTossPrimaryButton(
+                                    scale: scale,
+                                    label: _submitting
+                                        ? 'Starting…'
+                                        : 'CONTINUE TO SCORING',
+                                    onTap: _submitting
+                                        ? () {}
+                                        : () => _verify(match, session),
+                                  )
+                                : isPartner
+                                    ? BeforeTossPrimaryButton(
+                                        scale: scale,
+                                        label: _submitting
+                                            ? 'Verifying…'
+                                            : 'Verify OTP & Start Match',
+                                        onTap: _submitting
+                                            ? () {}
+                                            : () => _verify(match, session),
+                                      )
+                                    : _bothVerified && !_submitting
+                                        ? BeforeTossPrimaryButton(
+                                            scale: scale,
+                                            label: 'Verify OTP & Start Match',
+                                            onTap: () =>
+                                                _verify(match, session),
+                                          )
+                                        : _DisabledVerifyButton(
+                                            scale: scale,
+                                            label: _submitting
+                                                ? 'Verifying…'
+                                                : 'Verify OTP & Start Match',
+                                            onTap: _submitting
+                                                ? () {}
+                                                : () =>
+                                                    _verify(match, session),
+                                          ),
+                          ),
+                          SizedBox(height: 16 * scale),
+                          GestureDetector(
+                            onTap: _showHelp,
+                            behavior: HitTestBehavior.opaque,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12 * scale,
+                                vertical: 6 * scale,
                               ),
+                              child: isPartner
+                                  ? Text(
+                                      'Having trouble?',
+                                      style: TextStyle(
+                                        fontSize: 14 * scale,
+                                        fontWeight: FontWeight.w500,
+                                        color: const Color(0xFFA0A0A0),
+                                      ),
+                                    )
+                                  : Text.rich(
+                                      TextSpan(
+                                        text: 'Having trouble? ',
+                                        style: TextStyle(
+                                          fontSize: 14 * scale,
+                                          fontWeight: FontWeight.w500,
+                                          color: const Color(0xFFA0A0A0),
+                                        ),
+                                        children: const [
+                                          TextSpan(
+                                            text: 'Contact the teams',
+                                            style: TextStyle(
+                                              color: Color(0xFF4FBAF0),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   );
                 },
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DisabledVerifyButton extends StatelessWidget {
+  final double scale;
+  final String label;
+  final VoidCallback onTap;
+
+  const _DisabledVerifyButton({
+    required this.scale,
+    required this.label,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        height: 48 * scale,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: const Color(0x33373435),
+          borderRadius: BorderRadius.circular(16 * scale),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0x0F000000),
+              blurRadius: 12 * scale,
+              offset: Offset(2 * scale, 8 * scale),
+            ),
+            BoxShadow(
+              color: const Color(0x1A000000),
+              blurRadius: 8 * scale,
+              offset: Offset(0, 2 * scale),
+            ),
+          ],
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 16 * scale,
+            fontWeight: FontWeight.w600,
+            color: const Color(0xFF373435),
+          ),
         ),
       ),
     );
@@ -390,14 +552,14 @@ class _StartedCard extends StatelessWidget {
   }
 }
 
-class _StartSessionCard extends StatelessWidget {
+class _PartnerStartSessionCard extends StatelessWidget {
   final double scale;
   final TextEditingController otpController;
   final FocusNode otpFocus;
   final VoidCallback onChanged;
   final VoidCallback onSubmitted;
 
-  const _StartSessionCard({
+  const _PartnerStartSessionCard({
     required this.scale,
     required this.otpController,
     required this.otpFocus,
@@ -441,7 +603,7 @@ class _StartSessionCard extends StatelessWidget {
           ),
           SizedBox(height: 10 * scale),
           Text(
-            'Enter the Start OTP shared by the organiser to start the session.',
+            'Share this OTP with your referee to start the session.',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12 * scale,
@@ -452,7 +614,7 @@ class _StartSessionCard extends StatelessWidget {
           ),
           SizedBox(height: 24 * scale),
           RefereeGradientText(
-            'Enter 6-digit Start OTP',
+            'Enter 6-digit match OTP',
             gradient: const LinearGradient(
               colors: [Color(0xFF7AD3FF), Color(0xFF4FBAF0)],
             ),
@@ -466,8 +628,319 @@ class _StartSessionCard extends StatelessWidget {
             scale: scale,
             controller: otpController,
             focusNode: otpFocus,
+            autofocus: true,
+            textInputAction: TextInputAction.done,
             onChanged: onChanged,
             onSubmitted: onSubmitted,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PartnerOtpHelpCard extends StatelessWidget {
+  final double scale;
+
+  const _PartnerOtpHelpCard({required this.scale});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(10 * scale),
+      decoration: BoxDecoration(
+        color: const Color(0x6612161C),
+        borderRadius: BorderRadius.circular(14 * scale),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.info_outline_rounded,
+            size: 18 * scale,
+            color: const Color(0xFF2BB673),
+          ),
+          SizedBox(width: 8 * scale),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Haven't received the OTP?",
+                  style: TextStyle(
+                    fontSize: 14 * scale,
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFFFFFFFF),
+                  ),
+                ),
+                SizedBox(height: 4 * scale),
+                Text(
+                  'Ask the user or partner who booked you to open their '
+                  'booking and show you the match OTP.',
+                  style: TextStyle(
+                    fontSize: 12 * scale,
+                    fontWeight: FontWeight.w400,
+                    color: const Color(0xFFA0A0A0),
+                    height: 1.3,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StartSessionCard extends StatelessWidget {
+  final double scale;
+  final String player1Name;
+  final String player2Name;
+  final TextEditingController otp1Controller;
+  final TextEditingController otp2Controller;
+  final FocusNode otp1Focus;
+  final FocusNode otp2Focus;
+  final VoidCallback onOtp1Changed;
+  final VoidCallback onOtp2Changed;
+  final VoidCallback onSubmitted;
+
+  const _StartSessionCard({
+    required this.scale,
+    required this.player1Name,
+    required this.player2Name,
+    required this.otp1Controller,
+    required this.otp2Controller,
+    required this.otp1Focus,
+    required this.otp2Focus,
+    required this.onOtp1Changed,
+    required this.onOtp2Changed,
+    required this.onSubmitted,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(
+        14 * scale,
+        14 * scale,
+        14 * scale,
+        10 * scale,
+      ),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.bottomCenter,
+          end: Alignment.topCenter,
+          colors: [Color(0x0F7AD3FF), Color(0x004FBAF0)],
+        ),
+        borderRadius: BorderRadius.circular(20 * scale),
+        border: Border.all(color: const Color(0x337AD3FF), width: 0.5 * scale),
+      ),
+      child: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 14 * scale),
+            child: Column(
+              children: [
+                RefereeGradientText(
+                  'Start Session?',
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF99FFA3), Color(0xFF68EE76)],
+                  ),
+                  style: TextStyle(
+                    fontSize: 18 * scale,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                SizedBox(height: 8 * scale),
+                Text(
+                  'Collect the 6-digit OTP from both Player and enter it below.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 12 * scale,
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFFA0A0A0),
+                    height: 1.3,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 16 * scale),
+          _PlayerOtpCard(
+            scale: scale,
+            playerName: player1Name,
+            subtitle: 'Enter OTP shared by Player 1',
+            controller: otp1Controller,
+            focusNode: otp1Focus,
+            autofocus: true,
+            textInputAction: TextInputAction.next,
+            onChanged: onOtp1Changed,
+            onSubmitted: onSubmitted,
+          ),
+          SizedBox(height: 16 * scale),
+          _PlayerOtpCard(
+            scale: scale,
+            playerName: player2Name,
+            subtitle: 'Enter OTP shared by Player 2',
+            controller: otp2Controller,
+            focusNode: otp2Focus,
+            autofocus: false,
+            textInputAction: TextInputAction.done,
+            onChanged: onOtp2Changed,
+            onSubmitted: onSubmitted,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PlayerOtpCard extends StatelessWidget {
+  final double scale;
+  final String playerName;
+  final String subtitle;
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final bool autofocus;
+  final TextInputAction textInputAction;
+  final VoidCallback onChanged;
+  final VoidCallback onSubmitted;
+
+  const _PlayerOtpCard({
+    required this.scale,
+    required this.playerName,
+    required this.subtitle,
+    required this.controller,
+    required this.focusNode,
+    required this.autofocus,
+    required this.textInputAction,
+    required this.onChanged,
+    required this.onSubmitted,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final verified = controller.text.trim().length == 6;
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(14 * scale),
+      decoration: BoxDecoration(
+        color: verified ? const Color(0x0D2BB673) : null,
+        gradient: verified
+            ? null
+            : const LinearGradient(
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+                colors: [Color(0x0F7AD3FF), Color(0x0F4FBAF0)],
+              ),
+        borderRadius: BorderRadius.circular(20 * scale),
+        border: Border.all(
+          color: verified ? const Color(0x802BB673) : const Color(0x3364C6F7),
+          width: (verified ? 1.0 : 0.5) * scale,
+        ),
+        boxShadow: verified
+            ? [
+                BoxShadow(
+                  color: const Color(0x1F2BB673),
+                  blurRadius: 6 * scale,
+                  offset: Offset(1 * scale, 4 * scale),
+                ),
+              ]
+            : null,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            playerName,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 14 * scale,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFFFFFFFF),
+            ),
+          ),
+          SizedBox(height: 2 * scale),
+          Text(
+            subtitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 12 * scale,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF666666),
+            ),
+          ),
+          SizedBox(height: 12 * scale),
+          _OtpBoxes(
+            scale: scale,
+            controller: controller,
+            focusNode: focusNode,
+            autofocus: autofocus,
+            textInputAction: textInputAction,
+            onChanged: onChanged,
+            onSubmitted: onSubmitted,
+          ),
+          SizedBox(height: 12 * scale),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: 11 * scale,
+                vertical: 6 * scale,
+              ),
+              decoration: BoxDecoration(
+                color: verified
+                    ? const Color(0x0F2BB673)
+                    : const Color(0x0F666666),
+                borderRadius: BorderRadius.circular(16 * scale),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (verified) ...[
+                    Container(
+                      width: 14 * scale,
+                      height: 14 * scale,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: const Color(0xFF2BB673),
+                          width: 1.2 * scale,
+                        ),
+                      ),
+                      child: Center(
+                        child: Icon(
+                          Icons.check_rounded,
+                          size: 9 * scale,
+                          color: const Color(0xFF2BB673),
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 5 * scale),
+                  ],
+                  Flexible(
+                    child: Text(
+                      verified ? 'Otp Verified' : 'Enter Otp to verify',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14 * scale,
+                        fontWeight: FontWeight.w500,
+                        height: 1.15,
+                        color: verified
+                            ? const Color(0xFF2BB673)
+                            : const Color(0xFF666666),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ],
       ),
@@ -479,6 +952,8 @@ class _OtpBoxes extends StatelessWidget {
   final double scale;
   final TextEditingController controller;
   final FocusNode focusNode;
+  final bool autofocus;
+  final TextInputAction textInputAction;
   final VoidCallback onChanged;
   final VoidCallback onSubmitted;
 
@@ -486,6 +961,8 @@ class _OtpBoxes extends StatelessWidget {
     required this.scale,
     required this.controller,
     required this.focusNode,
+    required this.autofocus,
+    required this.textInputAction,
     required this.onChanged,
     required this.onSubmitted,
   });
@@ -493,80 +970,107 @@ class _OtpBoxes extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = controller.text;
+    final hasFocus = focusNode.hasFocus;
     final activeIndex = text.isEmpty ? 0 : (text.length - 1).clamp(0, 5);
     return SizedBox(
       height: 46 * scale,
       child: Stack(
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: List.generate(6, (index) {
-              final active = index == activeIndex;
-              final char = index < text.length ? text[index] : '|';
               final hasDigit = index < text.length;
-              return Container(
-                width: 44 * scale,
-                height: 46 * scale,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14 * scale),
-                  color: active ? null : const Color(0xFF1C2026),
-                  gradient: active
-                      ? const LinearGradient(
-                          colors: [Color(0x0F7AD3FF), Color(0x0F4FBAF0)],
-                        )
-                      : null,
-                  border: Border.all(
-                    color: active
-                        ? const Color(0xFF7AD3FF)
-                        : const Color(0x80666666),
-                    width: 0.8,
+              final active =
+                  (hasFocus || text.isNotEmpty) && index == activeIndex;
+              final showCursorBar =
+                  hasFocus && index == text.length && text.length < 6;
+              final char = hasDigit
+                  ? text[index]
+                  : showCursorBar
+                      ? '|'
+                      : '';
+              return Expanded(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    right: index == 5 ? 0 : 8 * scale,
                   ),
-                ),
-                child: Text(
-                  char,
-                  style: TextStyle(
-                    fontSize: 16 * scale,
-                    fontWeight: FontWeight.w700,
-                    color: hasDigit
-                        ? const Color(0xFFFFFFFF)
-                        : const Color(0xFFA0A0A0),
-                    height: 1.0,
+                  child: Container(
+                    height: 46 * scale,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14 * scale),
+                      color: active
+                          ? null
+                          : hasDigit
+                              ? const Color(0xFF1C2026)
+                              : const Color(0x331C2026),
+                      gradient: active
+                          ? const LinearGradient(
+                              begin: Alignment.bottomCenter,
+                              end: Alignment.topCenter,
+                              colors: [Color(0x0F7AD3FF), Color(0x0F4FBAF0)],
+                            )
+                          : null,
+                      border: Border.all(
+                        color: active
+                            ? const Color(0xFF7AD3FF)
+                            : const Color(0x80666666),
+                        width: 0.5 * scale,
+                      ),
+                    ),
+                    child: char.isEmpty
+                        ? const SizedBox.shrink()
+                        : Text(
+                            char,
+                            style: TextStyle(
+                              fontSize: 16 * scale,
+                              fontWeight: FontWeight.w700,
+                              color: active && hasDigit
+                                  ? const Color(0xFFFFFFFF)
+                                  : const Color(0xFFA0A0A0),
+                              height: 1.0,
+                            ),
+                          ),
                   ),
                 ),
               );
             }),
           ),
           Positioned.fill(
-            child: TextField(
-              controller: controller,
-              focusNode: focusNode,
-              autofocus: true,
-              showCursor: false,
-              enableInteractiveSelection: false,
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.done,
-              maxLength: 6,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(6),
-              ],
-              style: const TextStyle(
-                color: Colors.transparent,
-                fontSize: 1,
-                height: 1,
+            child: Opacity(
+              opacity: 0,
+              child: TextField(
+                controller: controller,
+                focusNode: focusNode,
+                autofocus: autofocus,
+                showCursor: false,
+                enableInteractiveSelection: false,
+                keyboardType: TextInputType.number,
+                textInputAction: textInputAction,
+                maxLength: 6,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(6),
+                ],
+                style: const TextStyle(
+                  color: Colors.transparent,
+                  fontSize: 1,
+                  height: 1,
+                ),
+                cursorColor: Colors.transparent,
+                decoration: const InputDecoration(
+                  filled: false,
+                  fillColor: Colors.transparent,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  counterText: '',
+                  contentPadding: EdgeInsets.zero,
+                  isCollapsed: true,
+                ),
+                onTap: onChanged,
+                onChanged: (_) => onChanged(),
+                onSubmitted: (_) => onSubmitted(),
               ),
-              cursorColor: Colors.transparent,
-              decoration: const InputDecoration(
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                counterText: '',
-                contentPadding: EdgeInsets.zero,
-                isCollapsed: true,
-              ),
-              onChanged: (_) => onChanged(),
-              onSubmitted: (_) => onSubmitted(),
             ),
           ),
         ],
@@ -603,17 +1107,16 @@ class _OtpHelpCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Haven't received the Start OTP?",
+                  'Both OTPs are required',
                   style: TextStyle(
-                    fontSize: 14 * scale,
+                    fontSize: 12 * scale,
                     fontWeight: FontWeight.w500,
                     color: const Color(0xFFFFFFFF),
                   ),
                 ),
-                SizedBox(height: 4 * scale),
+                SizedBox(height: 2 * scale),
                 Text(
-                  'Ask the organiser to issue the Start OTP from the partner '
-                  'app and share the 6 digits with you.',
+                  'The match can only start after both teams are successfully verified.',
                   style: TextStyle(
                     fontSize: 12 * scale,
                     fontWeight: FontWeight.w400,

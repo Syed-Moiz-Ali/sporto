@@ -312,7 +312,7 @@ class _ConductTossView extends StatelessWidget {
             final router = GoRouter.maybeOf(context);
             final booking = bookingId;
             router?.replace(
-              '${AppRouter.startMatchRoute}?matchId=${matchId ?? ''}'
+              '${AppRouter.liveScoringRoute}?matchId=${matchId ?? ''}'
               '${booking == null || booking.isEmpty ? '' : '&bookingId=$booking'}',
             );
           }

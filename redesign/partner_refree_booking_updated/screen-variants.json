@@ -1,0 +1,258 @@
+{
+  "schema": "dev-export-screen-variants",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-09T12:05:52.157Z",
+  "note": "Screens that are states or tabs of the same logical screen are grouped here. Code generation creates one screen with variant handling instead of duplicate screens.",
+  "logicalScreenCount": 8,
+  "variantScreenCount": 16,
+  "screens": [
+    {
+      "id": "logical-c65054808b",
+      "name": "Referees",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/01_Referees",
+          "json": "screens/01_Referees/Referees.json",
+          "preview": "screens/01_Referees/Referees@2x.png"
+        },
+        {
+          "screenIndex": 7,
+          "screenName": "Referees",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/07_Referees",
+          "json": "screens/07_Referees/Referees.json",
+          "preview": "screens/07_Referees/Referees@2x.png"
+        },
+        {
+          "screenIndex": 15,
+          "screenName": "Referees",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/15_Referees",
+          "json": "screens/15_Referees/Referees.json",
+          "preview": "screens/15_Referees/Referees@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-46952769d5",
+      "name": "Booking Details - Upcoming",
+      "width": 390,
+      "height": 880,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 2,
+          "screenName": "Booking Details - Upcoming",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/02_Booking-Details-Upcoming",
+          "json": "screens/02_Booking-Details-Upcoming/Booking-Details-Upcoming.json",
+          "preview": "screens/02_Booking-Details-Upcoming/Booking-Details-Upcoming@2x.png"
+        },
+        {
+          "screenIndex": 10,
+          "screenName": "Booking Details - Upcoming",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/10_Booking-Details-Upcoming",
+          "json": "screens/10_Booking-Details-Upcoming/Booking-Details-Upcoming.json",
+          "preview": "screens/10_Booking-Details-Upcoming/Booking-Details-Upcoming@2x.png"
+        },
+        {
+          "screenIndex": 14,
+          "screenName": "Booking Details - Upcoming",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/14_Booking-Details-Upcoming",
+          "json": "screens/14_Booking-Details-Upcoming/Booking-Details-Upcoming.json",
+          "preview": "screens/14_Booking-Details-Upcoming/Booking-Details-Upcoming@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-ebd2101ef1",
+      "name": "Booking Details - Upcoming",
+      "width": 390,
+      "height": 935,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 3,
+          "screenName": "Booking Details - Upcoming",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/03_Booking-Details-Upcoming",
+          "json": "screens/03_Booking-Details-Upcoming/Booking-Details-Upcoming.json",
+          "preview": "screens/03_Booking-Details-Upcoming/Booking-Details-Upcoming@2x.png"
+        },
+        {
+          "screenIndex": 4,
+          "screenName": "Booking Details - Upcoming",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/04_Booking-Details-Upcoming",
+          "json": "screens/04_Booking-Details-Upcoming/Booking-Details-Upcoming.json",
+          "preview": "screens/04_Booking-Details-Upcoming/Booking-Details-Upcoming@2x.png"
+        },
+        {
+          "screenIndex": 11,
+          "screenName": "Booking Details - Upcoming",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/11_Booking-Details-Upcoming",
+          "json": "screens/11_Booking-Details-Upcoming/Booking-Details-Upcoming.json",
+          "preview": "screens/11_Booking-Details-Upcoming/Booking-Details-Upcoming@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-952378877a",
+      "name": "Booking Details - Ongoing",
+      "width": 390,
+      "height": 1073,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 5,
+          "screenName": "Booking Details - Ongoing",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/05_Booking-Details-Ongoing",
+          "json": "screens/05_Booking-Details-Ongoing/Booking-Details-Ongoing.json",
+          "preview": "screens/05_Booking-Details-Ongoing/Booking-Details-Ongoing@2x.png"
+        },
+        {
+          "screenIndex": 8,
+          "screenName": "Booking Details - Ongoing",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/08_Booking-Details-Ongoing",
+          "json": "screens/08_Booking-Details-Ongoing/Booking-Details-Ongoing.json",
+          "preview": "screens/08_Booking-Details-Ongoing/Booking-Details-Ongoing@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-df05918401",
+      "name": "Booking Details - Completed",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 6,
+          "screenName": "Booking Details - Completed",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/06_Booking-Details-Completed",
+          "json": "screens/06_Booking-Details-Completed/Booking-Details-Completed.json",
+          "preview": "screens/06_Booking-Details-Completed/Booking-Details-Completed@2x.png"
+        },
+        {
+          "screenIndex": 9,
+          "screenName": "Booking Details - Completed",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/09_Booking-Details-Completed",
+          "json": "screens/09_Booking-Details-Completed/Booking-Details-Completed.json",
+          "preview": "screens/09_Booking-Details-Completed/Booking-Details-Completed@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-38601e051a",
+      "name": "Payment",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 12,
+          "screenName": "Payment",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/12_Payment",
+          "json": "screens/12_Payment/Payment.json",
+          "preview": "screens/12_Payment/Payment@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-05986d7437",
+      "name": "Cricket Match",
+      "width": 390,
+      "height": 1150,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 13,
+          "screenName": "Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/13_Cricket-Match",
+          "json": "screens/13_Cricket-Match/Cricket-Match.json",
+          "preview": "screens/13_Cricket-Match/Cricket-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-97be6a8acd",
+      "name": "Booking Details - Ongoing",
+      "width": 390,
+      "height": 877,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 16,
+          "screenName": "Booking Details - Ongoing",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/16_Booking-Details-Ongoing",
+          "json": "screens/16_Booking-Details-Ongoing/Booking-Details-Ongoing.json",
+          "preview": "screens/16_Booking-Details-Ongoing/Booking-Details-Ongoing@2x.png"
+        }
+      ]
+    }
+  ]
+}

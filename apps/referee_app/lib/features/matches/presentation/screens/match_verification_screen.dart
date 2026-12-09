@@ -76,7 +76,12 @@ class _MatchVerificationScreenState extends State<MatchVerificationScreen> {
       }
     }
     if (!mounted) return;
-    context.push('${AppRouter.conductTossRoute}?matchId=$id', extra: match);
+    final bookingId = match.bookingId?.trim();
+    context.push(
+      '${AppRouter.startMatchRoute}?matchId=$id'
+      '${bookingId == null || bookingId.isEmpty ? '' : '&bookingId=$bookingId'}',
+      extra: match,
+    );
   }
 
   @override

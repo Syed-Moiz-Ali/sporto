@@ -1,0 +1,30 @@
+<svg width="51" height="56" viewBox="0 0 51 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="vuesax/linear/clock">
+<g id="clock">
+<path id="Vector" d="M36.6667 52.7745C33.8547 53.7835 30.8245 54.3333 27.6667 54.3333C12.9467 54.3333 1 42.3867 1 27.6667C1 12.9467 12.9467 1 27.6667 1C36.7964 1 44.8593 5.59566 49.6667 12.5983" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_4219_9432)"/>
+<path id="Vector_2" d="M37.5601 36.1447L29.2934 31.2114C27.8534 30.3581 26.6801 28.3047 26.6801 26.6247V15.6914" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_4219_9432)"/>
+<g id="Group 1000007030">
+<path id="Vector_3" d="M47.6737 25.1641V39.6085" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint2_linear_4219_9432)"/>
+<path id="Vector_4" d="M47.6582 46.6094H47.6842" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint3_linear_4219_9432)"/>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_4219_9432" x1="25.3333" y1="1" x2="25.3333" y2="54.3333" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE6C6C"/>
+<stop offset="1" stop-color="#FE464B"/>
+</linearGradient>
+<linearGradient id="paint1_linear_4219_9432" x1="32.1201" y1="15.6914" x2="32.1201" y2="36.1447" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE6C6C"/>
+<stop offset="1" stop-color="#FE464B"/>
+</linearGradient>
+<linearGradient id="paint2_linear_4219_9432" x1="48.1737" y1="25.1641" x2="48.1737" y2="39.6085" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE6C6C"/>
+<stop offset="1" stop-color="#FE464B"/>
+</linearGradient>
+<linearGradient id="paint3_linear_4219_9432" x1="47.6712" y1="46.6094" x2="47.6712" y2="49.4983" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE6C6C"/>
+<stop offset="1" stop-color="#FE464B"/>
+</linearGradient>
+</defs>
+</svg>
