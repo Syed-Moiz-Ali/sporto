@@ -40,7 +40,8 @@ class RefereeGradientText extends StatelessWidget {
 }
 
 // =============================================================================
-// Request value helpers (raw-API tolerant, with design fallbacks)
+// Request value helpers (raw-API only: empty when the backend sent nothing,
+// never a fabricated Figma sample value).
 // =============================================================================
 String requestSport(RefereeMatchResponse request) {
   final rawSport = request.raw['sport'] ?? request.raw['sport_name'];
@@ -50,7 +51,7 @@ String requestSport(RefereeMatchResponse request) {
   }
   final direct = request.raw['sport_name']?.toString();
   if (direct != null && direct.trim().isNotEmpty) return direct;
-  return 'Cricket';
+  return '';
 }
 
 String requestCode(RefereeMatchResponse request) {
@@ -63,7 +64,7 @@ String requestCode(RefereeMatchResponse request) {
     final text = value?.toString().trim() ?? '';
     if (text.isNotEmpty) return text;
   }
-  return 'SP-${request.id}';
+  return '';
 }
 
 String requestSourceLabel(RefereeMatchResponse request) {
@@ -211,9 +212,7 @@ const _months = [
 String requestDateText(RefereeMatchResponse request) {
   final date = requestDateTime(request);
   if (date == null) {
-    final rawDate = request.matchDate?.trim() ?? '';
-    // TODO(backend): temporary Figma placeholder until schedule is projected.
-    return rawDate.isEmpty ? 'Mon, 12 Oct' : rawDate;
+    return request.matchDate?.trim() ?? '';
   }
   return '${_weekdays[date.weekday - 1]}, ${date.day} ${_months[date.month - 1]}';
 }
@@ -261,11 +260,8 @@ Object? _scheduleValue(RefereeMatchResponse request, String key) {
   return request.raw[key];
 }
 
-/// Clock text (24h).
-///
-/// TODO(backend): temporary Figma placeholder until schedule is projected.
+/// Clock text (24h), or `''` when the API sent no time.
 String requestClockText(RefereeMatchResponse request) {
-  // TODO(backend): allow the Figma preview row to pin its own clock.
   final direct = request.raw['display_time']?.toString().trim() ?? '';
   if (direct.isNotEmpty) return direct;
   final date = requestDateTime(request);
@@ -274,31 +270,27 @@ String requestClockText(RefereeMatchResponse request) {
         '${date.minute.toString().padLeft(2, '0')}';
   }
   final time = _timeOnly(request.startTime);
-  if (time == null) return '14:20';
+  if (time == null) return '';
   return '${time.hour.toString().padLeft(2, '0')}:'
       '${time.minute.toString().padLeft(2, '0')}';
 }
 
-/// Start time.
-///
-/// TODO(backend): temporary Figma placeholder until schedule is projected.
+/// Start time, or `''` when the API sent no time.
 String requestStartTimeText(RefereeMatchResponse request) {
   final date = requestDateTime(request);
   if (date != null) return _time12(date);
   final time = _timeOnly(request.startTime);
-  return time == null ? '6:00 PM' : _time12(time);
+  return time == null ? '' : _time12(time);
 }
 
-/// End time.
-///
-/// TODO(backend): temporary Figma placeholder until schedule is projected.
+/// End time, or `''` when neither an end time nor a duration is known.
 String requestEndTimeText(RefereeMatchResponse request) {
   final scheduledEnd = _timeLabel(
     _scheduleValue(request, 'local_end_time') ??
         _scheduleValue(request, 'end_time'),
   );
   if (scheduledEnd != null) return _time12(scheduledEnd);
-  if (!_hasDuration(request)) return '8:00 PM';
+  if (!_hasDuration(request)) return '';
   final date = requestDateTime(request);
   if (date != null) {
     return _time12(
@@ -306,7 +298,7 @@ String requestEndTimeText(RefereeMatchResponse request) {
     );
   }
   final time = _timeOnly(request.startTime);
-  if (time == null) return '8:00 PM';
+  if (time == null) return '';
   return _time12(
     time.add(Duration(minutes: (requestDurationHours(request) * 60).round())),
   );
@@ -315,14 +307,12 @@ String requestEndTimeText(RefereeMatchResponse request) {
 String requestTimeRangeText(RefereeMatchResponse request) {
   final start = requestStartTimeText(request);
   final end = requestEndTimeText(request);
-  if (start.isEmpty) return '6:00 PM - 8:00 PM';
+  if (start.isEmpty) return '';
   if (end.isEmpty) return start;
   return '$start – $end';
 }
 
-/// Schedule label.
-///
-/// TODO(backend): temporary Figma placeholder until schedule is projected.
+/// Schedule label, or `''` when the API sent no schedule.
 String requestScheduleText(RefereeMatchResponse request) {
   final date = requestDateTime(request);
   if (date != null) {
@@ -335,7 +325,7 @@ String requestScheduleText(RefereeMatchResponse request) {
   }
   final schedule = request.displaySchedule.trim();
   if (schedule.isNotEmpty && schedule != 'Schedule not set') return schedule;
-  return 'Today, 08:00 PM';
+  return '';
 }
 
 /// Venue title, or `''` when the API has no venue.
@@ -358,8 +348,7 @@ String requestLocationText(RefereeMatchResponse request) {
 String requestStatusText(RefereeMatchResponse request) {
   final raw = request.raw['booking_status']?.toString();
   if (raw != null && raw.trim().isNotEmpty) return raw;
-  final status = request.displayStatus.trim();
-  return status.isEmpty ? 'Request Received' : status;
+  return request.displayStatus.trim();
 }
 
 // =============================================================================
@@ -383,23 +372,10 @@ class RefereeRequestCard extends StatelessWidget {
     this.isProcessing = false,
   });
 
-  static const _blueGradient = LinearGradient(
-    colors: [Color(0xFF7AD3FF), Color(0xFF4FBAF0)],
-  );
-  static const _pinkGradient = LinearGradient(
-    colors: [Color(0xFFFF58DD), Color(0xFFDC65AC)],
-  );
-  static const _goldGradient = LinearGradient(
-    colors: [Color(0xFFFFD572), Color(0xFFFEBD38)],
-  );
-  static const _orangeGradient = LinearGradient(
-    colors: [Color(0xFFFF9364), Color(0xFFF25F33)],
-  );
-
   @override
   Widget build(BuildContext context) {
     final sourceLabel = requestSourceLabel(request);
-    final isPartner = sourceLabel == 'by Partner';
+    final isPartner = sourceLabel.trim().toLowerCase() == 'by partner';
     final clock = requestClockText(request);
     final customer = requestCustomerName(request);
     final dateText = requestDateText(request);
@@ -407,7 +383,9 @@ class RefereeRequestCard extends StatelessWidget {
     final location = requestLocationText(request);
     final distance = requestDistanceText(request);
     final fee = requestFeeText(request);
-    final hasLocationRow = location.isNotEmpty || distance != null;
+    final scheduleLine = dateText.isEmpty
+        ? timeRange
+        : (timeRange.isEmpty ? dateText : '$dateText  ·  $timeRange');
     return ClipRRect(
       borderRadius: BorderRadius.circular(16 * scale),
       child: Stack(
@@ -438,10 +416,11 @@ class RefereeRequestCard extends StatelessWidget {
             child: InkWell(
               onTap: onTap,
               child: Padding(
-                padding: EdgeInsets.all(10 * scale),
+                padding: EdgeInsets.all(12 * scale),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Figma row: Cricket · SP-10245 | by-pill | 14:20
                     Row(
                       children: [
                         Flexible(
@@ -450,84 +429,84 @@ class RefereeRequestCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 12 * scale,
+                              fontSize: 13 * scale,
                               fontWeight: FontWeight.w600,
                               color: const Color(0xFF2BB673),
+                              fontFamily: 'Quicksand',
                             ),
                           ),
                         ),
-                        _dot(scale),
                         Flexible(
                           child: Text(
-                            requestCode(request),
+                            '  ·  ${requestCode(request)}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 12 * scale,
                               fontWeight: FontWeight.w500,
                               color: const Color(0xFF666666),
+                              fontFamily: 'Quicksand',
                             ),
                           ),
                         ),
                         const Spacer(),
                         if (sourceLabel.isNotEmpty) ...[
-                          Flexible(
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 6 * scale,
-                                vertical: 2 * scale,
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 8 * scale,
+                              vertical: 3 * scale,
+                            ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10 * scale),
+                              gradient: LinearGradient(
+                                colors: isPartner
+                                    ? const [
+                                        Color(0x1AFF58DD),
+                                        Color(0x1ADC65AC)
+                                      ]
+                                    : const [
+                                        Color(0x1A7AD3FF),
+                                        Color(0x1A4FBAF0)
+                                      ],
                               ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10 * scale),
-                                gradient: LinearGradient(
-                                  colors: isPartner
-                                      ? const [
-                                          Color(0x1AFF58DD),
-                                          Color(0x1ADC65AC)
-                                        ]
-                                      : const [
-                                          Color(0x1A7AD3FF),
-                                          Color(0x1A4FBAF0)
-                                        ],
-                                ),
-                              ),
-                              child: RefereeGradientText(
-                                sourceLabel,
-                                gradient:
-                                    isPartner ? _pinkGradient : _blueGradient,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 12 * scale,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                            ),
+                            child: Text(
+                              sourceLabel,
+                              style: TextStyle(
+                                fontSize: 11 * scale,
+                                fontWeight: FontWeight.w500,
+                                color: isPartner
+                                    ? const Color(0xFFFF58DD)
+                                    : const Color(0xFF7AD3FF),
+                                fontFamily: 'Quicksand',
                               ),
                             ),
                           ),
                           SizedBox(width: 8 * scale),
                         ],
                         if (clock.isNotEmpty)
-                          RefereeGradientText(
+                          Text(
                             clock,
-                            gradient: _goldGradient,
-                            maxLines: 1,
                             style: TextStyle(
-                              fontSize: 14 * scale,
-                              fontWeight: FontWeight.w600,
+                              fontSize: 15 * scale,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFFF4B41A),
+                              fontFamily: 'Quicksand',
                             ),
                           ),
                       ],
                     ),
                     if (customer.isNotEmpty) ...[
                       SizedBox(height: 6 * scale),
-                      RefereeGradientText(
+                      Text(
                         customer,
-                        gradient: _blueGradient,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 14 * scale,
+                          fontSize: 15 * scale,
                           fontWeight: FontWeight.w600,
+                          color: const Color(0xFF7AD3FF),
+                          fontFamily: 'Quicksand',
                         ),
                       ),
                     ],
@@ -537,60 +516,28 @@ class RefereeRequestCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 12 * scale,
+                        fontSize: 13 * scale,
                         fontWeight: FontWeight.w500,
                         color: const Color(0xFFA0A0A0),
+                        fontFamily: 'Quicksand',
                       ),
                     ),
-                    SizedBox(height: 2 * scale),
-                    Row(
-                      children: [
-                        if (dateText.isNotEmpty)
-                          Flexible(
-                            child: RefereeGradientText(
-                              dateText,
-                              gradient: _goldGradient,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 12 * scale,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        if (timeRange.isNotEmpty) ...[
-                          Padding(
-                            padding:
-                                EdgeInsets.symmetric(horizontal: 6 * scale),
-                            child: Container(
-                              width: 2 * scale,
-                              height: 2 * scale,
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: Color(0xFFFEBD38),
-                              ),
-                            ),
-                          ),
-                          Flexible(
-                            child: RefereeGradientText(
-                              timeRange,
-                              gradient: _goldGradient,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 12 * scale,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                    SizedBox(height: 10 * scale),
-                    Container(
-                        height: 0.5 * scale, color: const Color(0x33FFFFFF)),
-                    if (hasLocationRow) ...[
-                      SizedBox(height: 4 * scale),
+                    if (scheduleLine.isNotEmpty) ...[
+                      SizedBox(height: 2 * scale),
+                      Text(
+                        scheduleLine,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12 * scale,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFFFEBD38),
+                          fontFamily: 'Quicksand',
+                        ),
+                      ),
+                    ],
+                    SizedBox(height: 8 * scale),
+                    if (location.isNotEmpty || distance != null)
                       Row(
                         children: [
                           Expanded(
@@ -602,7 +549,7 @@ class RefereeRequestCard extends StatelessWidget {
                                         SportoRefereeBookingIcons.pinGreenSmall,
                                         size: 16 * scale,
                                       ),
-                                      SizedBox(width: 2 * scale),
+                                      SizedBox(width: 4 * scale),
                                       Expanded(
                                         child: Text(
                                           location,
@@ -610,8 +557,8 @@ class RefereeRequestCard extends StatelessWidget {
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(
                                             fontSize: 12 * scale,
-                                            fontWeight: FontWeight.w500,
                                             color: const Color(0xFFA0A0A0),
+                                            fontFamily: 'Quicksand',
                                           ),
                                         ),
                                       ),
@@ -619,35 +566,29 @@ class RefereeRequestCard extends StatelessWidget {
                                   ),
                           ),
                           if (distance != null) ...[
-                            SizedBox(width: 4 * scale),
+                            SizedBox(width: 6 * scale),
                             RefereeDistancePill(scale: scale, label: distance),
                           ],
                         ],
                       ),
-                      SizedBox(height: 4 * scale),
-                      Container(
-                          height: 0.5 * scale, color: const Color(0x33FFFFFF)),
-                    ],
-                    SizedBox(height: 8 * scale),
+                    SizedBox(height: 10 * scale),
                     Row(
                       children: [
-                        if (fee != null)
-                          Expanded(
-                            child: RefereeGradientText(
-                              fee,
-                              gradient: _orangeGradient,
-                              style: TextStyle(
-                                fontSize: 16 * scale,
-                                fontWeight: FontWeight.w600,
-                              ),
+                        Expanded(
+                          child: Text(
+                            fee ?? '',
+                            style: TextStyle(
+                              fontSize: 18 * scale,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFFF25F33),
+                              fontFamily: 'Quicksand',
                             ),
-                          )
-                        else
-                          const Spacer(),
+                          ),
+                        ),
                         _RequestActionButton(
                           scale: scale,
-                          width: 87,
-                          height: 30,
+                          width: 92,
+                          height: 32,
                           radius: 14,
                           label: 'Accept',
                           labelColor: const Color(0xFF0E0C08),
@@ -660,14 +601,14 @@ class RefereeRequestCard extends StatelessWidget {
                         SizedBox(width: 10 * scale),
                         _RequestActionButton(
                           scale: scale,
-                          width: 89,
-                          height: 30,
+                          width: 92,
+                          height: 32,
                           radius: 14,
                           label: 'Decline',
                           labelColor: const Color(0xFFA0A0A0),
                           fontWeight: FontWeight.w500,
                           gradient: const LinearGradient(
-                            colors: [Color(0x1AFFFFFF), Color(0x1AFFFFFF)],
+                            colors: [Color(0xFF2A2E33), Color(0xFF2A2E33)],
                           ),
                           onTap: isProcessing ? null : onDecline,
                         ),
@@ -679,20 +620,6 @@ class RefereeRequestCard extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _dot(double scale) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 6 * scale),
-      child: Container(
-        width: 2 * scale,
-        height: 2 * scale,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          color: Color(0xFFA0A0A0),
-        ),
       ),
     );
   }
@@ -767,25 +694,36 @@ class _RequestActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: width * scale,
-      height: height * scale,
-      decoration: BoxDecoration(
-        gradient: gradient,
-        borderRadius: BorderRadius.circular(radius * scale),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(radius * scale),
-          child: Center(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 14 * scale,
-                fontWeight: fontWeight,
-                color: labelColor,
+    final hitHeight = (height * scale).clamp(44 * scale, double.infinity);
+    return Semantics(
+      button: true,
+      label: label,
+      child: SizedBox(
+        width: width * scale,
+        height: hitHeight,
+        child: Center(
+          child: Container(
+            width: width * scale,
+            height: height * scale,
+            decoration: BoxDecoration(
+              gradient: gradient,
+              borderRadius: BorderRadius.circular(radius * scale),
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: onTap,
+                borderRadius: BorderRadius.circular(radius * scale),
+                child: Center(
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 14 * scale,
+                      fontWeight: fontWeight,
+                      color: labelColor,
+                    ),
+                  ),
+                ),
               ),
             ),
           ),

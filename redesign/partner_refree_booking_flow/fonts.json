@@ -1,0 +1,599 @@
+{
+  "schema": "dev-export-fonts",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:38:54.522Z",
+  "familyCount": 3,
+  "fonts": [
+    {
+      "family": "Quicksand",
+      "source": "system",
+      "license": "system-font",
+      "fallbackStack": [
+        "Quicksand",
+        "Noto Sans",
+        "Noto Sans Arabic",
+        "Noto Color Emoji",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "substitute": "Inter",
+      "isIconFont": false,
+      "iconLigatures": false,
+      "mixed": true,
+      "weights": {
+        "400": "Medium",
+        "500": "Bold",
+        "600": "Medium",
+        "700": "Bold"
+      },
+      "allWeights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "usageCount": 1219,
+      "styles": [
+        {
+          "style": "Medium",
+          "count": 717,
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "availableOnClient": true
+        },
+        {
+          "style": "SemiBold",
+          "count": 266,
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "availableOnClient": true
+        },
+        {
+          "style": "Regular",
+          "count": 79,
+          "weights": [
+            400,
+            700
+          ],
+          "availableOnClient": true
+        },
+        {
+          "style": "Bold",
+          "count": 157,
+          "weights": [
+            500,
+            700
+          ],
+          "availableOnClient": true
+        }
+      ],
+      "sizes": [
+        {
+          "value": 12,
+          "count": 508
+        },
+        {
+          "value": 14,
+          "count": 318
+        },
+        {
+          "value": 16,
+          "count": 115
+        },
+        {
+          "value": 10,
+          "count": 108
+        },
+        {
+          "value": 11,
+          "count": 62
+        },
+        {
+          "value": 13,
+          "count": 34
+        },
+        {
+          "value": 15,
+          "count": 18
+        },
+        {
+          "value": 28,
+          "count": 18
+        },
+        {
+          "value": 20,
+          "count": 7
+        },
+        {
+          "value": 200,
+          "count": 6
+        },
+        {
+          "value": 18,
+          "count": 4
+        },
+        {
+          "value": 24,
+          "count": 4
+        },
+        {
+          "value": 100,
+          "count": 4
+        },
+        {
+          "value": 26,
+          "count": 3
+        },
+        {
+          "value": 64,
+          "count": 3
+        },
+        {
+          "value": 400,
+          "count": 1
+        },
+        {
+          "value": 40,
+          "count": 1
+        }
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "New Referee Booking"
+        },
+        {
+          "index": 3,
+          "name": "Home"
+        },
+        {
+          "index": 4,
+          "name": "Referees"
+        },
+        {
+          "index": 5,
+          "name": "Referees"
+        },
+        {
+          "index": 6,
+          "name": "Referees"
+        },
+        {
+          "index": 7,
+          "name": "Referees"
+        },
+        {
+          "index": 8,
+          "name": "Referees"
+        },
+        {
+          "index": 9,
+          "name": "Referees"
+        },
+        {
+          "index": 10,
+          "name": "Your Sponsorship"
+        },
+        {
+          "index": 11,
+          "name": "Confirm Booking"
+        },
+        {
+          "index": 12,
+          "name": "Payment"
+        },
+        {
+          "index": 13,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 14,
+          "name": "Referees Bookings"
+        },
+        {
+          "index": 15,
+          "name": "Quick Booking"
+        },
+        {
+          "index": 16,
+          "name": "Referees"
+        },
+        {
+          "index": 17,
+          "name": "Referees"
+        },
+        {
+          "index": 18,
+          "name": "Referees"
+        },
+        {
+          "index": 19,
+          "name": "Referees"
+        },
+        {
+          "index": 20,
+          "name": "Referees"
+        },
+        {
+          "index": 21,
+          "name": "Your Sponsorship"
+        },
+        {
+          "index": 22,
+          "name": "Your Sponsorship"
+        },
+        {
+          "index": 23,
+          "name": "Confirm Booking"
+        },
+        {
+          "index": 24,
+          "name": "Confirm Booking"
+        },
+        {
+          "index": 25,
+          "name": "Payment"
+        },
+        {
+          "index": 26,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 27,
+          "name": "Choose Your Referee Booking"
+        },
+        {
+          "index": 28,
+          "name": "Referees"
+        },
+        {
+          "index": 29,
+          "name": "Referees"
+        },
+        {
+          "index": 30,
+          "name": "Referees"
+        },
+        {
+          "index": 31,
+          "name": "Your Sponsorship"
+        },
+        {
+          "index": 32,
+          "name": "Confirm Booking"
+        },
+        {
+          "index": 33,
+          "name": "Confirm Booking"
+        },
+        {
+          "index": 34,
+          "name": "Payment"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 36,
+          "name": "Rebooking Referee"
+        },
+        {
+          "index": 37,
+          "name": "Group 1000007056"
+        },
+        {
+          "index": 38,
+          "name": "Referees"
+        },
+        {
+          "index": 39,
+          "name": "Booking Details - Upcoming"
+        },
+        {
+          "index": 40,
+          "name": "Booking Details - Upcoming"
+        },
+        {
+          "index": 41,
+          "name": "Booking Details - Upcoming"
+        },
+        {
+          "index": 42,
+          "name": "Booking Details - Ongoing"
+        },
+        {
+          "index": 43,
+          "name": "Booking Details - Completed"
+        },
+        {
+          "index": 44,
+          "name": "Group 1000007054"
+        },
+        {
+          "index": 45,
+          "name": "Referees"
+        },
+        {
+          "index": 46,
+          "name": "Booking Details - Ongoing"
+        },
+        {
+          "index": 47,
+          "name": "Booking Details - Completed"
+        },
+        {
+          "index": 48,
+          "name": "Booking Details - Upcoming"
+        },
+        {
+          "index": 49,
+          "name": "Ongoing"
+        },
+        {
+          "index": 50,
+          "name": "Booking Details - Upcoming"
+        },
+        {
+          "index": 51,
+          "name": "Payment"
+        },
+        {
+          "index": 52,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 53,
+          "name": "Booking Details - Upcoming"
+        },
+        {
+          "index": 54,
+          "name": "Extend Booking"
+        },
+        {
+          "index": 55,
+          "name": "Referees"
+        },
+        {
+          "index": 56,
+          "name": "Booking Details - Ongoing"
+        },
+        {
+          "index": 57,
+          "name": "Group 1000007055"
+        }
+      ],
+      "samples": [
+        {
+          "screenIndex": 1,
+          "screenName": "New Referee Booking",
+          "nodeId": "4532:26688",
+          "path": "New Referee Booking",
+          "characters": "New Referee Booking",
+          "fontSize": 400,
+          "fontWeight": 700
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Home",
+          "nodeId": "4532:23126",
+          "path": "Home / Frame 1261154190 / Frame 1261154422 / Frame 1261154607 / Cashback History",
+          "characters": "Needs Your Attention",
+          "fontSize": 14,
+          "fontWeight": 700
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Home",
+          "nodeId": "4532:23127",
+          "path": "Home / Frame 1261154190 / Frame 1261154422 / Frame 1261154607 / Cashback History",
+          "characters": "5 pending requests & invitations",
+          "fontSize": 12,
+          "fontWeight": 500
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Home",
+          "nodeId": "4532:23133",
+          "path": "Home / Frame 1261154190 / Section / Frame 1261154257 / Upto 3.5% Cashback",
+          "characters": "Tournament Completed!",
+          "fontSize": 14,
+          "fontWeight": 600
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Home",
+          "nodeId": "4532:23136",
+          "path": "Home / Frame 1261154190 / Section / Frame 1261154581 / Frame 1000006156 / Dark Gray Wingback C",
+          "characters": "ABS Premier League 2026",
+          "fontSize": 18,
+          "fontWeight": 700
+        }
+      ],
+      "notes": "System font. Confirm redistribution/licensing before packaging binaries."
+    },
+    {
+      "family": "Mulish",
+      "source": "system",
+      "license": "system-font",
+      "fallbackStack": [
+        "Mulish",
+        "Noto Sans",
+        "Noto Sans Arabic",
+        "Noto Color Emoji",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "substitute": "Inter",
+      "isIconFont": false,
+      "iconLigatures": false,
+      "mixed": false,
+      "weights": {
+        "700": "Bold"
+      },
+      "allWeights": [
+        700
+      ],
+      "usageCount": 5,
+      "styles": [
+        {
+          "style": "Bold",
+          "count": 5,
+          "weights": [
+            700
+          ],
+          "availableOnClient": true
+        }
+      ],
+      "sizes": [
+        {
+          "value": 12,
+          "count": 4
+        },
+        {
+          "value": 14,
+          "count": 1
+        }
+      ],
+      "screens": [
+        {
+          "index": 3,
+          "name": "Home"
+        }
+      ],
+      "samples": [
+        {
+          "screenIndex": 3,
+          "screenName": "Home",
+          "nodeId": "4532:23132",
+          "path": "Home / Frame 1261154190 / Section / Frame 1261154257 / 🏆",
+          "characters": "🏆",
+          "fontSize": 14,
+          "fontWeight": 700
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Home",
+          "nodeId": "4532:23338",
+          "path": "Home / Frame 1261154190 / Frame 1261154187 / DocCard / Frame 1261154261 / Frame 1261154255 / Frame 1261154257 / 🏆",
+          "characters": "🏆",
+          "fontSize": 12,
+          "fontWeight": 700
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Home",
+          "nodeId": "4532:23369",
+          "path": "Home / Frame 1261154190 / Frame 1261154187 / DocCard / Frame 1261154259 / Frame 1261154258 / Frame 1000006156 / Frame 1261154256 / Frame 1261154257 / 🏆",
+          "characters": "🏆",
+          "fontSize": 12,
+          "fontWeight": 700
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Home",
+          "nodeId": "4532:23395",
+          "path": "Home / Frame 1261154190 / Frame 1261154187 / DocCard / Frame 1261154259 / Frame 1261154258 / Frame 1000006156 / Frame 1261154256 / Frame 1261154257 / 🏆",
+          "characters": "🏆",
+          "fontSize": 12,
+          "fontWeight": 700
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Home",
+          "nodeId": "4532:23427",
+          "path": "Home / Frame 1261154190 / Frame 1261154187 / DocCard / Frame 1261154259 / Frame 1261154258 / Frame 1000006156 / Frame 1261154256 / Frame 1261154257 / 🏆",
+          "characters": "🏆",
+          "fontSize": 12,
+          "fontWeight": 700
+        }
+      ],
+      "notes": "System font. Confirm redistribution/licensing before packaging binaries."
+    },
+    {
+      "family": "Inter",
+      "source": "google",
+      "downloadUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+      "weightUrls": {
+        "600": "https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap"
+      },
+      "license": "OFL-1.1",
+      "licenseUrl": "https://openfontlicense.org",
+      "fallbackStack": [
+        "Inter",
+        "Noto Sans",
+        "Noto Sans Arabic",
+        "Noto Color Emoji",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "substitute": "Inter",
+      "isIconFont": false,
+      "iconLigatures": false,
+      "mixed": false,
+      "weights": {
+        "600": "Semi Bold"
+      },
+      "allWeights": [
+        600
+      ],
+      "usageCount": 1,
+      "styles": [
+        {
+          "style": "Semi Bold",
+          "count": 1,
+          "weights": [
+            600
+          ],
+          "availableOnClient": true
+        }
+      ],
+      "sizes": [
+        {
+          "value": 14,
+          "count": 1
+        }
+      ],
+      "screens": [
+        {
+          "index": 3,
+          "name": "Home"
+        }
+      ],
+      "samples": [
+        {
+          "screenIndex": 3,
+          "screenName": "Home",
+          "nodeId": "4532:23482",
+          "path": "Home / Frame 1000003334 / Frame 1000003336 / Frame 1000003338 / Frame 1261154256 / Frame 1000003340 / 500",
+          "characters": "500",
+          "fontSize": 14,
+          "fontWeight": 600
+        }
+      ],
+      "googleFontsUrl": "https://fonts.google.com/specimen/Inter"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "MIXED_FONT_WEIGHT",
+      "family": "Quicksand",
+      "message": "Font Quicksand has mixed weights across text runs. Resolve weights from styledSegments when rendering."
+    }
+  ]
+}

@@ -46,12 +46,14 @@ void main() {
   Widget createTestWidget({
     Future<List<RefereeMatchResponse>>? payloadFuture,
     void Function(String matchId, String matchCode)? onNavigateToScoring,
+    DateTime Function()? clock,
   }) {
     return MaterialApp(
       theme: SportoTheme.darkTheme,
       home: RefereeScoringTabScreen(
         payloadFuture: payloadFuture,
         onNavigateToScoring: onNavigateToScoring,
+        clock: clock ?? () => DateTime(2026, 12, 15, 18, 0),
       ),
     );
   }
@@ -61,8 +63,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
   }
 
-  group('RefereeScoringTabScreen - Exact Figma Scoring.json UI Tests', () {
-    testWidgets('Renders Header with Title and Gradient Matches Count',
+  group('RefereeScoringTabScreen - Figma 39 Live Scoring UI Tests', () {
+    testWidgets('Renders greeting header and Live Scoring title',
         (tester) async {
       final matches = [createFigmaSpotlightMatch()];
 
@@ -71,12 +73,12 @@ void main() {
       );
       await pumpScreen(tester);
 
-      expect(find.text("Today's Matches"), findsOneWidget);
-      expect(find.text('1 Matches Assigned'), findsOneWidget);
+      expect(find.text('Good Evening'), findsOneWidget);
+      expect(find.text('Live Scoring'), findsOneWidget);
     });
 
     testWidgets(
-        'Renders exact Figma Spotlight Match Card with Final, Live Now, Overs',
+        'Renders Figma 39 live match card with stage, Live pill and overs',
         (tester) async {
       final matches = [createFigmaSpotlightMatch()];
 
@@ -86,8 +88,9 @@ void main() {
       await pumpScreen(tester);
 
       expect(find.text('Final'), findsOneWidget);
-      expect(find.text('Live Now'), findsOneWidget);
-      expect(find.text('Over - 2.1'), findsOneWidget);
+      expect(find.text('Live'), findsOneWidget);
+      expect(find.text('2.1 Over'), findsOneWidget);
+      expect(find.text('Open Live Match'), findsOneWidget);
     });
 
     testWidgets('Renders tournament name with crisp white text',
@@ -132,10 +135,11 @@ void main() {
       expect(find.textContaining('Amit'), findsOneWidget);
       // Duration row was removed entirely — no API source, no fake '08:25'.
       expect(find.textContaining('Duration'), findsNothing);
-      expect(find.text('Continue Scoring'), findsOneWidget);
+      expect(find.textContaining('Need 4 Runs'), findsNothing);
+      expect(find.text('Match in progress'), findsOneWidget);
     });
 
-    testWidgets('Tapping Continue Scoring invokes navigation callback',
+    testWidgets('Tapping Open Live Match invokes navigation callback',
         (tester) async {
       String? navigatedId;
       String? navigatedCode;
@@ -153,7 +157,7 @@ void main() {
       );
       await pumpScreen(tester);
 
-      await tester.tap(find.byKey(const ValueKey('continue_scoring_btn')));
+      await tester.tap(find.byKey(const ValueKey('open_live_match_btn')));
       await tester.pump();
 
       expect(navigatedId, '101');
@@ -168,7 +172,7 @@ void main() {
       await pumpScreen(tester);
 
       expect(find.text('No Matches in Scoring'), findsOneWidget);
-      expect(find.text('0 Matches Assigned'), findsOneWidget);
+      expect(find.text('Live Scoring'), findsOneWidget);
       expect(find.text('Refresh'), findsOneWidget);
     });
 
@@ -181,12 +185,12 @@ void main() {
       await tester.pump();
 
       expect(find.byType(RefereeScoringTabScreen), findsOneWidget);
-      expect(find.text("Today's Matches"), findsNothing);
+      expect(find.text('Live Scoring'), findsNothing);
 
       completer.complete([createFigmaSpotlightMatch()]);
       await pumpScreen(tester);
 
-      expect(find.text("Today's Matches"), findsOneWidget);
+      expect(find.text('Live Scoring'), findsOneWidget);
     });
 
     testWidgets('Renders without overflow on standard 390x844 viewport',

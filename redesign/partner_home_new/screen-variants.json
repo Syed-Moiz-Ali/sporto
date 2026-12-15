@@ -1,0 +1,31 @@
+{
+  "schema": "dev-export-screen-variants",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:52:33.981Z",
+  "note": "Screens that are states or tabs of the same logical screen are grouped here. Code generation creates one screen with variant handling instead of duplicate screens.",
+  "logicalScreenCount": 1,
+  "variantScreenCount": 1,
+  "screens": [
+    {
+      "id": "logical-4531a1c912",
+      "name": "Home",
+      "width": 390,
+      "height": 1046,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 1,
+          "screenName": "Home",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/01_Home",
+          "json": "screens/01_Home/Home.json",
+          "preview": "screens/01_Home/Home@2x.png"
+        }
+      ]
+    }
+  ]
+}

@@ -24,18 +24,19 @@ class BankHeader extends StatelessWidget {
     final handleBack = onBack ?? () => Navigator.of(context).maybePop();
 
     return SizedBox(
-      height: 44 * scale,
+      height: 44,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20 * scale),
         child: Row(
           children: [
             Semantics(
+              key: const ValueKey<String>('bank_back_button'),
               button: true,
               label: 'Back',
               onTap: handleBack,
               excludeSemantics: true,
               child: SizedBox.square(
-                dimension: 44 * scale,
+                dimension: 44,
                 child: Material(
                   color: Colors.transparent,
                   child: InkWell(
@@ -458,6 +459,7 @@ class BankTextField extends StatelessWidget {
     this.autocorrect = true,
     this.autofillHints,
     this.enableIMEPersonalizedLearning = true,
+    this.enabled = true,
   });
 
   final String label;
@@ -475,6 +477,7 @@ class BankTextField extends StatelessWidget {
   final bool autocorrect;
   final Iterable<String>? autofillHints;
   final bool enableIMEPersonalizedLearning;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -506,6 +509,7 @@ class BankTextField extends StatelessWidget {
           controller: controller,
           focusNode: focusNode,
           validator: validator,
+          enabled: enabled,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
           inputFormatters: inputFormatters,
@@ -519,7 +523,7 @@ class BankTextField extends StatelessWidget {
           style: SportoTextStyles.text(
             size: 14,
             weight: FontWeight.w500,
-            color: Colors.white,
+            color: enabled ? Colors.white : sporto.muted,
             height: 18 / 14,
           ),
           decoration: InputDecoration(

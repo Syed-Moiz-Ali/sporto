@@ -1,0 +1,411 @@
+{
+  "schema": "dev-export-screen",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:05:11.308Z",
+  "packageContext": {
+    "packageSchema": "dev-export-multiscreen-package",
+    "packageSchemaVersion": "1.1.0",
+    "screenIndex": 71,
+    "totalScreens": 134,
+    "screenFolder": "screens/71_Flip-Coin",
+    "assetPathsAreRelativeToScreenFolder": true
+  },
+  "source": {
+    "editorType": "figma",
+    "fileName": "🏏 SPOTO (Copy)",
+    "page": {
+      "id": "133:342",
+      "name": "Referee App"
+    },
+    "selectedNodeCount": 1,
+    "serializedNodeCount": 1,
+    "screenNodeId": "3029:2476",
+    "screenNodeName": "Flip Coin"
+  },
+  "guidance": {
+    "purpose": "High-fidelity Figma design export for frontend implementation across web, mobile and desktop UI frameworks.",
+    "coordinateSystem": "x/y are relative to the immediate parent; absoluteBoundingBox is page-space when available.",
+    "layerOrder": "children are preserved in Figma layer order (back-to-front).",
+    "nodesShape": "nodes is the root serialized node object; traverse node.children for the hierarchy.",
+    "mixedValueMarker": "__MIXED__",
+    "assetStrategy": "Asset paths in this JSON are relative to this screen folder. Prefer composed SVGs for decorative groups and individual SVGs for reusable icons.",
+    "implementationNote": "Read developerSummary first, then assetIndex, then nodes. Use the exported PNG as the final visual reference."
+  },
+  "developerSummary": {
+    "screen": {
+      "id": "3029:2476",
+      "name": "Flip Coin",
+      "type": "TEXT",
+      "width": 240,
+      "height": 195,
+      "backgrounds": [
+        "#FFFFFF"
+      ]
+    },
+    "source": {
+      "editorType": "figma",
+      "fileName": "🏏 SPOTO (Copy)",
+      "page": {
+        "id": "133:342",
+        "name": "Referee App"
+      },
+      "selectedNodeCount": 1,
+      "serializedNodeCount": 1,
+      "screenNodeId": "3029:2476",
+      "screenNodeName": "Flip Coin"
+    },
+    "rootChildren": [],
+    "nodeTypes": {
+      "TEXT": 1
+    },
+    "layoutModes": {},
+    "designSystemObserved": {
+      "colors": [
+        {
+          "value": "#FFFFFF",
+          "count": 1
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Quicksand · Bold · 700",
+          "count": 1
+        }
+      ],
+      "fontSizes": [
+        {
+          "value": "100",
+          "count": 1
+        }
+      ],
+      "cornerRadiusCandidates": [],
+      "spacingTokenCandidates": [],
+      "computedOrLargeLayoutSpacing": []
+    },
+    "assets": {
+      "total": 0,
+      "svg": 0,
+      "composedSvg": 0,
+      "raster": 0,
+      "semanticRoleCounts": {},
+      "items": []
+    },
+    "developerExport": {
+      "target": "Responsive frontend implementation",
+      "readOrder": [
+        "developerSummary",
+        "assetIndex",
+        "nodes"
+      ],
+      "visualReference": "Use the exported 2× PNG as the final visual reference.",
+      "layoutRule": "Translate Auto Layout, FILL/HUG sizing, constraints and wrapping into the responsive layout primitives of the target framework instead of defaulting to absolute positioning.",
+      "assetRule": "Prefer SVG for implementation fidelity; use the matching PNG copy for quick visual inspection and QA. Prefer composed SVGs for decorative multi-vector groups.",
+      "designSystemRule": "Promote recurring colors, typography, radii, spacing and reusable UI patterns into the target project’s centralized design system/tokens."
+    },
+    "representativeText": [
+      "Flip\nCoin"
+    ],
+    "warnings": [
+      "No composed SVG groups were detected in this screen. Individual SVG vectors are still preserved."
+    ],
+    "implementationGuidance": [
+      "Use this summary first, then inspect nodes for exact measurements and styling.",
+      "Do not reproduce Figma frame nesting one-to-one in code; build semantic, reusable frontend components.",
+      "Prefer Auto Layout/FILL/HUG/constraints over absolute positioning for responsive code.",
+      "Use composed SVGs for vector-only decorative groups and individual SVGs for reusable icons.",
+      "Centralize recurring colors, typography, radii and spacing candidates in the target project design system."
+    ]
+  },
+  "assetIndex": {
+    "byNodeId": {},
+    "byRole": {},
+    "composed": {},
+    "assets": []
+  },
+  "warnings": [
+    "No composed SVG groups were detected in this screen. Individual SVG vectors are still preserved."
+  ],
+  "interactions": {
+    "count": 0,
+    "status": "none",
+    "requiresManualRouteMap": true
+  },
+  "assetManifest": [],
+  "variableCollections": {},
+  "variables": {},
+  "nodes": {
+    "id": "3029:2476",
+    "name": "Flip Coin",
+    "type": "TEXT",
+    "depth": 0,
+    "parentId": null,
+    "path": "Flip Coin",
+    "siblingIndex": 0,
+    "layoutStrategy": "text",
+    "visible": true,
+    "locked": false,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "rotation": 0,
+    "isMask": false,
+    "maskType": "ALPHA",
+    "isAsset": false,
+    "x": -1813,
+    "y": -27640,
+    "width": 240,
+    "height": 195,
+    "absoluteBoundingBox": {
+      "x": -1813,
+      "y": -27640,
+      "width": 240,
+      "height": 195
+    },
+    "absoluteRenderBounds": {
+      "x": -1808.6484375,
+      "y": -27640,
+      "width": 231.694580078125,
+      "height": 196
+    },
+    "minWidth": null,
+    "maxWidth": null,
+    "minHeight": null,
+    "maxHeight": null,
+    "layoutAlign": "INHERIT",
+    "layoutGrow": 0,
+    "layoutPositioning": "AUTO",
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "FIXED",
+    "constraints": {
+      "horizontal": "MIN",
+      "vertical": "MIN"
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "OUTSIDE",
+    "strokeCap": "NONE",
+    "strokeJoin": "MITER",
+    "dashPattern": [],
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+        },
+        "boundVariables": {},
+        "hex": "#FFFFFF"
+      }
+    ],
+    "strokes": [],
+    "paintStack": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+        },
+        "boundVariables": {},
+        "hex": "#FFFFFF",
+        "stackIndex": 0
+      }
+    ],
+    "strokeStack": [],
+    "effectStack": [],
+    "effects": [],
+    "effectStyleId": "",
+    "fillStyleId": "S:349edbceea465b90d7acfe29cbf196117ab0ad3a,",
+    "strokeStyleId": "",
+    "exportSettings": [],
+    "text": {
+      "characters": "Flip\nCoin",
+      "charactersRaw": "Flip\nCoin",
+      "unicode": {
+        "rawHex": "0046 006c 0069 0070 000a 0043 006f 0069 006e",
+        "rawLength": 9,
+        "repaired": "Flip\nCoin",
+        "changed": false,
+        "issues": [],
+        "confidence": 1,
+        "hasEmoji": false,
+        "hasFlagEmoji": false
+      },
+      "fontName": {
+        "family": "Quicksand",
+        "style": "Bold",
+        "variationSettings": {
+          "wght": 700
+        }
+      },
+      "fontSize": 100,
+      "fontWeight": 700,
+      "textStyleId": "",
+      "textAlignHorizontal": "RIGHT",
+      "textAlignVertical": "CENTER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "paragraphIndent": 0,
+      "paragraphSpacing": 0,
+      "listSpacing": 0,
+      "hangingPunctuation": false,
+      "hangingList": false,
+      "hyperlink": null,
+      "styledSegments": [
+        {
+          "characters": "Flip\nCoin",
+          "start": 0,
+          "end": 9,
+          "fontSize": 100,
+          "fontName": {
+            "family": "Quicksand",
+            "style": "Bold",
+            "variationSettings": {
+              "wght": 700
+            }
+          },
+          "fontWeight": 700,
+          "textDecoration": "NONE",
+          "textCase": "UPPER",
+          "lineHeight": {
+            "unit": "AUTO"
+          },
+          "letterSpacing": {
+            "unit": "PERCENT",
+            "value": 0
+          },
+          "fills": [
+            {
+              "type": "SOLID",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "NORMAL",
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1
+              },
+              "boundVariables": {}
+            }
+          ],
+          "textStyleId": ""
+        }
+      ],
+      "isIconFont": false,
+      "iconLigature": false
+    },
+    "reactions": [],
+    "interactions": [],
+    "interactionStatus": "none",
+    "requiresManualRouteMap": true,
+    "boundVariables": {},
+    "resolvedVariableModes": {},
+    "explicitVariableModes": {},
+    "styleRefs": {
+      "fill": {
+        "id": "S:349edbceea465b90d7acfe29cbf196117ab0ad3a,",
+        "name": "White",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "boundVariables": {},
+            "hex": "#FFFFFF"
+          }
+        ]
+      }
+    },
+    "role": "text",
+    "wrapper": false,
+    "boxModel": {
+      "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "margin": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "offset": {
+        "x": -1813,
+        "y": -27640
+      },
+      "size": {
+        "width": 240,
+        "height": 195
+      }
+    },
+    "drawable": true,
+    "renderPlan": {
+      "mode": "text",
+      "suppressChildren": true
+    },
+    "css": {
+      "layout": {
+        "display": "inline-block",
+        "width": "240px"
+      },
+      "box": {
+        "position": "relative"
+      },
+      "typography": {
+        "fontFamily": "Quicksand",
+        "fontStyle": "normal",
+        "fontSize": "100px",
+        "fontWeight": 700,
+        "lineHeight": "normal",
+        "letterSpacing": "0em",
+        "textAlign": "right",
+        "verticalAlign": "center",
+        "textTransform": "uppercase",
+        "color": "rgba(255, 255, 255, 1)"
+      }
+    }
+  },
+  "logicalScreen": {
+    "id": "logical-74b09308c2",
+    "name": "Flip Coin",
+    "width": 240,
+    "height": 195,
+    "variantType": "default",
+    "variantName": "Default",
+    "isDefault": true,
+    "variantCount": 1
+  },
+  "centralUi": {
+    "note": "Screens are composed from centralized components where possible. Unmatched nodes remain available in nodes[].",
+    "components": [],
+    "fallbackTopLevelNodeIds": []
+  },
+  "coverage": {
+    "warningCount": 0,
+    "truncated": false,
+    "warnings": [],
+    "note": "Items here may require manual verification for pixel-perfect output."
+  }
+}

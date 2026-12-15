@@ -1,0 +1,189 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:41:01.722Z",
+  "screen": {
+    "id": "4532:24685",
+    "name": "Your Sponsorship"
+  },
+  "assets": [
+    {
+      "ref": "svg-4532_24689",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "4a1670614357",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-4a1670614357.svg",
+      "pngFileName": "assets/png/vector-4a1670614357@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-4a1670614357.svg",
+        "png": "assets/png/vector-4a1670614357@2x.png"
+      },
+      "nodeId": "4532:24689",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 17.03297996520996,
+      "height": 15.600000381469727,
+      "byteLength": 1202,
+      "pngByteLength": 492
+    },
+    {
+      "ref": "svg-4532_24693",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "319b69809e51",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-319b69809e51.svg",
+      "pngFileName": "assets/png/vector-319b69809e51@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-319b69809e51.svg",
+        "png": "assets/png/vector-319b69809e51@2x.png"
+      },
+      "nodeId": "4532:24693",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 10.919116973876953,
+      "height": 12.375,
+      "byteLength": 1714,
+      "pngByteLength": 1035
+    },
+    {
+      "ref": "svg-4532_24766",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "a3bb32f1b41b",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-a3bb32f1b41b.svg",
+      "pngFileName": "assets/png/vector-a3bb32f1b41b@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-a3bb32f1b41b.svg",
+        "png": "assets/png/vector-a3bb32f1b41b@2x.png"
+      },
+      "nodeId": "4532:24766",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 994,
+      "pngByteLength": 694
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-4a1670614357",
+      "file": "shared/assets/svg/Vector-4a167061.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-4a167061.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 1202,
+      "usedAt": [
+        {
+          "nodeId": "4532:24689",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Your Sponsorship / Frame 1261154190 / SIGNATURE: MATCH TICKET / SIGNATURE: MATCH TICKET / Vector",
+          "usage": "vector",
+          "x": 0,
+          "y": 0,
+          "width": 17.03297996520996,
+          "height": 15.600000381469727
+        }
+      ]
+    },
+    {
+      "id": "shared-d7b245fed290",
+      "file": "shared/assets/png/Vector-d7b245fe.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-d7b245fe.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 492,
+      "usedAt": [
+        {
+          "nodeId": "4532:24689",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Your Sponsorship / Frame 1261154190 / SIGNATURE: MATCH TICKET / SIGNATURE: MATCH TICKET / Vector",
+          "usage": "vector",
+          "x": 0,
+          "y": 0,
+          "width": 17.03297996520996,
+          "height": 15.600000381469727
+        }
+      ]
+    },
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "4532:24766",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Your Sponsorship / Frame 1000003334 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-319b69809e51",
+      "file": "shared/assets/svg/Vector-319b6980.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-319b6980.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 1714,
+      "usedAt": [
+        {
+          "nodeId": "4532:24693",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Your Sponsorship / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154293 / Vector",
+          "usage": "vector",
+          "x": 3.5404415130615234,
+          "y": 2.8125,
+          "width": 10.919116973876953,
+          "height": 12.375
+        }
+      ]
+    },
+    {
+      "id": "shared-f3801b2cfe59",
+      "file": "shared/assets/png/Vector-f3801b2c.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-f3801b2c.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 1035,
+      "usedAt": [
+        {
+          "nodeId": "4532:24693",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Your Sponsorship / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154293 / Vector",
+          "usage": "vector",
+          "x": 3.5404415130615234,
+          "y": 2.8125,
+          "width": 10.919116973876953,
+          "height": 12.375
+        }
+      ]
+    }
+  ]
+}

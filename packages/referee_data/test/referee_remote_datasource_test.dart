@@ -133,6 +133,236 @@ void main() {
     });
   });
 
+  group('booking endpoints', () {
+    test('lists invitations with pagination and maps top-level flags',
+        () async {
+      final client = _FakeApiClient((path, query) async {
+        expect(path, SportoApiEndpoints.refereeBookings.requests);
+        expect(query, {'page': 2, 'per_page': 20});
+        return _bookingRequestsPage([
+          {
+            'request_type': 'REFEREE_BOOKING',
+            'assignment_id': 37,
+            'booking_id': 102,
+            'original_booking_id': 101,
+            'extension_of_booking_id': 101,
+            'is_extension': true,
+            'booking_source': 'PARTNER',
+            'fee': '500.00',
+            'currency': 'INR',
+            'duration_minutes': 60,
+            'match_id': 501,
+            'expires_at': '2026-12-08T12:05:00+00:00',
+            'can_accept': true,
+            'can_reject': false,
+            'scheduled_start_at': '2026-12-08T13:30:00+00:00',
+            'scheduled_end_at': '2026-12-08T14:30:00+00:00',
+            'booked_by': {'display_name': 'Suresh Reddy'},
+            'booking': {
+              'id': 102,
+              'booking_number': 'RB-102',
+              'sport_name': 'Cricket',
+              'booking_status': 'REQUESTED',
+            },
+          }
+        ]);
+      });
+      final datasource = RefereeRemoteDataSource(apiClient: client);
+
+      final rows = await datasource.listBookingRequestsData(
+        page: 2,
+        perPage: 20,
+      );
+
+      expect(rows.single.id, 102);
+      expect(rows.single.assignmentId, 37);
+      expect(rows.single.raw['fee'], '500.00');
+      expect(rows.single.raw['duration_hours'], 1.0);
+      expect(rows.single.scheduledAt, '2026-12-08T13:30:00+00:00');
+      expect(rows.single.canAccept, isTrue);
+      expect(rows.single.canReject, isFalse);
+    });
+
+    test('loads booking request detail and sends accept/reject bodies',
+        () async {
+      final client = _FakeApiClient(
+        (path, query) async {
+          expect(path, SportoApiEndpoints.refereeBookings.request(37));
+          return _envelope({
+            'assignment_id': 37,
+            'booking': {
+              'id': 102,
+              'booking_status': 'REQUESTED',
+              'can_accept': true,
+              'can_reject': true,
+            },
+          });
+        },
+        postHandler: (path, body) async {
+          if (path == SportoApiEndpoints.refereeBookings.accept(37)) {
+            expect(body, const <String, dynamic>{});
+          } else if (path == SportoApiEndpoints.refereeBookings.reject(37)) {
+            expect(body, {'reason': 'Schedule conflict'});
+          } else {
+            fail('Unexpected POST $path');
+          }
+          return _envelope(<String, dynamic>{});
+        },
+      );
+      final datasource = RefereeRemoteDataSource(apiClient: client);
+
+      final detail = await datasource.getBookingRequestData(37);
+      expect(detail.id, 102);
+      expect(detail.canAccept, isTrue);
+      expect(detail.canReject, isTrue);
+
+      await datasource.acceptBookingRequest(37);
+      await datasource.rejectBookingRequest(37, reason: 'Schedule conflict');
+      expect(
+        client.postCalls,
+        [
+          SportoApiEndpoints.refereeBookings.accept(37),
+          SportoApiEndpoints.refereeBookings.reject(37),
+        ],
+      );
+    });
+
+    test('lists filtered bookings with pagination and maps detail/group',
+        () async {
+      final client = _FakeApiClient((path, query) async {
+        if (path == SportoApiEndpoints.refereeBookings.bookings) {
+          expect(query, {
+            'filter': 'all',
+            'page': 3,
+            'per_page': 50,
+          });
+          return _envelope({
+            'data': [
+              {
+                'id': 102,
+                'booking_status': 'ONGOING',
+                'is_extension': true,
+                'extension_of_booking_id': 101,
+                'session_status': 'STARTED',
+              }
+            ],
+            'total': 1,
+          });
+        }
+        if (path == SportoApiEndpoints.refereeBookings.booking(102)) {
+          return _envelope({
+            'id': 102,
+            'booking_status': 'ONGOING',
+            'is_extension': true,
+            'extension_of_booking_id': 101,
+            'original_start_review_reason': 'SERVICE_NOT_STARTED',
+            'booking_group': {
+              'booking_group_id': 101,
+              'original_booking_id': 101,
+              'active_service_booking_id': 102,
+              'original_duration_minutes': 120,
+              'extension_duration_minutes': 60,
+              'total_confirmed_duration_minutes': 180,
+            },
+          });
+        }
+        fail('Unexpected GET $path');
+      });
+      final datasource = RefereeRemoteDataSource(apiClient: client);
+
+      final rows = await datasource.listBookingsData(
+        filter: 'all',
+        page: 3,
+        perPage: 50,
+      );
+      expect(rows.single.id, 102);
+      expect(rows.single.isExtensionBooking, isTrue);
+      expect(rows.single.extensionOfBookingId, 101);
+
+      final detail = await datasource.getBookingDetails(102);
+      expect(detail.bookingGroupId, 101);
+      expect(detail.originalBookingId, 101);
+      expect(detail.originalStartReviewReason, 'SERVICE_NOT_STARTED');
+    });
+
+    test('reads booking session and posts Start OTP / empty start-extension',
+        () async {
+      final client = _FakeApiClient(
+        (path, query) async {
+          expect(path, SportoApiEndpoints.refereeBookings.session(102));
+          return _envelope({
+            'booking_id': 102,
+            'extension_of_booking_id': 101,
+            'is_extension': true,
+            'booking_status': 'CONFIRMED',
+            'payment_status': 'SUCCESS',
+            'session_status': 'NOT_STARTED',
+            'server_time': '2026-12-08T13:40:00+00:00',
+            'remaining_seconds': null,
+            'can_start_session': false,
+            'can_start_extended_session': true,
+            'extension_start_window_open': true,
+            'extension_start_deadline_at': '2026-12-08T13:45:00+00:00',
+            'original_start_review_reason': 'SERVICE_NOT_STARTED',
+          });
+        },
+        postHandler: (path, body) async {
+          if (path == SportoApiEndpoints.refereeBookings.verifyStart(101)) {
+            expect(body, {'otp': '123456'});
+            return _envelope({
+              'booking_id': 101,
+              'booking_status': 'ONGOING',
+              'session_status': 'STARTED',
+              'start_authorization_method': 'INITIAL_OTP_START',
+            });
+          }
+          if (path == SportoApiEndpoints.refereeBookings.startExtension(102)) {
+            expect(body, const <String, dynamic>{});
+            return _envelope({
+              'booking_id': 102,
+              'booking_status': 'ONGOING',
+              'session_status': 'STARTED',
+              'start_authorization_method': 'LINKED_EXTENSION_START',
+              'remaining_seconds': 3000,
+            });
+          }
+          fail('Unexpected POST $path');
+        },
+      );
+      final datasource = RefereeRemoteDataSource(apiClient: client);
+
+      final session = await datasource.getBookingSession(102);
+      expect(session.bookingId, 102);
+      expect(session.isChildExtension, isTrue);
+      expect(session.canStartSession, isFalse);
+      expect(session.canStartExtendedSession, isTrue);
+      expect(session.extensionStartWindowOpen, isTrue);
+      expect(session.extensionStartDeadlineAt, '2026-12-08T13:45:00+00:00');
+      expect(session.originalStartReviewReason, 'SERVICE_NOT_STARTED');
+
+      final originalStarted = await datasource.verifyBookingStartOtp(
+        101,
+        otp: '123456',
+      );
+      expect(originalStarted.startAuthorizationMethod, 'INITIAL_OTP_START');
+
+      final extensionStarted = await datasource.startExtendedSession(102);
+      expect(extensionStarted.bookingId, 102);
+      expect(
+        extensionStarted.startAuthorizationMethod,
+        'LINKED_EXTENSION_START',
+      );
+      expect(extensionStarted.remainingSeconds, 3000);
+      expect(
+        client.postCalls,
+        [
+          SportoApiEndpoints.refereeBookings.verifyStart(101),
+          SportoApiEndpoints.refereeBookings.startExtension(102),
+        ],
+      );
+    });
+  });
+
   group('bank writes', () {
     test('posts the canonical body and parses created details', () async {
       final client = _FakeApiClient(

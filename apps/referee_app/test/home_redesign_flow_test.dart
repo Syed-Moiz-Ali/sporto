@@ -26,6 +26,8 @@ RefereeMatchRequestResponse _request() {
       'fee': 900,
       'distance_km': 8.4,
       'duration_hours': 2,
+      'can_accept': true,
+      'can_reject': true,
     },
   );
 }

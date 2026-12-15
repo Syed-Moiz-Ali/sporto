@@ -1,0 +1,8476 @@
+{
+  "schema": "dev-export-component-index",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:02:10.557Z",
+  "stats": {
+    "screens": 134,
+    "components": 174,
+    "figmaComponents": 24,
+    "repeatedComponents": 150,
+    "tokens": {
+      "colors": 80,
+      "typography": 80,
+      "spacing": 32,
+      "radii": 33,
+      "shadows": 40,
+      "gradients": 40,
+      "namedStyles": 24,
+      "variables": 1
+    }
+  },
+  "bySource": {
+    "figma-component": [
+      "cmp-figma-fe46c3a4f3",
+      "cmp-figma-9e97b31a80",
+      "cmp-figma-530cd18abc",
+      "cmp-figma-5723c75d0a",
+      "cmp-figma-80516d4852",
+      "cmp-figma-320cd34634",
+      "cmp-figma-7edaf697cd",
+      "cmp-figma-bb0052f133",
+      "cmp-figma-9d4142d756",
+      "cmp-figma-1640fcd6a7",
+      "cmp-figma-0f4f603cde",
+      "cmp-figma-0221b4b8d9",
+      "cmp-figma-537b33d861",
+      "cmp-figma-4302eeef76",
+      "cmp-figma-72fcbd2726",
+      "cmp-figma-2bb325da31",
+      "cmp-figma-b2b4f25711",
+      "cmp-figma-a5062df79f",
+      "cmp-figma-377a46a118",
+      "cmp-figma-8d4896081c",
+      "cmp-figma-5b2fab6a9d",
+      "cmp-figma-a9d3fecdb5",
+      "cmp-figma-3e93e214ba",
+      "cmp-figma-2487260ded"
+    ],
+    "repeated-structure": [
+      "cmp-repeat-bbc94c5a89",
+      "cmp-repeat-8cf34f7494",
+      "cmp-repeat-975360cfcb",
+      "cmp-repeat-e2b0aeb9cb",
+      "cmp-repeat-882c721b2c",
+      "cmp-repeat-49c09b20c6",
+      "cmp-repeat-1da930f08d",
+      "cmp-repeat-d26696bfc1",
+      "cmp-repeat-1edf11f014",
+      "cmp-repeat-f1c3fdcda5",
+      "cmp-repeat-0101f33b8e",
+      "cmp-repeat-26c47eddde",
+      "cmp-repeat-503399157d",
+      "cmp-repeat-4d96930184",
+      "cmp-repeat-2321282cdd",
+      "cmp-repeat-1124f57a9b",
+      "cmp-repeat-6c67dc0b6b",
+      "cmp-repeat-e1e13f0cdc",
+      "cmp-repeat-4e16cc4b41",
+      "cmp-repeat-f2cd65486c",
+      "cmp-repeat-02a477c25b",
+      "cmp-repeat-15e9eb1be5",
+      "cmp-repeat-84c8a900b8",
+      "cmp-repeat-d3bed5ce41",
+      "cmp-repeat-84e6c9830c",
+      "cmp-repeat-3ba91e1173",
+      "cmp-repeat-7a9f2d44f1",
+      "cmp-repeat-8811aafc47",
+      "cmp-repeat-6aaf597b6d",
+      "cmp-repeat-1267c42885",
+      "cmp-repeat-077641eba5",
+      "cmp-repeat-e55857f769",
+      "cmp-repeat-b4ea0b37d6",
+      "cmp-repeat-991774b1d2",
+      "cmp-repeat-e4b64d6816",
+      "cmp-repeat-2f2e8a0c1d",
+      "cmp-repeat-c5da81e792",
+      "cmp-repeat-23e3945f3d",
+      "cmp-repeat-13cef3c037",
+      "cmp-repeat-7753d431df",
+      "cmp-repeat-95e04ba15b",
+      "cmp-repeat-66d672d280",
+      "cmp-repeat-6f63f0159b",
+      "cmp-repeat-11940cec24",
+      "cmp-repeat-9bc70b287c",
+      "cmp-repeat-ecada371c0",
+      "cmp-repeat-a96bf2fc8f",
+      "cmp-repeat-ae9615eba8",
+      "cmp-repeat-e0a7dda556",
+      "cmp-repeat-20b0b6b83b",
+      "cmp-repeat-3a89a6d137",
+      "cmp-repeat-e478f3501e",
+      "cmp-repeat-152d73aa53",
+      "cmp-repeat-655b91de6b",
+      "cmp-repeat-a37fe7b747",
+      "cmp-repeat-f29d48bde7",
+      "cmp-repeat-0f14d8b4f7",
+      "cmp-repeat-51172af636",
+      "cmp-repeat-e569fcce86",
+      "cmp-repeat-82d629142b",
+      "cmp-repeat-fe1823bfae",
+      "cmp-repeat-fad340a085",
+      "cmp-repeat-8c1e4c7c7c",
+      "cmp-repeat-c00b19bf20",
+      "cmp-repeat-e41d172223",
+      "cmp-repeat-435de643ca",
+      "cmp-repeat-5380cd8d53",
+      "cmp-repeat-acc6b17edc",
+      "cmp-repeat-5678f41fea",
+      "cmp-repeat-1fab4299ae",
+      "cmp-repeat-f02f23be40",
+      "cmp-repeat-bae9a2b961",
+      "cmp-repeat-30f2c704c4",
+      "cmp-repeat-353c0c0ce8",
+      "cmp-repeat-3f1a5d5d37",
+      "cmp-repeat-867b723e25",
+      "cmp-repeat-38831c2e8c",
+      "cmp-repeat-3a3b66b546",
+      "cmp-repeat-a3f2dc2fa5",
+      "cmp-repeat-bf10bb6459",
+      "cmp-repeat-43ad77468a",
+      "cmp-repeat-ad28dbb46e",
+      "cmp-repeat-c30e197720",
+      "cmp-repeat-e38a399621",
+      "cmp-repeat-74e9259811",
+      "cmp-repeat-b379343e4f",
+      "cmp-repeat-74a4630eb2",
+      "cmp-repeat-1be66e3874",
+      "cmp-repeat-8556f1cd9b",
+      "cmp-repeat-7b50b4f84c",
+      "cmp-repeat-5a7af9ac11",
+      "cmp-repeat-cf9841d7e2",
+      "cmp-repeat-a1b30f8f67",
+      "cmp-repeat-6d03d92572",
+      "cmp-repeat-1b47217b09",
+      "cmp-repeat-284f6461d4",
+      "cmp-repeat-b5c1f738b0",
+      "cmp-repeat-22ca3ba570",
+      "cmp-repeat-c9314baae1",
+      "cmp-repeat-d572aaca4b",
+      "cmp-repeat-0eec2e829c",
+      "cmp-repeat-08acd0eed8",
+      "cmp-repeat-5d71b884be",
+      "cmp-repeat-5c441717d1",
+      "cmp-repeat-b35d219cd9",
+      "cmp-repeat-68b12257c8",
+      "cmp-repeat-7fe2863aa0",
+      "cmp-repeat-2da95249f6",
+      "cmp-repeat-faaabfd19d",
+      "cmp-repeat-34e8cd6b9f",
+      "cmp-repeat-e0165bb82b",
+      "cmp-repeat-bd7a09114f",
+      "cmp-repeat-ed51f50228",
+      "cmp-repeat-bd7a5b22cb",
+      "cmp-repeat-3dc8519457",
+      "cmp-repeat-0580ecc1de",
+      "cmp-repeat-48e91597ab",
+      "cmp-repeat-06b448ca2b",
+      "cmp-repeat-46af7da6a9",
+      "cmp-repeat-dc7cec4c40",
+      "cmp-repeat-8b5fcd1f11",
+      "cmp-repeat-56bb0bedcd",
+      "cmp-repeat-0acc2687bb",
+      "cmp-repeat-7d239e8e3a",
+      "cmp-repeat-f8035272e2",
+      "cmp-repeat-9a381dd664",
+      "cmp-repeat-f048ba2d59",
+      "cmp-repeat-64af0e1520",
+      "cmp-repeat-cfedfb755d",
+      "cmp-repeat-ccdcf82481",
+      "cmp-repeat-c4a01b4205",
+      "cmp-repeat-43b2461283",
+      "cmp-repeat-65813c2c4c",
+      "cmp-repeat-d833faac6c",
+      "cmp-repeat-d11c45f39f",
+      "cmp-repeat-c7e4f6de49",
+      "cmp-repeat-9b2c7ee3e5",
+      "cmp-repeat-bb1c9735f9",
+      "cmp-repeat-a420b219b4",
+      "cmp-repeat-a55fdaa839",
+      "cmp-repeat-c5f0d49f2b",
+      "cmp-repeat-90d9a48a93",
+      "cmp-repeat-7535d6b382",
+      "cmp-repeat-623f675c3e",
+      "cmp-repeat-d995bb6626",
+      "cmp-repeat-3723e50976",
+      "cmp-repeat-e255041747",
+      "cmp-repeat-9d9d297360",
+      "cmp-repeat-c55ba587b8",
+      "cmp-repeat-50d0f54f36"
+    ]
+  },
+  "byScreen": {
+    "1": {
+      "screen": {
+        "index": 1,
+        "name": "Home"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-0101f33b8e",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-figma-7edaf697cd",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-repeat-84c8a900b8",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-8811aafc47",
+        "cmp-repeat-077641eba5",
+        "cmp-repeat-e55857f769",
+        "cmp-repeat-b4ea0b37d6",
+        "cmp-repeat-991774b1d2",
+        "cmp-repeat-66d672d280",
+        "cmp-repeat-11940cec24",
+        "cmp-figma-0221b4b8d9",
+        "cmp-repeat-9bc70b287c",
+        "cmp-repeat-ecada371c0",
+        "cmp-repeat-a96bf2fc8f",
+        "cmp-repeat-ae9615eba8",
+        "cmp-repeat-e0a7dda556",
+        "cmp-repeat-3a89a6d137",
+        "cmp-repeat-e478f3501e",
+        "cmp-repeat-152d73aa53",
+        "cmp-repeat-acc6b17edc",
+        "cmp-repeat-5678f41fea",
+        "cmp-repeat-3f1a5d5d37",
+        "cmp-repeat-bf10bb6459",
+        "cmp-repeat-43ad77468a",
+        "cmp-repeat-ad28dbb46e",
+        "cmp-repeat-b379343e4f",
+        "cmp-repeat-c7e4f6de49"
+      ]
+    },
+    "2": {
+      "screen": {
+        "index": 2,
+        "name": "Home - Today's Match"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-d26696bfc1",
+        "cmp-figma-530cd18abc",
+        "cmp-repeat-1edf11f014",
+        "cmp-repeat-f1c3fdcda5",
+        "cmp-repeat-0101f33b8e",
+        "cmp-repeat-26c47eddde",
+        "cmp-repeat-503399157d",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-repeat-1124f57a9b",
+        "cmp-repeat-6c67dc0b6b",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-repeat-84c8a900b8",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-8811aafc47",
+        "cmp-repeat-6aaf597b6d",
+        "cmp-repeat-1267c42885",
+        "cmp-repeat-077641eba5",
+        "cmp-repeat-e55857f769",
+        "cmp-repeat-b4ea0b37d6",
+        "cmp-repeat-991774b1d2",
+        "cmp-repeat-2f2e8a0c1d",
+        "cmp-repeat-66d672d280",
+        "cmp-repeat-11940cec24",
+        "cmp-figma-0221b4b8d9",
+        "cmp-repeat-9bc70b287c",
+        "cmp-repeat-ecada371c0",
+        "cmp-repeat-a96bf2fc8f",
+        "cmp-repeat-ae9615eba8",
+        "cmp-repeat-e0a7dda556",
+        "cmp-repeat-3a89a6d137",
+        "cmp-repeat-e478f3501e",
+        "cmp-repeat-152d73aa53",
+        "cmp-repeat-655b91de6b",
+        "cmp-repeat-acc6b17edc",
+        "cmp-repeat-5678f41fea",
+        "cmp-repeat-1fab4299ae",
+        "cmp-repeat-3f1a5d5d37",
+        "cmp-repeat-bf10bb6459",
+        "cmp-repeat-43ad77468a",
+        "cmp-repeat-ad28dbb46e",
+        "cmp-repeat-c30e197720",
+        "cmp-repeat-b379343e4f",
+        "cmp-repeat-8556f1cd9b",
+        "cmp-repeat-7b50b4f84c",
+        "cmp-repeat-5a7af9ac11",
+        "cmp-repeat-cf9841d7e2",
+        "cmp-repeat-a1b30f8f67",
+        "cmp-repeat-6d03d92572",
+        "cmp-repeat-1b47217b09",
+        "cmp-repeat-284f6461d4",
+        "cmp-repeat-b5c1f738b0",
+        "cmp-repeat-22ca3ba570",
+        "cmp-repeat-c9314baae1",
+        "cmp-repeat-d572aaca4b",
+        "cmp-repeat-08acd0eed8",
+        "cmp-repeat-5d71b884be",
+        "cmp-repeat-5c441717d1",
+        "cmp-repeat-b35d219cd9",
+        "cmp-repeat-68b12257c8",
+        "cmp-repeat-7fe2863aa0",
+        "cmp-repeat-2da95249f6",
+        "cmp-repeat-faaabfd19d",
+        "cmp-repeat-34e8cd6b9f",
+        "cmp-repeat-e0165bb82b",
+        "cmp-repeat-bd7a09114f",
+        "cmp-repeat-ed51f50228",
+        "cmp-repeat-bd7a5b22cb",
+        "cmp-repeat-3dc8519457",
+        "cmp-repeat-0580ecc1de",
+        "cmp-repeat-48e91597ab",
+        "cmp-repeat-06b448ca2b",
+        "cmp-repeat-46af7da6a9",
+        "cmp-repeat-dc7cec4c40",
+        "cmp-repeat-8b5fcd1f11",
+        "cmp-figma-b2b4f25711",
+        "cmp-repeat-56bb0bedcd",
+        "cmp-repeat-0acc2687bb"
+      ]
+    },
+    "3": {
+      "screen": {
+        "index": 3,
+        "name": "Home - Today's Match"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-d26696bfc1",
+        "cmp-figma-530cd18abc",
+        "cmp-repeat-1edf11f014",
+        "cmp-repeat-f1c3fdcda5",
+        "cmp-repeat-0101f33b8e",
+        "cmp-repeat-26c47eddde",
+        "cmp-repeat-503399157d",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-repeat-1124f57a9b",
+        "cmp-repeat-6c67dc0b6b",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-repeat-84c8a900b8",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-8811aafc47",
+        "cmp-repeat-6aaf597b6d",
+        "cmp-repeat-1267c42885",
+        "cmp-repeat-077641eba5",
+        "cmp-repeat-e55857f769",
+        "cmp-repeat-b4ea0b37d6",
+        "cmp-repeat-991774b1d2",
+        "cmp-repeat-2f2e8a0c1d",
+        "cmp-repeat-66d672d280",
+        "cmp-repeat-6f63f0159b",
+        "cmp-repeat-11940cec24",
+        "cmp-figma-0221b4b8d9",
+        "cmp-repeat-9bc70b287c",
+        "cmp-repeat-ecada371c0",
+        "cmp-repeat-a96bf2fc8f",
+        "cmp-repeat-ae9615eba8",
+        "cmp-repeat-e0a7dda556",
+        "cmp-repeat-20b0b6b83b",
+        "cmp-repeat-3a89a6d137",
+        "cmp-repeat-e478f3501e",
+        "cmp-repeat-152d73aa53",
+        "cmp-repeat-0f14d8b4f7",
+        "cmp-repeat-51172af636",
+        "cmp-repeat-82d629142b",
+        "cmp-repeat-acc6b17edc",
+        "cmp-repeat-5678f41fea",
+        "cmp-repeat-3f1a5d5d37",
+        "cmp-repeat-bf10bb6459",
+        "cmp-repeat-43ad77468a",
+        "cmp-repeat-ad28dbb46e",
+        "cmp-repeat-b379343e4f",
+        "cmp-repeat-74a4630eb2",
+        "cmp-repeat-8556f1cd9b",
+        "cmp-repeat-7b50b4f84c",
+        "cmp-repeat-5a7af9ac11",
+        "cmp-repeat-cf9841d7e2",
+        "cmp-repeat-a1b30f8f67",
+        "cmp-repeat-6d03d92572",
+        "cmp-repeat-1b47217b09",
+        "cmp-repeat-284f6461d4",
+        "cmp-repeat-b5c1f738b0",
+        "cmp-repeat-08acd0eed8",
+        "cmp-repeat-5d71b884be",
+        "cmp-repeat-5c441717d1",
+        "cmp-repeat-b35d219cd9",
+        "cmp-repeat-68b12257c8",
+        "cmp-repeat-7fe2863aa0",
+        "cmp-repeat-2da95249f6",
+        "cmp-repeat-48e91597ab",
+        "cmp-repeat-06b448ca2b",
+        "cmp-repeat-46af7da6a9",
+        "cmp-repeat-8b5fcd1f11",
+        "cmp-figma-b2b4f25711",
+        "cmp-repeat-56bb0bedcd",
+        "cmp-repeat-0acc2687bb",
+        "cmp-repeat-9b2c7ee3e5"
+      ]
+    },
+    "4": {
+      "screen": {
+        "index": 4,
+        "name": "Home - Today's Match"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-d26696bfc1",
+        "cmp-figma-530cd18abc",
+        "cmp-repeat-1edf11f014",
+        "cmp-repeat-f1c3fdcda5",
+        "cmp-repeat-0101f33b8e",
+        "cmp-repeat-26c47eddde",
+        "cmp-repeat-503399157d",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-repeat-1124f57a9b",
+        "cmp-repeat-6c67dc0b6b",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-repeat-84c8a900b8",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-8811aafc47",
+        "cmp-repeat-6aaf597b6d",
+        "cmp-repeat-1267c42885",
+        "cmp-repeat-077641eba5",
+        "cmp-repeat-e55857f769",
+        "cmp-repeat-b4ea0b37d6",
+        "cmp-repeat-991774b1d2",
+        "cmp-repeat-2f2e8a0c1d",
+        "cmp-repeat-66d672d280",
+        "cmp-repeat-11940cec24",
+        "cmp-figma-0221b4b8d9",
+        "cmp-repeat-9bc70b287c",
+        "cmp-repeat-ecada371c0",
+        "cmp-repeat-a96bf2fc8f",
+        "cmp-repeat-ae9615eba8",
+        "cmp-repeat-e0a7dda556",
+        "cmp-repeat-3a89a6d137",
+        "cmp-repeat-e478f3501e",
+        "cmp-repeat-152d73aa53",
+        "cmp-repeat-acc6b17edc",
+        "cmp-repeat-5678f41fea",
+        "cmp-repeat-3f1a5d5d37",
+        "cmp-repeat-bf10bb6459",
+        "cmp-repeat-43ad77468a",
+        "cmp-repeat-ad28dbb46e",
+        "cmp-repeat-b379343e4f",
+        "cmp-repeat-8556f1cd9b",
+        "cmp-repeat-7b50b4f84c",
+        "cmp-repeat-5a7af9ac11",
+        "cmp-repeat-cf9841d7e2",
+        "cmp-repeat-a1b30f8f67",
+        "cmp-repeat-6d03d92572",
+        "cmp-repeat-1b47217b09",
+        "cmp-repeat-284f6461d4",
+        "cmp-repeat-b5c1f738b0",
+        "cmp-repeat-08acd0eed8",
+        "cmp-repeat-5d71b884be",
+        "cmp-repeat-5c441717d1",
+        "cmp-repeat-b35d219cd9",
+        "cmp-repeat-68b12257c8",
+        "cmp-repeat-7fe2863aa0",
+        "cmp-repeat-2da95249f6",
+        "cmp-repeat-48e91597ab",
+        "cmp-repeat-06b448ca2b",
+        "cmp-repeat-46af7da6a9",
+        "cmp-repeat-8b5fcd1f11",
+        "cmp-figma-b2b4f25711",
+        "cmp-repeat-56bb0bedcd",
+        "cmp-repeat-0acc2687bb",
+        "cmp-repeat-9b2c7ee3e5"
+      ]
+    },
+    "6": {
+      "screen": {
+        "index": 6,
+        "name": "Home - Schedule"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-1edf11f014",
+        "cmp-repeat-f1c3fdcda5",
+        "cmp-repeat-0101f33b8e",
+        "cmp-repeat-26c47eddde",
+        "cmp-repeat-503399157d",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-repeat-1124f57a9b",
+        "cmp-repeat-6c67dc0b6b",
+        "cmp-repeat-e1e13f0cdc",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-repeat-84c8a900b8",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-8811aafc47",
+        "cmp-repeat-6aaf597b6d",
+        "cmp-repeat-1267c42885",
+        "cmp-repeat-077641eba5",
+        "cmp-repeat-e55857f769",
+        "cmp-repeat-b4ea0b37d6",
+        "cmp-repeat-991774b1d2",
+        "cmp-repeat-e4b64d6816",
+        "cmp-figma-1640fcd6a7",
+        "cmp-repeat-2f2e8a0c1d",
+        "cmp-repeat-c5da81e792",
+        "cmp-repeat-23e3945f3d",
+        "cmp-figma-0f4f603cde",
+        "cmp-repeat-13cef3c037",
+        "cmp-repeat-7753d431df",
+        "cmp-repeat-95e04ba15b",
+        "cmp-repeat-a37fe7b747",
+        "cmp-repeat-f29d48bde7",
+        "cmp-repeat-e569fcce86",
+        "cmp-repeat-fe1823bfae",
+        "cmp-repeat-fad340a085",
+        "cmp-repeat-8c1e4c7c7c",
+        "cmp-repeat-c00b19bf20",
+        "cmp-repeat-f02f23be40",
+        "cmp-repeat-bae9a2b961",
+        "cmp-repeat-867b723e25",
+        "cmp-repeat-38831c2e8c",
+        "cmp-repeat-3a3b66b546",
+        "cmp-repeat-e38a399621",
+        "cmp-repeat-74e9259811",
+        "cmp-repeat-1be66e3874",
+        "cmp-repeat-7d239e8e3a",
+        "cmp-repeat-f8035272e2",
+        "cmp-repeat-9a381dd664",
+        "cmp-repeat-f048ba2d59",
+        "cmp-repeat-64af0e1520",
+        "cmp-repeat-cfedfb755d",
+        "cmp-repeat-ccdcf82481",
+        "cmp-repeat-c4a01b4205",
+        "cmp-repeat-43b2461283",
+        "cmp-repeat-65813c2c4c",
+        "cmp-repeat-d833faac6c",
+        "cmp-repeat-d11c45f39f",
+        "cmp-repeat-bb1c9735f9",
+        "cmp-repeat-a420b219b4",
+        "cmp-repeat-a55fdaa839",
+        "cmp-repeat-c5f0d49f2b",
+        "cmp-repeat-90d9a48a93",
+        "cmp-repeat-7535d6b382",
+        "cmp-repeat-623f675c3e",
+        "cmp-repeat-d995bb6626",
+        "cmp-repeat-3723e50976",
+        "cmp-repeat-e255041747",
+        "cmp-repeat-9d9d297360",
+        "cmp-repeat-c55ba587b8",
+        "cmp-repeat-50d0f54f36"
+      ]
+    },
+    "7": {
+      "screen": {
+        "index": 7,
+        "name": "Incoming Requests"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-1edf11f014",
+        "cmp-repeat-f1c3fdcda5",
+        "cmp-repeat-26c47eddde",
+        "cmp-repeat-503399157d",
+        "cmp-repeat-1124f57a9b",
+        "cmp-repeat-6c67dc0b6b",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-repeat-6aaf597b6d",
+        "cmp-repeat-1267c42885",
+        "cmp-repeat-2f2e8a0c1d",
+        "cmp-repeat-a37fe7b747"
+      ]
+    },
+    "8": {
+      "screen": {
+        "index": 8,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c",
+        "cmp-repeat-e41d172223",
+        "cmp-repeat-435de643ca",
+        "cmp-repeat-5380cd8d53",
+        "cmp-repeat-30f2c704c4",
+        "cmp-repeat-353c0c0ce8",
+        "cmp-repeat-a3f2dc2fa5",
+        "cmp-repeat-0eec2e829c"
+      ]
+    },
+    "9": {
+      "screen": {
+        "index": 9,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-49c09b20c6",
+        "cmp-repeat-26c47eddde",
+        "cmp-repeat-e41d172223",
+        "cmp-repeat-30f2c704c4"
+      ]
+    },
+    "10": {
+      "screen": {
+        "index": 10,
+        "name": "BOOKING CONFIRMED"
+      },
+      "components": [
+        "cmp-repeat-49c09b20c6",
+        "cmp-repeat-d26696bfc1"
+      ]
+    },
+    "11": {
+      "screen": {
+        "index": 11,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-49c09b20c6",
+        "cmp-repeat-26c47eddde",
+        "cmp-repeat-e41d172223",
+        "cmp-repeat-30f2c704c4"
+      ]
+    },
+    "12": {
+      "screen": {
+        "index": 12,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-repeat-26c47eddde"
+      ]
+    },
+    "13": {
+      "screen": {
+        "index": 13,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-49c09b20c6",
+        "cmp-repeat-26c47eddde",
+        "cmp-repeat-e41d172223",
+        "cmp-repeat-30f2c704c4"
+      ]
+    },
+    "14": {
+      "screen": {
+        "index": 14,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-repeat-26c47eddde"
+      ]
+    },
+    "15": {
+      "screen": {
+        "index": 15,
+        "name": "Home - Schedule"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-1edf11f014",
+        "cmp-repeat-f1c3fdcda5",
+        "cmp-repeat-0101f33b8e",
+        "cmp-repeat-26c47eddde",
+        "cmp-repeat-503399157d",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-repeat-1124f57a9b",
+        "cmp-repeat-6c67dc0b6b",
+        "cmp-repeat-e1e13f0cdc",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-repeat-84c8a900b8",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-8811aafc47",
+        "cmp-repeat-6aaf597b6d",
+        "cmp-repeat-1267c42885",
+        "cmp-repeat-077641eba5",
+        "cmp-repeat-e55857f769",
+        "cmp-repeat-b4ea0b37d6",
+        "cmp-repeat-991774b1d2",
+        "cmp-repeat-e4b64d6816",
+        "cmp-figma-1640fcd6a7",
+        "cmp-repeat-2f2e8a0c1d",
+        "cmp-repeat-c5da81e792",
+        "cmp-repeat-23e3945f3d",
+        "cmp-figma-0f4f603cde",
+        "cmp-repeat-13cef3c037",
+        "cmp-repeat-7753d431df",
+        "cmp-repeat-95e04ba15b",
+        "cmp-repeat-a37fe7b747",
+        "cmp-repeat-f29d48bde7",
+        "cmp-repeat-e569fcce86",
+        "cmp-repeat-fe1823bfae",
+        "cmp-repeat-fad340a085",
+        "cmp-repeat-8c1e4c7c7c",
+        "cmp-repeat-c00b19bf20",
+        "cmp-repeat-f02f23be40",
+        "cmp-repeat-bae9a2b961",
+        "cmp-repeat-867b723e25",
+        "cmp-repeat-38831c2e8c",
+        "cmp-repeat-3a3b66b546",
+        "cmp-repeat-e38a399621",
+        "cmp-repeat-74e9259811",
+        "cmp-repeat-1be66e3874",
+        "cmp-repeat-7d239e8e3a",
+        "cmp-repeat-f8035272e2",
+        "cmp-repeat-9a381dd664",
+        "cmp-repeat-f048ba2d59",
+        "cmp-repeat-64af0e1520",
+        "cmp-repeat-cfedfb755d",
+        "cmp-repeat-ccdcf82481",
+        "cmp-repeat-c4a01b4205",
+        "cmp-repeat-43b2461283",
+        "cmp-repeat-65813c2c4c",
+        "cmp-repeat-d833faac6c",
+        "cmp-repeat-d11c45f39f",
+        "cmp-repeat-bb1c9735f9",
+        "cmp-repeat-a420b219b4",
+        "cmp-repeat-a55fdaa839",
+        "cmp-repeat-c5f0d49f2b",
+        "cmp-repeat-90d9a48a93",
+        "cmp-repeat-7535d6b382",
+        "cmp-repeat-623f675c3e",
+        "cmp-repeat-d995bb6626",
+        "cmp-repeat-3723e50976",
+        "cmp-repeat-e255041747",
+        "cmp-repeat-9d9d297360",
+        "cmp-repeat-c55ba587b8",
+        "cmp-repeat-50d0f54f36"
+      ]
+    },
+    "16": {
+      "screen": {
+        "index": 16,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c",
+        "cmp-repeat-435de643ca",
+        "cmp-repeat-5380cd8d53",
+        "cmp-repeat-353c0c0ce8",
+        "cmp-repeat-a3f2dc2fa5",
+        "cmp-repeat-0eec2e829c"
+      ]
+    },
+    "17": {
+      "screen": {
+        "index": 17,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-repeat-d26696bfc1",
+        "cmp-figma-9e97b31a80",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c"
+      ]
+    },
+    "18": {
+      "screen": {
+        "index": 18,
+        "name": "Verify Teams - Start Match"
+      },
+      "components": [
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c"
+      ]
+    },
+    "19": {
+      "screen": {
+        "index": 19,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c",
+        "cmp-repeat-435de643ca",
+        "cmp-repeat-5380cd8d53",
+        "cmp-repeat-353c0c0ce8",
+        "cmp-repeat-a3f2dc2fa5",
+        "cmp-repeat-0eec2e829c"
+      ]
+    },
+    "20": {
+      "screen": {
+        "index": 20,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-d26696bfc1",
+        "cmp-figma-9e97b31a80",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c"
+      ]
+    },
+    "21": {
+      "screen": {
+        "index": 21,
+        "name": "Verify Teams - Start Match"
+      },
+      "components": [
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c"
+      ]
+    },
+    "27": {
+      "screen": {
+        "index": 27,
+        "name": "Home - Schedule"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-1edf11f014",
+        "cmp-repeat-f1c3fdcda5",
+        "cmp-repeat-0101f33b8e",
+        "cmp-repeat-26c47eddde",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-repeat-e1e13f0cdc",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-e4b64d6816",
+        "cmp-figma-1640fcd6a7",
+        "cmp-repeat-c5da81e792",
+        "cmp-repeat-23e3945f3d",
+        "cmp-figma-0f4f603cde",
+        "cmp-repeat-13cef3c037",
+        "cmp-repeat-7753d431df",
+        "cmp-repeat-95e04ba15b",
+        "cmp-repeat-f29d48bde7",
+        "cmp-repeat-e569fcce86",
+        "cmp-repeat-1fab4299ae",
+        "cmp-repeat-c30e197720"
+      ]
+    },
+    "28": {
+      "screen": {
+        "index": 28,
+        "name": "Verify Teams - Start Match"
+      },
+      "components": [
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c"
+      ]
+    },
+    "29": {
+      "screen": {
+        "index": 29,
+        "name": "Home - Schedule"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-1edf11f014",
+        "cmp-repeat-f1c3fdcda5",
+        "cmp-repeat-0101f33b8e",
+        "cmp-repeat-503399157d",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-repeat-1124f57a9b",
+        "cmp-repeat-6c67dc0b6b",
+        "cmp-repeat-e1e13f0cdc",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-e4b64d6816",
+        "cmp-figma-1640fcd6a7",
+        "cmp-repeat-c5da81e792",
+        "cmp-repeat-23e3945f3d",
+        "cmp-figma-0f4f603cde",
+        "cmp-repeat-13cef3c037",
+        "cmp-repeat-7753d431df",
+        "cmp-repeat-95e04ba15b",
+        "cmp-repeat-6f63f0159b",
+        "cmp-repeat-20b0b6b83b",
+        "cmp-repeat-0f14d8b4f7",
+        "cmp-repeat-51172af636",
+        "cmp-repeat-e569fcce86",
+        "cmp-repeat-82d629142b",
+        "cmp-repeat-bae9a2b961",
+        "cmp-repeat-74a4630eb2"
+      ]
+    },
+    "30": {
+      "screen": {
+        "index": 30,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-repeat-d26696bfc1",
+        "cmp-figma-9e97b31a80",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c"
+      ]
+    },
+    "31": {
+      "screen": {
+        "index": 31,
+        "name": "Verify Teams - Start Match"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-figma-537b33d861",
+        "cmp-figma-2bb325da31"
+      ]
+    },
+    "32": {
+      "screen": {
+        "index": 32,
+        "name": "Verify Teams - Start Match"
+      },
+      "components": [
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c"
+      ]
+    },
+    "33": {
+      "screen": {
+        "index": 33,
+        "name": "Home - Schedule"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-1edf11f014",
+        "cmp-repeat-f1c3fdcda5",
+        "cmp-repeat-0101f33b8e",
+        "cmp-repeat-503399157d",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-repeat-1124f57a9b",
+        "cmp-repeat-6c67dc0b6b",
+        "cmp-repeat-e1e13f0cdc",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-e4b64d6816",
+        "cmp-figma-1640fcd6a7",
+        "cmp-repeat-c5da81e792",
+        "cmp-repeat-23e3945f3d",
+        "cmp-figma-0f4f603cde",
+        "cmp-repeat-13cef3c037",
+        "cmp-repeat-7753d431df",
+        "cmp-repeat-95e04ba15b",
+        "cmp-repeat-f29d48bde7",
+        "cmp-repeat-51172af636",
+        "cmp-repeat-e569fcce86",
+        "cmp-repeat-f02f23be40",
+        "cmp-repeat-bae9a2b961"
+      ]
+    },
+    "34": {
+      "screen": {
+        "index": 34,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c",
+        "cmp-repeat-435de643ca",
+        "cmp-repeat-5380cd8d53",
+        "cmp-repeat-353c0c0ce8",
+        "cmp-repeat-a3f2dc2fa5"
+      ]
+    },
+    "35": {
+      "screen": {
+        "index": 35,
+        "name": "Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-e1e13f0cdc",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-e4b64d6816",
+        "cmp-figma-1640fcd6a7",
+        "cmp-repeat-c5da81e792",
+        "cmp-figma-0f4f603cde",
+        "cmp-repeat-13cef3c037",
+        "cmp-repeat-7753d431df",
+        "cmp-repeat-95e04ba15b"
+      ]
+    },
+    "39": {
+      "screen": {
+        "index": 39,
+        "name": "Home - Schedule"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-0101f33b8e",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-repeat-e1e13f0cdc",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-repeat-e4b64d6816",
+        "cmp-figma-1640fcd6a7",
+        "cmp-repeat-655b91de6b",
+        "cmp-repeat-1fab4299ae",
+        "cmp-repeat-c30e197720",
+        "cmp-repeat-22ca3ba570",
+        "cmp-repeat-c9314baae1",
+        "cmp-repeat-d572aaca4b",
+        "cmp-repeat-faaabfd19d",
+        "cmp-repeat-34e8cd6b9f",
+        "cmp-repeat-e0165bb82b",
+        "cmp-repeat-bd7a09114f",
+        "cmp-repeat-ed51f50228",
+        "cmp-repeat-bd7a5b22cb",
+        "cmp-repeat-3dc8519457",
+        "cmp-repeat-0580ecc1de",
+        "cmp-repeat-dc7cec4c40",
+        "cmp-figma-5b2fab6a9d"
+      ]
+    },
+    "40": {
+      "screen": {
+        "index": 40,
+        "name": "Cricket Score Entry - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6"
+      ]
+    },
+    "41": {
+      "screen": {
+        "index": 41,
+        "name": "Cricket Score Entry - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-figma-9e97b31a80",
+        "cmp-figma-320cd34634"
+      ]
+    },
+    "42": {
+      "screen": {
+        "index": 42,
+        "name": "Cricket Score Entry - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80",
+        "cmp-figma-320cd34634"
+      ]
+    },
+    "43": {
+      "screen": {
+        "index": 43,
+        "name": "Final Result - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "44": {
+      "screen": {
+        "index": 44,
+        "name": "Final Result - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80",
+        "cmp-figma-537b33d861"
+      ]
+    },
+    "45": {
+      "screen": {
+        "index": 45,
+        "name": "Result Submitted"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "48": {
+      "screen": {
+        "index": 48,
+        "name": "Home - Matches"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-1edf11f014",
+        "cmp-repeat-f1c3fdcda5",
+        "cmp-repeat-0101f33b8e",
+        "cmp-repeat-503399157d",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-repeat-1124f57a9b",
+        "cmp-repeat-6c67dc0b6b",
+        "cmp-repeat-e1e13f0cdc",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-repeat-84c8a900b8",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-8811aafc47",
+        "cmp-repeat-077641eba5",
+        "cmp-repeat-e55857f769",
+        "cmp-repeat-b4ea0b37d6",
+        "cmp-repeat-991774b1d2",
+        "cmp-repeat-e4b64d6816",
+        "cmp-figma-1640fcd6a7",
+        "cmp-repeat-c5da81e792",
+        "cmp-repeat-23e3945f3d",
+        "cmp-figma-0f4f603cde",
+        "cmp-repeat-13cef3c037",
+        "cmp-repeat-7753d431df",
+        "cmp-repeat-95e04ba15b",
+        "cmp-repeat-6f63f0159b",
+        "cmp-repeat-20b0b6b83b",
+        "cmp-repeat-0f14d8b4f7",
+        "cmp-repeat-51172af636",
+        "cmp-repeat-82d629142b",
+        "cmp-repeat-e38a399621",
+        "cmp-repeat-74e9259811",
+        "cmp-repeat-74a4630eb2",
+        "cmp-repeat-1be66e3874"
+      ]
+    },
+    "49": {
+      "screen": {
+        "index": 49,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c"
+      ]
+    },
+    "50": {
+      "screen": {
+        "index": 50,
+        "name": "Verify Player - Start Match"
+      },
+      "components": [
+        "cmp-figma-fe46c3a4f3",
+        "cmp-figma-320cd34634",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-figma-2bb325da31"
+      ]
+    },
+    "51": {
+      "screen": {
+        "index": 51,
+        "name": "Verify Teams - Start Match"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-figma-537b33d861",
+        "cmp-figma-2bb325da31"
+      ]
+    },
+    "52": {
+      "screen": {
+        "index": 52,
+        "name": "Match Verification - Start Match"
+      },
+      "components": [
+        "cmp-figma-9e97b31a80",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-figma-537b33d861"
+      ]
+    },
+    "55": {
+      "screen": {
+        "index": 55,
+        "name": "Conduct Toss"
+      },
+      "components": [
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "56": {
+      "screen": {
+        "index": 56,
+        "name": "Conduct Toss"
+      },
+      "components": [
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "58": {
+      "screen": {
+        "index": 58,
+        "name": "Conduct Toss"
+      },
+      "components": [
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "59": {
+      "screen": {
+        "index": 59,
+        "name": "Conduct Toss"
+      },
+      "components": [
+        "cmp-figma-fe46c3a4f3",
+        "cmp-figma-9e97b31a80",
+        "cmp-figma-320cd34634"
+      ]
+    },
+    "60": {
+      "screen": {
+        "index": 60,
+        "name": "Conduct Toss"
+      },
+      "components": [
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "61": {
+      "screen": {
+        "index": 61,
+        "name": "Cricket Score Entry - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-fe46c3a4f3",
+        "cmp-figma-320cd34634"
+      ]
+    },
+    "62": {
+      "screen": {
+        "index": 62,
+        "name": "Cricket Score Entry - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6"
+      ]
+    },
+    "63": {
+      "screen": {
+        "index": 63,
+        "name": "Cricket Score Entry - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-figma-9e97b31a80",
+        "cmp-figma-320cd34634"
+      ]
+    },
+    "64": {
+      "screen": {
+        "index": 64,
+        "name": "Cricket Score Entry - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80",
+        "cmp-figma-320cd34634"
+      ]
+    },
+    "65": {
+      "screen": {
+        "index": 65,
+        "name": "Final Result - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "66": {
+      "screen": {
+        "index": 66,
+        "name": "Final Result - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80",
+        "cmp-figma-537b33d861"
+      ]
+    },
+    "67": {
+      "screen": {
+        "index": 67,
+        "name": "Result Submitted"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "72": {
+      "screen": {
+        "index": 72,
+        "name": "Enter Result - Conduct Toss"
+      },
+      "components": [
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "74": {
+      "screen": {
+        "index": 74,
+        "name": "Conduct Toss"
+      },
+      "components": [
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "75": {
+      "screen": {
+        "index": 75,
+        "name": "Conduct Toss"
+      },
+      "components": [
+        "cmp-figma-fe46c3a4f3",
+        "cmp-figma-9e97b31a80",
+        "cmp-figma-320cd34634"
+      ]
+    },
+    "76": {
+      "screen": {
+        "index": 76,
+        "name": "Conduct Toss"
+      },
+      "components": [
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "77": {
+      "screen": {
+        "index": 77,
+        "name": "Tied - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "78": {
+      "screen": {
+        "index": 78,
+        "name": "Cricket Score Entry - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-fe46c3a4f3",
+        "cmp-figma-320cd34634"
+      ]
+    },
+    "79": {
+      "screen": {
+        "index": 79,
+        "name": "Cricket Score Entry - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-49c09b20c6"
+      ]
+    },
+    "80": {
+      "screen": {
+        "index": 80,
+        "name": "Cricket Score Entry - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80",
+        "cmp-figma-320cd34634"
+      ]
+    },
+    "81": {
+      "screen": {
+        "index": 81,
+        "name": "Final Result - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80",
+        "cmp-figma-320cd34634"
+      ]
+    },
+    "82": {
+      "screen": {
+        "index": 82,
+        "name": "Final Result - Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80",
+        "cmp-figma-537b33d861"
+      ]
+    },
+    "83": {
+      "screen": {
+        "index": 83,
+        "name": "Result Submitted"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-9e97b31a80"
+      ]
+    },
+    "86": {
+      "screen": {
+        "index": 86,
+        "name": "Home - Matches"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-0101f33b8e",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-repeat-e1e13f0cdc",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-repeat-84c8a900b8",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-8811aafc47",
+        "cmp-repeat-077641eba5",
+        "cmp-repeat-e55857f769",
+        "cmp-repeat-b4ea0b37d6",
+        "cmp-repeat-991774b1d2",
+        "cmp-repeat-e4b64d6816",
+        "cmp-figma-1640fcd6a7",
+        "cmp-repeat-c5da81e792",
+        "cmp-figma-0f4f603cde",
+        "cmp-repeat-13cef3c037",
+        "cmp-repeat-7753d431df",
+        "cmp-repeat-95e04ba15b",
+        "cmp-repeat-f29d48bde7",
+        "cmp-repeat-f02f23be40",
+        "cmp-repeat-e38a399621",
+        "cmp-repeat-74e9259811",
+        "cmp-repeat-1be66e3874"
+      ]
+    },
+    "87": {
+      "screen": {
+        "index": 87,
+        "name": "Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-3e93e214ba"
+      ]
+    },
+    "91": {
+      "screen": {
+        "index": 91,
+        "name": "Profile"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-0101f33b8e",
+        "cmp-figma-80516d4852",
+        "cmp-repeat-4d96930184",
+        "cmp-repeat-2321282cdd",
+        "cmp-repeat-e1e13f0cdc",
+        "cmp-repeat-15e9eb1be5",
+        "cmp-figma-9d4142d756",
+        "cmp-repeat-3ba91e1173",
+        "cmp-repeat-7a9f2d44f1",
+        "cmp-repeat-e4b64d6816",
+        "cmp-figma-1640fcd6a7",
+        "cmp-figma-377a46a118",
+        "cmp-figma-8d4896081c"
+      ]
+    },
+    "93": {
+      "screen": {
+        "index": 93,
+        "name": "Wallet"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-4e16cc4b41"
+      ]
+    },
+    "96": {
+      "screen": {
+        "index": 96,
+        "name": "My Tournaments"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89"
+      ]
+    },
+    "97": {
+      "screen": {
+        "index": 97,
+        "name": "Transaction Details"
+      },
+      "components": [
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-84c8a900b8",
+        "cmp-figma-a5062df79f"
+      ]
+    },
+    "98": {
+      "screen": {
+        "index": 98,
+        "name": "My Achievements"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c"
+      ]
+    },
+    "100": {
+      "screen": {
+        "index": 100,
+        "name": "Booking History"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-figma-5723c75d0a",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-figma-4302eeef76"
+      ]
+    },
+    "101": {
+      "screen": {
+        "index": 101,
+        "name": "Booking History"
+      },
+      "components": [
+        "cmp-repeat-d26696bfc1",
+        "cmp-repeat-f1c3fdcda5",
+        "cmp-figma-5723c75d0a",
+        "cmp-repeat-503399157d",
+        "cmp-repeat-1124f57a9b",
+        "cmp-repeat-6c67dc0b6b",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-repeat-6f63f0159b",
+        "cmp-repeat-20b0b6b83b",
+        "cmp-repeat-0f14d8b4f7",
+        "cmp-repeat-82d629142b",
+        "cmp-figma-4302eeef76"
+      ]
+    },
+    "102": {
+      "screen": {
+        "index": 102,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-975360cfcb",
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-figma-fe46c3a4f3",
+        "cmp-figma-9e97b31a80",
+        "cmp-figma-320cd34634",
+        "cmp-repeat-d3bed5ce41",
+        "cmp-repeat-84e6c9830c"
+      ]
+    },
+    "103": {
+      "screen": {
+        "index": 103,
+        "name": "Booking History"
+      },
+      "components": [
+        "cmp-repeat-8cf34f7494",
+        "cmp-figma-5723c75d0a",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-figma-4302eeef76"
+      ]
+    },
+    "106": {
+      "screen": {
+        "index": 106,
+        "name": "Booking History"
+      },
+      "components": [
+        "cmp-figma-5723c75d0a",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-figma-4302eeef76"
+      ]
+    },
+    "107": {
+      "screen": {
+        "index": 107,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-repeat-26c47eddde"
+      ]
+    },
+    "108": {
+      "screen": {
+        "index": 108,
+        "name": "Booking History"
+      },
+      "components": [
+        "cmp-figma-5723c75d0a",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-figma-4302eeef76"
+      ]
+    },
+    "109": {
+      "screen": {
+        "index": 109,
+        "name": "Incoming Requests Details"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-repeat-49c09b20c6",
+        "cmp-repeat-26c47eddde"
+      ]
+    },
+    "111": {
+      "screen": {
+        "index": 111,
+        "name": "My Pricing"
+      },
+      "components": [
+        "cmp-figma-530cd18abc",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-figma-7edaf697cd"
+      ]
+    },
+    "112": {
+      "screen": {
+        "index": 112,
+        "name": "My Pricing"
+      },
+      "components": [
+        "cmp-figma-530cd18abc",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-figma-7edaf697cd"
+      ]
+    },
+    "114": {
+      "screen": {
+        "index": 114,
+        "name": "On-boarding Screen"
+      },
+      "components": [
+        "cmp-repeat-4e16cc4b41",
+        "cmp-repeat-c7e4f6de49"
+      ]
+    },
+    "115": {
+      "screen": {
+        "index": 115,
+        "name": "Add Bank Account"
+      },
+      "components": [
+        "cmp-repeat-4e16cc4b41"
+      ]
+    },
+    "116": {
+      "screen": {
+        "index": 116,
+        "name": "Back Account"
+      },
+      "components": [
+        "cmp-repeat-4e16cc4b41"
+      ]
+    },
+    "117": {
+      "screen": {
+        "index": 117,
+        "name": "Bank Account Details"
+      },
+      "components": [
+        "cmp-repeat-1da930f08d",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-repeat-84c8a900b8",
+        "cmp-figma-a5062df79f",
+        "cmp-figma-2487260ded"
+      ]
+    },
+    "119": {
+      "screen": {
+        "index": 119,
+        "name": "Manage Availability"
+      },
+      "components": [
+        "cmp-figma-530cd18abc",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-figma-7edaf697cd"
+      ]
+    },
+    "120": {
+      "screen": {
+        "index": 120,
+        "name": "Manage Availability"
+      },
+      "components": [
+        "cmp-figma-530cd18abc",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-figma-7edaf697cd"
+      ]
+    },
+    "121": {
+      "screen": {
+        "index": 121,
+        "name": "Manage Availability"
+      },
+      "components": [
+        "cmp-figma-530cd18abc",
+        "cmp-repeat-4e16cc4b41",
+        "cmp-figma-7edaf697cd"
+      ]
+    },
+    "123": {
+      "screen": {
+        "index": 123,
+        "name": "Notification Settings"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c"
+      ]
+    },
+    "124": {
+      "screen": {
+        "index": 124,
+        "name": "Match Notifications - Notification Settings"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-figma-530cd18abc",
+        "cmp-figma-7edaf697cd"
+      ]
+    },
+    "125": {
+      "screen": {
+        "index": 125,
+        "name": "Tournament Updates - Notification Settings"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-figma-530cd18abc",
+        "cmp-figma-7edaf697cd"
+      ]
+    },
+    "126": {
+      "screen": {
+        "index": 126,
+        "name": "Team & Requests - Notification Settings"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-figma-530cd18abc",
+        "cmp-figma-7edaf697cd"
+      ]
+    },
+    "127": {
+      "screen": {
+        "index": 127,
+        "name": "Registration & Payments - Notification Settings"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-figma-7edaf697cd"
+      ]
+    },
+    "128": {
+      "screen": {
+        "index": 128,
+        "name": "Others - Notification Settings"
+      },
+      "components": [
+        "cmp-repeat-e2b0aeb9cb",
+        "cmp-repeat-882c721b2c",
+        "cmp-figma-7edaf697cd"
+      ]
+    },
+    "130": {
+      "screen": {
+        "index": 130,
+        "name": "Home"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-1da930f08d",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-84c8a900b8",
+        "cmp-repeat-8811aafc47",
+        "cmp-repeat-077641eba5",
+        "cmp-repeat-e55857f769",
+        "cmp-repeat-b4ea0b37d6",
+        "cmp-repeat-991774b1d2",
+        "cmp-repeat-66d672d280",
+        "cmp-repeat-11940cec24",
+        "cmp-figma-0221b4b8d9",
+        "cmp-repeat-9bc70b287c",
+        "cmp-repeat-ecada371c0",
+        "cmp-repeat-a96bf2fc8f",
+        "cmp-repeat-ae9615eba8",
+        "cmp-repeat-e0a7dda556",
+        "cmp-repeat-3a89a6d137",
+        "cmp-repeat-e478f3501e",
+        "cmp-repeat-152d73aa53"
+      ]
+    },
+    "131": {
+      "screen": {
+        "index": 131,
+        "name": "Home"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-1da930f08d",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-84c8a900b8",
+        "cmp-repeat-8811aafc47",
+        "cmp-repeat-077641eba5",
+        "cmp-repeat-e55857f769",
+        "cmp-repeat-b4ea0b37d6",
+        "cmp-repeat-991774b1d2",
+        "cmp-repeat-66d672d280",
+        "cmp-repeat-11940cec24",
+        "cmp-figma-0221b4b8d9",
+        "cmp-repeat-9bc70b287c",
+        "cmp-repeat-ecada371c0",
+        "cmp-repeat-a96bf2fc8f",
+        "cmp-repeat-ae9615eba8",
+        "cmp-repeat-e0a7dda556",
+        "cmp-repeat-3a89a6d137",
+        "cmp-repeat-e478f3501e",
+        "cmp-repeat-152d73aa53",
+        "cmp-figma-72fcbd2726",
+        "cmp-figma-a9d3fecdb5"
+      ]
+    },
+    "132": {
+      "screen": {
+        "index": 132,
+        "name": "Home"
+      },
+      "components": [
+        "cmp-repeat-bbc94c5a89",
+        "cmp-repeat-1da930f08d",
+        "cmp-figma-bb0052f133",
+        "cmp-repeat-f2cd65486c",
+        "cmp-repeat-02a477c25b",
+        "cmp-repeat-84c8a900b8",
+        "cmp-repeat-8811aafc47",
+        "cmp-repeat-077641eba5",
+        "cmp-repeat-e55857f769",
+        "cmp-repeat-b4ea0b37d6",
+        "cmp-repeat-991774b1d2",
+        "cmp-repeat-66d672d280",
+        "cmp-repeat-11940cec24",
+        "cmp-figma-0221b4b8d9",
+        "cmp-repeat-9bc70b287c",
+        "cmp-repeat-ecada371c0",
+        "cmp-repeat-a96bf2fc8f",
+        "cmp-repeat-ae9615eba8",
+        "cmp-repeat-e0a7dda556",
+        "cmp-repeat-3a89a6d137",
+        "cmp-repeat-e478f3501e",
+        "cmp-repeat-152d73aa53"
+      ]
+    }
+  },
+  "components": [
+    {
+      "id": "cmp-repeat-bbc94c5a89",
+      "name": "Selected Profile",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 45,
+      "screenCount": 20,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 13,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        },
+        {
+          "index": 93,
+          "name": "Wallet"
+        },
+        {
+          "index": 96,
+          "name": "My Tournaments"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-8cf34f7494",
+      "name": "Repeated section 74",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 41,
+      "screenCount": 32,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 40,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 42,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 43,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 44,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 45,
+          "name": "Result Submitted"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 49,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 61,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 62,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 64,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 65,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 66,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 67,
+          "name": "Result Submitted"
+        },
+        {
+          "index": 77,
+          "name": "Tied - Cricket Match"
+        },
+        {
+          "index": 78,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 79,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 80,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 81,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 82,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 83,
+          "name": "Result Submitted"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 87,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 100,
+          "name": "Booking History"
+        },
+        {
+          "index": 103,
+          "name": "Booking History"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-975360cfcb",
+      "name": "Card 149",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 39,
+      "screenCount": 13,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 17,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 18,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 20,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 21,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 28,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 30,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 32,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 49,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 102,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-e2b0aeb9cb",
+      "name": "Repeated section 138",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 38,
+      "screenCount": 38,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 12,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 14,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 17,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 18,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 20,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 21,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 28,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 30,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 31,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 32,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 40,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 41,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 42,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 43,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 44,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 49,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 51,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 61,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 62,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 63,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 64,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 65,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 66,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 82,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 98,
+          "name": "My Achievements"
+        },
+        {
+          "index": 102,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 107,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 109,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 123,
+          "name": "Notification Settings"
+        },
+        {
+          "index": 124,
+          "name": "Match Notifications - Notification Settings"
+        },
+        {
+          "index": 125,
+          "name": "Tournament Updates - Notification Settings"
+        },
+        {
+          "index": 126,
+          "name": "Team & Requests - Notification Settings"
+        },
+        {
+          "index": 127,
+          "name": "Registration & Payments - Notification Settings"
+        },
+        {
+          "index": 128,
+          "name": "Others - Notification Settings"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-882c721b2c",
+      "name": "Repeated section 139",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 38,
+      "screenCount": 38,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 12,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 14,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 17,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 18,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 20,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 21,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 28,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 30,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 31,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 32,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 40,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 41,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 42,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 43,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 44,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 49,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 51,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 61,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 62,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 63,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 64,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 65,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 66,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 82,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 98,
+          "name": "My Achievements"
+        },
+        {
+          "index": 102,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 107,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 109,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 123,
+          "name": "Notification Settings"
+        },
+        {
+          "index": 124,
+          "name": "Match Notifications - Notification Settings"
+        },
+        {
+          "index": 125,
+          "name": "Tournament Updates - Notification Settings"
+        },
+        {
+          "index": 126,
+          "name": "Team & Requests - Notification Settings"
+        },
+        {
+          "index": 127,
+          "name": "Registration & Payments - Notification Settings"
+        },
+        {
+          "index": 128,
+          "name": "Others - Notification Settings"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-49c09b20c6",
+      "name": "Card 142",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 33,
+      "screenCount": 32,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 9,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 10,
+          "name": "BOOKING CONFIRMED"
+        },
+        {
+          "index": 11,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 12,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 13,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 14,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 17,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 30,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 40,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 42,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 43,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 44,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 45,
+          "name": "Result Submitted"
+        },
+        {
+          "index": 49,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 61,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 62,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 64,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 65,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 66,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 67,
+          "name": "Result Submitted"
+        },
+        {
+          "index": 77,
+          "name": "Tied - Cricket Match"
+        },
+        {
+          "index": 78,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 79,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 80,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 81,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 82,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 83,
+          "name": "Result Submitted"
+        },
+        {
+          "index": 87,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 102,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 107,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 109,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-1da930f08d",
+      "name": "search-normal",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 33,
+      "screenCount": 18,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        },
+        {
+          "index": 97,
+          "name": "Transaction Details"
+        },
+        {
+          "index": 117,
+          "name": "Bank Account Details"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-d26696bfc1",
+      "name": "Card 81",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 32,
+      "screenCount": 23,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 10,
+          "name": "BOOKING CONFIRMED"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 17,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 18,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 20,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 21,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 28,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 30,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 32,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-fe46c3a4f3",
+      "name": "Property 1=Unchecked",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 31,
+      "screenCount": 6,
+      "screens": [
+        {
+          "index": 50,
+          "name": "Verify Player - Start Match"
+        },
+        {
+          "index": 59,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 61,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 75,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 78,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 102,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {
+        "Property 1": [
+          "Unchecked"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-9e97b31a80",
+      "name": "Property 1=Ready",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 30,
+      "screenCount": 30,
+      "screens": [
+        {
+          "index": 17,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 20,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 30,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 41,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 42,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 43,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 44,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 45,
+          "name": "Result Submitted"
+        },
+        {
+          "index": 49,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 52,
+          "name": "Match Verification - Start Match"
+        },
+        {
+          "index": 55,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 56,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 58,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 59,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 60,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 63,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 64,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 65,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 66,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 67,
+          "name": "Result Submitted"
+        },
+        {
+          "index": 72,
+          "name": "Enter Result - Conduct Toss"
+        },
+        {
+          "index": 74,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 75,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 76,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 77,
+          "name": "Tied - Cricket Match"
+        },
+        {
+          "index": 80,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 81,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 82,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 83,
+          "name": "Result Submitted"
+        },
+        {
+          "index": 102,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {
+        "Property 1": [
+          "Ready"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-530cd18abc",
+      "name": "Property 1=On",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 26,
+      "screenCount": 11,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 111,
+          "name": "My Pricing"
+        },
+        {
+          "index": 112,
+          "name": "My Pricing"
+        },
+        {
+          "index": 119,
+          "name": "Manage Availability"
+        },
+        {
+          "index": 120,
+          "name": "Manage Availability"
+        },
+        {
+          "index": 121,
+          "name": "Manage Availability"
+        },
+        {
+          "index": 124,
+          "name": "Match Notifications - Notification Settings"
+        },
+        {
+          "index": 125,
+          "name": "Tournament Updates - Notification Settings"
+        },
+        {
+          "index": 126,
+          "name": "Team & Requests - Notification Settings"
+        }
+      ],
+      "variantAxes": {
+        "Property 1": [
+          "On"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-1edf11f014",
+      "name": "Card 73",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 23,
+      "screenCount": 10,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-f1c3fdcda5",
+      "name": "Repeated section 80",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 20,
+      "screenCount": 11,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-5723c75d0a",
+      "name": "Tab=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 20,
+      "screenCount": 5,
+      "screens": [
+        {
+          "index": 100,
+          "name": "Booking History"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        },
+        {
+          "index": 103,
+          "name": "Booking History"
+        },
+        {
+          "index": 106,
+          "name": "Booking History"
+        },
+        {
+          "index": 108,
+          "name": "Booking History"
+        }
+      ],
+      "variantAxes": {
+        "Tab": [
+          "Default"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-0101f33b8e",
+      "name": "Calendar",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 19,
+      "screenCount": 13,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-26c47eddde",
+      "name": "Card 76",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 19,
+      "screenCount": 14,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 9,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 11,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 12,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 13,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 14,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 107,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 109,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-503399157d",
+      "name": "Card 79",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 19,
+      "screenCount": 10,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-80516d4852",
+      "name": "Icon=Matches, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 19,
+      "screenCount": 13,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {
+        "Icon": [
+          "Matches"
+        ],
+        "State": [
+          "Default"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-4d96930184",
+      "name": "Matches",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 19,
+      "screenCount": 13,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-320cd34634",
+      "name": "Property 1=Checked",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 19,
+      "screenCount": 12,
+      "screens": [
+        {
+          "index": 41,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 42,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 50,
+          "name": "Verify Player - Start Match"
+        },
+        {
+          "index": 59,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 61,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 63,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 64,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 75,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 78,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 80,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 81,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 102,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {
+        "Property 1": [
+          "Checked"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-2321282cdd",
+      "name": "Repeated section 29",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 19,
+      "screenCount": 13,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-1124f57a9b",
+      "name": "Repeated section 77",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 19,
+      "screenCount": 10,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-6c67dc0b6b",
+      "name": "Repeated section 78",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 19,
+      "screenCount": 10,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-e1e13f0cdc",
+      "name": "Repeated section 132",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 18,
+      "screenCount": 10,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-4e16cc4b41",
+      "name": "Repeated section 137",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 18,
+      "screenCount": 18,
+      "screens": [
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 50,
+          "name": "Verify Player - Start Match"
+        },
+        {
+          "index": 52,
+          "name": "Match Verification - Start Match"
+        },
+        {
+          "index": 93,
+          "name": "Wallet"
+        },
+        {
+          "index": 100,
+          "name": "Booking History"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        },
+        {
+          "index": 103,
+          "name": "Booking History"
+        },
+        {
+          "index": 106,
+          "name": "Booking History"
+        },
+        {
+          "index": 108,
+          "name": "Booking History"
+        },
+        {
+          "index": 111,
+          "name": "My Pricing"
+        },
+        {
+          "index": 112,
+          "name": "My Pricing"
+        },
+        {
+          "index": 114,
+          "name": "On-boarding Screen"
+        },
+        {
+          "index": 115,
+          "name": "Add Bank Account"
+        },
+        {
+          "index": 116,
+          "name": "Back Account"
+        },
+        {
+          "index": 117,
+          "name": "Bank Account Details"
+        },
+        {
+          "index": 119,
+          "name": "Manage Availability"
+        },
+        {
+          "index": 120,
+          "name": "Manage Availability"
+        },
+        {
+          "index": 121,
+          "name": "Manage Availability"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-7edaf697cd",
+      "name": "Property 1=Off",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 17,
+      "screenCount": 11,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 111,
+          "name": "My Pricing"
+        },
+        {
+          "index": 112,
+          "name": "My Pricing"
+        },
+        {
+          "index": 119,
+          "name": "Manage Availability"
+        },
+        {
+          "index": 120,
+          "name": "Manage Availability"
+        },
+        {
+          "index": 121,
+          "name": "Manage Availability"
+        },
+        {
+          "index": 124,
+          "name": "Match Notifications - Notification Settings"
+        },
+        {
+          "index": 125,
+          "name": "Tournament Updates - Notification Settings"
+        },
+        {
+          "index": 126,
+          "name": "Team & Requests - Notification Settings"
+        },
+        {
+          "index": 127,
+          "name": "Registration & Payments - Notification Settings"
+        },
+        {
+          "index": 128,
+          "name": "Others - Notification Settings"
+        }
+      ],
+      "variantAxes": {
+        "Property 1": [
+          "Off"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-bb0052f133",
+      "name": "Icon=Home, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 16,
+      "screenCount": 16,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {
+        "Icon": [
+          "Home"
+        ],
+        "State": [
+          "Default"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-f2cd65486c",
+      "name": "Profile",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 16,
+      "screenCount": 16,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-02a477c25b",
+      "name": "Repeated section 34",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 16,
+      "screenCount": 16,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-15e9eb1be5",
+      "name": "Repeated section 32",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 14,
+      "screenCount": 14,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-84c8a900b8",
+      "name": "vuesax/twotone/search-normal",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 14,
+      "screenCount": 13,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 97,
+          "name": "Transaction Details"
+        },
+        {
+          "index": 117,
+          "name": "Bank Account Details"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-d3bed5ce41",
+      "name": "DocCard",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 13,
+      "screenCount": 13,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 17,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 18,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 20,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 21,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 28,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 30,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 32,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 49,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 102,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-9d4142d756",
+      "name": "Icon=Scoring, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 13,
+      "screenCount": 13,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {
+        "Icon": [
+          "Scoring"
+        ],
+        "State": [
+          "Default"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-84e6c9830c",
+      "name": "Repeated section 148",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 13,
+      "screenCount": 13,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 17,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 18,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 20,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 21,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 28,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 30,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 32,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 49,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 102,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-3ba91e1173",
+      "name": "Repeated section 31",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 13,
+      "screenCount": 13,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-7a9f2d44f1",
+      "name": "Scoring",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 13,
+      "screenCount": 13,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-8811aafc47",
+      "name": "Card 3",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 11,
+      "screenCount": 11,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-6aaf597b6d",
+      "name": "Card 72",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 11,
+      "screenCount": 6,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-1267c42885",
+      "name": "Card 75",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 11,
+      "screenCount": 6,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-077641eba5",
+      "name": "Repeated section 16",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 11,
+      "screenCount": 11,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-e55857f769",
+      "name": "mic",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 11,
+      "screenCount": 11,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-b4ea0b37d6",
+      "name": "ri-mic-2-line",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 11,
+      "screenCount": 11,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-991774b1d2",
+      "name": "search-normal",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 11,
+      "screenCount": 11,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-e4b64d6816",
+      "name": "Home",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 10,
+      "screenCount": 10,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-1640fcd6a7",
+      "name": "Icon=Home, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 10,
+      "screenCount": 10,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {
+        "Icon": [
+          "Home"
+        ],
+        "State": [
+          "Default"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-2f2e8a0c1d",
+      "name": "Card 82",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 9,
+      "screenCount": 6,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-c5da81e792",
+      "name": "Calendar",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 8,
+      "screenCount": 8,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-23e3945f3d",
+      "name": "Card 101",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 8,
+      "screenCount": 6,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-0f4f603cde",
+      "name": "Icon=Matches, State=Active",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 8,
+      "screenCount": 8,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {
+        "Icon": [
+          "Matches"
+        ],
+        "State": [
+          "Active"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-13cef3c037",
+      "name": "Matches",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 8,
+      "screenCount": 8,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-7753d431df",
+      "name": "Repeated section 135",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 8,
+      "screenCount": 8,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-95e04ba15b",
+      "name": "Repeated section 136",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 8,
+      "screenCount": 8,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-66d672d280",
+      "name": "Card 6",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 7,
+      "screenCount": 7,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-6f63f0159b",
+      "name": "Card 89",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 7,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-11940cec24",
+      "name": "Home",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 7,
+      "screenCount": 7,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-0221b4b8d9",
+      "name": "Icon=Home, State=Active",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 7,
+      "screenCount": 7,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {
+        "Icon": [
+          "Home"
+        ],
+        "State": [
+          "Active"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-9bc70b287c",
+      "name": "Repeated section 1",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 7,
+      "screenCount": 7,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-ecada371c0",
+      "name": "Repeated section 2",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 7,
+      "screenCount": 7,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-a96bf2fc8f",
+      "name": "Repeated section 26",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 7,
+      "screenCount": 7,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-ae9615eba8",
+      "name": "Repeated section 4",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 7,
+      "screenCount": 7,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-e0a7dda556",
+      "name": "Repeated section 5",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 7,
+      "screenCount": 7,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-20b0b6b83b",
+      "name": "Repeated section 88",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 7,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-3a89a6d137",
+      "name": "Repeated section 9",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 7,
+      "screenCount": 7,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-e478f3501e",
+      "name": "Shape",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 7,
+      "screenCount": 7,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-152d73aa53",
+      "name": "bell",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 7,
+      "screenCount": 7,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-655b91de6b",
+      "name": "Card 67",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 6,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-a37fe7b747",
+      "name": "Section",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 6,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-537b33d861",
+      "name": "Style=linear",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 6,
+      "screenCount": 6,
+      "screens": [
+        {
+          "index": 31,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 44,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 51,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 52,
+          "name": "Match Verification - Start Match"
+        },
+        {
+          "index": 66,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 82,
+          "name": "Final Result - Cricket Match"
+        }
+      ],
+      "variantAxes": {
+        "Style": [
+          "linear"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-f29d48bde7",
+      "name": "Card 100",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 5,
+      "screenCount": 5,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-0f14d8b4f7",
+      "name": "Card 85",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 5,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-51172af636",
+      "name": "Card 87",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 5,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-e569fcce86",
+      "name": "Navbar",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 5,
+      "screenCount": 5,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-82d629142b",
+      "name": "Repeated section 86",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 5,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-4302eeef76",
+      "name": "Tab=Active",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 5,
+      "screenCount": 5,
+      "screens": [
+        {
+          "index": 100,
+          "name": "Booking History"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        },
+        {
+          "index": 103,
+          "name": "Booking History"
+        },
+        {
+          "index": 106,
+          "name": "Booking History"
+        },
+        {
+          "index": 108,
+          "name": "Booking History"
+        }
+      ],
+      "variantAxes": {
+        "Tab": [
+          "Active"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-fe1823bfae",
+      "name": "Card 103",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-fad340a085",
+      "name": "Card 110",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-8c1e4c7c7c",
+      "name": "Card 114",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-c00b19bf20",
+      "name": "Card 115",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-e41d172223",
+      "name": "Card 141",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 9,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 11,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 13,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-435de643ca",
+      "name": "Card 144",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-5380cd8d53",
+      "name": "Card 145",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-acc6b17edc",
+      "name": "Card 19",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-5678f41fea",
+      "name": "Card 21",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-1fab4299ae",
+      "name": "Card 58",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-f02f23be40",
+      "name": "Card 97",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-bae9a2b961",
+      "name": "Card 99",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-30f2c704c4",
+      "name": "DocCard",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 9,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 11,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 13,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-353c0c0ce8",
+      "name": "DocCard",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-3f1a5d5d37",
+      "name": "Navbar",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-72fcbd2726",
+      "name": "Property 1=Unselected",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 4,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 131,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {
+        "Property 1": [
+          "Unselected"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-867b723e25",
+      "name": "Repeated section 104",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-38831c2e8c",
+      "name": "Repeated section 105",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-3a3b66b546",
+      "name": "Repeated section 118",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-a3f2dc2fa5",
+      "name": "Repeated section 146",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-bf10bb6459",
+      "name": "Repeated section 18",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-43ad77468a",
+      "name": "Repeated section 20",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-ad28dbb46e",
+      "name": "Repeated section 23",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-c30e197720",
+      "name": "Repeated section 57",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-e38a399621",
+      "name": "Repeated section 91",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-74e9259811",
+      "name": "Repeated section 92",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-b379343e4f",
+      "name": "Section",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-74a4630eb2",
+      "name": "Section",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-1be66e3874",
+      "name": "Shape",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 4,
+      "screenCount": 4,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-8556f1cd9b",
+      "name": "Card 38",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-7b50b4f84c",
+      "name": "Card 40",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-5a7af9ac11",
+      "name": "Card 44",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-cf9841d7e2",
+      "name": "Card 47",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-a1b30f8f67",
+      "name": "Card 49",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-6d03d92572",
+      "name": "Card 50",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-1b47217b09",
+      "name": "Card 51",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-284f6461d4",
+      "name": "Card 52",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-b5c1f738b0",
+      "name": "Card 53",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-22ca3ba570",
+      "name": "Card 62",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-c9314baae1",
+      "name": "Card 63",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-d572aaca4b",
+      "name": "Card 64",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-2bb325da31",
+      "name": "Property 1=Disable",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 31,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 50,
+          "name": "Verify Player - Start Match"
+        },
+        {
+          "index": 51,
+          "name": "Verify Teams - Start Match"
+        }
+      ],
+      "variantAxes": {
+        "Property 1": [
+          "Disable"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-0eec2e829c",
+      "name": "Repeated section 150",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-08acd0eed8",
+      "name": "Repeated section 35",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-5d71b884be",
+      "name": "Repeated section 37",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-5c441717d1",
+      "name": "Repeated section 39",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-b35d219cd9",
+      "name": "Repeated section 41",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-68b12257c8",
+      "name": "Repeated section 42",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-7fe2863aa0",
+      "name": "Repeated section 43",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-2da95249f6",
+      "name": "Repeated section 48",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-faaabfd19d",
+      "name": "Repeated section 55",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-34e8cd6b9f",
+      "name": "Repeated section 56",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-e0165bb82b",
+      "name": "Repeated section 59",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-bd7a09114f",
+      "name": "Repeated section 60",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-ed51f50228",
+      "name": "Repeated section 61",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-bd7a5b22cb",
+      "name": "Repeated section 65",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-3dc8519457",
+      "name": "Repeated section 66",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-0580ecc1de",
+      "name": "Repeated section 68",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-48e91597ab",
+      "name": "Repeated section 69",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-06b448ca2b",
+      "name": "Repeated section 70",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-46af7da6a9",
+      "name": "SIGNATURE: MATCH TICKET",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-dc7cec4c40",
+      "name": "Section",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-8b5fcd1f11",
+      "name": "Section",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-b2b4f25711",
+      "name": "Style=bold",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {
+        "Style": [
+          "bold"
+        ]
+      }
+    },
+    {
+      "id": "cmp-repeat-56bb0bedcd",
+      "name": "danger",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-0acc2687bb",
+      "name": "vuesax/bold/danger",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 3,
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-7d239e8e3a",
+      "name": "Card 106",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-f8035272e2",
+      "name": "Card 108",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-9a381dd664",
+      "name": "Card 109",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-f048ba2d59",
+      "name": "Card 113",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-64af0e1520",
+      "name": "Card 116",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-cfedfb755d",
+      "name": "Card 117",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-ccdcf82481",
+      "name": "Card 121",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-c4a01b4205",
+      "name": "Card 123",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-43b2461283",
+      "name": "Card 124",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-65813c2c4c",
+      "name": "Card 125",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-d833faac6c",
+      "name": "Card 128",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-d11c45f39f",
+      "name": "Card 129",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-c7e4f6de49",
+      "name": "Card 22",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 114,
+          "name": "On-boarding Screen"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-9b2c7ee3e5",
+      "name": "Card 83",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-bb1c9735f9",
+      "name": "Repeated section 107",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-a420b219b4",
+      "name": "Repeated section 111",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-a55fdaa839",
+      "name": "Repeated section 112",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-c5f0d49f2b",
+      "name": "Repeated section 122",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-90d9a48a93",
+      "name": "Repeated section 126",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-7535d6b382",
+      "name": "Repeated section 127",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-623f675c3e",
+      "name": "Repeated section 90",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-d995bb6626",
+      "name": "Repeated section 94",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-3723e50976",
+      "name": "Repeated section 95",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-e255041747",
+      "name": "Repeated section 96",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-9d9d297360",
+      "name": "Repeated section 98",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-c55ba587b8",
+      "name": "Section",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-50d0f54f36",
+      "name": "Section",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-a5062df79f",
+      "name": "Style=linear",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 2,
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 97,
+          "name": "Transaction Details"
+        },
+        {
+          "index": 117,
+          "name": "Bank Account Details"
+        }
+      ],
+      "variantAxes": {
+        "Style": [
+          "linear"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-377a46a118",
+      "name": "Customer service",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-8d4896081c",
+      "name": "Icon=Home, State=Active",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 91,
+          "name": "Profile"
+        }
+      ],
+      "variantAxes": {
+        "Icon": [
+          "Home"
+        ],
+        "State": [
+          "Active"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-5b2fab6a9d",
+      "name": "Icon=Scoring, State=Active",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        }
+      ],
+      "variantAxes": {
+        "Icon": [
+          "Scoring"
+        ],
+        "State": [
+          "Active"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-a9d3fecdb5",
+      "name": "Property 1=Selected",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 131,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {
+        "Property 1": [
+          "Selected"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-3e93e214ba",
+      "name": "Style=linear",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 87,
+          "name": "Cricket Match"
+        }
+      ],
+      "variantAxes": {
+        "Style": [
+          "linear"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-2487260ded",
+      "name": "Style=linear",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 117,
+          "name": "Bank Account Details"
+        }
+      ],
+      "variantAxes": {
+        "Style": [
+          "linear"
+        ]
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +10,7 @@ import '../../../../app/router/app_router.dart';
 import '../../../../core/di/dependency_injector.dart';
 import '../../../../core/match_action/match_action_resolver.dart';
 import '../../../../core/match_request/match_request_refresh.dart';
+import '../widgets/bookings/bookings_common.dart';
 import '../widgets/match_live_score.dart';
 import '../widgets/referee_request_widgets.dart';
 
@@ -16,8 +18,13 @@ import '../widgets/referee_request_widgets.dart';
 /// `schedule_matches_redesign` Figma package (Matches + Playground states).
 class ScheduleMatchesScreen extends StatefulWidget {
   final Future<List<RefereeMatchResponse>>? matchesFuture;
+  final DateTime Function()? clock;
 
-  const ScheduleMatchesScreen({super.key, this.matchesFuture});
+  const ScheduleMatchesScreen({
+    super.key,
+    this.matchesFuture,
+    this.clock,
+  });
 
   @override
   State<ScheduleMatchesScreen> createState() => _ScheduleMatchesScreenState();
@@ -71,12 +78,17 @@ class _ScheduleMatchesScreenState extends State<ScheduleMatchesScreen> {
     if (!_tabInitialized) {
       _tabInitialized = true;
       if (matches.any((match) => match.isLive)) {
-        _selectedTab = 0;
-      } else if (matches.any((match) => match.isUpcoming)) {
-        _selectedTab = 1;
-      } else {
         _selectedTab = 2;
+      } else if (matches.any((match) => match.isUpcoming)) {
+        _selectedTab = 0;
+      } else {
+        _selectedTab = 1;
       }
+      // The tab bar lives outside the FutureBuilder, so rebuild it once the
+      // initial tab has been resolved from the loaded matches.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() {});
+      });
     }
     return matches;
   }
@@ -243,32 +255,24 @@ class _ScheduleMatchesScreenState extends State<ScheduleMatchesScreen> {
   @override
   Widget build(BuildContext context) {
     final scale = context.sportoScale;
+    final now = (widget.clock ?? DateTime.now)();
     return Scaffold(
       backgroundColor: const Color(0xFF090C10),
       body: SafeArea(
         bottom: false,
         child: Column(
           children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                20 * scale,
-                4 * scale,
-                20 * scale,
-                0,
-              ),
-              child: _MatchesHeader(
-                scale: scale,
-                query: _query,
-                onSearch: _openSearch,
-              ),
+            _MatchesHeader(
+              scale: scale,
+              greeting: _matchesGreeting(now),
+              query: _query,
+              onSearch: _openSearch,
             ),
-            SizedBox(height: 10 * scale),
             _MatchesTabs(
               scale: scale,
               selected: _selectedTab,
               onSelected: (index) => setState(() => _selectedTab = index),
             ),
-            SizedBox(height: 10 * scale),
             Expanded(
               child: FutureBuilder<List<RefereeMatchResponse>>(
                 future: _future,
@@ -294,8 +298,8 @@ class _ScheduleMatchesScreenState extends State<ScheduleMatchesScreen> {
                     matches.where((match) => match.isCompleted).toList(),
                   );
                   final visible = switch (_selectedTab) {
-                    0 => live,
-                    1 => upcoming,
+                    2 => live,
+                    0 => upcoming,
                     _ => completed,
                   };
 
@@ -314,8 +318,8 @@ class _ScheduleMatchesScreenState extends State<ScheduleMatchesScreen> {
                               _EmptyMatches(
                                 scale: scale,
                                 message: switch (_selectedTab) {
-                                  0 => 'No live matches right now',
-                                  1 => 'No upcoming matches',
+                                  2 => 'No live matches right now',
+                                  0 => 'No upcoming matches',
                                   _ => 'No completed matches yet',
                                 },
                               ),
@@ -326,9 +330,9 @@ class _ScheduleMatchesScreenState extends State<ScheduleMatchesScreen> {
                               parent: BouncingScrollPhysics(),
                             ),
                             padding: EdgeInsets.fromLTRB(
-                              20 * scale,
-                              4 * scale,
-                              20 * scale,
+                              (_selectedTab == 0 ? 25 : 20) * scale,
+                              10 * scale,
+                              (_selectedTab == 0 ? 25 : 20) * scale,
                               96 * scale,
                             ),
                             itemCount: visible.length,
@@ -336,14 +340,14 @@ class _ScheduleMatchesScreenState extends State<ScheduleMatchesScreen> {
                                 SizedBox(height: 12 * scale),
                             itemBuilder: (context, index) {
                               final match = visible[index];
-                              if (_selectedTab == 0) {
+                              if (_selectedTab == 2) {
                                 return _LiveMatchCard(
                                   scale: scale,
                                   match: match,
                                   onOpen: () => _performAction(match),
                                 );
                               }
-                              if (_selectedTab == 1) {
+                              if (_selectedTab == 0) {
                                 if (_isDelayed(match)) {
                                   return _DelayedMatchCard(
                                     scale: scale,
@@ -354,12 +358,15 @@ class _ScheduleMatchesScreenState extends State<ScheduleMatchesScreen> {
                                 return _UpcomingMatchCard(
                                   scale: scale,
                                   match: match,
+                                  now: now,
+                                  clock: widget.clock,
                                   onAction: () => _performAction(match),
                                 );
                               }
                               return _CompletedMatchCard(
                                 scale: scale,
                                 match: match,
+                                now: now,
                                 onOpen: () => _performAction(match),
                               );
                             },
@@ -378,86 +385,156 @@ class _ScheduleMatchesScreenState extends State<ScheduleMatchesScreen> {
 // =============================================================================
 // Header + tabs
 // =============================================================================
+String _matchesGreeting(DateTime now) {
+  if (now.hour < 12) return 'Good Morning';
+  if (now.hour < 17) return 'Good Afternoon';
+  return 'Good Evening';
+}
+
 class _MatchesHeader extends StatelessWidget {
   final double scale;
+  final String greeting;
   final String query;
   final VoidCallback onSearch;
 
   const _MatchesHeader({
     required this.scale,
+    required this.greeting,
     required this.query,
     required this.onSearch,
   });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      child: Column(
-        children: [
-          SizedBox(
-            height: 34 * scale,
-            child: Row(
+    return Column(
+      children: [
+        SizedBox(
+          height: 49 * scale,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              20 * scale,
+              4 * scale,
+              20 * scale,
+              4 * scale,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Text(
-                    'Schedule',
-                    style: TextStyle(
-                      fontSize: 20 * scale,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFFFFFFFF),
+                SizedBox(
+                  height: 18 * scale,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: RefereeGradientText(
+                      greeting,
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14 * scale,
+                        fontWeight: FontWeight.w400,
+                        height: 18 / 14,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 23 * scale,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Matches',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 18 * scale,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFFFFFFFF),
+                        height: 23 / 18,
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(height: 10 * scale),
-          GestureDetector(
-            onTap: onSearch,
-            behavior: HitTestBehavior.opaque,
-            child: Container(
-              height: 46 * scale,
-              padding: EdgeInsets.symmetric(horizontal: 14 * scale),
-              decoration: BoxDecoration(
-                color: const Color(0xFF12161C),
-                borderRadius: BorderRadius.circular(16 * scale),
-                border: Border.all(color: const Color(0x1AFFFFFF)),
-              ),
-              child: Row(
-                children: [
-                  SportoSvgIcon(
-                    SportoHomeRedesignIcons.search,
-                    size: 22 * scale,
-                  ),
-                  SizedBox(width: 10 * scale),
-                  Expanded(
-                    child: Text(
-                      query.isEmpty ? 'Search cricket, football..' : query,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14 * scale,
-                        fontWeight: FontWeight.w400,
-                        color: const Color(0xFFA0A0A0),
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: 16 * scale,
+            vertical: 10 * scale,
+          ),
+          child: Semantics(
+            button: true,
+            label: 'Search cricket, football',
+            child: GestureDetector(
+              key: const ValueKey('schedule_search_bar'),
+              onTap: onSearch,
+              behavior: HitTestBehavior.opaque,
+              child: Container(
+                height: math.max(44.0, 44 * scale),
+                padding: EdgeInsets.symmetric(horizontal: 12 * scale),
+                decoration: BoxDecoration(
+                  color: const Color(0x1F767680),
+                  borderRadius: BorderRadius.circular(16 * scale),
+                  border: Border.all(color: const Color(0x14FFFFFF)),
+                ),
+                child: Row(
+                  children: [
+                    SportoSvgIcon(
+                      SportoHomeRedesignIcons.search,
+                      size: 22 * scale,
+                    ),
+                    SizedBox(width: 20 * scale),
+                    Expanded(
+                      child: Text(
+                        query.isEmpty ? 'Search cricket, football..' : query,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 14 * scale,
+                          fontWeight: FontWeight.w400,
+                          color: query.isEmpty
+                              ? const Color(0xFFA0A0A0)
+                              : const Color(0xFFFFFFFF),
+                          height: 18 / 14,
+                          fontFamily: 'Mulish',
+                        ),
                       ),
                     ),
-                  ),
-                  Container(
-                    width: 0.8 * scale,
-                    height: 22 * scale,
-                    color: const Color(0x1AFFFFFF),
-                  ),
-                  SizedBox(width: 10 * scale),
-                  SportoSvgIcon(
-                    SportoHomeRedesignIcons.mic,
-                    size: 22 * scale,
-                  ),
-                ],
+                    Container(
+                      width: 1,
+                      height: 30 * scale,
+                      color: const Color(0x33A0A0A0),
+                    ),
+                    SizedBox(width: 4 * scale),
+                    Semantics(
+                      button: true,
+                      label: 'Voice search',
+                      child: GestureDetector(
+                        key: const ValueKey('schedule_search_mic'),
+                        onTap: onSearch,
+                        behavior: HitTestBehavior.opaque,
+                        child: SizedBox(
+                          width: math.max(44.0, 44 * scale),
+                          height: math.max(44.0, 44 * scale),
+                          child: Center(
+                            child: SportoSvgIcon(
+                              SportoHomeRedesignIcons.mic,
+                              size: 24 * scale,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -473,86 +550,77 @@ class _MatchesTabs extends StatelessWidget {
     required this.onSelected,
   });
 
-  static const _labels = ['Live', 'Upcoming', 'Completed'];
+  static const _items = [
+    (index: 0, label: 'Upcoming'),
+    (index: 1, label: 'Completed'),
+    (index: 2, label: 'Live'),
+  ];
 
   @override
   Widget build(BuildContext context) {
+    final active = _items.where((item) => item.index == selected).first;
+    final target = math.max(44.0, 44 * scale);
     return Container(
-      height: 44 * scale,
-      padding: EdgeInsets.symmetric(horizontal: 20 * scale),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0x001B2335), Color(0x331B2335)],
+      height: target,
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0x001B2335), Color(0x55394153)],
         ),
         border: Border(
-          bottom: BorderSide(
-            color: const Color(0x14FFFFFF),
-            width: 0.8 * scale,
-          ),
+          bottom: BorderSide(color: Color(0x1AFFFFFF), width: 0.5),
         ),
       ),
+      padding: EdgeInsets.symmetric(horizontal: 20 * scale),
       child: Row(
         children: [
-          for (var i = 0; i < _labels.length; i++) ...[
-            if (i > 0) SizedBox(width: 16 * scale),
+          for (var i = 0; i < _items.length; i++) ...[
+            if (i > 0) SizedBox(width: 20 * scale),
             Flexible(
               child: Semantics(
                 button: true,
-                selected: selected == i,
-                label: _labels[i],
+                selected: active.index == _items[i].index,
+                label: '${_items[i].label} tab',
+                excludeSemantics: true,
                 child: GestureDetector(
-                  onTap: () => onSelected(i),
+                  key: ValueKey('schedule_tab_${_items[i].label}'),
+                  onTap: () => onSelected(_items[i].index),
                   behavior: HitTestBehavior.opaque,
                   child: SizedBox(
-                    height: 44 * scale,
+                    height: target,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (i == 0) ...[
-                              Container(
-                                width: 8 * scale,
-                                height: 8 * scale,
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      Color(0xFFFF4444),
-                                      Color(0xFFFF1919),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              SizedBox(width: 6 * scale),
-                            ],
-                            Flexible(
-                              child: Text(
-                                _labels[i],
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 14 * scale,
-                                  fontWeight: selected == i
-                                      ? FontWeight.w600
-                                      : FontWeight.w400,
-                                  color: selected == i
-                                      ? const Color(0xFFFFFFFF)
-                                      : const Color(0xFFA0A0A0),
-                                ),
+                        SizedBox(
+                          height: 26 * scale,
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              _items[i].label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 14 * scale,
+                                fontWeight: active.index == _items[i].index
+                                    ? FontWeight.w600
+                                    : FontWeight.w400,
+                                color: active.index == _items[i].index
+                                    ? const Color(0xFFFFFFFF)
+                                    : const Color(0xFFA0A0A0),
+                                height: 18 / 14,
                               ),
                             ),
-                          ],
+                          ),
                         ),
-                        SizedBox(height: 4 * scale),
                         AnimatedContainer(
                           duration: const Duration(milliseconds: 160),
-                          width: 40 * scale,
+                          width: 64 * scale,
                           height: 2 * scale,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(2),
-                            gradient: selected == i
+                            gradient: active.index == _items[i].index
                                 ? const LinearGradient(
                                     colors: [
                                       Color(0xFFED7B00),
@@ -910,248 +978,204 @@ class _LiveMatchCard extends StatelessWidget {
 class _UpcomingMatchCard extends StatelessWidget {
   final double scale;
   final RefereeMatchResponse match;
+  final DateTime now;
+  final DateTime Function()? clock;
   final VoidCallback onAction;
 
   const _UpcomingMatchCard({
     required this.scale,
     required this.match,
+    required this.now,
+    required this.clock,
     required this.onAction,
   });
 
   @override
   Widget build(BuildContext context) {
     final action = resolveMatchAction(match);
+    final source = bookingSourcePillLabel(match, capitalizePartner: true);
+    final schedule = bookingScheduleLabel(match, now);
+    final sport = bookingSport(match);
+    final code = bookingCode(match);
+    final hasSportRow = sport.isNotEmpty || code.isNotEmpty;
+    final customer = bookingCustomerName(match);
+    final tournament = bookingTournamentName(match);
+    final address = bookingAddressText(match);
+    final distance = bookingDistanceText(match);
+    final hasLocation = address.isNotEmpty || distance != null;
+    final timeRange = bookingTimeRange(match);
+    final startAt = parseMatchStart(match);
+    final hasFooterRow = startAt != null || timeRange.isNotEmpty;
+    final actionLabel = match.isBooking ? 'START MATCH' : _actionLabel(action);
+
     return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(10 * scale),
+      key: ValueKey('schedule_upcoming_card_${match.id}'),
       decoration: BoxDecoration(
         color: const Color(0xFF1C2026),
         borderRadius: BorderRadius.circular(14 * scale),
       ),
+      padding: EdgeInsets.fromLTRB(
+        10 * scale,
+        10 * scale,
+        10 * scale,
+        0,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              _BadgePill(
-                scale: scale,
-                label: _stage(match),
-                textColor: const Color(0xFFFFFFFF),
-                background: const Color(0x3301A34D),
-                border: const Color(0xFF2BB673),
-              ),
-              const Spacer(),
-              Flexible(
-                child: Text(
-                  requestScheduleText(match),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFFAAAAAA),
-                  ),
+          SizedBox(
+            height: 19 * scale,
+            child: Row(
+              children: [
+                BookingsWashPill(
+                  scale: scale,
+                  label: 'Upcoming',
+                  colorA: const Color(0xFFFF9364),
+                  colorB: const Color(0xFFF25F33),
                 ),
-              ),
-              const Spacer(),
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 6 * scale,
-                  vertical: 2 * scale,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10 * scale),
-                  gradient: const LinearGradient(
-                    colors: [Color(0x1AFF9364), Color(0x1AF25F33)],
+                if (source.isNotEmpty) ...[
+                  SizedBox(width: 8 * scale),
+                  Flexible(
+                    child: BookingsSourcePill(scale: scale, label: source),
                   ),
-                ),
-                child: RefereeGradientText(
-                  'Upcoming',
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFFF9364), Color(0xFFF25F33)],
+                ],
+                if (schedule.isNotEmpty) ...[
+                  SizedBox(width: 8 * scale),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: 140 * scale),
+                    child: Text(
+                      schedule,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.right,
+                      style: TextStyle(
+                        fontSize: 12 * scale,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFFAAAAAA),
+                        height: 15 / 12,
+                      ),
+                    ),
                   ),
-                  style: TextStyle(
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 8 * scale),
-          Text(
-            match.displayTournament,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 16 * scale,
-              fontWeight: FontWeight.w600,
-              color: const Color(0xFFFFFFFF),
+                ],
+              ],
             ),
           ),
-          SizedBox(height: 2 * scale),
-          Row(
-            children: [
-              SportoAssetIcon(
-                SportoAssets.locationPin,
-                size: 16 * scale,
-                color: const Color(0xFFA0A0A0),
-              ),
-              SizedBox(width: 2 * scale),
-              Expanded(
-                child: Text(
-                  match.displayVenue,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFFA0A0A0),
+          if (hasSportRow || customer.isNotEmpty || tournament.isNotEmpty) ...[
+            SizedBox(height: 10 * scale),
+            if (hasSportRow)
+              SizedBox(
+                height: 15 * scale,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: BookingsSportCode(
+                    scale: scale,
+                    sport: sport,
+                    code: code,
                   ),
                 ),
               ),
-            ],
-          ),
-          SizedBox(height: 8 * scale),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  match.displayTeamA,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 14 * scale,
-                    fontWeight: FontWeight.w400,
-                    color: const Color(0xFFFFFFFF),
+            if (hasSportRow && (customer.isNotEmpty || tournament.isNotEmpty))
+              SizedBox(height: 2 * scale),
+            if (customer.isNotEmpty)
+              SizedBox(
+                height: 18 * scale,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: RefereeGradientText(
+                    customer,
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF7AD3FF), Color(0xFF4FBAF0)],
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 14 * scale,
+                      fontWeight: FontWeight.w600,
+                      height: 18 / 14,
+                    ),
                   ),
                 ),
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8 * scale),
-                child: Text(
-                  'Vs',
-                  style: TextStyle(
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFFAAAAAA),
+            if (customer.isNotEmpty && tournament.isNotEmpty)
+              SizedBox(height: 2 * scale),
+            if (tournament.isNotEmpty)
+              SizedBox(
+                height: 18 * scale,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    tournament,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 14 * scale,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFFFFFFFF),
+                      height: 18 / 14,
+                    ),
                   ),
                 ),
               ),
-              Expanded(
-                child: Text(
-                  match.displayTeamB,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.right,
-                  style: TextStyle(
-                    fontSize: 14 * scale,
-                    fontWeight: FontWeight.w400,
-                    color: const Color(0xFFFFFFFF),
+          ],
+          if (hasLocation) ...[
+            SizedBox(height: 10 * scale),
+            BookingsLocationBlock(
+              scale: scale,
+              address: address,
+              distance: distance,
+            ),
+          ],
+          SizedBox(height: 10 * scale),
+          if (hasFooterRow) ...[
+            SizedBox(
+              height: 18 * scale,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: startAt == null
+                        ? const SizedBox.shrink()
+                        : _CountdownText(
+                            scale: scale,
+                            start: startAt,
+                            clock: clock,
+                          ),
                   ),
-                ),
+                  if (timeRange.isNotEmpty)
+                    Text(
+                      'At $timeRange',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12 * scale,
+                        fontWeight: FontWeight.w500,
+                        color: const Color(0xFFFFFFFF),
+                        height: 15 / 12,
+                      ),
+                    ),
+                ],
               ),
-            ],
-          ),
-          SizedBox(height: 8 * scale),
-          _CardDivider(scale: scale),
-          SizedBox(height: 6 * scale),
-          Row(
-            children: [
-              Expanded(
-                child: _statusItem(
-                  icon: Icons.check_rounded,
-                  color: const Color(0xFF68EE76),
-                  label: 'Teams Verified',
-                ),
-              ),
-              _statusDot(),
-              Expanded(
-                child: _statusItem(
-                  icon: Icons.check_rounded,
-                  color: const Color(0xFF68EE76),
-                  label: 'Ground Ready',
-                ),
-              ),
-              _statusDot(),
-              Expanded(
-                child: _statusItem(
-                  icon: Icons.warning_amber_rounded,
-                  color: const Color(0xFFFFD31A),
-                  label: 'Toss Pending',
-                  textColor: const Color(0xFFA0A0A0),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 6 * scale),
-          _CardDivider(scale: scale),
-          SizedBox(height: 8 * scale),
-          Row(
-            children: [
-              Expanded(
-                child: _CountdownText(
-                  scale: scale,
-                  start: parseMatchStart(match),
-                ),
-              ),
-              SizedBox(width: 8 * scale),
-              _GradientActionButton(
-                scale: scale,
-                label: _actionLabel(action),
-                width: 108,
-                height: 30,
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF7AD3FF), Color(0xFF4FBAF0)],
-                ),
-                textColor: const Color(0xFF1B2335),
-                onTap: onAction,
-              ),
-            ],
+            ),
+            SizedBox(height: 6 * scale),
+          ],
+          BookingsActionButton(
+            buttonKey: ValueKey('schedule_action_${match.id}'),
+            scale: scale,
+            width: 320,
+            visualHeight: 34,
+            radius: 10,
+            label: actionLabel,
+            semanticsLabel: actionLabel,
+            color: const Color(0xFF2BB673),
+            shadow: true,
+            textStyle: TextStyle(
+              fontSize: 14 * scale,
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF090C10),
+              height: 18 / 14,
+            ),
+            onTap: onAction,
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _statusItem({
-    required IconData icon,
-    required Color color,
-    required String label,
-    Color? textColor,
-  }) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 12 * scale, color: color),
-        SizedBox(width: 2 * scale),
-        Flexible(
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 12 * scale,
-              fontWeight: FontWeight.w400,
-              color: textColor ?? color,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _statusDot() {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 4 * scale),
-      child: Container(
-        width: 2 * scale,
-        height: 2 * scale,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          color: Color(0xFFA0A0A0),
-        ),
       ),
     );
   }
@@ -1419,227 +1443,248 @@ class _DelayedMatchCard extends StatelessWidget {
 class _CompletedMatchCard extends StatelessWidget {
   final double scale;
   final RefereeMatchResponse match;
+  final DateTime now;
   final VoidCallback onOpen;
 
   const _CompletedMatchCard({
     required this.scale,
     required this.match,
+    required this.now,
     required this.onOpen,
   });
 
   @override
   Widget build(BuildContext context) {
-    final venue = match.displayVenue.trim();
-    final hasVenue = venue.isNotEmpty && venue != 'Venue not set';
+    final source = bookingSourcePillLabel(match, capitalizePartner: true);
+    final schedule = bookingScheduleLabel(match, now);
+    final sport = bookingSport(match);
+    final venue = bookingVenueTitle(match);
+    final tournament = bookingTournamentName(match).isNotEmpty
+        ? bookingTournamentName(match)
+        : match.displayTournament;
+    final winner = _winnerLabel(match);
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
+        key: ValueKey('schedule_completed_card_${match.id}'),
         onTap: onOpen,
-        borderRadius: BorderRadius.circular(14 * scale),
+        borderRadius: BorderRadius.circular(16 * scale),
         child: Container(
           width: double.infinity,
-          padding: EdgeInsets.all(10 * scale),
+          padding: EdgeInsets.all(12 * scale),
           decoration: BoxDecoration(
-            color: const Color(0xFF1C2026),
-            borderRadius: BorderRadius.circular(14 * scale),
+            color: const Color(0xFF17191E),
+            borderRadius: BorderRadius.circular(16 * scale),
+            border: Border.all(
+              color: const Color(0xFF2BB673),
+              width: 0.75,
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              SizedBox(
+                height: 22 * scale,
+                child: Row(
+                  children: [
+                    BookingsWashPill(
+                      scale: scale,
+                      label: 'Completed',
+                      height: 22,
+                      radius: 80,
+                      fontWeight: FontWeight.w600,
+                      colorA: const Color(0xFF7AD3FF),
+                      colorB: const Color(0xFF4FBAF0),
+                    ),
+                    if (source.isNotEmpty) ...[
+                      SizedBox(width: 8 * scale),
+                      Flexible(
+                        child: BookingsSourcePill(scale: scale, label: source),
+                      ),
+                    ],
+                    if (schedule.isNotEmpty) ...[
+                      SizedBox(width: 8 * scale),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: 140 * scale),
+                        child: Text(
+                          schedule,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.right,
+                          style: TextStyle(
+                            fontSize: 12 * scale,
+                            fontWeight: FontWeight.w600,
+                            color: const Color(0xFFAAAAAA),
+                            height: 15 / 12,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              SizedBox(height: 12 * scale),
               Row(
                 children: [
                   Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 8 * scale,
-                      vertical: 3 * scale,
-                    ),
+                    width: 36 * scale,
+                    height: 36 * scale,
+                    alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10 * scale),
-                      gradient: const LinearGradient(
-                        colors: [Color(0x1A7AD3FF), Color(0x1A4FBAF0)],
-                      ),
-                    ),
-                    child: RefereeGradientText(
-                      'Completed',
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF7AD3FF), Color(0xFF4FBAF0)],
-                      ),
-                      style: TextStyle(
-                        fontSize: 11 * scale,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 8 * scale,
-                      vertical: 3 * scale,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0x14FF58DD),
+                      color: const Color(0x1A28A166),
                       borderRadius: BorderRadius.circular(10 * scale),
                     ),
                     child: Text(
-                      _sourceLabel(match),
+                      _initials(tournament),
                       style: TextStyle(
-                        fontSize: 10 * scale,
-                        fontWeight: FontWeight.w500,
-                        color: const Color(0xFFDC65AC),
+                        fontSize: 16 * scale,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF28A166),
+                        height: 20 / 16,
                       ),
                     ),
                   ),
                   SizedBox(width: 8 * scale),
-                  Flexible(
-                    child: Text(
-                      requestScheduleText(match),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.right,
-                      style: TextStyle(
-                        fontSize: 11 * scale,
-                        fontWeight: FontWeight.w500,
-                        color: const Color(0xFFAAAAAA),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 10 * scale),
-              Row(
-                children: [
-                  Container(
-                    width: 34 * scale,
-                    height: 34 * scale,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Color(0xFF2BB673), Color(0xFF1E7F53)],
-                      ),
-                      borderRadius: BorderRadius.circular(8 * scale),
-                    ),
-                    child: Text(
-                      _initials(
-                        match.teamA?.name ?? match.displayTournament,
-                      ),
-                      style: TextStyle(
-                        fontSize: 13 * scale,
-                        fontWeight: FontWeight.w700,
-                        color: const Color(0xFFFFFFFF),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 10 * scale),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          match.displayTournament,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 16 * scale,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFFFFFFFF),
+                        SizedBox(
+                          height: 18 * scale,
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              tournament,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12 * scale,
+                                fontWeight: FontWeight.w500,
+                                color: const Color(0xFFFFFFFF),
+                                height: 15 / 12,
+                              ),
+                            ),
                           ),
                         ),
                         SizedBox(height: 2 * scale),
-                        Row(
-                          children: [
-                            Text(
-                              'Cricket',
-                              style: TextStyle(
-                                fontSize: 11 * scale,
-                                fontWeight: FontWeight.w500,
-                                color: const Color(0xFF2BB673),
-                              ),
-                            ),
-                            if (hasVenue) ...[
-                              Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 5 * scale,
-                                ),
-                                child: Text(
-                                  '\u00B7',
+                        SizedBox(
+                          height: 15 * scale,
+                          child: Row(
+                            children: [
+                              if (sport.isNotEmpty)
+                                Text(
+                                  sport,
                                   style: TextStyle(
-                                    fontSize: 11 * scale,
-                                    color: const Color(0xFFA0A0A0),
-                                  ),
-                                ),
-                              ),
-                              SportoAssetIcon(
-                                SportoAssets.locationPin,
-                                size: 13 * scale,
-                                color: const Color(0xFFA0A0A0),
-                              ),
-                              SizedBox(width: 2 * scale),
-                              Expanded(
-                                child: Text(
-                                  venue,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 11 * scale,
+                                    fontSize: 12 * scale,
                                     fontWeight: FontWeight.w500,
-                                    color: const Color(0xFFA0A0A0),
+                                    color: const Color(0xFFF4B41A),
+                                    height: 15 / 12,
                                   ),
                                 ),
-                              ),
+                              if (sport.isNotEmpty && venue.isNotEmpty)
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 6 * scale,
+                                  ),
+                                  child: Container(
+                                    width: 3 * scale,
+                                    height: 3 * scale,
+                                    decoration: const BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: Color(0xFFA0A0A0),
+                                    ),
+                                  ),
+                                ),
+                              if (venue.isNotEmpty) ...[
+                                SportoSvgIcon(
+                                  SportoRefereeBookingIcons.pinGreenSmall,
+                                  size: 14 * scale,
+                                  color: const Color(0xFF7AD3FF),
+                                ),
+                                SizedBox(width: 2 * scale),
+                                Expanded(
+                                  child: Text(
+                                    venue,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 12 * scale,
+                                      fontWeight: FontWeight.w500,
+                                      color: const Color(0xFF7AD3FF),
+                                      height: 15 / 12,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ],
-                          ],
+                          ),
                         ),
                       ],
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: 10 * scale),
+              SizedBox(height: 12 * scale),
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.symmetric(
-                  horizontal: 8 * scale,
-                  vertical: 6 * scale,
-                ),
+                height: 42 * scale,
+                padding: EdgeInsets.symmetric(horizontal: 8 * scale),
                 decoration: BoxDecoration(
-                  color: const Color(0x1AF4B41A),
-                  borderRadius: BorderRadius.circular(10 * scale),
-                  border: Border.all(color: const Color(0x33F4B41A)),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFF1E1A10), Color(0xFF12161C)],
+                  ),
+                  borderRadius: BorderRadius.circular(14 * scale),
+                  border: Border.all(color: const Color(0x1AF4B41A)),
                 ),
                 child: Row(
                   children: [
                     SportoSvgIcon(
                       'assets/schedule_redesign/icons/trophy.svg',
-                      size: 28 * scale,
+                      size: 30 * scale,
                     ),
-                    SizedBox(width: 8 * scale),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Winner',
-                          style: TextStyle(
-                            fontSize: 9 * scale,
-                            fontWeight: FontWeight.w500,
-                            color: const Color(0xFFA0A0A0),
-                            height: 1.1,
+                    SizedBox(width: 6 * scale),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: 13 * scale,
+                            child: RefereeGradientText(
+                              'Winner',
+                              gradient: const LinearGradient(
+                                colors: [
+                                  Color(0xFFED7B00),
+                                  Color(0xFFCF9E24),
+                                ],
+                              ),
+                              style: TextStyle(
+                                fontSize: 10 * scale,
+                                fontWeight: FontWeight.w500,
+                                height: 13 / 10,
+                              ),
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 2 * scale),
-                        Text(
-                          _winnerLabel(match),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12 * scale,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFFFFFFFF),
-                            height: 1.1,
+                          SizedBox(height: 2 * scale),
+                          SizedBox(
+                            height: 15 * scale,
+                            child: Text(
+                              winner,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12 * scale,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFFFFFFFF),
+                                height: 15 / 12,
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -1732,27 +1777,35 @@ class _GradientActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: width * scale,
-      height: height * scale,
-      decoration: BoxDecoration(
-        gradient: gradient,
-        borderRadius: BorderRadius.circular(10 * scale),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(10 * scale),
-          child: Center(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 14 * scale,
-                fontWeight: FontWeight.w600,
-                color: textColor,
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: SizedBox(
+          width: width * scale,
+          height: math.max(44.0, height * scale),
+          child: Align(
+            alignment: Alignment.center,
+            child: Container(
+              width: width * scale,
+              height: height * scale,
+              decoration: BoxDecoration(
+                gradient: gradient,
+                borderRadius: BorderRadius.circular(10 * scale),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 14 * scale,
+                  fontWeight: FontWeight.w600,
+                  color: textColor,
+                ),
               ),
             ),
           ),
@@ -1779,28 +1832,36 @@ class _OutlineActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: width * scale,
-      height: height * scale,
-      decoration: BoxDecoration(
-        color: const Color(0x66283040),
-        borderRadius: BorderRadius.circular(10 * scale),
-        border: Border.all(color: const Color(0xFF283040)),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(10 * scale),
-          child: Center(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 14 * scale,
-                fontWeight: FontWeight.w500,
-                color: const Color(0xFFFFFFFF),
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: SizedBox(
+          width: width * scale,
+          height: math.max(44.0, height * scale),
+          child: Align(
+            alignment: Alignment.center,
+            child: Container(
+              width: width * scale,
+              height: height * scale,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: const Color(0x66283040),
+                borderRadius: BorderRadius.circular(10 * scale),
+                border: Border.all(color: const Color(0xFF283040)),
+              ),
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 14 * scale,
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0xFFFFFFFF),
+                ),
               ),
             ),
           ),
@@ -1813,8 +1874,13 @@ class _OutlineActionButton extends StatelessWidget {
 class _CountdownText extends StatefulWidget {
   final double scale;
   final DateTime? start;
+  final DateTime Function()? clock;
 
-  const _CountdownText({required this.scale, required this.start});
+  const _CountdownText({
+    required this.scale,
+    required this.start,
+    this.clock,
+  });
 
   @override
   State<_CountdownText> createState() => _CountdownTextState();
@@ -1840,13 +1906,11 @@ class _CountdownTextState extends State<_CountdownText> {
   @override
   Widget build(BuildContext context) {
     final start = widget.start;
-    final now = DateTime.now();
-    final diff = start == null ? null : start.difference(now);
-    String value;
-    if (diff == null) {
-      // TODO(backend): temporary Figma placeholder until schedule is projected.
-      value = '00:01:30';
-    } else if (diff.isNegative) {
+    if (start == null) return const SizedBox.shrink();
+    final now = (widget.clock ?? DateTime.now)();
+    final diff = start.difference(now);
+    final String value;
+    if (diff.isNegative) {
       value = '--:--:--';
     } else {
       final hours = diff.inHours.toString().padLeft(2, '0');
@@ -1860,6 +1924,7 @@ class _CountdownTextState extends State<_CountdownText> {
           fontSize: 14 * widget.scale,
           fontWeight: FontWeight.w500,
           color: const Color(0xFFFFFFFF),
+          height: 18 / 14,
         ),
         children: [
           const TextSpan(text: 'Starts in '),
@@ -2090,7 +2155,7 @@ String _delayReason(RefereeMatchResponse match) {
     final text = value?.toString().trim() ?? '';
     if (text.isNotEmpty) return text;
   }
-  return 'Heavy Rain';
+  return 'Delayed';
 }
 
 String _resumeTime(RefereeMatchResponse match) {
@@ -2108,19 +2173,6 @@ String _resumeTime(RefereeMatchResponse match) {
 String _teamScore(RefereeMatchTeam? team) {
   final score = team?.score?.trim() ?? '';
   return score.isEmpty ? '—' : score;
-}
-
-String _sourceLabel(RefereeMatchResponse match) {
-  final raw = match.raw;
-  final source = (raw['booking_source'] ??
-          raw['request_type'] ??
-          raw['booked_by_role'] ??
-          '')
-      .toString()
-      .toLowerCase();
-  if (source.contains('partner')) return 'by Partner';
-  if (source.contains('user') || match.isBooking) return 'by User';
-  return 'by Partner';
 }
 
 String _initials(String value) {

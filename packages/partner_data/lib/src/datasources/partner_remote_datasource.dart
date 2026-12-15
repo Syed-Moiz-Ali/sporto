@@ -314,6 +314,23 @@ class PartnerRemoteDataSource {
     return PartnerBookingPaymentResult.fromJson(_mapData(response.data));
   }
 
+  /// Pays a partner booking from the payer wallet
+  /// (`POST /v1/partner/referee-bookings/{id}/pay-wallet`).
+  ///
+  /// The documented mock `payment/initiate` + `payment/verify` routes return
+  /// 404 on the live backend (verified 2026-12-15), so wallet payment is the
+  /// working path; it requires a funded payer wallet.
+  Future<PartnerBookingPaymentResult> payPartnerBookingWallet(
+    Object bookingId, {
+    required String idempotencyKey,
+  }) async {
+    final response = await _post(
+      SportoApiEndpoints.partnerRefereeBookings.payWallet(bookingId),
+      body: {'idempotency_key': idempotencyKey},
+    );
+    return PartnerBookingPaymentResult.fromJson(_mapData(response.data));
+  }
+
   Future<PartnerBookingPaymentPage> listPartnerBookingPayments(
     Object bookingId, {
     int page = 1,

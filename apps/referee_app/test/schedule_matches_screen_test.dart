@@ -107,6 +107,7 @@ Widget _wrap({Key? key, required List<RefereeMatchResponse> matches}) {
     home: ScheduleMatchesScreen(
       key: key,
       matchesFuture: Future.value(matches),
+      clock: () => DateTime(2026, 12, 15, 18, 0),
     ),
   );
 }
@@ -140,7 +141,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Schedule'), findsOneWidget);
+      expect(find.text('Good Evening'), findsOneWidget);
+      expect(find.text('Matches'), findsOneWidget);
       expect(find.text('Open Live Match'), findsOneWidget);
       expect(find.text('Thunder Titans'), findsWidgets);
 
@@ -173,7 +175,10 @@ void main() {
     await tester.tap(find.widgetWithText(TextButton, 'Search'));
     await tester.pumpAndSettle();
     expect(find.text('Delhi'), findsOneWidget); // query shown in pill
-    expect(find.text('Delhi Warriors'), findsWidgets);
+    expect(
+      find.byKey(const ValueKey('schedule_upcoming_card_102')),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 }

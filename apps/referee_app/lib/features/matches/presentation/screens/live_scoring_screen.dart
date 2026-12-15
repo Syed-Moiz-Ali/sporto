@@ -89,52 +89,77 @@ class _LiveScoringScreenState extends State<LiveScoringScreen> {
       builder: (context, snapshot) {
         final scoreConfig = snapshot.data;
         if (scoreConfig == null) {
+          final scale = context.sportoScale;
+          void back() {
+            if (context.canPop()) context.pop();
+          }
+
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Scaffold(
-              backgroundColor: Color(0xFF0E0C08),
-              body: Center(
-                child: CircularProgressIndicator(color: Color(0xFFED7B00)),
+            return Scaffold(
+              backgroundColor: const Color(0xFF090C10),
+              body: SafeArea(
+                bottom: false,
+                child: Column(
+                  children: [
+                    ScoringRedesignHeader(
+                      scale: scale,
+                      title: 'Cricket Score Entry',
+                      onBack: back,
+                    ),
+                    const Expanded(
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: Color(0xFFED7B00),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             );
           }
           return Scaffold(
-            backgroundColor: const Color(0xFF0E0C08),
-            appBar: AppBar(
-              backgroundColor: Colors.transparent,
-              elevation: 0,
-              leading: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
-                onPressed: () {
-                  if (context.canPop()) {
-                    context.pop();
-                  }
-                },
-              ),
-            ),
-            body: Center(
+            backgroundColor: const Color(0xFF090C10),
+            body: SafeArea(
+              bottom: false,
               child: Column(
-                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
-                    'Unable to load live match data.',
-                    style: TextStyle(
-                      color: Color(0xFFAAAAAA),
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                    ),
+                  ScoringRedesignHeader(
+                    scale: scale,
+                    title: 'Cricket Score Entry',
+                    onBack: back,
                   ),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                    onPressed: () {
-                      setState(() {
-                        _scoreFuture = _loadScoreConfig();
-                      });
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFED7B00),
-                      foregroundColor: Colors.white,
+                  Expanded(
+                    child: Center(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 20 * scale),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'Unable to load live match data.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: const Color(0xFFAAAAAA),
+                                fontSize: 16 * scale,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            SizedBox(height: 20 * scale),
+                            ScoringRedesignPrimaryButton(
+                              scale: scale,
+                              label: 'Retry',
+                              width: 160 * scale,
+                              onTap: () {
+                                setState(() {
+                                  _scoreFuture = _loadScoreConfig();
+                                });
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                    child: const Text('Retry'),
                   ),
                 ],
               ),
@@ -546,12 +571,38 @@ class _LiveScoringView extends StatelessWidget {
               ),
             ),
             ...RefereeWicketTypes.selectable.map(
-              (option) => ListTile(
-                title: Text(
-                  option.label,
-                  style: const TextStyle(color: Colors.white, fontSize: 15),
+              (option) => Semantics(
+                button: true,
+                label: option.label,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => Navigator.of(sheetContext).pop(option.code),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              option.label,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                          const Icon(
+                            Icons.chevron_right_rounded,
+                            color: Color(0xFFA0A0A0),
+                            size: 20,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-                onTap: () => Navigator.of(sheetContext).pop(option.code),
               ),
             ),
             const SizedBox(height: 8),
@@ -791,11 +842,7 @@ class _LiveScoringView extends StatelessWidget {
                         valueListenable: finalHeaderTitle,
                         builder: (context, finalTitle, _) {
                           final title =
-                              state.step == LiveScoringStep.finalResult
-                                  ? finalTitle
-                                  : (finalResult
-                                      ? 'Final Result'
-                                      : 'Cricket Score Entry');
+                              finalResult ? finalTitle : 'Cricket Score Entry';
                           return ScoringRedesignHeader(
                             scale: context.sportoScale,
                             title: title,
@@ -940,37 +987,38 @@ class _LiveScoringView extends StatelessWidget {
         );
 
       case LiveScoringStep.superOverReady:
-        return _superOverReady(
+        return _redesignedSuperOverReady(
           context,
           state,
         );
 
       case LiveScoringStep.superOverSelectBowler:
-        return _superOverSelectBowler(
+        return _redesignedSuperOverSelectBowler(
           context,
           state,
+          apiLoading: apiLoading,
         );
 
       case LiveScoringStep.superOverScoring:
-        return _scoring(
+        return _redesignedScoring(
           context,
           state,
         );
 
       case LiveScoringStep.superOverComplete:
-        return _superOverComplete(
+        return _redesignedSuperOverComplete(
           context,
           state,
         );
 
       case LiveScoringStep.superOverBreak:
-        return _superOverBreak(
+        return _redesignedSuperOverBreak(
           context,
           state,
         );
 
       case LiveScoringStep.superOverFinalResult:
-        return _superOverFinalResult(
+        return _redesignedSuperOverFinalResult(
           context,
           state,
         );
@@ -991,6 +1039,29 @@ class _LiveScoringView extends StatelessWidget {
   String get _sportLabel {
     final value = scoreConfig?.sportName?.trim() ?? '';
     return value.isEmpty ? 'Cricket' : value;
+  }
+
+  /// Booking source from the score payload (`booking_source` /
+  /// `source_type`), or `''` when the backend sent none. Never assumed.
+  String get _sourceLabel {
+    final raw = scoreConfig?.raw ?? const <String, dynamic>{};
+    final match = raw['match'] is Map
+        ? Map<String, dynamic>.from(raw['match'] as Map)
+        : const <String, dynamic>{};
+    final text = [
+      raw['booking_source'],
+      raw['source_type'],
+      match['booking_source'],
+      match['source_type'],
+      match['source'],
+    ]
+        .whereType<Object>()
+        .map((value) => value.toString().trim().toLowerCase())
+        .join(' ');
+    if (text.contains('partner')) return 'by Partner';
+    if (text.contains('tournament')) return 'by Tournament';
+    if (text.contains('user') || text.contains('player')) return 'by User';
+    return '';
   }
 
   String get _codeLabel {
@@ -1071,6 +1142,7 @@ class _LiveScoringView extends StatelessWidget {
         scale: context.sportoScale,
         sport: _sportLabel,
         code: _codeLabel,
+        source: _sourceLabel,
         status: 'Ongoing',
       );
 
@@ -1113,15 +1185,19 @@ class _LiveScoringView extends StatelessWidget {
         SizedBox(height: 20 * scale),
         ScoringRedesignScoreCard(
           scale: scale,
-          title: state.currentBattingTeam.name,
+          title: state.isSuperOver
+              ? 'Super Over - ${state.currentBattingTeam.name}'
+              : null,
           score: state.scoreText,
           overText: _overProgress(state),
           ballText: 'Ball ${state.legalBallCount}/6',
+          showOverText: !state.isSuperOver,
         ),
         SizedBox(height: 21 * scale),
         _RedesignedBowlerStep(
           state: state,
           apiLoading: apiLoading,
+          isSuperOver: state.isSuperOver,
           onSelectStriker: (id) =>
               context.read<LiveScoringBloc>().add(SelectStrikerEvent(id)),
           onSelectNonStriker: (id) =>
@@ -1139,9 +1215,8 @@ class _LiveScoringView extends StatelessWidget {
     LiveScoringState state,
   ) {
     final scale = context.sportoScale;
-    final runValues = _allowedRunValues.isNotEmpty
-        ? _allowedRunValues
-        : const [0, 1, 2, 4, 6];
+    final runValues = _allowedRunValues;
+    final eventCodes = _availableEventCodes;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1151,10 +1226,13 @@ class _LiveScoringView extends StatelessWidget {
         SizedBox(height: 20 * scale),
         ScoringRedesignScoreCard(
           scale: scale,
-          title: state.currentBattingTeam.name,
+          title: state.isSuperOver
+              ? 'Super Over - ${state.currentBattingTeam.name}'
+              : null,
           score: state.scoreText,
           overText: _overProgress(state),
           ballText: 'Ball ${state.legalBallCount}/6',
+          showOverText: !state.isSuperOver,
           showThisOver: true,
           bowlerName: state.currentBowlerName,
           balls: _redesignBalls(state),
@@ -1174,6 +1252,9 @@ class _LiveScoringView extends StatelessWidget {
             scale: scale,
             bowlerName: state.currentBowlerName,
             runValues: runValues,
+            showWicket: eventCodes.contains(RefereeCricketEventCodes.wicket),
+            showWide: eventCodes.contains(RefereeCricketEventCodes.wide),
+            showNoBall: eventCodes.contains(RefereeCricketEventCodes.noBall),
             onRun: (runs) => _addScoreEvent(
               context,
               state,
@@ -1272,6 +1353,8 @@ class _LiveScoringView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _redesignedSportCard(context),
+        SizedBox(height: 20 * scale),
         _redesignedSummary(context, state),
         SizedBox(height: 20 * scale),
         ScoringRedesignScoreCard(
@@ -1366,6 +1449,7 @@ class _LiveScoringView extends StatelessWidget {
       scale: scale,
       sport: _sportLabel,
       code: _codeLabel,
+      source: _sourceLabel,
       stage: _stageLabel,
       tournament: _tournamentLabel,
       venue: _venueLabel,
@@ -1382,8 +1466,278 @@ class _LiveScoringView extends StatelessWidget {
       expectedOtp: _expectedEndOtp(),
       onSubmit: () => _submitFinalScore(context),
       onComplete: (otp) => _endSession(context, otp),
-      onWithdraw:
-          bookingId == null ? () => _withdrawFinalScore(context) : null,
+      onWithdraw: bookingId == null ? () => _withdrawFinalScore(context) : null,
+      onHeaderTitle: (title) => finalHeaderTitle.value = title,
+    );
+  }
+
+  Widget _redesignedSuperOverReady(
+    BuildContext context,
+    LiveScoringState state,
+  ) {
+    final scale = context.sportoScale;
+    final first = state.firstInnings;
+    final second = state.secondInnings;
+    final hasSuperOverScores = state.firstSuperOverInnings != null &&
+        state.secondSuperOverInnings != null;
+    final tiedLine = hasSuperOverScores
+        ? 'Tied ${state.firstSuperOverInnings!.runs}'
+            '\u2013${state.secondSuperOverInnings!.runs} \u2014 '
+            'Super Over required.'
+        : (first != null && second != null
+            ? 'Tied ${first.runs}\u2013${second.runs} \u2014 Super Over required.'
+            : 'Scores are level \u2014 a Super Over is required.');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _redesignedSportCard(context),
+        SizedBox(height: 20 * scale),
+        _redesignedSummary(
+          context,
+          state,
+          showScores: true,
+          leftTeam: first?.battingTeamName,
+          rightTeam: second?.battingTeamName,
+          leftScore: first?.scoreText,
+          rightScore: second?.scoreText,
+        ),
+        if (first != null) ...[
+          SizedBox(height: 20 * scale),
+          ScoringRedesignScoreCard(
+            scale: scale,
+            score: first.scoreText,
+            overText: state.regulationOvers > 0
+                ? 'Over ${state.regulationOvers}/${state.regulationOvers}'
+                : 'Innings completed',
+            ballText: 'Ball 6/6',
+          ),
+        ],
+        SizedBox(height: 20 * scale),
+        ScoringRedesignTieWarning(scale: scale, message: tiedLine),
+        if (hasSuperOverScores) ...[
+          SizedBox(height: 20 * scale),
+          ScoringRedesignInningsCompletedCard(
+            scale: scale,
+            title: 'Super Over Innings Completed',
+            showRoles: false,
+            leftTeam: state.firstSuperOverInnings!.battingTeamName,
+            leftRole: '',
+            leftScore: state.firstSuperOverInnings!.scoreText,
+            rightTeam: state.secondSuperOverInnings!.battingTeamName,
+            rightRole: '',
+            rightScore: state.secondSuperOverInnings!.scoreText,
+          ),
+        ],
+        SizedBox(height: 20 * scale),
+        ScoringRedesignPrimaryButton(
+          scale: scale,
+          label: state.superOverRound == 0
+              ? 'Start Super Over'
+              : 'Start Another Super Over',
+          onTap: () => _startSuperOver(context),
+        ),
+      ],
+    );
+  }
+
+  Widget _redesignedSuperOverSelectBowler(
+    BuildContext context,
+    LiveScoringState state, {
+    bool apiLoading = false,
+  }) {
+    final scale = context.sportoScale;
+    final first = state.firstInnings;
+    final second = state.secondInnings;
+    final firstSuperOver = state.firstSuperOverInnings;
+    final opponentSuperOver = state.superOverInningsNumber == 2 &&
+            firstSuperOver != null
+        ? '${firstSuperOver.battingTeamName}\u2019s Super Over already posted '
+            '${firstSuperOver.scoreText}.'
+        : '';
+    final tieBreaker = first != null && second != null
+        ? 'Regulation tied ${first.runs}-${second.runs}. '
+            'One extra over each, ${state.currentBattingTeam.name} batting.'
+            '${opponentSuperOver.isEmpty ? '' : ' $opponentSuperOver'}'
+        : 'Scores are level. One extra over each.';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _redesignedSportCard(context),
+        SizedBox(height: 20 * scale),
+        _redesignedSummary(
+          context,
+          state,
+          showScores: true,
+          leftTeam: first?.battingTeamName,
+          rightTeam: second?.battingTeamName,
+          leftScore: first?.scoreText,
+          rightScore: second?.scoreText,
+        ),
+        SizedBox(height: 20 * scale),
+        ScoringRedesignTieBreakerCard(scale: scale, message: tieBreaker),
+        SizedBox(height: 20 * scale),
+        ScoringRedesignScoreCard(
+          scale: scale,
+          title: 'Super Over - ${state.currentBattingTeam.name}',
+          score: state.scoreText,
+          overText: '',
+          ballText: 'Ball ${state.legalBallCount}/6',
+          showOverText: false,
+        ),
+        SizedBox(height: 21 * scale),
+        _RedesignedBowlerStep(
+          state: state,
+          apiLoading: apiLoading,
+          isSuperOver: true,
+          onSelectStriker: (id) =>
+              context.read<LiveScoringBloc>().add(SelectStrikerEvent(id)),
+          onSelectNonStriker: (id) =>
+              context.read<LiveScoringBloc>().add(SelectNonStrikerEvent(id)),
+          onSelectBowler: (id) =>
+              context.read<LiveScoringBloc>().add(SelectBowlerEvent(id)),
+          onStartOver: () => _startOver(context),
+        ),
+      ],
+    );
+  }
+
+  Widget _redesignedSuperOverBreak(
+    BuildContext context,
+    LiveScoringState state,
+  ) {
+    final scale = context.sportoScale;
+    final first = state.firstSuperOverInnings;
+    if (first == null) return _missingStepData(context);
+    final chasingTeam = state.currentBowlingTeam;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _redesignedSportCard(context),
+        SizedBox(height: 20 * scale),
+        _redesignedSummary(
+          context,
+          state,
+          showScores: true,
+          leftTeam: state.firstInnings?.battingTeamName,
+          rightTeam: state.secondInnings?.battingTeamName,
+          leftScore: state.firstInnings?.scoreText,
+          rightScore: state.secondInnings?.scoreText,
+        ),
+        SizedBox(height: 20 * scale),
+        ScoringRedesignScoreCard(
+          scale: scale,
+          title: 'Super Over - ${first.battingTeamName}',
+          score: first.scoreText,
+          overText: '',
+          ballText: 'Ball 6/6',
+          showOverText: false,
+        ),
+        SizedBox(height: 20 * scale),
+        ScoringRedesignInningsCompletedCard(
+          scale: scale,
+          title: 'Super Over Innings Completed',
+          showRoles: false,
+          leftTeam: first.battingTeamName,
+          leftRole: '',
+          leftScore: first.scoreText,
+          rightTeam: chasingTeam.name,
+          rightRole: '',
+          rightScore: 'Yet to Bat',
+        ),
+        SizedBox(height: 20 * scale),
+        ScoringRedesignPrimaryButton(
+          scale: scale,
+          label: 'Start Super Over 2nd Innings',
+          onTap: () => _endPeriod(context),
+        ),
+      ],
+    );
+  }
+
+  Widget _redesignedSuperOverComplete(
+    BuildContext context,
+    LiveScoringState state,
+  ) {
+    final scale = context.sportoScale;
+    final first = state.firstSuperOverInnings;
+    final second = state.secondSuperOverInnings;
+    if (first == null || second == null) {
+      return _missingStepData(context);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _redesignedSportCard(context),
+        SizedBox(height: 20 * scale),
+        ScoringRedesignScoreCard(
+          scale: scale,
+          title: 'Super Over - ${second.battingTeamName}',
+          score: second.scoreText,
+          overText: '',
+          ballText: 'Ball 6/6',
+          showOverText: false,
+        ),
+        SizedBox(height: 20 * scale),
+        ScoringRedesignInningsCompletedCard(
+          scale: scale,
+          title: 'Super Over Innings Completed',
+          showRoles: false,
+          leftTeam: first.battingTeamName,
+          leftRole: '',
+          leftScore: first.scoreText,
+          rightTeam: second.battingTeamName,
+          rightRole: '',
+          rightScore: second.scoreText,
+        ),
+        SizedBox(height: 20 * scale),
+        ScoringRedesignPrimaryButton(
+          scale: scale,
+          label: 'Proceed to Submit Result',
+          onTap: () => _complete(context),
+        ),
+      ],
+    );
+  }
+
+  Widget _redesignedSuperOverFinalResult(
+    BuildContext context,
+    LiveScoringState state,
+  ) {
+    final first = state.firstInnings;
+    final second = state.secondInnings;
+    final firstSuperOver = state.firstSuperOverInnings;
+    final secondSuperOver = state.secondSuperOverInnings;
+    if (first == null || second == null) {
+      return _missingStepData(context);
+    }
+    if (firstSuperOver == null || secondSuperOver == null) {
+      return _redesignedFinalResult(context, state);
+    }
+    final scale = context.sportoScale;
+    return ScoringRedesignFinalFlow(
+      scale: scale,
+      sport: _sportLabel,
+      code: _codeLabel,
+      source: _sourceLabel,
+      stage: _stageLabel,
+      tournament: _tournamentLabel,
+      venue: _venueLabel,
+      leftTeam: first.battingTeamName,
+      rightTeam: second.battingTeamName,
+      leftScore: first.scoreText,
+      rightScore: second.scoreText,
+      winner: state.superOverWinner ?? 'Match Tied',
+      scoreOverText: 'Over 1/1',
+      scoreBallText: 'Ball 6/6',
+      sessionStartedText: _sessionStartedText(),
+      expectedOtp: _expectedEndOtp(),
+      superOverLeftTeam: firstSuperOver.battingTeamName,
+      superOverRightTeam: secondSuperOver.battingTeamName,
+      superOverLeftScore: firstSuperOver.scoreText,
+      superOverRightScore: secondSuperOver.scoreText,
+      onSubmit: () => _submitFinalScore(context),
+      onComplete: (otp) => _endSession(context, otp),
+      onWithdraw: bookingId == null ? () => _withdrawFinalScore(context) : null,
       onHeaderTitle: (title) => finalHeaderTitle.value = title,
     );
   }
@@ -1405,7 +1759,7 @@ class _LiveScoringView extends StatelessWidget {
       scale: context.sportoScale,
       sport: _sportLabel,
       code: _codeLabel,
-      source: 'by Partner',
+      source: _sourceLabel,
       stage: _stageLabel,
       tournament: _tournamentLabel,
       venue: _venueLabel,
@@ -1413,7 +1767,15 @@ class _LiveScoringView extends StatelessWidget {
       leftScore: first.scoreText,
       rightTeam: second.battingTeamName,
       rightScore: second.scoreText,
-      winner: winner ?? state.currentBattingTeam.name,
+      winner: winner ?? 'Result pending',
+      superOverLeftTeam:
+          hasSuperOver ? state.firstSuperOverInnings!.battingTeamName : null,
+      superOverRightTeam:
+          hasSuperOver ? state.secondSuperOverInnings!.battingTeamName : null,
+      superOverLeftScore:
+          hasSuperOver ? state.firstSuperOverInnings!.scoreText : null,
+      superOverRightScore:
+          hasSuperOver ? state.secondSuperOverInnings!.scoreText : null,
       onViewHistory: () => context.go(AppRouter.matchHistoryPath),
     );
   }
@@ -1488,1538 +1850,12 @@ class _LiveScoringView extends StatelessWidget {
         ? 'Session Started via OTP'
         : 'Session Started via OTP at $formatted';
   }
-  // COMMON MATCH CARD
-  // ==========================================================
-
-  Widget _matchCard(
-    LiveScoringState state, {
-    bool compact = false,
-    bool showScores = false,
-  }) {
-    return _FigmaScoringLiveMatchCard(
-      tournament:
-          scoreConfig?.tournamentName ?? scoreConfig?.formatName ?? matchCode,
-      location: scoreConfig?.venueName ?? '',
-      battingTeam: state.currentBattingTeam.name,
-      bowlingTeam: state.currentBowlingTeam.name,
-      compact: compact,
-      showScores: showScores,
-      battingScore: showScores ? state.scoreText : null,
-      bowlingScore: showScores ? _opponentScore(state) : null,
-      oversText: 'Over - ${state.progressText}',
-      currentBowler: state.currentBowlerName,
-    );
-  }
-
-  String _opponentScore(
-    LiveScoringState state,
-  ) {
-    // ========================================================
-    // SUPER OVER
-    // ========================================================
-
-    if (state.isSuperOver) {
-      if (state.superOverInningsNumber == 2 &&
-          state.firstSuperOverInnings != null) {
-        return state.firstSuperOverInnings!.scoreText;
-      }
-
-      return 'Yet to Bat';
-    }
-
-    // ========================================================
-    // SECOND REGULATION INNINGS
-    // ========================================================
-
-    if (state.inningsNumber == 2 && state.firstInnings != null) {
-      return state.firstInnings!.scoreText;
-    }
-
-    return 'Yet to Bat';
-  }
-
-  // ==========================================================
-  // SELECT BOWLER
-  // ==========================================================
-
-  // ignore: unused_element
-  Widget _selectBowler(
-    BuildContext context,
-    LiveScoringState state, {
-    bool apiLoading = false,
-  }) {
-    final scale = context.sportoScale;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // ===========================================
-        // MATCH
-        // ===========================================
-
-        _matchCard(state),
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // SCORE
-        // ===========================================
-
-        SportoLiveScoreCard(
-          title: state.currentBattingTeam.name,
-          score: state.scoreText,
-          progress: state.progressText,
-          height: 143,
-        ),
-
-        // ===========================================
-        // SECOND INNINGS TARGET
-        // ===========================================
-
-        if (!state.isSuperOver &&
-            state.inningsNumber == 2 &&
-            state.target != null) ...[
-          SizedBox(
-            height: 12 * scale,
-          ),
-          SportoLiveNoticeBar(
-            text: 'Target ${state.target}  •  '
-                '${state.runsRequired} runs required',
-          ),
-        ],
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // STEPPED SELECTION: openers -> continue -> bowler
-        // ===========================================
-
-        _BowlerSelectionStep(
-          state: state,
-          apiLoading: apiLoading,
-          isSuperOver: false,
-          onStartOver: () {
-            _startOver(context);
-          },
-        ),
-      ],
-    );
-  }
-
-  // ==========================================================
-  // SCORING
-  // ==========================================================
-
-  Widget _scoring(
-    BuildContext context,
-    LiveScoringState state,
-  ) {
-    final scale = context.sportoScale;
-
-    final title = state.isSuperOver
-        ? 'Super Over - ${state.currentBattingTeam.name}'
-        : state.currentBattingTeam.name;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // ===========================================
-        // MATCH
-        // ===========================================
-
-        _matchCard(state),
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // SCORE
-        // ===========================================
-
-        SportoLiveScoreCard(
-          title: title,
-          score: state.scoreText,
-          progress: state.progressText,
-          bowler: state.currentBowlerName,
-          height: state.isSuperOver ? 212 : 225,
-          balls: _ballViews(state),
-        ),
-
-        if (state.strikerName.isNotEmpty ||
-            state.nonStrikerName.isNotEmpty) ...[
-          SizedBox(height: 8 * scale),
-          Text(
-            'Batters: ${state.strikerName} (Striker)  •  ${state.nonStrikerName} (Non-Striker)',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Colors.white70,
-              fontSize: 12 * scale,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-
-        // ===========================================
-        // CHASE INFO
-        // ===========================================
-
-        if (state.target != null) ...[
-          SizedBox(
-            height: 12 * scale,
-          ),
-          SportoLiveNoticeBar(
-            text: '${state.runsRequired} runs needed to win',
-          ),
-        ],
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // REPLACEMENT BATTER (wicket) — replaces the scoring pad until set
-        // ===========================================
-
-        if (state.awaitingReplacement) ...[
-          const SportoLiveNoticeBar(
-            text: 'Wicket — select the next batter to continue.',
-          ),
-          SizedBox(height: 16 * scale),
-          SportoLivePlayerSelector(
-            title: 'Select Replacement Batter',
-            players: state.replacementBatters
-                .map(
-                  (player) => SportoLiveBowlerOption(
-                    id: player.id,
-                    name: player.displayName,
-                    selected: false,
-                    enabled: true,
-                  ),
-                )
-                .toList(),
-            onSelected: (playerId) async {
-              if (_scoreApiLoading.value) return;
-              final striker = int.tryParse(playerId);
-              final nonStriker = int.tryParse(state.nonStrikerId ?? '');
-              if (striker == null || nonStriker == null) return;
-              await _syncScore(
-                context,
-                RefereeScoreUpdateRequest.setBatters(
-                  strikerUserId: striker,
-                  nonStrikerUserId: nonStriker,
-                ),
-              );
-            },
-          ),
-        ] else ...[
-          // ===========================================
-          // SCORING BUTTONS
-          // ===========================================
-
-          SportoLiveScoringControls(
-            bowler: state.currentBowlerName,
-            availableEvents: _availableEventCodes,
-            allowedRunValues: _allowedRunValues,
-            onRun: (
-              runs,
-            ) {
-              _addScoreEvent(
-                context,
-                state,
-                eventCode: RefereeCricketEventCodes.run,
-                value: runs,
-              );
-            },
-            onWicket: () {
-              _pickWicketType(context, state);
-            },
-            onWide: () {
-              _addScoreEvent(
-                context,
-                state,
-                eventCode: RefereeCricketEventCodes.wide,
-              );
-            },
-            onNoBall: () {
-              _addScoreEvent(
-                context,
-                state,
-                eventCode: RefereeCricketEventCodes.noBall,
-              );
-            },
-          ),
-          if (state.strikerId == null) ...[
-            SizedBox(height: 16 * scale),
-            _missingStepData(context),
-          ],
-        ],
-        if (state.awaitingReplacement && state.replacementBatters.isEmpty) ...[
-          SizedBox(height: 16 * scale),
-          _missingStepData(context),
-        ],
-      ],
-    );
-  }
-
-  // ignore: unused_element
-  Widget _overComplete(
-    BuildContext context,
-    LiveScoringState state,
-  ) {
-    final scale = context.sportoScale;
-
-    // The backend increments `current_over` as soon as the over completes, so
-    // `displayOver` is the NEXT over; the completed one is displayOver - 1.
-    final completedOver = state.displayOver - 1;
-    final nextOver = state.displayOver;
-
-    final nextIsLastOver =
-        state.regulationOvers > 0 && nextOver == state.regulationOvers;
-
-    final buttonText = nextIsLastOver
-        ? 'Let’s Begin $nextOver Last Over'
-        : 'Select Bowler for Over $nextOver';
-
-    return Column(
-      children: [
-        // ===========================================
-        // MATCH
-        // ===========================================
-
-        _matchCard(state),
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // COMPLETED OVER SCORE
-        // ===========================================
-
-        SportoLiveScoreCard(
-          title: null,
-          score: state.scoreText,
-          progress: state.regulationOvers > 0
-              ? 'Over $completedOver/${state.regulationOvers}'
-                  '  •  Ball ${state.legalBallCount}/6'
-              : 'Over $completedOver  •  Ball ${state.legalBallCount}/6',
-          bowler: state.currentBowlerName,
-          height: 200,
-          balls: _ballViews(state),
-        ),
-
-        SizedBox(
-          height: 22 * scale,
-        ),
-
-        // ===========================================
-        // NOTICE
-        // ===========================================
-
-        SportoLiveNoticeBar(
-          text: 'Over $completedOver completed.',
-        ),
-
-        SizedBox(
-          height: 20 * scale,
-        ),
-
-        // ===========================================
-        // NEXT OVER
-        // ===========================================
-
-        SportoLivePrimaryButton(
-          text: buttonText,
-          onTap: () {
-            // Over boundaries are tracked locally; the backend only advances
-            // on END_PERIOD at an innings/period boundary.
-            context.read<LiveScoringBloc>().add(ContinueAfterOverEvent());
-          },
-        ),
-      ],
-    );
-  }
-
-  // ==========================================================
-  // FIRST INNINGS COMPLETE
-  // ==========================================================
-
-  // ignore: unused_element
-  Widget _inningsBreak(
-    BuildContext context,
-    LiveScoringState state,
-  ) {
-    final scale = context.sportoScale;
-
-    final first = state.firstInnings;
-
-    if (first == null) {
-      return _missingStepData(context);
-    }
-
-    final chasingTeam = state.firstBowlingTeam;
-
-    final target = first.runs + 1;
-
-    return Column(
-      children: [
-        // ===========================================
-        // FIRST INNINGS RESULT
-        // ===========================================
-
-        SportoLiveMatchCard(
-          battingTeam: first.battingTeamName,
-          bowlingTeam: chasingTeam.name,
-          showScores: true,
-          battingScore: first.scoreText,
-          bowlingScore: 'Yet to Bat',
-        ),
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // INNINGS BREAK
-        // ===========================================
-
-        SportoLiveInningsBreakCard(
-          completedTeam: first.battingTeamName,
-          completedScore: first.scoreText,
-          chasingTeam: chasingTeam.name,
-          target: target,
-        ),
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // START SECOND INNINGS
-        // ===========================================
-
-        SportoLivePrimaryButton(
-          text: 'Start 2nd Innings',
-          onTap: () {
-            _endPeriod(context);
-          },
-        ),
-      ],
-    );
-  }
-
-  // ==========================================================
-  // NORMAL FINAL RESULT
-  // ==========================================================
-
-  Widget _normalFinalResult(
-    BuildContext context,
-    LiveScoringState state,
-  ) {
-    final first = state.firstInnings;
-
-    final second = state.secondInnings;
-
-    if (first == null || second == null) {
-      return _missingStepData(context);
-    }
-
-    return SportoCricketFinalResult(
-      tournament: scoreConfig?.tournamentName ?? '',
-      location: scoreConfig?.venueName ?? '',
-      stage: scoreConfig?.formatName ?? '',
-      regulation: SportoCricketInningsResultData(
-        title: 'Regulation',
-        teamA: first.battingTeamName,
-        teamARole: 'Batting',
-        teamAScore: first.scoreText,
-        teamB: second.battingTeamName,
-        teamBRole: 'Bowling',
-        teamBScore: second.scoreText,
-      ),
-      winner: state.regulationWinner ?? '',
-      onSubmit: () {
-        _complete(context);
-      },
-    );
-  }
-
-  // ==========================================================
-  // TIE → SUPER OVER REQUIRED
-  // ==========================================================
-
-  Widget _superOverReady(
-    BuildContext context,
-    LiveScoringState state,
-  ) {
-    final scale = context.sportoScale;
-
-    final first = state.firstInnings;
-
-    final second = state.secondInnings;
-
-    return Column(
-      children: [
-        // ===========================================
-        // MATCH
-        // ===========================================
-
-        SportoLiveMatchCard(
-          battingTeam: first?.battingTeamName ?? state.currentBattingTeam.name,
-          bowlingTeam: second?.battingTeamName ?? state.currentBowlingTeam.name,
-        ),
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // FINAL REGULATION SCORE (when available)
-        // ===========================================
-
-        if (first != null) ...[
-          SportoLiveScoreCard(
-            title: first.battingTeamName,
-            score: first.scoreText,
-            progress: state.regulationOvers > 0
-                ? 'Over ${state.regulationOvers}/${state.regulationOvers}'
-                    '  •  Ball 6/6'
-                : 'Innings completed',
-            height: 143,
-          ),
-          SizedBox(
-            height: 20 * scale,
-          ),
-        ],
-
-        // ===========================================
-        // TIE WARNING
-        // ===========================================
-
-        if (first != null && second != null)
-          SportoSuperOverRequiredBanner(
-            teamAScore: first.runs,
-            teamBScore: second.runs,
-          )
-        else
-          const SportoLiveNoticeBar(
-            text: 'Scores are level — a Super Over is required.',
-          ),
-
-        SizedBox(
-          height: 20 * scale,
-        ),
-
-        // ===========================================
-        // START SUPER OVER
-        // ===========================================
-
-        SportoLivePrimaryButton(
-          text: state.superOverRound == 0
-              ? 'Start Super Over'
-              : 'Start Another Super Over',
-          onTap: () {
-            _startSuperOver(context);
-          },
-        ),
-      ],
-    );
-  }
-
-  // ==========================================================
-  // SUPER OVER - SELECT BOWLER
-  // ==========================================================
-
-  Widget _superOverSelectBowler(
-    BuildContext context,
-    LiveScoringState state,
-  ) {
-    final scale = context.sportoScale;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // ===========================================
-        // MATCH
-        // ===========================================
-
-        _matchCard(state),
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // TIE BREAKER INFORMATION
-        // ===========================================
-
-        if (state.firstInnings != null && state.secondInnings != null) ...[
-          SportoLiveTieBreakerCard(
-            regulationScore: '${state.firstInnings!.runs}'
-                '“${state.secondInnings!.runs}',
-            opponentTeam: state.currentBowlingTeam.name,
-            opponentSuperOverScore: state.superOverInningsNumber == 2 &&
-                    state.firstSuperOverInnings != null
-                ? '${state.firstSuperOverInnings!.runs}'
-                : 'Not started',
-          ),
-          SizedBox(
-            height: 20 * scale,
-          ),
-        ],
-
-        // ===========================================
-        // SCORE
-        // ===========================================
-
-        SportoLiveScoreCard(
-          title: 'Super Over - '
-              '${state.currentBattingTeam.name}',
-          score: state.scoreText,
-          progress: state.progressText,
-          height: 143,
-        ),
-
-        // Second Super Over innings = chase
-        if (state.target != null) ...[
-          SizedBox(
-            height: 12 * scale,
-          ),
-          SportoLiveNoticeBar(
-            text: 'Target ${state.target}  •  '
-                '${state.runsRequired} runs required',
-          ),
-        ],
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // STEPPED SELECTION: openers -> continue -> bowler
-        // ===========================================
-
-        _BowlerSelectionStep(
-          state: state,
-          isSuperOver: true,
-          onStartOver: () {
-            _startOver(context);
-          },
-        ),
-      ],
-    );
-  }
-
-  // ==========================================================
-  // OPTIONAL SUPER OVER COMPLETE VIEW
-  // ==========================================================
-
-  Widget _superOverComplete(
-    BuildContext context,
-    LiveScoringState state,
-  ) {
-    final scale = context.sportoScale;
-
-    return Column(
-      children: [
-        _matchCard(state),
-        SizedBox(
-          height: 21 * scale,
-        ),
-        SportoLiveScoreCard(
-          title: 'Super Over - '
-              '${state.currentBattingTeam.name}',
-          score: state.scoreText,
-          progress: 'Ball 6/6',
-          height: 143,
-        ),
-        SizedBox(
-          height: 20 * scale,
-        ),
-        const SportoLiveNoticeBar(
-          text: 'Super Over innings completed.',
-        ),
-        SizedBox(
-          height: 20 * scale,
-        ),
-        SportoLivePrimaryButton(
-          text: 'Start Super Over 2nd Innings',
-          onTap: () {
-            _endPeriod(context);
-          },
-        ),
-      ],
-    );
-  }
-
-  // ==========================================================
-  // FIRST SUPER OVER INNINGS COMPLETE
-  // ==========================================================
-
-  Widget _superOverBreak(
-    BuildContext context,
-    LiveScoringState state,
-  ) {
-    final scale = context.sportoScale;
-
-    final first = state.firstSuperOverInnings;
-
-    if (first == null) {
-      return _missingStepData(context);
-    }
-
-    final chasingTeam = state.firstBowlingTeam;
-
-    return Column(
-      children: [
-        // ===========================================
-        // MATCH
-        // ===========================================
-
-        SportoLiveMatchCard(
-          battingTeam: first.battingTeamName,
-          bowlingTeam: chasingTeam.name,
-          showScores: true,
-          battingScore: first.scoreText,
-          bowlingScore: 'Yet to Bat',
-        ),
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // SUPER OVER FIRST INNINGS COMPLETE
-        // ===========================================
-
-        SportoLiveInningsBreakCard(
-          completedTeam: first.battingTeamName,
-          completedScore: first.scoreText,
-          chasingTeam: chasingTeam.name,
-          target: first.runs + 1,
-        ),
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // START SECOND SUPER OVER INNINGS
-        // ===========================================
-
-        SportoLivePrimaryButton(
-          text: 'Start Super Over 2nd Innings',
-          onTap: () {
-            _endPeriod(context);
-          },
-        ),
-      ],
-    );
-  }
-
-  // ==========================================================
-  // SUPER OVER FINAL RESULT
-  // ==========================================================
-
-  Widget _superOverFinalResult(
-    BuildContext context,
-    LiveScoringState state,
-  ) {
-    final firstRegulation = state.firstInnings;
-
-    final secondRegulation = state.secondInnings;
-
-    final firstSuperOver = state.firstSuperOverInnings;
-
-    final secondSuperOver = state.secondSuperOverInnings;
-
-    if (firstRegulation == null || secondRegulation == null) {
-      return _missingStepData(context);
-    }
-
-    // If super-over innings details are unavailable (e.g. the app entered the
-    // match mid-super-over), fall back to the regulation result screen.
-    if (firstSuperOver == null || secondSuperOver == null) {
-      return _normalFinalResult(context, state);
-    }
-
-    return SportoCricketFinalResult(
-      tournament: scoreConfig?.tournamentName ?? '',
-
-      location: scoreConfig?.venueName ?? '',
-
-      stage: scoreConfig?.formatName ?? '',
-
-      // ======================================================
-      // REGULATION
-      // ======================================================
-
-      regulation: SportoCricketInningsResultData(
-        title: 'Regulation',
-        teamA: firstRegulation.battingTeamName,
-        teamARole: 'Batting',
-        teamAScore: firstRegulation.scoreText,
-        teamB: secondRegulation.battingTeamName,
-        teamBRole: 'Bowling',
-        teamBScore: secondRegulation.scoreText,
-      ),
-
-      // ======================================================
-      // SUPER OVER
-      // ======================================================
-
-      superOver: SportoCricketInningsResultData(
-        title: 'Super Over Innings Completed',
-        teamA: firstSuperOver.battingTeamName,
-        teamARole: '',
-        teamAScore: firstSuperOver.scoreText,
-        teamB: secondSuperOver.battingTeamName,
-        teamBRole: '',
-        teamBScore: secondSuperOver.scoreText,
-      ),
-
-      winner: state.superOverWinner ?? '',
-
-      onSubmit: () {
-        _complete(context);
-      },
-    );
-  }
-
-  // ==========================================================
-  // RESULT SUBMITTED
-  // ==========================================================
-
-  // ignore: unused_element
-  Widget _resultSubmitted(
-    BuildContext context,
-    LiveScoringState state,
-  ) {
-    final scale = context.sportoScale;
-
-    final first = state.firstInnings;
-
-    final second = state.secondInnings;
-
-    if (first == null || second == null) {
-      return _missingStepData(context);
-    }
-
-    final hasSuperOver = state.firstSuperOverInnings != null &&
-        state.secondSuperOverInnings != null;
-
-    final winner =
-        hasSuperOver ? state.superOverWinner : state.regulationWinner;
-
-    return Column(
-      children: [
-        // ===========================================
-        // RESULT SUBMITTED HERO
-        // ===========================================
-
-        const SportoResultSubmittedHero(),
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // MATCH RESULT
-        // ===========================================
-
-        SportoCompletedMatchCard(
-          regulation: SportoCompletedResultData(
-            teamA: first.battingTeamName,
-            teamARole: 'Batting',
-            teamAScore: first.scoreText,
-            teamB: second.battingTeamName,
-            teamBRole: 'Bowling',
-            teamBScore: second.scoreText,
-          ),
-          superOver: hasSuperOver
-              ? SportoSuperOverResultData(
-                  teamA: state.firstSuperOverInnings!.battingTeamName,
-                  teamAScore: state.firstSuperOverInnings!.scoreText,
-                  teamB: state.secondSuperOverInnings!.battingTeamName,
-                  teamBScore: state.secondSuperOverInnings!.scoreText,
-                )
-              : null,
-        ),
-
-        SizedBox(
-          height: 21 * scale,
-        ),
-
-        // ===========================================
-        // WINNER
-        // ===========================================
-
-        SportoLiveWinnerCard(
-          winner: winner ?? '',
-        ),
-
-        SizedBox(
-          height: 20 * scale,
-        ),
-
-        // ===========================================
-        // BACK HOME
-        // ===========================================
-
-        SportoLivePrimaryButton(
-          text: 'Back to Home',
-          onTap: () {
-            context.go(AppRouter.homePath);
-          },
-        ),
-
-        SizedBox(
-          height: 12 * scale,
-        ),
-
-        // ===========================================
-        // HISTORY
-        // ===========================================
-
-        SportoViewMatchHistoryButton(
-          onTap: () {
-            context.go(
-              AppRouter.matchHistoryPath,
-            );
-          },
-        ),
-      ],
-    );
-  }
-
-  // ==========================================================
-  // BOWLER OPTIONS
-  // ==========================================================
-
-  // ==========================================================
-  // STEPPED OVER-START SELECTION (top-level widget below)
-  // ==========================================================
-
-  // ==========================================================
-  // BALL VIEW DATA
-  //
-  // Wide / No Ball are not legal deliveries,
-  // therefore they do not consume one of six circles.
-  // ==========================================================
-
-  List<SportoLiveBallView> _ballViews(
-    LiveScoringState state,
-  ) {
-    final legalDeliveries = state.currentOverDeliveries
-        .where(
-          (
-            delivery,
-          ) =>
-              delivery.isLegal,
-        )
-        .take(6)
-        .toList();
-
-    final views = <SportoLiveBallView>[];
-
-    for (final delivery in legalDeliveries) {
-      switch (delivery.type) {
-        case ScoringDeliveryType.wicket:
-          views.add(
-            const SportoLiveBallView(
-              'W',
-              style: SportoLiveBallStyle.wicket,
-            ),
-          );
-          break;
-
-        case ScoringDeliveryType.run:
-          if (delivery.runs == 4) {
-            views.add(
-              const SportoLiveBallView(
-                '4',
-                style: SportoLiveBallStyle.four,
-              ),
-            );
-          } else if (delivery.runs == 6) {
-            views.add(
-              const SportoLiveBallView(
-                '6',
-                style: SportoLiveBallStyle.six,
-              ),
-            );
-          } else {
-            views.add(
-              SportoLiveBallView(
-                '${delivery.runs}',
-              ),
-            );
-          }
-
-          break;
-
-        case ScoringDeliveryType.wide:
-        case ScoringDeliveryType.noBall:
-          break;
-      }
-    }
-
-    // Fill remaining legal-ball circles.
-    while (views.length < 6) {
-      views.add(
-        const SportoLiveBallView.empty(),
-      );
-    }
-
-    return views;
-  }
-}
-
-/// Live match card component matching Section from `figma/Scoring.json` (350x203, radius 16).
-class _FigmaScoringLiveMatchCard extends StatelessWidget {
-  final String tournament;
-  final String location;
-  final String battingTeam;
-  final String bowlingTeam;
-  final String? battingScore;
-  final String? bowlingScore;
-  final String oversText;
-  final String currentBowler;
-  final bool compact;
-  final bool showScores;
-
-  const _FigmaScoringLiveMatchCard({
-    required this.tournament,
-    required this.location,
-    required this.battingTeam,
-    required this.bowlingTeam,
-    this.battingScore,
-    this.bowlingScore,
-    required this.oversText,
-    required this.currentBowler,
-    this.compact = false,
-    this.showScores = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final scale = context.sportoScale;
-
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: const Color(0x33B40003), // 20% opacity #b40003
-        gradient: const LinearGradient(
-          colors: [
-            Color(0x0AED7B00),
-            Color(0x0ACF9E24),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(16 * scale),
-        border: Border.all(
-          color: const Color(0x4DF53E02),
-          width: 1.0,
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x80512813),
-            blurRadius: 8,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
-      padding: EdgeInsets.all(10 * scale),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 1. Badges Row: Stage badge, Live Now badge, Overs badge (Frame 1261154267)
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 6 * scale,
-                      vertical: 2 * scale,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF2BB673),
-                      borderRadius: BorderRadius.circular(10 * scale),
-                      border: Border.all(
-                        color: const Color(0xFF2BB673),
-                        width: 1.0,
-                      ),
-                    ),
-                    child: Text(
-                      'Quarter Final',
-                      style: TextStyle(
-                        fontSize: 11 * scale,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xFFFFFFFF),
-                        height: 1.0,
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 6 * scale),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 6 * scale,
-                      vertical: 2 * scale,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xCCFFFFFF),
-                      borderRadius: BorderRadius.circular(10 * scale),
-                      border: Border.all(
-                        color: const Color(0x4DFE595C),
-                        width: 1.0,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _ScoringPulsingDot(scale: scale),
-                        SizedBox(width: 4 * scale),
-                        Text(
-                          'Live Now',
-                          style: TextStyle(
-                            fontSize: 11 * scale,
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFFFE464B),
-                            height: 1.0,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 8 * scale,
-                  vertical: 2 * scale,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0x661B2335),
-                  borderRadius: BorderRadius.circular(8 * scale),
-                ),
-                child: Text(
-                  oversText,
-                  style: TextStyle(
-                    fontSize: 14 * scale,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFFFFFFFF),
-                    height: 1.0,
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          SizedBox(height: 8 * scale),
-
-          // 2. Tournament Name: Crisp white text (Quicksand 16px, FontWeight.w600)
-          Text(
-            tournament,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 16 * scale,
-              fontWeight: FontWeight.w600,
-              color: const Color(0xFFFFFFFF),
-              height: 1.2,
-            ),
-          ),
-
-          SizedBox(height: 2 * scale),
-
-          // Venue
-          Row(
-            children: [
-              SportoAssetIcon(
-                SportoAssets.locationPin,
-                size: 13 * scale,
-                color: const Color(0xFFAAAAAA),
-              ),
-              SizedBox(width: 4 * scale),
-              Expanded(
-                child: Text(
-                  location,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFFAAAAAA),
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          SizedBox(height: 8 * scale),
-
-          // 3. Teams & Scores Matchup
-          Row(
-            children: [
-              Flexible(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      battingTeam,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14 * scale,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xFFFFFFFF),
-                      ),
-                    ),
-                    if (showScores && battingScore != null) ...[
-                      SizedBox(height: 2 * scale),
-                      Text(
-                        battingScore!,
-                        style: TextStyle(
-                          fontSize: 14 * scale,
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFFFFFFFF),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10 * scale),
-                child: Text(
-                  'Vs',
-                  style: TextStyle(
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFFAAAAAA),
-                  ),
-                ),
-              ),
-              Flexible(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      bowlingTeam,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14 * scale,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xFFFFFFFF),
-                      ),
-                    ),
-                    if (showScores && bowlingScore != null) ...[
-                      SizedBox(height: 2 * scale),
-                      Text(
-                        bowlingScore!,
-                        style: TextStyle(
-                          fontSize: 12 * scale,
-                          fontWeight: FontWeight.w500,
-                          color: const Color(0xFFAAAAAA),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ],
-          ),
-
-          if (!compact) ...[
-            SizedBox(height: 8 * scale),
-
-            // Line 7: 0.8px, #283040
-            Container(
-              height: 0.8 * scale,
-              color: const Color(0xFF283040),
-            ),
-
-            SizedBox(height: 6 * scale),
-
-            // Bowler info
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Flexible(
-                  child: Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          'Current Batting: ',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12 * scale,
-                            fontWeight: FontWeight.w500,
-                            color: const Color(0xFFAAAAAA),
-                          ),
-                        ),
-                      ),
-                      Flexible(
-                        child: Text(
-                          battingTeam,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12 * scale,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFFFFFFFF),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Flexible(
-                  child: Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          'Current Bowler: ',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12 * scale,
-                            fontWeight: FontWeight.w500,
-                            color: const Color(0xFFAAAAAA),
-                          ),
-                        ),
-                      ),
-                      Flexible(
-                        child: Text(
-                          currentBowler,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12 * scale,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0xFFFFFFFF),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// Pulsing red live indicator dot for live scoring screen.
-class _ScoringPulsingDot extends StatefulWidget {
-  final double scale;
-
-  const _ScoringPulsingDot({required this.scale});
-
-  @override
-  State<_ScoringPulsingDot> createState() => _ScoringPulsingDotState();
-}
-
-class _ScoringPulsingDotState extends State<_ScoringPulsingDot>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _animation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1000),
-    )..repeat(reverse: true);
-    _animation = Tween<double>(begin: 0.4, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _animation,
-      builder: (context, child) {
-        return Container(
-          width: 7 * widget.scale,
-          height: 7 * widget.scale,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: const Color(0xFFFE464B).withOpacity(_animation.value),
-            boxShadow: [
-              BoxShadow(
-                color:
-                    const Color(0xFFFE464B).withOpacity(_animation.value * 0.5),
-                blurRadius: 4 * widget.scale,
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-}
-
-// ============================================================
-// STEPPED OVER-START SELECTION
-// ============================================================
-
-/// Guides the referee through starting an over:
-///   1. Select Striker + Non-Striker (only when the batting side has no
-///      batters configured yet, e.g. start of an innings)
-///   2. Continue
-///   3. Select Bowler
-///   4. Start Over / Start Super Over
-class _BowlerSelectionStep extends StatefulWidget {
-  const _BowlerSelectionStep({
-    required this.state,
-    required this.isSuperOver,
-    required this.onStartOver,
-    this.apiLoading = false,
-  });
-
-  final LiveScoringState state;
-  final bool isSuperOver;
-  final VoidCallback onStartOver;
-  final bool apiLoading;
-
-  @override
-  State<_BowlerSelectionStep> createState() => _BowlerSelectionStepState();
-}
-
-class _BowlerSelectionStepState extends State<_BowlerSelectionStep> {
-  /// Whether the openers (striker/non-striker) phase is active.
-  late bool _showOpeners;
-
-  @override
-  void initState() {
-    super.initState();
-    _showOpeners = !widget.state.openersConfigured;
-  }
-
-  @override
-  void didUpdateWidget(covariant _BowlerSelectionStep oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Return to the openers phase whenever the batting side's batters were
-    // cleared (new innings / server reset).
-    if (!widget.state.openersConfigured) {
-      _showOpeners = true;
-    }
-  }
-
-  List<SportoLiveBowlerOption> _batterOptions({String? excludeId}) {
-    final state = widget.state;
-    return state.currentBattingTeam.bowlers
-        .where((player) => !state.dismissedPlayerIds.contains(player.id))
-        .map(
-          (player) => SportoLiveBowlerOption(
-            id: player.id,
-            name: player.name,
-            selected:
-                player.id == state.strikerId || player.id == state.nonStrikerId,
-            enabled: player.id != excludeId,
-          ),
-        )
-        .toList();
-  }
-
-  List<SportoLiveBowlerOption> _bowlerOptions() {
-    final state = widget.state;
-    return state.availableBowlers.map(
-      (bowler) {
-        return SportoLiveBowlerOption(
-          id: bowler.id,
-          name: bowler.displayName,
-          selected: state.selectedBowlerId == bowler.id,
-          // Before the first ball of the over any eligible bowler can be
-          // chosen (and changed); once the over has started the selection
-          // is locked.
-          enabled: state.currentOverDeliveries.isEmpty
-              ? state.isBowlerEligible(bowler)
-              : state.selectedBowlerId == bowler.id,
-        );
-      },
-    ).toList();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final scale = context.sportoScale;
-    final state = widget.state;
-
-    if (_showOpeners) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SportoLivePlayerSelector(
-            title: 'Select Striker',
-            players: _batterOptions(excludeId: state.nonStrikerId),
-            onSelected: (playerId) {
-              context.read<LiveScoringBloc>().add(SelectStrikerEvent(playerId));
-            },
-          ),
-          SizedBox(height: 18 * scale),
-          SportoLivePlayerSelector(
-            title: 'Select Non-Striker',
-            players: _batterOptions(excludeId: state.strikerId),
-            onSelected: (playerId) {
-              context
-                  .read<LiveScoringBloc>()
-                  .add(SelectNonStrikerEvent(playerId));
-            },
-          ),
-          SizedBox(height: 20 * scale),
-          SportoLivePrimaryButton(
-            text: 'Continue',
-            disabled: !state.openersConfigured,
-            onTap: () => setState(() => _showOpeners = false),
-          ),
-        ],
-      );
-    }
-
-    return SportoLiveBowlerSelector(
-      title: widget.isSuperOver
-          ? 'Select Super Over Bowler'
-          : 'Select Bowler for — Over ${state.displayOver}',
-      bowlers: _bowlerOptions(),
-      onSelected: (bowlerId) {
-        context.read<LiveScoringBloc>().add(SelectBowlerEvent(bowlerId));
-      },
-      buttonText: widget.isSuperOver
-          ? 'Start Super Over'
-          : 'Start Over ${state.displayOver}',
-      buttonEnabled: state.selectedBowler != null && state.openersConfigured,
-      loading: widget.apiLoading,
-      onContinue: widget.onStartOver,
-    );
-  }
 }
 
 class _RedesignedBowlerStep extends StatefulWidget {
   final LiveScoringState state;
   final bool apiLoading;
+  final bool isSuperOver;
   final ValueChanged<String> onSelectStriker;
   final ValueChanged<String> onSelectNonStriker;
   final ValueChanged<String> onSelectBowler;
@@ -3028,6 +1864,7 @@ class _RedesignedBowlerStep extends StatefulWidget {
   const _RedesignedBowlerStep({
     required this.state,
     required this.apiLoading,
+    this.isSuperOver = false,
     required this.onSelectStriker,
     required this.onSelectNonStriker,
     required this.onSelectBowler,
@@ -3119,13 +1956,17 @@ class _RedesignedBowlerStepState extends State<_RedesignedBowlerStep> {
       );
     }
 
+    final buttonIdle = widget.isSuperOver
+        ? 'Start Super Over'
+        : 'Start Over ${state.displayOver}';
     return ScoringRedesignBowlerList(
       scale: scale,
-      title: 'Select Bowler for — Over ${state.displayOver}',
+      title: widget.isSuperOver
+          ? 'Select Super Over Bowler'
+          : 'Select Bowler for — Over ${state.displayOver}',
       options: _bowlerOptions(),
       onSelected: widget.onSelectBowler,
-      actionLabel:
-          widget.apiLoading ? 'Starting…' : 'Start Over ${state.displayOver}',
+      actionLabel: widget.apiLoading ? 'Starting…' : buttonIdle,
       actionEnabled: state.selectedBowler != null &&
           state.openersConfigured &&
           !widget.apiLoading,

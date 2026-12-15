@@ -1,0 +1,235 @@
+{
+  "schema": "dev-export-component-index",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:52:33.981Z",
+  "stats": {
+    "screens": 1,
+    "components": 9,
+    "figmaComponents": 9,
+    "repeatedComponents": 0,
+    "tokens": {
+      "colors": 22,
+      "typography": 26,
+      "spacing": 12,
+      "radii": 9,
+      "shadows": 15,
+      "gradients": 11,
+      "namedStyles": 13,
+      "variables": 43
+    }
+  },
+  "bySource": {
+    "figma-component": [
+      "cmp-figma-0221b4b8d9",
+      "cmp-figma-bb0052f133",
+      "cmp-figma-80516d4852",
+      "cmp-figma-b41fe2797a",
+      "cmp-figma-e6aa2ce8b0",
+      "cmp-figma-c6c9ce7099",
+      "cmp-figma-08ab131daf",
+      "cmp-figma-604f6ce8dc",
+      "cmp-figma-e0016ed7af"
+    ],
+    "repeated-structure": []
+  },
+  "byScreen": {
+    "1": {
+      "screen": {
+        "index": 1,
+        "name": "Home"
+      },
+      "components": [
+        "cmp-figma-0221b4b8d9",
+        "cmp-figma-bb0052f133",
+        "cmp-figma-80516d4852",
+        "cmp-figma-b41fe2797a",
+        "cmp-figma-e6aa2ce8b0",
+        "cmp-figma-c6c9ce7099",
+        "cmp-figma-08ab131daf",
+        "cmp-figma-604f6ce8dc",
+        "cmp-figma-e0016ed7af"
+      ]
+    }
+  },
+  "components": [
+    {
+      "id": "cmp-figma-0221b4b8d9",
+      "name": "Icon=Home, State=Active",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {
+        "Icon": [
+          "Home"
+        ],
+        "State": [
+          "Active"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-bb0052f133",
+      "name": "Icon=Home, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {
+        "Icon": [
+          "Home"
+        ],
+        "State": [
+          "Default"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-80516d4852",
+      "name": "Icon=Matches, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {
+        "Icon": [
+          "Matches"
+        ],
+        "State": [
+          "Default"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-b41fe2797a",
+      "name": "Icon=Tournaments, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {
+        "Icon": [
+          "Tournaments"
+        ],
+        "State": [
+          "Default"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-e6aa2ce8b0",
+      "name": "Style=linear",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {
+        "Style": [
+          "linear"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-c6c9ce7099",
+      "name": "Style=linear",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {
+        "Style": [
+          "linear"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-08ab131daf",
+      "name": "Style=linear",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {
+        "Style": [
+          "linear"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-604f6ce8dc",
+      "name": "Style=linear",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {
+        "Style": [
+          "linear"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-e0016ed7af",
+      "name": "speakerphone",
+      "source": "figma-component",
+      "confidence": "high",
+      "usageCount": 1,
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ],
+      "variantAxes": {}
+    }
+  ]
+}

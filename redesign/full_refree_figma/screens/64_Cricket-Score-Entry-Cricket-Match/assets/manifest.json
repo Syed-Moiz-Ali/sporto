@@ -1,0 +1,497 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:05:03.477Z",
+  "screen": {
+    "id": "3072:4577",
+    "name": "Cricket Score Entry - Cricket Match"
+  },
+  "assets": [
+    {
+      "ref": "svg-3072_5756",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "72ed81c08d17",
+      "originalName": "Ellipse 1",
+      "originalFileName": "Ellipse 1.svg",
+      "fileName": "assets/svg/ellipse_1-72ed81c08d17.svg",
+      "pngFileName": "assets/png/ellipse_1-72ed81c08d17@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_1-72ed81c08d17.svg",
+        "png": "assets/png/ellipse_1-72ed81c08d17@2x.png"
+      },
+      "nodeId": "3072:5756",
+      "nodeName": "Ellipse 1",
+      "nodeType": "ELLIPSE",
+      "width": 2,
+      "height": 2,
+      "byteLength": 159,
+      "pngByteLength": 191
+    },
+    {
+      "ref": "svg-3072_4619",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "d33e040cde58",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-d33e040cde58.svg",
+      "pngFileName": "assets/png/ellipse_46-d33e040cde58@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_46-d33e040cde58.svg",
+        "png": "assets/png/ellipse_46-d33e040cde58@2x.png"
+      },
+      "nodeId": "3072:4619",
+      "nodeName": "Ellipse 46",
+      "nodeType": "ELLIPSE",
+      "width": 11.999354362487793,
+      "height": 12,
+      "byteLength": 1133,
+      "pngByteLength": 4477
+    },
+    {
+      "ref": "svg-3072_4625",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "a502e71972c1",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-a502e71972c1.svg",
+      "pngFileName": "assets/png/vector-a502e71972c1@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-a502e71972c1.svg",
+        "png": "assets/png/vector-a502e71972c1@2x.png"
+      },
+      "nodeId": "3072:4625",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 9.882352828979492,
+      "height": 11.199999809265137,
+      "byteLength": 1711,
+      "pngByteLength": 741
+    },
+    {
+      "ref": "svg-3072_4627",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "assetId": "5b0fe3926c3c",
+      "originalName": "Line 7",
+      "originalFileName": "Line 7.svg",
+      "fileName": "assets/svg/line_7-5b0fe3926c3c.svg",
+      "pngFileName": "assets/png/line_7-5b0fe3926c3c@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_7-5b0fe3926c3c.svg",
+        "png": "assets/png/line_7-5b0fe3926c3c@2x.png"
+      },
+      "nodeId": "3072:4627",
+      "nodeName": "Line 7",
+      "nodeType": "LINE",
+      "width": 322,
+      "height": 0,
+      "byteLength": 1534,
+      "pngByteLength": 535
+    },
+    {
+      "ref": "svg-3072_4646",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "5ef449057fcb",
+      "originalName": "Ellipse 1",
+      "originalFileName": "Ellipse 1.svg",
+      "fileName": "assets/svg/ellipse_1-5ef449057fcb.svg",
+      "pngFileName": "assets/png/ellipse_1-5ef449057fcb@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_1-5ef449057fcb.svg",
+        "png": "assets/png/ellipse_1-5ef449057fcb@2x.png"
+      },
+      "nodeId": "3072:4646",
+      "nodeName": "Ellipse 1",
+      "nodeType": "ELLIPSE",
+      "width": 3,
+      "height": 3,
+      "byteLength": 165,
+      "pngByteLength": 207
+    },
+    {
+      "ref": "svg-I3072_4650_150_923",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "f1dded170d8c",
+      "originalName": "Icon",
+      "originalFileName": "Icon.svg",
+      "fileName": "assets/svg/icon-f1dded170d8c.svg",
+      "pngFileName": "assets/png/icon-f1dded170d8c@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/icon-f1dded170d8c.svg",
+        "png": "assets/png/icon-f1dded170d8c@2x.png"
+      },
+      "nodeId": "I3072:4650;150:923",
+      "nodeName": "Icon",
+      "nodeType": "VECTOR",
+      "width": 7.272458553314209,
+      "height": 5,
+      "byteLength": 1039,
+      "pngByteLength": 445
+    },
+    {
+      "ref": "svg-3072_4652",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "assetId": "5b0fe3926c3c",
+      "originalName": "Line 7",
+      "originalFileName": "Line 7.svg",
+      "fileName": "assets/svg/line_7-5b0fe3926c3c.svg",
+      "pngFileName": "assets/png/line_7-5b0fe3926c3c@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_7-5b0fe3926c3c.svg",
+        "png": "assets/png/line_7-5b0fe3926c3c@2x.png"
+      },
+      "nodeId": "3072:4652",
+      "nodeName": "Line 7",
+      "nodeType": "LINE",
+      "width": 322,
+      "height": 0,
+      "byteLength": 1534,
+      "pngByteLength": 535
+    },
+    {
+      "ref": "svg-3073_6416",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "1b9f2f4e0e99",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-1b9f2f4e0e99.svg",
+      "pngFileName": "assets/png/vector-1b9f2f4e0e99@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-1b9f2f4e0e99.svg",
+        "png": "assets/png/vector-1b9f2f4e0e99@2x.png"
+      },
+      "nodeId": "3073:6416",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 990,
+      "pngByteLength": 694
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-72ed81c08d17",
+      "file": "shared/assets/svg/Ellipse-1-72ed81c0.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Ellipse-1-72ed81c0.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 159,
+      "usedAt": [
+        {
+          "nodeId": "3072:5756",
+          "nodeName": "Ellipse 1",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / DocCard / Frame 1171275256 / Container / Ellipse 1",
+          "usage": "vector",
+          "x": 53,
+          "y": 8,
+          "width": 2,
+          "height": 2
+        }
+      ]
+    },
+    {
+      "id": "shared-37e576776dc0",
+      "file": "shared/assets/png/Ellipse-1-37e57677.png",
+      "relativeFromScreen": "../../shared/assets/png/Ellipse-1-37e57677.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 191,
+      "usedAt": [
+        {
+          "nodeId": "3072:5756",
+          "nodeName": "Ellipse 1",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / DocCard / Frame 1171275256 / Container / Ellipse 1",
+          "usage": "vector",
+          "x": 53,
+          "y": 8,
+          "width": 2,
+          "height": 2
+        }
+      ]
+    },
+    {
+      "id": "shared-a502e71972c1",
+      "file": "shared/assets/svg/Vector-a502e719.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-a502e719.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 1711,
+      "usedAt": [
+        {
+          "nodeId": "3072:4625",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154296 / Frame 1261154297 / Frame 1261154292 / Vector",
+          "usage": "vector",
+          "x": 3.0589842796325684,
+          "y": 2.4000000953674316,
+          "width": 9.882352828979492,
+          "height": 11.199999809265137
+        }
+      ]
+    },
+    {
+      "id": "shared-6c6c36770813",
+      "file": "shared/assets/png/Vector-6c6c3677.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-6c6c3677.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 741,
+      "usedAt": [
+        {
+          "nodeId": "3072:4625",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154296 / Frame 1261154297 / Frame 1261154292 / Vector",
+          "usage": "vector",
+          "x": 3.0589842796325684,
+          "y": 2.4000000953674316,
+          "width": 9.882352828979492,
+          "height": 11.199999809265137
+        }
+      ]
+    },
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "3073:6416",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1000003334 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-985141d6441b",
+      "file": "shared/assets/png/Ellipse-46-985141d6.png",
+      "relativeFromScreen": "../../shared/assets/png/Ellipse-46-985141d6.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 4477,
+      "usedAt": [
+        {
+          "nodeId": "3072:4619",
+          "nodeName": "Ellipse 46",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154267 / Frame 1261154362 / Frame 4 / Ellipse 46",
+          "usage": "vector",
+          "x": 5,
+          "y": 3.5,
+          "width": 11.999354362487793,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-5b0fe3926c3c",
+      "file": "shared/assets/svg/Line-7-5b0fe392.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Line-7-5b0fe392.svg",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "mime": "image/svg+xml",
+      "byteLength": 1534,
+      "usedAt": [
+        {
+          "nodeId": "3072:4627",
+          "nodeName": "Line 7",
+          "nodeType": "LINE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Line 7",
+          "usage": "vector",
+          "x": 14,
+          "y": 92.00003051757812,
+          "width": 322,
+          "height": 0
+        },
+        {
+          "nodeId": "3072:4652",
+          "nodeName": "Line 7",
+          "nodeType": "LINE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / Frame 1261154293 / Line 7",
+          "usage": "vector",
+          "x": 14,
+          "y": 44.00002670288086,
+          "width": 322,
+          "height": 0
+        },
+        {
+          "nodeId": "3072:4627",
+          "nodeName": "Line 7",
+          "nodeType": "LINE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Line 7",
+          "usage": "vector",
+          "x": 14,
+          "y": 92.00003051757812,
+          "width": 322,
+          "height": 0
+        },
+        {
+          "nodeId": "3072:4652",
+          "nodeName": "Line 7",
+          "nodeType": "LINE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / Frame 1261154293 / Line 7",
+          "usage": "vector",
+          "x": 14,
+          "y": 44.00002670288086,
+          "width": 322,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-9585d97063fd",
+      "file": "shared/assets/png/Line-7-9585d970.png",
+      "relativeFromScreen": "../../shared/assets/png/Line-7-9585d970.png",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "mime": "image/png",
+      "byteLength": 535,
+      "usedAt": [
+        {
+          "nodeId": "3072:4627",
+          "nodeName": "Line 7",
+          "nodeType": "LINE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Line 7",
+          "usage": "vector",
+          "x": 14,
+          "y": 92.00003051757812,
+          "width": 322,
+          "height": 0
+        },
+        {
+          "nodeId": "3072:4652",
+          "nodeName": "Line 7",
+          "nodeType": "LINE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / Frame 1261154293 / Line 7",
+          "usage": "vector",
+          "x": 14,
+          "y": 44.00002670288086,
+          "width": 322,
+          "height": 0
+        },
+        {
+          "nodeId": "3072:4627",
+          "nodeName": "Line 7",
+          "nodeType": "LINE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Line 7",
+          "usage": "vector",
+          "x": 14,
+          "y": 92.00003051757812,
+          "width": 322,
+          "height": 0
+        },
+        {
+          "nodeId": "3072:4652",
+          "nodeName": "Line 7",
+          "nodeType": "LINE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / Frame 1261154293 / Line 7",
+          "usage": "vector",
+          "x": 14,
+          "y": 44.00002670288086,
+          "width": 322,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-5ef449057fcb",
+      "file": "shared/assets/svg/Ellipse-1-5ef44905.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Ellipse-1-5ef44905.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 165,
+      "usedAt": [
+        {
+          "nodeId": "3072:4646",
+          "nodeName": "Ellipse 1",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / HorizontalBorder / VerticalBorder / Ellipse 1",
+          "usage": "vector",
+          "x": 162,
+          "y": 7.5,
+          "width": 3,
+          "height": 3
+        }
+      ]
+    },
+    {
+      "id": "shared-a65914f99c09",
+      "file": "shared/assets/png/Ellipse-1-a65914f9.png",
+      "relativeFromScreen": "../../shared/assets/png/Ellipse-1-a65914f9.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 207,
+      "usedAt": [
+        {
+          "nodeId": "3072:4646",
+          "nodeName": "Ellipse 1",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / HorizontalBorder / VerticalBorder / Ellipse 1",
+          "usage": "vector",
+          "x": 162,
+          "y": 7.5,
+          "width": 3,
+          "height": 3
+        }
+      ]
+    },
+    {
+      "id": "shared-d83166414b7d",
+      "file": "shared/assets/png/Icon-d8316641.png",
+      "relativeFromScreen": "../../shared/assets/png/Icon-d8316641.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 445,
+      "usedAt": [
+        {
+          "nodeId": "I3072:4650;150:923",
+          "nodeName": "Icon",
+          "nodeType": "VECTOR",
+          "layerPath": "Cricket Score Entry - Cricket Match / Frame 1261154190 / Frame 1261154293 / Frame 1261154346 / Check Box / Icon",
+          "usage": "vector",
+          "x": 4.363757610321045,
+          "y": 5.5,
+          "width": 7.272458553314209,
+          "height": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1524 @@
+{
+  "schema": "dev-export-asset-path-map",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:52:33.981Z",
+  "note": "Original Figma layer/image names mapped to sanitized, content-addressed export filenames.",
+  "assets": [
+    {
+      "assetId": "db54f921a78c",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-db54f921a78c.svg",
+      "pngFileName": "assets/png/vector-db54f921a78c@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3719_12176"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "e6abae6b18a3",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-e6abae6b18a3.svg",
+      "pngFileName": "assets/png/vector-e6abae6b18a3@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13246_1_37946"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "953c3c24a411",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-953c3c24a411.svg",
+      "pngFileName": "assets/png/vector-953c3c24a411@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13246_1_37947"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "d7be12e7ec70",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-d7be12e7ec70.svg",
+      "pngFileName": "assets/png/vector-d7be12e7ec70@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13246_1_37948"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "4427691d5046",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-4427691d5046.svg",
+      "pngFileName": "assets/png/vector-4427691d5046@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13246_1_37950"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "8b66be4b87d0",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-8b66be4b87d0.svg",
+      "pngFileName": "assets/png/vector-8b66be4b87d0@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13246_1_37951"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "51d8feea7fd9",
+      "kind": "composed-svg",
+      "originalName": "Group",
+      "originalFileName": "Group.svg",
+      "fileName": "assets/composed/svg/group-51d8feea7fd9.svg",
+      "pngFileName": "assets/composed/png/group-51d8feea7fd9@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3744_13246_1_37949"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "84ebf2445bad",
+      "kind": "composed-svg",
+      "originalName": "user-add",
+      "originalFileName": "user-add.svg",
+      "fileName": "assets/composed/svg/user_add-84ebf2445bad.svg",
+      "pngFileName": "assets/composed/png/user_add-84ebf2445bad@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3744_13246_1_37945"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "e706fd1a470c",
+      "kind": "composed-svg",
+      "originalName": "vuesax/linear/user-add",
+      "originalFileName": "vuesax/linear/user-add.svg",
+      "fileName": "assets/composed/svg/vuesax_linear_user_add-e706fd1a470c.svg",
+      "pngFileName": "assets/composed/png/vuesax_linear_user_add-e706fd1a470c@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3744_13246_1_37944"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "f2abb03dd423",
+      "kind": "composed-svg",
+      "originalName": "Frame 1261154418",
+      "originalFileName": "Frame 1261154418.svg",
+      "fileName": "assets/composed/svg/frame_1261154418-f2abb03dd423.svg",
+      "pngFileName": "assets/composed/png/frame_1261154418-f2abb03dd423@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-3721_12425"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "13a02d2770d0",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-13a02d2770d0.svg",
+      "pngFileName": "assets/png/vector-13a02d2770d0@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13257_1_38474"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "0e3a8951bd14",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-0e3a8951bd14.svg",
+      "pngFileName": "assets/png/vector-0e3a8951bd14@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13257_1_38475"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "2627f6b355a7",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-2627f6b355a7.svg",
+      "pngFileName": "assets/png/vector-2627f6b355a7@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13257_1_38476"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "6cc3b34e61f8",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-6cc3b34e61f8.svg",
+      "pngFileName": "assets/png/vector-6cc3b34e61f8@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13257_1_38477"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "47257f0b4349",
+      "kind": "composed-svg",
+      "originalName": "profile-2user",
+      "originalFileName": "profile-2user.svg",
+      "fileName": "assets/composed/svg/profile_2user-47257f0b4349.svg",
+      "pngFileName": "assets/composed/png/profile_2user-47257f0b4349@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3744_13257_1_38473"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "f636f64cf8d2",
+      "kind": "composed-svg",
+      "originalName": "vuesax/linear/profile-2user",
+      "originalFileName": "vuesax/linear/profile-2user.svg",
+      "fileName": "assets/composed/svg/vuesax_linear_profile_2user-f636f64cf8d2.svg",
+      "pngFileName": "assets/composed/png/vuesax_linear_profile_2user-f636f64cf8d2@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3744_13257_1_38472"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "e1b868b18a86",
+      "kind": "composed-svg",
+      "originalName": "Frame 1261154418",
+      "originalFileName": "Frame 1261154418.svg",
+      "fileName": "assets/composed/svg/frame_1261154418-e1b868b18a86.svg",
+      "pngFileName": "assets/composed/png/frame_1261154418-e1b868b18a86@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-3721_12440"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "568117194b98",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-568117194b98.svg",
+      "pngFileName": "assets/png/vector-568117194b98@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13316_1_14399"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "4ab9611994ba",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-4ab9611994ba.svg",
+      "pngFileName": "assets/png/vector-4ab9611994ba@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13316_1_14400"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "7c0ad1ddf317",
+      "kind": "composed-svg",
+      "originalName": "Group",
+      "originalFileName": "Group.svg",
+      "fileName": "assets/composed/svg/group-7c0ad1ddf317.svg",
+      "pngFileName": "assets/composed/png/group-7c0ad1ddf317@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3744_13316_1_14398"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "838f779d22b3",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-838f779d22b3.svg",
+      "pngFileName": "assets/png/vector-838f779d22b3@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13316_1_14401"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "c019bbf238ce",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-c019bbf238ce.svg",
+      "pngFileName": "assets/png/vector-c019bbf238ce@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3744_13316_1_14402"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "7a90baaff5df",
+      "kind": "composed-svg",
+      "originalName": "vuesax/linear/empty-wallet",
+      "originalFileName": "vuesax/linear/empty-wallet.svg",
+      "fileName": "assets/composed/svg/vuesax_linear_empty_wallet-7a90baaff5df.svg",
+      "pngFileName": "assets/composed/png/vuesax_linear_empty_wallet-7a90baaff5df@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3744_13316_1_14397"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "40c79ef2384b",
+      "kind": "composed-svg",
+      "originalName": "Frame 1261154418",
+      "originalFileName": "Frame 1261154418.svg",
+      "fileName": "assets/composed/svg/frame_1261154418-40c79ef2384b.svg",
+      "pngFileName": "assets/composed/png/frame_1261154418-40c79ef2384b@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-3721_12443"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "30fc4c00bfb8",
+      "kind": "svg",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-30fc4c00bfb8.svg",
+      "pngFileName": "assets/png/ellipse_46-30fc4c00bfb8@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3721_12445"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "6fc5b1eef614",
+      "kind": "svg",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-6fc5b1eef614.svg",
+      "pngFileName": "assets/png/ellipse_46-6fc5b1eef614@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3719_12195"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "59ee755e7e81",
+      "kind": "svg",
+      "originalName": "Ellipse 1",
+      "originalFileName": "Ellipse 1.svg",
+      "fileName": "assets/svg/ellipse_1-59ee755e7e81.svg",
+      "pngFileName": "assets/png/ellipse_1-59ee755e7e81@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3719_12209"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "535cf96139ef",
+      "kind": "svg",
+      "originalName": "Line 9",
+      "originalFileName": "Line 9.svg",
+      "fileName": "assets/svg/line_9-535cf96139ef.svg",
+      "pngFileName": "assets/png/line_9-535cf96139ef@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3721_12824"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "e04bd53d527c",
+      "kind": "svg",
+      "originalName": "Line 8",
+      "originalFileName": "Line 8.svg",
+      "fileName": "assets/svg/line_8-e04bd53d527c.svg",
+      "pngFileName": "assets/png/line_8-e04bd53d527c@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3721_12828"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "f6994cead68b",
+      "kind": "svg",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-f6994cead68b.svg",
+      "pngFileName": "assets/png/ellipse_46-f6994cead68b@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3719_12214"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "da2e50feaa83",
+      "kind": "svg",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-da2e50feaa83.svg",
+      "pngFileName": "assets/png/ellipse_46-da2e50feaa83@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3721_12860"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "431ec53cc08c",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-431ec53cc08c.svg",
+      "pngFileName": "assets/png/vector-431ec53cc08c@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3719_12248"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "72ed81c08d17",
+      "kind": "svg",
+      "originalName": "Ellipse 3",
+      "originalFileName": "Ellipse 3.svg",
+      "fileName": "assets/svg/ellipse_3-72ed81c08d17.svg",
+      "pngFileName": "assets/png/ellipse_3-72ed81c08d17@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3721_12898"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "98063c10125b",
+      "kind": "svg",
+      "originalName": "Line 11",
+      "originalFileName": "Line 11.svg",
+      "fileName": "assets/svg/line_11-98063c10125b.svg",
+      "pngFileName": "assets/png/line_11-98063c10125b@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3721_12902"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "a18e8e7cf4bf",
+      "kind": "svg",
+      "originalName": "Line 12",
+      "originalFileName": "Line 12.svg",
+      "fileName": "assets/svg/line_12-a18e8e7cf4bf.svg",
+      "pngFileName": "assets/png/line_12-a18e8e7cf4bf@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3721_12915"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "26fc8de64a39",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-26fc8de64a39.svg",
+      "pngFileName": "assets/png/vector-26fc8de64a39@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3742_13052"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "89aae01c12ae",
+      "kind": "svg",
+      "originalName": "Line 11",
+      "originalFileName": "Line 11.svg",
+      "fileName": "assets/svg/line_11-89aae01c12ae.svg",
+      "pngFileName": "assets/png/line_11-89aae01c12ae@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3742_13065"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "965338ced5a6",
+      "kind": "svg",
+      "originalName": "Line 12",
+      "originalFileName": "Line 12.svg",
+      "fileName": "assets/svg/line_12-965338ced5a6.svg",
+      "pngFileName": "assets/png/line_12-965338ced5a6@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3742_13070"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "7fa26d5b0147",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-7fa26d5b0147.svg",
+      "pngFileName": "assets/png/vector-7fa26d5b0147@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3743_13132_1_4467"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "17bc4de2bbf7",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-17bc4de2bbf7.svg",
+      "pngFileName": "assets/png/vector-17bc4de2bbf7@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3743_13132_1_4468"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "1351a5fd4422",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-1351a5fd4422.svg",
+      "pngFileName": "assets/png/vector-1351a5fd4422@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3743_13132_1_4469"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "5d145d34ec6e",
+      "kind": "composed-svg",
+      "originalName": "crown",
+      "originalFileName": "crown.svg",
+      "fileName": "assets/composed/svg/crown-5d145d34ec6e.svg",
+      "pngFileName": "assets/composed/png/crown-5d145d34ec6e@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3743_13132_1_4466"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "06a60e3e37d4",
+      "kind": "composed-svg",
+      "originalName": "vuesax/linear/crown",
+      "originalFileName": "vuesax/linear/crown.svg",
+      "fileName": "assets/composed/svg/vuesax_linear_crown-06a60e3e37d4.svg",
+      "pngFileName": "assets/composed/png/vuesax_linear_crown-06a60e3e37d4@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3743_13132_1_4465"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "ff07a5838075",
+      "kind": "svg",
+      "originalName": "Line 12",
+      "originalFileName": "Line 12.svg",
+      "fileName": "assets/svg/line_12-ff07a5838075.svg",
+      "pngFileName": "assets/png/line_12-ff07a5838075@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3744_13150"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "8b9c38c9104d",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-8b9c38c9104d.svg",
+      "pngFileName": "assets/png/vector-8b9c38c9104d@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3744_13153"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "ddccf23378ef",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-ddccf23378ef.svg",
+      "pngFileName": "assets/png/vector-ddccf23378ef@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3742_13083"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "9c9b78752c6c",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-9c9b78752c6c.svg",
+      "pngFileName": "assets/png/vector-9c9b78752c6c@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3756_13327_461_3737"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "70e32effc1df",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-70e32effc1df.svg",
+      "pngFileName": "assets/png/vector-70e32effc1df@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3756_13327_461_3738"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "87071c8b5b9f",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-87071c8b5b9f.svg",
+      "pngFileName": "assets/png/vector-87071c8b5b9f@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3756_13327_461_3739"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "1bc074a1d0c8",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-1bc074a1d0c8.svg",
+      "pngFileName": "assets/png/vector-1bc074a1d0c8@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3756_13327_461_3745"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "a0ec52f41dd0",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-a0ec52f41dd0.svg",
+      "pngFileName": "assets/png/vector-a0ec52f41dd0@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3756_13327_461_3743"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "b249e86992e9",
+      "kind": "svg",
+      "originalName": "Path",
+      "originalFileName": "Path.svg",
+      "fileName": "assets/svg/path-b249e86992e9.svg",
+      "pngFileName": "assets/png/path-b249e86992e9@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3719_12333"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "f30aa4146941",
+      "kind": "svg",
+      "originalName": "Path",
+      "originalFileName": "Path.svg",
+      "fileName": "assets/svg/path-f30aa4146941.svg",
+      "pngFileName": "assets/png/path-f30aa4146941@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-3719_12334"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "4be059045f7e",
+      "kind": "composed-svg",
+      "originalName": "Group",
+      "originalFileName": "Group.svg",
+      "fileName": "assets/composed/svg/group-4be059045f7e.svg",
+      "pngFileName": "assets/composed/png/group-4be059045f7e@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-3719_12332"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "6fe9eb1ba1ef",
+      "kind": "composed-svg",
+      "originalName": "bell",
+      "originalFileName": "bell.svg",
+      "fileName": "assets/composed/svg/bell-6fe9eb1ba1ef.svg",
+      "pngFileName": "assets/composed/png/bell-6fe9eb1ba1ef@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-3719_12331"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "f7051f31bd99",
+      "kind": "composed-svg",
+      "originalName": "Frame 1000003338",
+      "originalFileName": "Frame 1000003338.svg",
+      "fileName": "assets/composed/svg/frame_1000003338-f7051f31bd99.svg",
+      "pngFileName": "assets/composed/png/frame_1000003338-f7051f31bd99@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-3719_12330"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "ff6bbd9037e0",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-ff6bbd9037e0.svg",
+      "pngFileName": "assets/png/vector-ff6bbd9037e0@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12343_26_459"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "c82a8904dd26",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-c82a8904dd26.svg",
+      "pngFileName": "assets/png/vector-c82a8904dd26@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12343_26_460"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "ee593d1ac353",
+      "kind": "composed-svg",
+      "originalName": "Group 1000006147",
+      "originalFileName": "Group 1000006147.svg",
+      "fileName": "assets/composed/svg/group_1000006147-ee593d1ac353.svg",
+      "pngFileName": "assets/composed/png/group_1000006147-ee593d1ac353@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3719_12343_26_458"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "90d2fbaa6123",
+      "kind": "composed-svg",
+      "originalName": "Home",
+      "originalFileName": "Home.svg",
+      "fileName": "assets/composed/svg/home-90d2fbaa6123.svg",
+      "pngFileName": "assets/composed/png/home-90d2fbaa6123@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3719_12343_26_454"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "5944c7bbd9fd",
+      "kind": "svg",
+      "originalName": "Ellipse 3",
+      "originalFileName": "Ellipse 3.svg",
+      "fileName": "assets/svg/ellipse_3-5944c7bbd9fd.svg",
+      "pngFileName": "assets/png/ellipse_3-5944c7bbd9fd@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12343_26_462"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "c50c65cb7f70",
+      "kind": "svg",
+      "originalName": "Vector (Stroke)",
+      "originalFileName": "Vector (Stroke).svg",
+      "fileName": "assets/svg/vector_stroke-c50c65cb7f70.svg",
+      "pngFileName": "assets/png/vector_stroke-c50c65cb7f70@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12346_765_883"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "aacb74ab637c",
+      "kind": "svg",
+      "originalName": "Vector (Stroke)",
+      "originalFileName": "Vector (Stroke).svg",
+      "fileName": "assets/svg/vector_stroke-aacb74ab637c.svg",
+      "pngFileName": "assets/png/vector_stroke-aacb74ab637c@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12346_765_884"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "d82245bf34ae",
+      "kind": "svg",
+      "originalName": "Vector (Stroke)",
+      "originalFileName": "Vector (Stroke).svg",
+      "fileName": "assets/svg/vector_stroke-d82245bf34ae.svg",
+      "pngFileName": "assets/png/vector_stroke-d82245bf34ae@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12346_765_885"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "5a9030a00792",
+      "kind": "svg",
+      "originalName": "Vector (Stroke)",
+      "originalFileName": "Vector (Stroke).svg",
+      "fileName": "assets/svg/vector_stroke-5a9030a00792.svg",
+      "pngFileName": "assets/png/vector_stroke-5a9030a00792@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12346_765_886"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "566874bba5f9",
+      "kind": "svg",
+      "originalName": "Vector (Stroke)",
+      "originalFileName": "Vector (Stroke).svg",
+      "fileName": "assets/svg/vector_stroke-566874bba5f9.svg",
+      "pngFileName": "assets/png/vector_stroke-566874bba5f9@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12346_765_887"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "e5712710687b",
+      "kind": "svg",
+      "originalName": "Vector (Stroke)",
+      "originalFileName": "Vector (Stroke).svg",
+      "fileName": "assets/svg/vector_stroke-e5712710687b.svg",
+      "pngFileName": "assets/png/vector_stroke-e5712710687b@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12346_765_888"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "76981df51f71",
+      "kind": "composed-svg",
+      "originalName": "Group",
+      "originalFileName": "Group.svg",
+      "fileName": "assets/composed/svg/group-76981df51f71.svg",
+      "pngFileName": "assets/composed/png/group-76981df51f71@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3719_12346_765_882"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "83a873bb9881",
+      "kind": "composed-svg",
+      "originalName": "Tournaments",
+      "originalFileName": "Tournaments.svg",
+      "fileName": "assets/composed/svg/tournaments-83a873bb9881.svg",
+      "pngFileName": "assets/composed/png/tournaments-83a873bb9881@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3719_12346_765_881"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "eaab05c3e0dd",
+      "kind": "svg",
+      "originalName": "Rectangle 2",
+      "originalFileName": "Rectangle 2.svg",
+      "fileName": "assets/svg/rectangle_2-eaab05c3e0dd.svg",
+      "pngFileName": "assets/png/rectangle_2-eaab05c3e0dd@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12347_186_358"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "342d0949d8f0",
+      "kind": "svg",
+      "originalName": "Line",
+      "originalFileName": "Line.svg",
+      "fileName": "assets/svg/line-342d0949d8f0.svg",
+      "pngFileName": "assets/png/line-342d0949d8f0@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12347_186_359"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "a51848468e15",
+      "kind": "svg",
+      "originalName": "Line",
+      "originalFileName": "Line.svg",
+      "fileName": "assets/svg/line-a51848468e15.svg",
+      "pngFileName": "assets/png/line-a51848468e15@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12347_186_360",
+        "svg-I3719_12347_186_361"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "3a4ef82df92e",
+      "kind": "svg",
+      "originalName": "Line",
+      "originalFileName": "Line.svg",
+      "fileName": "assets/svg/line-3a4ef82df92e.svg",
+      "pngFileName": "assets/png/line-3a4ef82df92e@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12347_186_364",
+        "svg-I3719_12347_186_368"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "34f004c3f4db",
+      "kind": "svg",
+      "originalName": "Line",
+      "originalFileName": "Line.svg",
+      "fileName": "assets/svg/line-34f004c3f4db.svg",
+      "pngFileName": "assets/png/line-34f004c3f4db@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12347_186_365",
+        "svg-I3719_12347_186_369",
+        "svg-I3719_12347_186_370"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "8f6b615f1507",
+      "kind": "composed-svg",
+      "originalName": "Group 219",
+      "originalFileName": "Group 219.svg",
+      "fileName": "assets/composed/svg/group_219-8f6b615f1507.svg",
+      "pngFileName": "assets/composed/png/group_219-8f6b615f1507@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3719_12347_186_363"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "f94b7be672ba",
+      "kind": "composed-svg",
+      "originalName": "Group 220",
+      "originalFileName": "Group 220.svg",
+      "fileName": "assets/composed/svg/group_220-f94b7be672ba.svg",
+      "pngFileName": "assets/composed/png/group_220-f94b7be672ba@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3719_12347_186_367"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "4e2c235e624d",
+      "kind": "composed-svg",
+      "originalName": "Group 220",
+      "originalFileName": "Group 220.svg",
+      "fileName": "assets/composed/svg/group_220-4e2c235e624d.svg",
+      "pngFileName": "assets/composed/png/group_220-4e2c235e624d@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3719_12347_186_362"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "b513a70991d8",
+      "kind": "composed-svg",
+      "originalName": "Calendar",
+      "originalFileName": "Calendar.svg",
+      "fileName": "assets/composed/svg/calendar-b513a70991d8.svg",
+      "pngFileName": "assets/composed/png/calendar-b513a70991d8@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3719_12347_186_357"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "7ba7edcfa824",
+      "kind": "composed-svg",
+      "originalName": "Matches",
+      "originalFileName": "Matches.svg",
+      "fileName": "assets/composed/svg/matches-7ba7edcfa824.svg",
+      "pngFileName": "assets/composed/png/matches-7ba7edcfa824@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3719_12347_186_356"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "99931fb16be9",
+      "kind": "svg",
+      "originalName": "Rectangle 7",
+      "originalFileName": "Rectangle 7.svg",
+      "fileName": "assets/svg/rectangle_7-99931fb16be9.svg",
+      "pngFileName": "assets/png/rectangle_7-99931fb16be9@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12348_189_261"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "c778c7d9af97",
+      "kind": "svg",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-c778c7d9af97.svg",
+      "pngFileName": "assets/png/vector-c778c7d9af97@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "svg-I3719_12348_189_262"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "130aa97e6019",
+      "kind": "composed-svg",
+      "originalName": "Selected Profile",
+      "originalFileName": "Selected Profile.svg",
+      "fileName": "assets/composed/svg/selected_profile-130aa97e6019.svg",
+      "pngFileName": "assets/composed/png/selected_profile-130aa97e6019@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3719_12348_189_260"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "37c4a22b3693",
+      "kind": "composed-svg",
+      "originalName": "Group 1000006151",
+      "originalFileName": "Group 1000006151.svg",
+      "fileName": "assets/composed/svg/group_1000006151-37c4a22b3693.svg",
+      "pngFileName": "assets/composed/png/group_1000006151-37c4a22b3693@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3719_12348_189_256"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    },
+    {
+      "assetId": "7a78f45c7199",
+      "kind": "composed-svg",
+      "originalName": "Profile",
+      "originalFileName": "Profile.svg",
+      "fileName": "assets/composed/svg/profile-7a78f45c7199.svg",
+      "pngFileName": "assets/composed/png/profile-7a78f45c7199@2x.png",
+      "pngScale": 2,
+      "refs": [
+        "composed-I3719_12348_26_481"
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        }
+      ]
+    }
+  ]
+}

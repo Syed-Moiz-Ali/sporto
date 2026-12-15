@@ -1,0 +1,336 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:04:24.364Z",
+  "screen": {
+    "id": "3027:1432",
+    "name": "Conduct Toss"
+  },
+  "assets": [
+    {
+      "ref": "svg-3027_1460",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "29b5d91fa8e9",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-29b5d91fa8e9.svg",
+      "pngFileName": "assets/png/vector-29b5d91fa8e9@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-29b5d91fa8e9.svg",
+        "png": "assets/png/vector-29b5d91fa8e9@2x.png"
+      },
+      "nodeId": "3027:1460",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 990,
+      "pngByteLength": 694
+    },
+    {
+      "ref": "svg-3027_1466",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "f0b3531eb0fd",
+      "originalName": "Line 2",
+      "originalFileName": "Line 2.svg",
+      "fileName": "assets/svg/line_2-f0b3531eb0fd.svg",
+      "pngFileName": "assets/png/line_2-f0b3531eb0fd@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_2-f0b3531eb0fd.svg",
+        "png": "assets/png/line_2-f0b3531eb0fd@2x.png"
+      },
+      "nodeId": "3027:1466",
+      "nodeName": "Line 2",
+      "nodeType": "VECTOR",
+      "width": 46,
+      "height": 0,
+      "byteLength": 424,
+      "pngByteLength": 844
+    },
+    {
+      "ref": "svg-3027_1467",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "51aae5fde458",
+      "originalName": "Line 3",
+      "originalFileName": "Line 3.svg",
+      "fileName": "assets/svg/line_3-51aae5fde458.svg",
+      "pngFileName": "assets/png/line_3-51aae5fde458@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_3-51aae5fde458.svg",
+        "png": "assets/png/line_3-51aae5fde458@2x.png"
+      },
+      "nodeId": "3027:1467",
+      "nodeName": "Line 3",
+      "nodeType": "VECTOR",
+      "width": 46,
+      "height": 0,
+      "byteLength": 190,
+      "pngByteLength": 273
+    },
+    {
+      "ref": "svg-3027_1468",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "51aae5fde458",
+      "originalName": "Line 5",
+      "originalFileName": "Line 5.svg",
+      "fileName": "assets/svg/line_5-51aae5fde458.svg",
+      "pngFileName": "assets/png/line_5-51aae5fde458@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_5-51aae5fde458.svg",
+        "png": "assets/png/line_5-51aae5fde458@2x.png"
+      },
+      "nodeId": "3027:1468",
+      "nodeName": "Line 5",
+      "nodeType": "VECTOR",
+      "width": 46,
+      "height": 0,
+      "byteLength": 190,
+      "pngByteLength": 273
+    },
+    {
+      "ref": "composed-3027_1465",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "571ba3fd4151",
+      "originalName": "Frame 1261154355",
+      "originalFileName": "Frame 1261154355.svg",
+      "fileName": "assets/composed/svg/frame_1261154355-571ba3fd4151.svg",
+      "pngFileName": "assets/composed/png/frame_1261154355-571ba3fd4151@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/frame_1261154355-571ba3fd4151.svg",
+        "png": "assets/composed/png/frame_1261154355-571ba3fd4151@2x.png"
+      },
+      "nodeId": "3027:1465",
+      "nodeName": "Frame 1261154355",
+      "nodeType": "FRAME",
+      "width": 350,
+      "height": 12,
+      "byteLength": 647,
+      "childVectorRefs": [
+        "svg-3027_1466",
+        "svg-3027_1467",
+        "svg-3027_1468"
+      ],
+      "compositionStats": {
+        "total": 3,
+        "vectors": 3,
+        "shapes": 3,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 1317
+    },
+    {
+      "ref": "raster-1-e69d4d79e6",
+      "kind": "raster",
+      "semanticRole": "image",
+      "assetId": "e69d4d79e64f",
+      "originalName": "Gemini_Generated_Image_a7ewtta7ewtta7ew (1) 1",
+      "fileName": "assets/images/original/image-1-e69d4d79e6.png",
+      "originalFileName": "assets/images/original/image-1-e69d4d79e6.png",
+      "pngFileName": "assets/images/rendered_png/gemini_generated_image_a7ewtta7ewtta7ew_1_1-e69d4d79e64f@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "original": "assets/images/original/image-1-e69d4d79e6.png",
+        "png": "assets/images/rendered_png/gemini_generated_image_a7ewtta7ewtta7ew_1_1-e69d4d79e64f@2x.png"
+      },
+      "nodeId": "3027:1483",
+      "nodeName": "Gemini_Generated_Image_a7ewtta7ewtta7ew (1) 1",
+      "imageHash": "e69d4d79e64f0b00675b0dd5906bcbab18254583",
+      "imageTransform": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "cropRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "alignment": "custom",
+      "mime": "image/png",
+      "byteLength": 7462444,
+      "pixelSize": {
+        "width": 2048,
+        "height": 2048
+      },
+      "pngByteLength": 180653
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "3027:1460",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Conduct Toss / Frame 1261154402 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-29b0ad21e4bf",
+      "file": "shared/assets/png/Line-2-29b0ad21.png",
+      "relativeFromScreen": "../../shared/assets/png/Line-2-29b0ad21.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 844,
+      "usedAt": [
+        {
+          "nodeId": "3027:1466",
+          "nodeName": "Line 2",
+          "nodeType": "VECTOR",
+          "layerPath": "Conduct Toss / Frame 1261154190 / Frame 1261154355 / Line 2",
+          "usage": "vector",
+          "x": 90,
+          "y": 6,
+          "width": 46,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-51aae5fde458",
+      "file": "shared/assets/svg/Line-3-51aae5fd.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Line-3-51aae5fd.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 190,
+      "usedAt": [
+        {
+          "nodeId": "3027:1467",
+          "nodeName": "Line 3",
+          "nodeType": "VECTOR",
+          "layerPath": "Conduct Toss / Frame 1261154190 / Frame 1261154355 / Line 3",
+          "usage": "vector",
+          "x": 152,
+          "y": 6,
+          "width": 46,
+          "height": 0
+        },
+        {
+          "nodeId": "3027:1468",
+          "nodeName": "Line 5",
+          "nodeType": "VECTOR",
+          "layerPath": "Conduct Toss / Frame 1261154190 / Frame 1261154355 / Line 5",
+          "usage": "vector",
+          "x": 214,
+          "y": 6,
+          "width": 46,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-00047f96591c",
+      "file": "shared/assets/png/Line-3-00047f96.png",
+      "relativeFromScreen": "../../shared/assets/png/Line-3-00047f96.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 273,
+      "usedAt": [
+        {
+          "nodeId": "3027:1467",
+          "nodeName": "Line 3",
+          "nodeType": "VECTOR",
+          "layerPath": "Conduct Toss / Frame 1261154190 / Frame 1261154355 / Line 3",
+          "usage": "vector",
+          "x": 152,
+          "y": 6,
+          "width": 46,
+          "height": 0
+        },
+        {
+          "nodeId": "3027:1468",
+          "nodeName": "Line 5",
+          "nodeType": "VECTOR",
+          "layerPath": "Conduct Toss / Frame 1261154190 / Frame 1261154355 / Line 5",
+          "usage": "vector",
+          "x": 214,
+          "y": 6,
+          "width": 46,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-53544fdaa196",
+      "file": "shared/assets/png/Frame-1261154355-53544fda.png",
+      "relativeFromScreen": "../../shared/assets/png/Frame-1261154355-53544fda.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 1317,
+      "usedAt": [
+        {
+          "nodeId": "3027:1465",
+          "nodeName": "Frame 1261154355",
+          "nodeType": "FRAME",
+          "layerPath": "Conduct Toss / Frame 1261154190 / Frame 1261154355",
+          "usage": "composed-graphic",
+          "x": 20,
+          "y": 16,
+          "width": 350,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-44831061e2cc",
+      "file": "shared/assets/png/Gemini_Generated_Image_a7ewtta7ewtta7ew-1-1-44831061.png",
+      "relativeFromScreen": "../../shared/assets/png/Gemini_Generated_Image_a7ewtta7ewtta7ew-1-1-44831061.png",
+      "kind": "raster",
+      "semanticRole": "image",
+      "mime": "image/png",
+      "byteLength": 7462444,
+      "usedAt": [
+        {
+          "nodeId": "3027:1483",
+          "nodeName": "Gemini_Generated_Image_a7ewtta7ewtta7ew (1) 1",
+          "nodeType": "RECTANGLE",
+          "layerPath": "Conduct Toss / Frame 1261154190 / Frame 1261154356 / Frame 1261154355 / Gemini_Generated_Image_a7ewtta7ewtta7ew (1) 1",
+          "usage": "image-fill",
+          "x": 65,
+          "y": 0,
+          "width": 160,
+          "height": 160,
+          "fillIndex": 0,
+          "imageHash": "e69d4d79e64f0b00675b0dd5906bcbab18254583"
+        }
+      ]
+    }
+  ]
+}

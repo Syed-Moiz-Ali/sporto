@@ -47,15 +47,13 @@ class BeforeTossMatch {
   final String? player1Name;
   final String? player2Name;
 
-  String get displayPlayer1 =>
-      (player1Name?.trim().isNotEmpty == true)
-          ? player1Name!.trim()
-          : (teamA.trim().isNotEmpty ? teamA.trim() : 'Player 1');
+  String get displayPlayer1 => (player1Name?.trim().isNotEmpty == true)
+      ? player1Name!.trim()
+      : (teamA.trim().isNotEmpty ? teamA.trim() : 'Player 1');
 
-  String get displayPlayer2 =>
-      (player2Name?.trim().isNotEmpty == true)
-          ? player2Name!.trim()
-          : (teamB.trim().isNotEmpty ? teamB.trim() : 'Player 2');
+  String get displayPlayer2 => (player2Name?.trim().isNotEmpty == true)
+      ? player2Name!.trim()
+      : (teamB.trim().isNotEmpty ? teamB.trim() : 'Player 2');
 
   factory BeforeTossMatch.fromResponse(RefereeMatchResponse match) {
     return BeforeTossMatch(
@@ -342,41 +340,44 @@ class BeforeTossSportCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Flexible(
-            child: Text(
-              match.sport,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 14 * scale,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFF2BB673),
+          if (match.sport.trim().isNotEmpty)
+            Flexible(
+              child: Text(
+                match.sport,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 14 * scale,
+                  fontWeight: FontWeight.w600,
+                  color: const Color(0xFF2BB673),
+                ),
               ),
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 6 * scale),
-            child: Container(
-              width: 2 * scale,
-              height: 2 * scale,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: Color(0xFFA0A0A0),
+          if (match.sport.trim().isNotEmpty && match.code.trim().isNotEmpty)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 6 * scale),
+              child: Container(
+                width: 2 * scale,
+                height: 2 * scale,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(0xFFA0A0A0),
+                ),
               ),
             ),
-          ),
-          Flexible(
-            child: Text(
-              match.code,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 14 * scale,
-                fontWeight: FontWeight.w500,
-                color: const Color(0xFF666666),
+          if (match.code.trim().isNotEmpty)
+            Flexible(
+              child: Text(
+                match.code,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 14 * scale,
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0xFF8A929C),
+                ),
               ),
             ),
-          ),
           const Spacer(),
           Flexible(
             child: Container(

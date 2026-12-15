@@ -72,6 +72,7 @@ class _WalletScreenState extends State<WalletScreen> {
           children: [
             WalletScreenHeader(
               title: 'Wallet Transaction',
+              showDivider: false,
               trailing: WalletPill(
                 label: 'Add bank',
                 background: tokens.accentGreen.withValues(alpha: 0.06),
@@ -149,7 +150,7 @@ class _WalletScreenState extends State<WalletScreen> {
             'Withdrawals are not available yet.',
           ),
         ),
-        SizedBox(height: 8 * scale),
+        SizedBox(height: 12 * scale),
         Row(
           children: [
             Expanded(
@@ -175,7 +176,7 @@ class _WalletScreenState extends State<WalletScreen> {
             ),
           ],
         ),
-        SizedBox(height: 8 * scale),
+        SizedBox(height: 10 * scale),
         Row(
           children: [
             Expanded(
@@ -185,7 +186,7 @@ class _WalletScreenState extends State<WalletScreen> {
                 onTap: _openHistory,
               ),
             ),
-            SizedBox(width: 8 * scale),
+            SizedBox(width: 10 * scale),
             Expanded(
               child: _ActionButton(
                 label: 'Download Statement',
@@ -198,7 +199,7 @@ class _WalletScreenState extends State<WalletScreen> {
             ),
           ],
         ),
-        SizedBox(height: 8 * scale),
+        SizedBox(height: 10 * scale),
         if (transactions.isNotEmpty) ...[
           _RecentHeader(
             scale: scale,

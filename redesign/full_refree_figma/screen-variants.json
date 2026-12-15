@@ -1,0 +1,2164 @@
+{
+  "schema": "dev-export-screen-variants",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:02:10.557Z",
+  "note": "Screens that are states or tabs of the same logical screen are grouped here. Code generation creates one screen with variant handling instead of duplicate screens.",
+  "logicalScreenCount": 74,
+  "variantScreenCount": 134,
+  "screens": [
+    {
+      "id": "logical-f10d2c466c",
+      "name": "Home",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 1,
+          "screenName": "Home",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/01_Home",
+          "json": "screens/01_Home/Home.json",
+          "preview": "screens/01_Home/Home@2x.png"
+        },
+        {
+          "screenIndex": 130,
+          "screenName": "Home",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/130_Home",
+          "json": "screens/130_Home/Home.json",
+          "preview": "screens/130_Home/Home@2x.png"
+        },
+        {
+          "screenIndex": 131,
+          "screenName": "Home",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/131_Home",
+          "json": "screens/131_Home/Home.json",
+          "preview": "screens/131_Home/Home@2x.png"
+        },
+        {
+          "screenIndex": 132,
+          "screenName": "Home",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/132_Home",
+          "json": "screens/132_Home/Home.json",
+          "preview": "screens/132_Home/Home@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-af92828afb",
+      "name": "Home - Today's Match",
+      "width": 390,
+      "height": 1176,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 2,
+          "screenName": "Home - Today's Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/02_Home-Today-s-Match",
+          "json": "screens/02_Home-Today-s-Match/Home-Today-s-Match.json",
+          "preview": "screens/02_Home-Today-s-Match/Home-Today-s-Match@2x.png"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Home - Today's Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/03_Home-Today-s-Match",
+          "json": "screens/03_Home-Today-s-Match/Home-Today-s-Match.json",
+          "preview": "screens/03_Home-Today-s-Match/Home-Today-s-Match@2x.png"
+        },
+        {
+          "screenIndex": 4,
+          "screenName": "Home - Today's Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/04_Home-Today-s-Match",
+          "json": "screens/04_Home-Today-s-Match/Home-Today-s-Match.json",
+          "preview": "screens/04_Home-Today-s-Match/Home-Today-s-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-515b49364d",
+      "name": "Home",
+      "width": 1148,
+      "height": 280,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 5,
+          "screenName": "Home",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/05_Home",
+          "json": "screens/05_Home/Home.json",
+          "preview": "screens/05_Home/Home@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-3f5b295693",
+      "name": "Home - Schedule",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 6,
+          "screenName": "Home - Schedule",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/06_Home-Schedule",
+          "json": "screens/06_Home-Schedule/Home-Schedule.json",
+          "preview": "screens/06_Home-Schedule/Home-Schedule@2x.png"
+        },
+        {
+          "screenIndex": 27,
+          "screenName": "Home - Schedule",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/27_Home-Schedule",
+          "json": "screens/27_Home-Schedule/Home-Schedule.json",
+          "preview": "screens/27_Home-Schedule/Home-Schedule@2x.png"
+        },
+        {
+          "screenIndex": 29,
+          "screenName": "Home - Schedule",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/29_Home-Schedule",
+          "json": "screens/29_Home-Schedule/Home-Schedule.json",
+          "preview": "screens/29_Home-Schedule/Home-Schedule@2x.png"
+        },
+        {
+          "screenIndex": 33,
+          "screenName": "Home - Schedule",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/33_Home-Schedule",
+          "json": "screens/33_Home-Schedule/Home-Schedule.json",
+          "preview": "screens/33_Home-Schedule/Home-Schedule@2x.png"
+        },
+        {
+          "screenIndex": 39,
+          "screenName": "Home - Schedule",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/39_Home-Schedule",
+          "json": "screens/39_Home-Schedule/Home-Schedule.json",
+          "preview": "screens/39_Home-Schedule/Home-Schedule@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-06d314d168",
+      "name": "Incoming Requests",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 7,
+          "screenName": "Incoming Requests",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/07_Incoming-Requests",
+          "json": "screens/07_Incoming-Requests/Incoming-Requests.json",
+          "preview": "screens/07_Incoming-Requests/Incoming-Requests@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-55126d2cf7",
+      "name": "Incoming Requests Details",
+      "width": 390,
+      "height": 939,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 8,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/08_Incoming-Requests-Details",
+          "json": "screens/08_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/08_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-b7d5910f1e",
+      "name": "Incoming Requests Details",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 9,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/09_Incoming-Requests-Details",
+          "json": "screens/09_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/09_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 11,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/11_Incoming-Requests-Details",
+          "json": "screens/11_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/11_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 12,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/12_Incoming-Requests-Details",
+          "json": "screens/12_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/12_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 13,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/13_Incoming-Requests-Details",
+          "json": "screens/13_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/13_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 14,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/14_Incoming-Requests-Details",
+          "json": "screens/14_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/14_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 17,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/17_Incoming-Requests-Details",
+          "json": "screens/17_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/17_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 20,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/20_Incoming-Requests-Details",
+          "json": "screens/20_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/20_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 30,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/30_Incoming-Requests-Details",
+          "json": "screens/30_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/30_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 34,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/34_Incoming-Requests-Details",
+          "json": "screens/34_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/34_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 49,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/49_Incoming-Requests-Details",
+          "json": "screens/49_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/49_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 102,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/102_Incoming-Requests-Details",
+          "json": "screens/102_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/102_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 107,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/107_Incoming-Requests-Details",
+          "json": "screens/107_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/107_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 109,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/109_Incoming-Requests-Details",
+          "json": "screens/109_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/109_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-6b06609597",
+      "name": "BOOKING CONFIRMED",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 10,
+          "screenName": "BOOKING CONFIRMED",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/10_BOOKING-CONFIRMED",
+          "json": "screens/10_BOOKING-CONFIRMED/BOOKING-CONFIRMED.json",
+          "preview": "screens/10_BOOKING-CONFIRMED/BOOKING-CONFIRMED@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-12640ad1e7",
+      "name": "Home - Schedule",
+      "width": 390,
+      "height": 1169,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 15,
+          "screenName": "Home - Schedule",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/15_Home-Schedule",
+          "json": "screens/15_Home-Schedule/Home-Schedule.json",
+          "preview": "screens/15_Home-Schedule/Home-Schedule@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-4d12790e65",
+      "name": "Incoming Requests Details",
+      "width": 390,
+      "height": 1095,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 16,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/16_Incoming-Requests-Details",
+          "json": "screens/16_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/16_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-6e2277d824",
+      "name": "Verify Teams - Start Match",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 18,
+          "screenName": "Verify Teams - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/18_Verify-Teams-Start-Match",
+          "json": "screens/18_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+          "preview": "screens/18_Verify-Teams-Start-Match/Verify-Teams-Start-Match@2x.png"
+        },
+        {
+          "screenIndex": 21,
+          "screenName": "Verify Teams - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/21_Verify-Teams-Start-Match",
+          "json": "screens/21_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+          "preview": "screens/21_Verify-Teams-Start-Match/Verify-Teams-Start-Match@2x.png"
+        },
+        {
+          "screenIndex": 28,
+          "screenName": "Verify Teams - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/28_Verify-Teams-Start-Match",
+          "json": "screens/28_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+          "preview": "screens/28_Verify-Teams-Start-Match/Verify-Teams-Start-Match@2x.png"
+        },
+        {
+          "screenIndex": 31,
+          "screenName": "Verify Teams - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/31_Verify-Teams-Start-Match",
+          "json": "screens/31_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+          "preview": "screens/31_Verify-Teams-Start-Match/Verify-Teams-Start-Match@2x.png"
+        },
+        {
+          "screenIndex": 32,
+          "screenName": "Verify Teams - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/32_Verify-Teams-Start-Match",
+          "json": "screens/32_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+          "preview": "screens/32_Verify-Teams-Start-Match/Verify-Teams-Start-Match@2x.png"
+        },
+        {
+          "screenIndex": 51,
+          "screenName": "Verify Teams - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/51_Verify-Teams-Start-Match",
+          "json": "screens/51_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+          "preview": "screens/51_Verify-Teams-Start-Match/Verify-Teams-Start-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-c92b4128ce",
+      "name": "Incoming Requests Details",
+      "width": 390,
+      "height": 1035,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 19,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/19_Incoming-Requests-Details",
+          "json": "screens/19_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/19_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-ad490d093a",
+      "name": "Partner Extend Booking Updated on 04 Dec",
+      "width": 798,
+      "height": 436,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 22,
+          "screenName": "Partner Extend Booking Updated on 04 Dec",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/22_Partner-Extend-Booking-Updated-on-04-Dec",
+          "json": "screens/22_Partner-Extend-Booking-Updated-on-04-Dec/Partner-Extend-Booking-Updated-on-04-Dec.json",
+          "preview": "screens/22_Partner-Extend-Booking-Updated-on-04-Dec/Partner-Extend-Booking-Updated-on-04-Dec@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-65819b80c7",
+      "name": "User Extend Booking Updated on 04 Dec",
+      "width": 798,
+      "height": 436,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 23,
+          "screenName": "User Extend Booking Updated on 04 Dec",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/23_User-Extend-Booking-Updated-on-04-Dec",
+          "json": "screens/23_User-Extend-Booking-Updated-on-04-Dec/User-Extend-Booking-Updated-on-04-Dec.json",
+          "preview": "screens/23_User-Extend-Booking-Updated-on-04-Dec/User-Extend-Booking-Updated-on-04-Dec@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-7e8f182dcd",
+      "name": "Needs Attention Booking Requests",
+      "width": 993,
+      "height": 379,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 24,
+          "screenName": "Needs Attention Booking Requests",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/24_Needs-Attention-Booking-Requests",
+          "json": "screens/24_Needs-Attention-Booking-Requests/Needs-Attention-Booking-Requests.json",
+          "preview": "screens/24_Needs-Attention-Booking-Requests/Needs-Attention-Booking-Requests@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-4ccf51b3cc",
+      "name": "Bookings",
+      "width": 2053,
+      "height": 280,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 25,
+          "screenName": "Bookings",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/25_Bookings",
+          "json": "screens/25_Bookings/Bookings.json",
+          "preview": "screens/25_Bookings/Bookings@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-5c5e6512f2",
+      "name": "ExtenD Booking Requests",
+      "width": 993,
+      "height": 216,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 26,
+          "screenName": "ExtenD Booking Requests",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/26_ExtenD-Booking-Requests",
+          "json": "screens/26_ExtenD-Booking-Requests/ExtenD-Booking-Requests.json",
+          "preview": "screens/26_ExtenD-Booking-Requests/ExtenD-Booking-Requests@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-9d4acb9d31",
+      "name": "Cricket Match",
+      "width": 390,
+      "height": 1012,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 35,
+          "screenName": "Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/35_Cricket-Match",
+          "json": "screens/35_Cricket-Match/Cricket-Match.json",
+          "preview": "screens/35_Cricket-Match/Cricket-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-8c9c106290",
+      "name": "Live Booking",
+      "width": 501,
+      "height": 293,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 36,
+          "screenName": "Live Booking",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/36_Live-Booking",
+          "json": "screens/36_Live-Booking/Live-Booking.json",
+          "preview": "screens/36_Live-Booking/Live-Booking@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-03d1415951",
+      "name": "Upcoming Booking",
+      "width": 1253,
+      "height": 293,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 37,
+          "screenName": "Upcoming Booking",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/37_Upcoming-Booking",
+          "json": "screens/37_Upcoming-Booking/Upcoming-Booking.json",
+          "preview": "screens/37_Upcoming-Booking/Upcoming-Booking@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-7f47702ef3",
+      "name": "Completed Booking",
+      "width": 1406,
+      "height": 293,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 38,
+          "screenName": "Completed Booking",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/38_Completed-Booking",
+          "json": "screens/38_Completed-Booking/Completed-Booking.json",
+          "preview": "screens/38_Completed-Booking/Completed-Booking@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-4101ecd32c",
+      "name": "Cricket Score Entry - Cricket Match",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 40,
+          "screenName": "Cricket Score Entry - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/40_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/40_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json",
+          "preview": "screens/40_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 41,
+          "screenName": "Cricket Score Entry - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/41_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/41_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json",
+          "preview": "screens/41_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 42,
+          "screenName": "Cricket Score Entry - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/42_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/42_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json",
+          "preview": "screens/42_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 61,
+          "screenName": "Cricket Score Entry - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/61_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/61_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json",
+          "preview": "screens/61_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 62,
+          "screenName": "Cricket Score Entry - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/62_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/62_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json",
+          "preview": "screens/62_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 63,
+          "screenName": "Cricket Score Entry - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/63_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/63_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json",
+          "preview": "screens/63_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 64,
+          "screenName": "Cricket Score Entry - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/64_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/64_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json",
+          "preview": "screens/64_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 78,
+          "screenName": "Cricket Score Entry - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/78_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/78_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json",
+          "preview": "screens/78_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 79,
+          "screenName": "Cricket Score Entry - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/79_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/79_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json",
+          "preview": "screens/79_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 80,
+          "screenName": "Cricket Score Entry - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/80_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/80_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json",
+          "preview": "screens/80_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-a5df56f95e",
+      "name": "Final Result - Cricket Match",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 43,
+          "screenName": "Final Result - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/43_Final-Result-Cricket-Match",
+          "json": "screens/43_Final-Result-Cricket-Match/Final-Result-Cricket-Match.json",
+          "preview": "screens/43_Final-Result-Cricket-Match/Final-Result-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 65,
+          "screenName": "Final Result - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/65_Final-Result-Cricket-Match",
+          "json": "screens/65_Final-Result-Cricket-Match/Final-Result-Cricket-Match.json",
+          "preview": "screens/65_Final-Result-Cricket-Match/Final-Result-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 81,
+          "screenName": "Final Result - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/81_Final-Result-Cricket-Match",
+          "json": "screens/81_Final-Result-Cricket-Match/Final-Result-Cricket-Match.json",
+          "preview": "screens/81_Final-Result-Cricket-Match/Final-Result-Cricket-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-32e4b21e3b",
+      "name": "Final Result - Cricket Match",
+      "width": 390,
+      "height": 867,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 44,
+          "screenName": "Final Result - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/44_Final-Result-Cricket-Match",
+          "json": "screens/44_Final-Result-Cricket-Match/Final-Result-Cricket-Match.json",
+          "preview": "screens/44_Final-Result-Cricket-Match/Final-Result-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 66,
+          "screenName": "Final Result - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/66_Final-Result-Cricket-Match",
+          "json": "screens/66_Final-Result-Cricket-Match/Final-Result-Cricket-Match.json",
+          "preview": "screens/66_Final-Result-Cricket-Match/Final-Result-Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 82,
+          "screenName": "Final Result - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/82_Final-Result-Cricket-Match",
+          "json": "screens/82_Final-Result-Cricket-Match/Final-Result-Cricket-Match.json",
+          "preview": "screens/82_Final-Result-Cricket-Match/Final-Result-Cricket-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-03b8aeadd8",
+      "name": "Result Submitted",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 45,
+          "screenName": "Result Submitted",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/45_Result-Submitted",
+          "json": "screens/45_Result-Submitted/Result-Submitted.json",
+          "preview": "screens/45_Result-Submitted/Result-Submitted@2x.png"
+        },
+        {
+          "screenIndex": 67,
+          "screenName": "Result Submitted",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/67_Result-Submitted",
+          "json": "screens/67_Result-Submitted/Result-Submitted.json",
+          "preview": "screens/67_Result-Submitted/Result-Submitted@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-2c8dca7176",
+      "name": "Scoring Live",
+      "width": 1751,
+      "height": 580,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 46,
+          "screenName": "Scoring Live",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/46_Scoring-Live",
+          "json": "screens/46_Scoring-Live/Scoring-Live.json",
+          "preview": "screens/46_Scoring-Live/Scoring-Live@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-38950bd0f9",
+      "name": "Live Score",
+      "width": 649,
+      "height": 390,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 47,
+          "screenName": "Live Score",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/47_Live-Score",
+          "json": "screens/47_Live-Score/Live-Score.json",
+          "preview": "screens/47_Live-Score/Live-Score@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-3de45f3854",
+      "name": "Home - Matches",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 48,
+          "screenName": "Home - Matches",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/48_Home-Matches",
+          "json": "screens/48_Home-Matches/Home-Matches.json",
+          "preview": "screens/48_Home-Matches/Home-Matches@2x.png"
+        },
+        {
+          "screenIndex": 86,
+          "screenName": "Home - Matches",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/86_Home-Matches",
+          "json": "screens/86_Home-Matches/Home-Matches.json",
+          "preview": "screens/86_Home-Matches/Home-Matches@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-01241bbba3",
+      "name": "Verify Player - Start Match",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 50,
+          "screenName": "Verify Player - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/50_Verify-Player-Start-Match",
+          "json": "screens/50_Verify-Player-Start-Match/Verify-Player-Start-Match.json",
+          "preview": "screens/50_Verify-Player-Start-Match/Verify-Player-Start-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-1fdb82cee5",
+      "name": "Match Verification - Start Match",
+      "width": 390,
+      "height": 942,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 52,
+          "screenName": "Match Verification - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/52_Match-Verification-Start-Match",
+          "json": "screens/52_Match-Verification-Start-Match/Match-Verification-Start-Match.json",
+          "preview": "screens/52_Match-Verification-Start-Match/Match-Verification-Start-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-77c4ceab2b",
+      "name": "Flip Coin - Conduct Toss",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 53,
+          "screenName": "Flip Coin - Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/53_Flip-Coin-Conduct-Toss",
+          "json": "screens/53_Flip-Coin-Conduct-Toss/Flip-Coin-Conduct-Toss.json",
+          "preview": "screens/53_Flip-Coin-Conduct-Toss/Flip-Coin-Conduct-Toss@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-885fa78acc",
+      "name": "Conduct Toss",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 54,
+          "screenName": "Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/54_Conduct-Toss",
+          "json": "screens/54_Conduct-Toss/Conduct-Toss.json",
+          "preview": "screens/54_Conduct-Toss/Conduct-Toss@2x.png"
+        },
+        {
+          "screenIndex": 55,
+          "screenName": "Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/55_Conduct-Toss",
+          "json": "screens/55_Conduct-Toss/Conduct-Toss.json",
+          "preview": "screens/55_Conduct-Toss/Conduct-Toss@2x.png"
+        },
+        {
+          "screenIndex": 56,
+          "screenName": "Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/56_Conduct-Toss",
+          "json": "screens/56_Conduct-Toss/Conduct-Toss.json",
+          "preview": "screens/56_Conduct-Toss/Conduct-Toss@2x.png"
+        },
+        {
+          "screenIndex": 57,
+          "screenName": "Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/57_Conduct-Toss",
+          "json": "screens/57_Conduct-Toss/Conduct-Toss.json",
+          "preview": "screens/57_Conduct-Toss/Conduct-Toss@2x.png"
+        },
+        {
+          "screenIndex": 58,
+          "screenName": "Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/58_Conduct-Toss",
+          "json": "screens/58_Conduct-Toss/Conduct-Toss.json",
+          "preview": "screens/58_Conduct-Toss/Conduct-Toss@2x.png"
+        },
+        {
+          "screenIndex": 60,
+          "screenName": "Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/60_Conduct-Toss",
+          "json": "screens/60_Conduct-Toss/Conduct-Toss.json",
+          "preview": "screens/60_Conduct-Toss/Conduct-Toss@2x.png"
+        },
+        {
+          "screenIndex": 73,
+          "screenName": "Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/73_Conduct-Toss",
+          "json": "screens/73_Conduct-Toss/Conduct-Toss.json",
+          "preview": "screens/73_Conduct-Toss/Conduct-Toss@2x.png"
+        },
+        {
+          "screenIndex": 74,
+          "screenName": "Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/74_Conduct-Toss",
+          "json": "screens/74_Conduct-Toss/Conduct-Toss.json",
+          "preview": "screens/74_Conduct-Toss/Conduct-Toss@2x.png"
+        },
+        {
+          "screenIndex": 76,
+          "screenName": "Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/76_Conduct-Toss",
+          "json": "screens/76_Conduct-Toss/Conduct-Toss.json",
+          "preview": "screens/76_Conduct-Toss/Conduct-Toss@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-209c1368ef",
+      "name": "Conduct Toss",
+      "width": 390,
+      "height": 1056,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 59,
+          "screenName": "Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/59_Conduct-Toss",
+          "json": "screens/59_Conduct-Toss/Conduct-Toss.json",
+          "preview": "screens/59_Conduct-Toss/Conduct-Toss@2x.png"
+        },
+        {
+          "screenIndex": 75,
+          "screenName": "Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/75_Conduct-Toss",
+          "json": "screens/75_Conduct-Toss/Conduct-Toss.json",
+          "preview": "screens/75_Conduct-Toss/Conduct-Toss@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-df9db3be10",
+      "name": "MATCH Upcoming & Completed",
+      "width": 2469,
+      "height": 530,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 68,
+          "screenName": "MATCH Upcoming & Completed",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/68_MATCH-Upcoming-Completed",
+          "json": "screens/68_MATCH-Upcoming-Completed/MATCH-Upcoming-Completed.json",
+          "preview": "screens/68_MATCH-Upcoming-Completed/MATCH-Upcoming-Completed@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-b928250e6f",
+      "name": "Cricket Score Entry",
+      "width": 1344,
+      "height": 390,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 69,
+          "screenName": "Cricket Score Entry",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/69_Cricket-Score-Entry",
+          "json": "screens/69_Cricket-Score-Entry/Cricket-Score-Entry.json",
+          "preview": "screens/69_Cricket-Score-Entry/Cricket-Score-Entry@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-740a36d018",
+      "name": "Upcoming START MATCH",
+      "width": 1044,
+      "height": 265,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 70,
+          "screenName": "Upcoming START MATCH",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/70_Upcoming-START-MATCH",
+          "json": "screens/70_Upcoming-START-MATCH/Upcoming-START-MATCH.json",
+          "preview": "screens/70_Upcoming-START-MATCH/Upcoming-START-MATCH@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-74b09308c2",
+      "name": "Flip Coin",
+      "width": 240,
+      "height": 195,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 71,
+          "screenName": "Flip Coin",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/71_Flip-Coin",
+          "json": "screens/71_Flip-Coin/Flip-Coin.json",
+          "preview": "screens/71_Flip-Coin/Flip-Coin@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-b9915bc4b1",
+      "name": "Enter Result - Conduct Toss",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 72,
+          "screenName": "Enter Result - Conduct Toss",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/72_Enter-Result-Conduct-Toss",
+          "json": "screens/72_Enter-Result-Conduct-Toss/Enter-Result-Conduct-Toss.json",
+          "preview": "screens/72_Enter-Result-Conduct-Toss/Enter-Result-Conduct-Toss@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-28f596a6c2",
+      "name": "Tied - Cricket Match",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 77,
+          "screenName": "Tied - Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/77_Tied-Cricket-Match",
+          "json": "screens/77_Tied-Cricket-Match/Tied-Cricket-Match.json",
+          "preview": "screens/77_Tied-Cricket-Match/Tied-Cricket-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-f6b89a3699",
+      "name": "Result Submitted",
+      "width": 390,
+      "height": 849,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 83,
+          "screenName": "Result Submitted",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/83_Result-Submitted",
+          "json": "screens/83_Result-Submitted/Result-Submitted.json",
+          "preview": "screens/83_Result-Submitted/Result-Submitted@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-529f02a245",
+      "name": "Enter toss Result",
+      "width": 365,
+      "height": 320,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 84,
+          "screenName": "Enter toss Result",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/84_Enter-toss-Result",
+          "json": "screens/84_Enter-toss-Result/Enter-toss-Result.json",
+          "preview": "screens/84_Enter-toss-Result/Enter-toss-Result@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-1809bc9934",
+      "name": "Tied Cricket Match",
+      "width": 916,
+      "height": 273,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 85,
+          "screenName": "Tied Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/85_Tied-Cricket-Match",
+          "json": "screens/85_Tied-Cricket-Match/Tied-Cricket-Match.json",
+          "preview": "screens/85_Tied-Cricket-Match/Tied-Cricket-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-21b1cb8521",
+      "name": "Cricket Match",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 87,
+          "screenName": "Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/87_Cricket-Match",
+          "json": "screens/87_Cricket-Match/Cricket-Match.json",
+          "preview": "screens/87_Cricket-Match/Cricket-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-a19a9bc563",
+      "name": "Cricket Match",
+      "width": 390,
+      "height": 1391,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 88,
+          "screenName": "Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/88_Cricket-Match",
+          "json": "screens/88_Cricket-Match/Cricket-Match.json",
+          "preview": "screens/88_Cricket-Match/Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 104,
+          "screenName": "Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/104_Cricket-Match",
+          "json": "screens/104_Cricket-Match/Cricket-Match.json",
+          "preview": "screens/104_Cricket-Match/Cricket-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-5e5b81993d",
+      "name": "Cricket Match",
+      "width": 390,
+      "height": 1643,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 89,
+          "screenName": "Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/89_Cricket-Match",
+          "json": "screens/89_Cricket-Match/Cricket-Match.json",
+          "preview": "screens/89_Cricket-Match/Cricket-Match@2x.png"
+        },
+        {
+          "screenIndex": 105,
+          "screenName": "Cricket Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/105_Cricket-Match",
+          "json": "screens/105_Cricket-Match/Cricket-Match.json",
+          "preview": "screens/105_Cricket-Match/Cricket-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-5fdcca6429",
+      "name": "Completed MATCH",
+      "width": 1171,
+      "height": 265,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 90,
+          "screenName": "Completed MATCH",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/90_Completed-MATCH",
+          "json": "screens/90_Completed-MATCH/Completed-MATCH.json",
+          "preview": "screens/90_Completed-MATCH/Completed-MATCH@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-1492405fbb",
+      "name": "Profile",
+      "width": 390,
+      "height": 1310,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 91,
+          "screenName": "Profile",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/91_Profile",
+          "json": "screens/91_Profile/Profile.json",
+          "preview": "screens/91_Profile/Profile@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-cccdcd98fb",
+      "name": "Wallet",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 92,
+          "screenName": "Wallet",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/92_Wallet",
+          "json": "screens/92_Wallet/Wallet.json",
+          "preview": "screens/92_Wallet/Wallet@2x.png"
+        },
+        {
+          "screenIndex": 93,
+          "screenName": "Wallet",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/93_Wallet",
+          "json": "screens/93_Wallet/Wallet.json",
+          "preview": "screens/93_Wallet/Wallet@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-b7841ec3a5",
+      "name": "Wallet & Transactions",
+      "width": 1508,
+      "height": 390,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 94,
+          "screenName": "Wallet & Transactions",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/94_Wallet-Transactions",
+          "json": "screens/94_Wallet-Transactions/Wallet-Transactions.json",
+          "preview": "screens/94_Wallet-Transactions/Wallet-Transactions@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-6a1ef3d733",
+      "name": "Profile",
+      "width": 1604,
+      "height": 280,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 95,
+          "screenName": "Profile",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/95_Profile",
+          "json": "screens/95_Profile/Profile.json",
+          "preview": "screens/95_Profile/Profile@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-3c5a3e0796",
+      "name": "My Tournaments",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 96,
+          "screenName": "My Tournaments",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/96_My-Tournaments",
+          "json": "screens/96_My-Tournaments/My-Tournaments.json",
+          "preview": "screens/96_My-Tournaments/My-Tournaments@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-220eb315e2",
+      "name": "Transaction Details",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 97,
+          "screenName": "Transaction Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/97_Transaction-Details",
+          "json": "screens/97_Transaction-Details/Transaction-Details.json",
+          "preview": "screens/97_Transaction-Details/Transaction-Details@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-dd18e2699e",
+      "name": "My Achievements",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 98,
+          "screenName": "My Achievements",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/98_My-Achievements",
+          "json": "screens/98_My-Achievements/My-Achievements.json",
+          "preview": "screens/98_My-Achievements/My-Achievements@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-1e312e7c38",
+      "name": "My Achievements",
+      "width": 1486,
+      "height": 390,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 99,
+          "screenName": "My Achievements",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/99_My-Achievements",
+          "json": "screens/99_My-Achievements/My-Achievements.json",
+          "preview": "screens/99_My-Achievements/My-Achievements@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-c4b967dc18",
+      "name": "Booking History",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 100,
+          "screenName": "Booking History",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/100_Booking-History",
+          "json": "screens/100_Booking-History/Booking-History.json",
+          "preview": "screens/100_Booking-History/Booking-History@2x.png"
+        },
+        {
+          "screenIndex": 101,
+          "screenName": "Booking History",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/101_Booking-History",
+          "json": "screens/101_Booking-History/Booking-History.json",
+          "preview": "screens/101_Booking-History/Booking-History@2x.png"
+        },
+        {
+          "screenIndex": 103,
+          "screenName": "Booking History",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/103_Booking-History",
+          "json": "screens/103_Booking-History/Booking-History.json",
+          "preview": "screens/103_Booking-History/Booking-History@2x.png"
+        },
+        {
+          "screenIndex": 106,
+          "screenName": "Booking History",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/106_Booking-History",
+          "json": "screens/106_Booking-History/Booking-History.json",
+          "preview": "screens/106_Booking-History/Booking-History@2x.png"
+        },
+        {
+          "screenIndex": 108,
+          "screenName": "Booking History",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/108_Booking-History",
+          "json": "screens/108_Booking-History/Booking-History.json",
+          "preview": "screens/108_Booking-History/Booking-History@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-99fffe6316",
+      "name": "Booking History",
+      "width": 1079,
+      "height": 84,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 110,
+          "screenName": "Booking History",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/110_Booking-History",
+          "json": "screens/110_Booking-History/Booking-History.json",
+          "preview": "screens/110_Booking-History/Booking-History@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-0f6ebbad9f",
+      "name": "My Pricing",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 111,
+          "screenName": "My Pricing",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/111_My-Pricing",
+          "json": "screens/111_My-Pricing/My-Pricing.json",
+          "preview": "screens/111_My-Pricing/My-Pricing@2x.png"
+        },
+        {
+          "screenIndex": 112,
+          "screenName": "My Pricing",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/112_My-Pricing",
+          "json": "screens/112_My-Pricing/My-Pricing.json",
+          "preview": "screens/112_My-Pricing/My-Pricing@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-565df91334",
+      "name": "My Pricing",
+      "width": 668,
+      "height": 84,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 113,
+          "screenName": "My Pricing",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/113_My-Pricing",
+          "json": "screens/113_My-Pricing/My-Pricing.json",
+          "preview": "screens/113_My-Pricing/My-Pricing@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-2b8bf601f1",
+      "name": "On-boarding Screen",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 114,
+          "screenName": "On-boarding Screen",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/114_On-boarding-Screen",
+          "json": "screens/114_On-boarding-Screen/On-boarding-Screen.json",
+          "preview": "screens/114_On-boarding-Screen/On-boarding-Screen@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-fcfb46cdda",
+      "name": "Add Bank Account",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 115,
+          "screenName": "Add Bank Account",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/115_Add-Bank-Account",
+          "json": "screens/115_Add-Bank-Account/Add-Bank-Account.json",
+          "preview": "screens/115_Add-Bank-Account/Add-Bank-Account@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-563f26ad50",
+      "name": "Back Account",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 116,
+          "screenName": "Back Account",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/116_Back-Account",
+          "json": "screens/116_Back-Account/Back-Account.json",
+          "preview": "screens/116_Back-Account/Back-Account@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-b5dd44a286",
+      "name": "Bank Account Details",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 117,
+          "screenName": "Bank Account Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/117_Bank-Account-Details",
+          "json": "screens/117_Bank-Account-Details/Bank-Account-Details.json",
+          "preview": "screens/117_Bank-Account-Details/Bank-Account-Details@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-56b1a14752",
+      "name": "Back Account",
+      "width": 912,
+      "height": 84,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 118,
+          "screenName": "Back Account",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/118_Back-Account",
+          "json": "screens/118_Back-Account/Back-Account.json",
+          "preview": "screens/118_Back-Account/Back-Account@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-2987e5618f",
+      "name": "Manage Availability",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 119,
+          "screenName": "Manage Availability",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/119_Manage-Availability",
+          "json": "screens/119_Manage-Availability/Manage-Availability.json",
+          "preview": "screens/119_Manage-Availability/Manage-Availability@2x.png"
+        },
+        {
+          "screenIndex": 120,
+          "screenName": "Manage Availability",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/120_Manage-Availability",
+          "json": "screens/120_Manage-Availability/Manage-Availability.json",
+          "preview": "screens/120_Manage-Availability/Manage-Availability@2x.png"
+        },
+        {
+          "screenIndex": 121,
+          "screenName": "Manage Availability",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/121_Manage-Availability",
+          "json": "screens/121_Manage-Availability/Manage-Availability.json",
+          "preview": "screens/121_Manage-Availability/Manage-Availability@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-88eae45c06",
+      "name": "Manage Availability",
+      "width": 750,
+      "height": 234,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 122,
+          "screenName": "Manage Availability",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/122_Manage-Availability",
+          "json": "screens/122_Manage-Availability/Manage-Availability.json",
+          "preview": "screens/122_Manage-Availability/Manage-Availability@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-9222e4efc2",
+      "name": "Notification Settings",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 123,
+          "screenName": "Notification Settings",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/123_Notification-Settings",
+          "json": "screens/123_Notification-Settings/Notification-Settings.json",
+          "preview": "screens/123_Notification-Settings/Notification-Settings@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-ee1ab34182",
+      "name": "Match Notifications - Notification Settings",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 124,
+          "screenName": "Match Notifications - Notification Settings",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/124_Match-Notifications-Notification-Settings",
+          "json": "screens/124_Match-Notifications-Notification-Settings/Match-Notifications-Notification-Settings.json",
+          "preview": "screens/124_Match-Notifications-Notification-Settings/Match-Notifications-Notification-Settings@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-e8256e43c6",
+      "name": "Tournament Updates - Notification Settings",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 125,
+          "screenName": "Tournament Updates - Notification Settings",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/125_Tournament-Updates-Notification-Settings",
+          "json": "screens/125_Tournament-Updates-Notification-Settings/Tournament-Updates-Notification-Settings.json",
+          "preview": "screens/125_Tournament-Updates-Notification-Settings/Tournament-Updates-Notification-Settings@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-e68acba32e",
+      "name": "Team & Requests - Notification Settings",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 126,
+          "screenName": "Team & Requests - Notification Settings",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/126_Team-Requests-Notification-Settings",
+          "json": "screens/126_Team-Requests-Notification-Settings/Team-Requests-Notification-Settings.json",
+          "preview": "screens/126_Team-Requests-Notification-Settings/Team-Requests-Notification-Settings@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-202d89fe91",
+      "name": "Registration & Payments - Notification Settings",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 127,
+          "screenName": "Registration & Payments - Notification Settings",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/127_Registration-Payments-Notification-Settings",
+          "json": "screens/127_Registration-Payments-Notification-Settings/Registration-Payments-Notification-Settings.json",
+          "preview": "screens/127_Registration-Payments-Notification-Settings/Registration-Payments-Notification-Settings@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-f8f8dd9d2d",
+      "name": "Others - Notification Settings",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 128,
+          "screenName": "Others - Notification Settings",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/128_Others-Notification-Settings",
+          "json": "screens/128_Others-Notification-Settings/Others-Notification-Settings.json",
+          "preview": "screens/128_Others-Notification-Settings/Others-Notification-Settings@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-db884680b9",
+      "name": "Notification Setting",
+      "width": 816,
+      "height": 234,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 129,
+          "screenName": "Notification Setting",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/129_Notification-Setting",
+          "json": "screens/129_Notification-Setting/Notification-Setting.json",
+          "preview": "screens/129_Notification-Setting/Notification-Setting@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-e8543f86b4",
+      "name": "My Sports",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 133,
+          "screenName": "My Sports",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/133_My-Sports",
+          "json": "screens/133_My-Sports/My-Sports.json",
+          "preview": "screens/133_My-Sports/My-Sports@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-5148842bce",
+      "name": "My Sports",
+      "width": 771,
+      "height": 390,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 134,
+          "screenName": "My Sports",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/134_My-Sports",
+          "json": "screens/134_My-Sports/My-Sports.json",
+          "preview": "screens/134_My-Sports/My-Sports@2x.png"
+        }
+      ]
+    }
+  ]
+}

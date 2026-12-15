@@ -1,0 +1,26 @@
+{
+  "schema": "dev-export-screen-groups",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:52:33.981Z",
+  "note": "Groups are inferred from frame dimensions and screen names. Use them to plan breakpoints and variants.",
+  "suggestedBreakpoints": [
+    390
+  ],
+  "dimensions": [
+    {
+      "key": "390x1046",
+      "width": 390,
+      "height": 1046,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home",
+          "folder": "screens/01_Home",
+          "json": "screens/01_Home/Home.json"
+        }
+      ]
+    }
+  ],
+  "byName": []
+}

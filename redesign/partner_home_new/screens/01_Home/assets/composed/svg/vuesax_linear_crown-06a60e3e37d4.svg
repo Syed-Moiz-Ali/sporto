@@ -1,0 +1,23 @@
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="vuesax/linear/crown">
+<g id="crown">
+<path id="Vector" d="M9.74178 11.0716H4.25845C4.01345 11.0716 3.73928 10.8791 3.65762 10.6458L1.24262 3.89082C0.898449 2.92248 1.30095 2.62498 2.12928 3.21998L4.40428 4.84748C4.78345 5.10998 5.21512 4.97582 5.37845 4.54998L6.40512 1.81415C6.73178 0.939148 7.27428 0.939148 7.60095 1.81415L8.62762 4.54998C8.79095 4.97582 9.22262 5.10998 9.59595 4.84748L11.731 3.32498C12.641 2.67165 13.0785 3.00415 12.7051 4.05998L10.3485 10.6575C10.261 10.8791 9.98678 11.0716 9.74178 11.0716Z" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_6012_4231)"/>
+<path id="Vector_2" d="M3.79175 12.8333H10.2084" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_6012_4231)"/>
+<path id="Vector_3" d="M5.54175 8.16669H8.45841" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint2_linear_6012_4231)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_6012_4231" x1="1.11938" y1="6.11477" x2="12.8385" y2="6.11477" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ED7B00"/>
+<stop offset="1" stop-color="#CF9E24"/>
+</linearGradient>
+<linearGradient id="paint1_linear_6012_4231" x1="3.79175" y1="13.3333" x2="10.2084" y2="13.3333" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ED7B00"/>
+<stop offset="1" stop-color="#CF9E24"/>
+</linearGradient>
+<linearGradient id="paint2_linear_6012_4231" x1="5.54175" y1="8.66669" x2="8.45841" y2="8.66669" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ED7B00"/>
+<stop offset="1" stop-color="#CF9E24"/>
+</linearGradient>
+</defs>
+</svg>

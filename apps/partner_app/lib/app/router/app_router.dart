@@ -15,6 +15,7 @@ import '../../features/referee_booking/presentation/screens/booking_success_scre
 import '../../features/referee_booking/presentation/screens/booking_summary_screen.dart';
 import '../../features/referee_booking/presentation/screens/choose_referee_screen.dart';
 import '../../features/referee_booking/presentation/screens/confirm_booking_screen.dart';
+import '../../features/referee_booking/presentation/screens/extension_success_screen.dart';
 import '../../features/referee_booking/presentation/screens/payment_screen.dart';
 import '../../features/referee_booking/presentation/screens/rate_review_screen.dart';
 import '../../features/referee_booking/presentation/screens/referee_profile_screen.dart';
@@ -42,6 +43,8 @@ abstract final class AppRouter {
   static const String schedulePath2 = '/book-referee/schedule';
   static const String confirmBookingPath = '/book-referee/confirm';
   static const String paymentPath = '/book-referee/payment';
+  static const String paymentExtensionPath = '/book-referee/payment-extension';
+  static const String extensionSuccessPath = '/book-referee/extension-success';
   static const String bookingSuccessPath = '/book-referee/success';
   static const String chooseRefereePath = '/book-referee/referee';
   static const String refereeProfilePath = '/book-referee/referee/:id';
@@ -169,6 +172,17 @@ abstract final class AppRouter {
             path: paymentPath,
             name: 'bookingPayment',
             builder: (context, state) => const PaymentScreen(),
+          ),
+          GoRoute(
+            path: paymentExtensionPath,
+            name: 'bookingPaymentExtension',
+            builder: (context, state) =>
+                const PaymentScreen(isExtensionMock: true),
+          ),
+          GoRoute(
+            path: extensionSuccessPath,
+            name: 'bookingExtensionSuccess',
+            builder: (context, state) => const ExtensionSuccessScreen(),
           ),
           GoRoute(
             path: bookingSuccessPath,

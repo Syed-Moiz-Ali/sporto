@@ -132,15 +132,14 @@ void main() {
   });
 
   group('API display mapping', () {
-    test('maps BANK and UPI rows and provides a static reveal placeholder', () {
+    test('maps BANK and UPI rows and only exposes API-supplied numbers', () {
       final bank = _bank(isDefault: true);
       final upi = _upi();
 
       expect(bankDetailsTitle(bank), 'HDFC Bank');
       expect(bankMaskedAccountLabel(bank), 'XXXX XXXX 9012');
       expect(bankFullAccountNumber(bank), isNull);
-      // TODO(backend): remove when a step-up endpoint returns the full number.
-      expect(bankRevealAccountNumber(bank), '50100234589012');
+      expect(bankRevealAccountNumber(bank), isNull);
       expect(bankVerificationLabel(bank), 'Verified');
       expect(bankIsVerified(bank), isTrue);
 
@@ -398,8 +397,11 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('Loading bank accounts…'), findsOneWidget);
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey<String>('bank_accounts_loading')),
+        findsOneWidget,
+      );
+      expect(find.byType(SportoShimmer), findsAtLeastNWidgets(4));
 
       completer.complete([_bank(), _upi()]);
       await tester.pumpAndSettle();
@@ -543,7 +545,7 @@ void main() {
   });
 
   group('Bank account details', () {
-    testWidgets('reveals the static placeholder when only a mask is returned',
+    testWidgets('stays masked and explains when the API only returns a mask',
         (tester) async {
       _useScreenSize(tester, const Size(390, 844));
       await tester.pumpWidget(
@@ -561,14 +563,22 @@ void main() {
       expect(find.text('HDFC Bank'), findsOneWidget);
       expect(find.text('HDFC0001234'), findsOneWidget);
       expect(find.text('Rajesh Kumar'), findsOneWidget);
+      expect(find.text('—'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('bank_eye_toggle')));
-      await tester.pump();
+      await tester.pumpAndSettle();
 
-      // TODO(backend): remove when a step-up endpoint returns the real number.
-      expect(find.text('50100234589012'), findsOneWidget);
-      expect(find.text('XXXX XXXX 9012'), findsNothing);
-      expect(find.byTooltip('Hide account number'), findsOneWidget);
+      expect(
+        find.text("Full account number isn't available for security"),
+        findsOneWidget,
+      );
+      expect(find.text('XXXX XXXX 9012'), findsOneWidget);
+      expect(find.text('50100234589012'), findsNothing);
+      expect(find.byTooltip('Show account number'), findsOneWidget);
+      expect(
+        find.text('Full account numbers are hidden for security.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('reveals only when the API truly returned a full number',

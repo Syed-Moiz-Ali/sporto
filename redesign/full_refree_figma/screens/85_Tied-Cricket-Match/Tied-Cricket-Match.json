@@ -1,0 +1,524 @@
+{
+  "schema": "dev-export-screen",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:05:37.899Z",
+  "packageContext": {
+    "packageSchema": "dev-export-multiscreen-package",
+    "packageSchemaVersion": "1.1.0",
+    "screenIndex": 85,
+    "totalScreens": 134,
+    "screenFolder": "screens/85_Tied-Cricket-Match",
+    "assetPathsAreRelativeToScreenFolder": true
+  },
+  "source": {
+    "editorType": "figma",
+    "fileName": "🏏 SPOTO (Copy)",
+    "page": {
+      "id": "133:342",
+      "name": "Referee App"
+    },
+    "selectedNodeCount": 1,
+    "serializedNodeCount": 1,
+    "screenNodeId": "3072:5470",
+    "screenNodeName": "Tied Cricket Match"
+  },
+  "guidance": {
+    "purpose": "High-fidelity Figma design export for frontend implementation across web, mobile and desktop UI frameworks.",
+    "coordinateSystem": "x/y are relative to the immediate parent; absoluteBoundingBox is page-space when available.",
+    "layerOrder": "children are preserved in Figma layer order (back-to-front).",
+    "nodesShape": "nodes is the root serialized node object; traverse node.children for the hierarchy.",
+    "mixedValueMarker": "__MIXED__",
+    "assetStrategy": "Asset paths in this JSON are relative to this screen folder. Prefer composed SVGs for decorative groups and individual SVGs for reusable icons.",
+    "implementationNote": "Read developerSummary first, then assetIndex, then nodes. Use the exported PNG as the final visual reference."
+  },
+  "developerSummary": {
+    "screen": {
+      "id": "3072:5470",
+      "name": "Tied Cricket Match",
+      "type": "TEXT",
+      "width": 916,
+      "height": 273,
+      "backgrounds": []
+    },
+    "source": {
+      "editorType": "figma",
+      "fileName": "🏏 SPOTO (Copy)",
+      "page": {
+        "id": "133:342",
+        "name": "Referee App"
+      },
+      "selectedNodeCount": 1,
+      "serializedNodeCount": 1,
+      "screenNodeId": "3072:5470",
+      "screenNodeName": "Tied Cricket Match"
+    },
+    "rootChildren": [],
+    "nodeTypes": {
+      "TEXT": 1
+    },
+    "layoutModes": {},
+    "designSystemObserved": {
+      "colors": [],
+      "fonts": [
+        {
+          "value": "Quicksand · Bold · 700",
+          "count": 1
+        }
+      ],
+      "fontSizes": [
+        {
+          "value": "140",
+          "count": 1
+        }
+      ],
+      "cornerRadiusCandidates": [],
+      "spacingTokenCandidates": [],
+      "computedOrLargeLayoutSpacing": []
+    },
+    "assets": {
+      "total": 0,
+      "svg": 0,
+      "composedSvg": 0,
+      "raster": 0,
+      "semanticRoleCounts": {},
+      "items": []
+    },
+    "developerExport": {
+      "target": "Responsive frontend implementation",
+      "readOrder": [
+        "developerSummary",
+        "assetIndex",
+        "nodes"
+      ],
+      "visualReference": "Use the exported 2× PNG as the final visual reference.",
+      "layoutRule": "Translate Auto Layout, FILL/HUG sizing, constraints and wrapping into the responsive layout primitives of the target framework instead of defaulting to absolute positioning.",
+      "assetRule": "Prefer SVG for implementation fidelity; use the matching PNG copy for quick visual inspection and QA. Prefer composed SVGs for decorative multi-vector groups.",
+      "designSystemRule": "Promote recurring colors, typography, radii, spacing and reusable UI patterns into the target project’s centralized design system/tokens."
+    },
+    "representativeText": [
+      "Tied Cricket\nMatch"
+    ],
+    "warnings": [
+      "No composed SVG groups were detected in this screen. Individual SVG vectors are still preserved."
+    ],
+    "implementationGuidance": [
+      "Use this summary first, then inspect nodes for exact measurements and styling.",
+      "Do not reproduce Figma frame nesting one-to-one in code; build semantic, reusable frontend components.",
+      "Prefer Auto Layout/FILL/HUG/constraints over absolute positioning for responsive code.",
+      "Use composed SVGs for vector-only decorative groups and individual SVGs for reusable icons.",
+      "Centralize recurring colors, typography, radii and spacing candidates in the target project design system."
+    ]
+  },
+  "assetIndex": {
+    "byNodeId": {},
+    "byRole": {},
+    "composed": {},
+    "assets": []
+  },
+  "warnings": [
+    "No composed SVG groups were detected in this screen. Individual SVG vectors are still preserved."
+  ],
+  "interactions": {
+    "count": 0,
+    "status": "none",
+    "requiresManualRouteMap": true
+  },
+  "assetManifest": [],
+  "variableCollections": {},
+  "variables": {},
+  "nodes": {
+    "id": "3072:5470",
+    "name": "Tied Cricket Match",
+    "type": "TEXT",
+    "depth": 0,
+    "parentId": null,
+    "path": "Tied Cricket Match",
+    "siblingIndex": 0,
+    "layoutStrategy": "text",
+    "visible": true,
+    "locked": false,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "rotation": 0,
+    "isMask": false,
+    "maskType": "ALPHA",
+    "isAsset": false,
+    "x": 4139,
+    "y": -26641,
+    "width": 916,
+    "height": 273,
+    "absoluteBoundingBox": {
+      "x": 4139,
+      "y": -26641,
+      "width": 916,
+      "height": 273
+    },
+    "absoluteRenderBounds": {
+      "x": 4143.8681640625,
+      "y": -26641.69921875,
+      "width": 906.93505859375,
+      "height": 275.099609375
+    },
+    "minWidth": null,
+    "maxWidth": null,
+    "minHeight": null,
+    "maxHeight": null,
+    "layoutAlign": "INHERIT",
+    "layoutGrow": 0,
+    "layoutPositioning": "AUTO",
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "FIXED",
+    "constraints": {
+      "horizontal": "MIN",
+      "vertical": "MIN"
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "OUTSIDE",
+    "strokeCap": "NONE",
+    "strokeJoin": "MITER",
+    "dashPattern": [],
+    "fills": [
+      {
+        "type": "GRADIENT_LINEAR",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "gradientStops": [
+          {
+            "color": {
+              "r": 0.4791666865348816,
+              "g": 0.8263888359069824,
+              "b": 1,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.30980393290519714,
+              "g": 0.729411780834198,
+              "b": 0.9411764740943909,
+              "a": 1
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "gradientTransform": [
+          [
+            6.123234262925839e-17,
+            1,
+            0
+          ],
+          [
+            -1,
+            6.123234262925839e-17,
+            1
+          ]
+        ]
+      }
+    ],
+    "strokes": [],
+    "paintStack": [
+      {
+        "type": "GRADIENT_LINEAR",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "gradientStops": [
+          {
+            "color": {
+              "r": 0.4791666865348816,
+              "g": 0.8263888359069824,
+              "b": 1,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.30980393290519714,
+              "g": 0.729411780834198,
+              "b": 0.9411764740943909,
+              "a": 1
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "gradientTransform": [
+          [
+            6.123234262925839e-17,
+            1,
+            0
+          ],
+          [
+            -1,
+            6.123234262925839e-17,
+            1
+          ]
+        ],
+        "stackIndex": 0,
+        "gradient": {
+          "start": {
+            "x": 0.5,
+            "y": 1
+          },
+          "end": {
+            "x": 0.5000000000000001,
+            "y": 0
+          },
+          "angle": 0
+        }
+      }
+    ],
+    "strokeStack": [],
+    "effectStack": [],
+    "effects": [],
+    "effectStyleId": "",
+    "fillStyleId": "S:2aff51ee91ceb2103ed4615d8c140abed498bb5c,",
+    "strokeStyleId": "",
+    "exportSettings": [],
+    "text": {
+      "characters": "Tied Cricket\nMatch",
+      "charactersRaw": "Tied Cricket\nMatch",
+      "unicode": {
+        "rawHex": "0054 0069 0065 0064 0020 0043 0072 0069 0063 006b 0065 0074 000a 004d 0061 0074 0063 0068",
+        "rawLength": 18,
+        "repaired": "Tied Cricket\nMatch",
+        "changed": false,
+        "issues": [],
+        "confidence": 1,
+        "hasEmoji": false,
+        "hasFlagEmoji": false
+      },
+      "fontName": {
+        "family": "Quicksand",
+        "style": "Bold",
+        "variationSettings": {
+          "wght": 700
+        }
+      },
+      "fontSize": 140,
+      "fontWeight": 700,
+      "textStyleId": "",
+      "textAlignHorizontal": "RIGHT",
+      "textAlignVertical": "CENTER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "paragraphIndent": 0,
+      "paragraphSpacing": 0,
+      "listSpacing": 0,
+      "hangingPunctuation": false,
+      "hangingList": false,
+      "hyperlink": null,
+      "styledSegments": [
+        {
+          "characters": "Tied Cricket\nMatch",
+          "start": 0,
+          "end": 18,
+          "fontSize": 140,
+          "fontName": {
+            "family": "Quicksand",
+            "style": "Bold",
+            "variationSettings": {
+              "wght": 700
+            }
+          },
+          "fontWeight": 700,
+          "textDecoration": "NONE",
+          "textCase": "UPPER",
+          "lineHeight": {
+            "unit": "AUTO"
+          },
+          "letterSpacing": {
+            "unit": "PERCENT",
+            "value": 0
+          },
+          "fills": [
+            {
+              "type": "GRADIENT_LINEAR",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "NORMAL",
+              "gradientStops": [
+                {
+                  "color": {
+                    "r": 0.4791666865348816,
+                    "g": 0.8263888359069824,
+                    "b": 1,
+                    "a": 1
+                  },
+                  "position": 0,
+                  "boundVariables": {}
+                },
+                {
+                  "color": {
+                    "r": 0.30980393290519714,
+                    "g": 0.729411780834198,
+                    "b": 0.9411764740943909,
+                    "a": 1
+                  },
+                  "position": 1,
+                  "boundVariables": {}
+                }
+              ],
+              "gradientTransform": [
+                [
+                  6.123234262925839e-17,
+                  1,
+                  0
+                ],
+                [
+                  -1,
+                  6.123234262925839e-17,
+                  1
+                ]
+              ]
+            }
+          ],
+          "textStyleId": ""
+        }
+      ],
+      "isIconFont": false,
+      "iconLigature": false
+    },
+    "reactions": [],
+    "interactions": [],
+    "interactionStatus": "none",
+    "requiresManualRouteMap": true,
+    "boundVariables": {},
+    "resolvedVariableModes": {},
+    "explicitVariableModes": {},
+    "styleRefs": {
+      "fill": {
+        "id": "S:2aff51ee91ceb2103ed4615d8c140abed498bb5c,",
+        "name": "SB Gradient",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.4791666865348816,
+                  "g": 0.8263888359069824,
+                  "b": 1,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.30980393290519714,
+                  "g": 0.729411780834198,
+                  "b": 0.9411764740943909,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {}
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "role": "text",
+    "wrapper": false,
+    "boxModel": {
+      "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "margin": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "offset": {
+        "x": 4139,
+        "y": -26641
+      },
+      "size": {
+        "width": 916,
+        "height": 273
+      }
+    },
+    "drawable": true,
+    "renderPlan": {
+      "mode": "text",
+      "suppressChildren": true
+    },
+    "css": {
+      "layout": {
+        "display": "inline-block",
+        "width": "916px"
+      },
+      "box": {
+        "position": "relative"
+      },
+      "typography": {
+        "fontFamily": "Quicksand",
+        "fontStyle": "normal",
+        "fontSize": "140px",
+        "fontWeight": 700,
+        "lineHeight": "normal",
+        "letterSpacing": "0em",
+        "textAlign": "right",
+        "verticalAlign": "center",
+        "textTransform": "uppercase",
+        "color": "rgba(122, 211, 255, 1)"
+      }
+    }
+  },
+  "logicalScreen": {
+    "id": "logical-1809bc9934",
+    "name": "Tied Cricket Match",
+    "width": 916,
+    "height": 273,
+    "variantType": "default",
+    "variantName": "Default",
+    "isDefault": true,
+    "variantCount": 1
+  },
+  "centralUi": {
+    "note": "Screens are composed from centralized components where possible. Unmatched nodes remain available in nodes[].",
+    "components": [],
+    "fallbackTopLevelNodeIds": []
+  },
+  "coverage": {
+    "warningCount": 0,
+    "truncated": false,
+    "warnings": [],
+    "note": "Items here may require manual verification for pixel-perfect output."
+  }
+}

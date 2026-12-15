@@ -75,37 +75,66 @@ class _ConductTossWizardState extends State<ConductTossWizard> {
   void _reload() => setState(_initFutures);
 
   Widget _loadError(String message, {Object? error}) {
-    return SportoScreenShell(
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                message,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white),
-              ),
-              if (error != null) ...[
-                const SizedBox(height: 6),
+    return Scaffold(
+      backgroundColor: const Color(0xFF090C10),
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
                 Text(
-                  '$error',
+                  message,
                   textAlign: TextAlign.center,
-                  style:
-                      const TextStyle(color: Color(0xFFAAAAAA), fontSize: 12),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                if (error != null) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    '$error',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Color(0xFFA0A0A0),
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 18),
+                Semantics(
+                  button: true,
+                  label: 'Retry',
+                  excludeSemantics: true,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: _reload,
+                    child: Container(
+                      width: 160,
+                      height: 48,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
+                        ),
+                      ),
+                      child: const Text(
+                        'Retry',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ],
-              const SizedBox(height: 18),
-              ElevatedButton(
-                onPressed: _reload,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFED7B00),
-                  foregroundColor: Colors.white,
-                ),
-                child: const Text('Retry'),
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -140,8 +169,12 @@ class _ConductTossWizardState extends State<ConductTossWizard> {
             return _loadError('Unable to load toss.', error: snapshot.error);
           }
           if (!snapshot.hasData) {
-            return const SportoScreenShell(
-                body: Center(child: CircularProgressIndicator()));
+            return const Scaffold(
+              backgroundColor: Color(0xFF090C10),
+              body: Center(
+                child: CircularProgressIndicator(color: Color(0xFFED7B00)),
+              ),
+            );
           }
           if (toss?.toss.isCompleted == true) {
             return LiveScoringScreen(
@@ -178,7 +211,8 @@ class _ConductTossWizardState extends State<ConductTossWizard> {
           if (snapshot.hasError) {
             return _loadError('Unable to load match.', error: snapshot.error);
           }
-          return const SportoScreenShell(
+          return const Scaffold(
+            backgroundColor: Color(0xFF090C10),
             body: Center(
               child: CircularProgressIndicator(color: Color(0xFFED7B00)),
             ),
@@ -322,8 +356,12 @@ class _ConductTossView extends StatelessWidget {
         final scale = context.sportoScale;
         final title = state.screenTitle;
 
+        final reduceMotion =
+            MediaQuery.maybeOf(context)?.disableAnimations ?? false;
         return SportoScreenShell(
           body: Container(
+            width: double.infinity,
+            height: double.infinity,
             color: const Color(0xFF090C10),
             child: SafeArea(
               bottom: false,
@@ -355,7 +393,9 @@ class _ConductTossView extends StatelessWidget {
                     // STEP VIEW
                     // ===========================================
                     AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 220),
+                      duration: reduceMotion
+                          ? Duration.zero
+                          : const Duration(milliseconds: 220),
                       switchInCurve: Curves.easeOutCubic,
                       switchOutCurve: Curves.easeInCubic,
                       child: KeyedSubtree(
@@ -411,43 +451,56 @@ class _ConductTossView extends StatelessWidget {
     return Column(
       children: [
         SizedBox(
-          height: 46 * scale,
+          height: 46 * scale < 44 ? 44.0 : 46 * scale,
           child: Row(
             children: [
               // Glassmorphic Back Button (Figma Back: 36x36, r10, fill #ffffff1a)
-              GestureDetector(
-                onTap: () {
-                  if (context.canPop()) {
-                    context.pop();
-                  }
-                },
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10 * scale),
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-                    child: Container(
-                      width: 36 * scale,
-                      height: 36 * scale,
-                      decoration: BoxDecoration(
-                        color: const Color(0x1AFFFFFF),
+              Semantics(
+                button: true,
+                label: 'Back',
+                excludeSemantics: true,
+                child: SizedBox(
+                  width: 44 * scale < 44 ? 44.0 : 44 * scale,
+                  height: 44 * scale < 44 ? 44.0 : 44 * scale,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      if (context.canPop()) {
+                        context.pop();
+                      }
+                    },
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: ClipRRect(
                         borderRadius: BorderRadius.circular(10 * scale),
-                        border: Border.all(
-                          color: const Color(0x33FFFFFF),
-                          width: 0.8,
-                        ),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Color(0x1F000000),
-                            blurRadius: 4,
-                            offset: Offset(0, 2),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+                          child: Container(
+                            width: 36 * scale,
+                            height: 36 * scale,
+                            decoration: BoxDecoration(
+                              color: const Color(0x1AFFFFFF),
+                              borderRadius: BorderRadius.circular(10 * scale),
+                              border: Border.all(
+                                color: const Color(0x33FFFFFF),
+                                width: 0.8,
+                              ),
+                              boxShadow: const [
+                                BoxShadow(
+                                  color: Color(0x1F000000),
+                                  blurRadius: 4,
+                                  offset: Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            alignment: Alignment.center,
+                            child: Icon(
+                              Icons.chevron_left_rounded,
+                              color: Colors.white,
+                              size: 26 * scale,
+                            ),
                           ),
-                        ],
-                      ),
-                      alignment: Alignment.center,
-                      child: Icon(
-                        Icons.chevron_left_rounded,
-                        color: Colors.white,
-                        size: 26 * scale,
+                        ),
                       ),
                     ),
                   ),
@@ -523,13 +576,16 @@ class _ConductTossView extends StatelessWidget {
     required String team1,
     required String team2,
     required double scale,
+    String? leftRole,
+    String? rightRole,
   }) {
+    final hasRoles = leftRole != null || rightRole != null;
     return Container(
       width: double.infinity,
       constraints: BoxConstraints(minHeight: 46 * scale),
       padding: EdgeInsets.symmetric(
         horizontal: 14 * scale,
-        vertical: 12 * scale,
+        vertical: hasRoles ? 10 * scale : 12 * scale,
       ),
       decoration: BoxDecoration(
         color: const Color(0xFF12161C),
@@ -540,17 +596,46 @@ class _ConductTossView extends StatelessWidget {
         ),
       ),
       child: Row(
+        crossAxisAlignment:
+            hasRoles ? CrossAxisAlignment.center : CrossAxisAlignment.center,
         children: [
           Expanded(
-            child: Text(
-              team1,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 14 * scale,
-                fontWeight: FontWeight.w500,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
+            child: hasRoles
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        team1,
+                        style: TextStyle(
+                          color: const Color(0xFF2BB673),
+                          fontSize: 14 * scale,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (leftRole != null) ...[
+                        SizedBox(height: 2 * scale),
+                        Text(
+                          leftRole,
+                          style: TextStyle(
+                            color: const Color(0xFFFEBD38),
+                            fontSize: 13 * scale,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ],
+                  )
+                : Text(
+                    team1,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14 * scale,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 8 * scale),
@@ -564,16 +649,45 @@ class _ConductTossView extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: Text(
-              team2,
-              textAlign: TextAlign.end,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 14 * scale,
-                fontWeight: FontWeight.w500,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
+            child: hasRoles
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        team2,
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          color: const Color(0xFF2BB673),
+                          fontSize: 14 * scale,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (rightRole != null) ...[
+                        SizedBox(height: 2 * scale),
+                        Text(
+                          rightRole,
+                          textAlign: TextAlign.end,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 13 * scale,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ],
+                  )
+                : Text(
+                    team2,
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14 * scale,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
           ),
         ],
       ),
@@ -590,16 +704,20 @@ class _ConductTossView extends StatelessWidget {
     double scale,
   ) {
     final isFlip = state.tossMode == TossMode.flipCoin;
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final animDuration =
+        reduceMotion ? Duration.zero : const Duration(milliseconds: 180);
     return ClipRRect(
       borderRadius: BorderRadius.circular(14 * scale),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
         child: Container(
           width: double.infinity,
-          height: 42 * scale,
-          padding: EdgeInsets.all(4 * scale),
+          height: 48 * scale,
+          padding: EdgeInsets.all(2 * scale),
           decoration: BoxDecoration(
-            color: const Color(0x1F2BB673),
+            color: const Color(0xFF12161C),
             borderRadius: BorderRadius.circular(14 * scale),
             border: Border.all(
               color: const Color(0x33FFFFFF),
@@ -609,36 +727,44 @@ class _ConductTossView extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                child: GestureDetector(
-                  onTap: () => context
-                      .read<ConductTossBloc>()
-                      .add(const SelectTossMode(TossMode.flipCoin)),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: isFlip
-                          ? const Color(0xFF2BB673)
-                          : const Color(0xFF090C10),
-                      borderRadius: BorderRadius.circular(10 * scale),
-                      boxShadow: isFlip
-                          ? const [
-                              BoxShadow(
-                                color: Color(0x332BB673),
-                                blurRadius: 4,
-                                offset: Offset(0, 4),
-                              ),
-                            ]
-                          : null,
-                    ),
-                    child: Text(
-                      'Flip Coin',
-                      style: TextStyle(
+                child: Semantics(
+                  button: true,
+                  selected: isFlip,
+                  label: 'Flip Coin',
+                  excludeSemantics: true,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => context
+                        .read<ConductTossBloc>()
+                        .add(const SelectTossMode(TossMode.flipCoin)),
+                    child: AnimatedContainer(
+                      duration: animDuration,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
                         color: isFlip
-                            ? const Color(0xFF0E0C08)
-                            : const Color(0xFFA0A0A0),
-                        fontSize: 14 * scale,
-                        fontWeight: isFlip ? FontWeight.w700 : FontWeight.w500,
+                            ? const Color(0xFF2BB673)
+                            : const Color(0xFF090C10),
+                        borderRadius: BorderRadius.circular(11 * scale),
+                        boxShadow: isFlip
+                            ? const [
+                                BoxShadow(
+                                  color: Color(0x332BB673),
+                                  blurRadius: 4,
+                                  offset: Offset(0, 4),
+                                ),
+                              ]
+                            : null,
+                      ),
+                      child: Text(
+                        'Flip Coin',
+                        style: TextStyle(
+                          color: isFlip
+                              ? const Color(0xFF0E0C08)
+                              : const Color(0xFFA0A0A0),
+                          fontSize: 14 * scale,
+                          fontWeight:
+                              isFlip ? FontWeight.w700 : FontWeight.w500,
+                        ),
                       ),
                     ),
                   ),
@@ -646,36 +772,44 @@ class _ConductTossView extends StatelessWidget {
               ),
               SizedBox(width: 8 * scale),
               Expanded(
-                child: GestureDetector(
-                  onTap: () => context
-                      .read<ConductTossBloc>()
-                      .add(const SelectTossMode(TossMode.enterResult)),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: !isFlip
-                          ? const Color(0xFF2BB673)
-                          : const Color(0xFF090C10),
-                      borderRadius: BorderRadius.circular(10 * scale),
-                      boxShadow: !isFlip
-                          ? const [
-                              BoxShadow(
-                                color: Color(0x332BB673),
-                                blurRadius: 4,
-                                offset: Offset(0, 4),
-                              ),
-                            ]
-                          : null,
-                    ),
-                    child: Text(
-                      'Enter Result',
-                      style: TextStyle(
+                child: Semantics(
+                  button: true,
+                  selected: !isFlip,
+                  label: 'Enter Result',
+                  excludeSemantics: true,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => context
+                        .read<ConductTossBloc>()
+                        .add(const SelectTossMode(TossMode.enterResult)),
+                    child: AnimatedContainer(
+                      duration: animDuration,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
                         color: !isFlip
-                            ? const Color(0xFF0E0C08)
-                            : const Color(0xFFA0A0A0),
-                        fontSize: 14 * scale,
-                        fontWeight: !isFlip ? FontWeight.w700 : FontWeight.w500,
+                            ? const Color(0xFF2BB673)
+                            : const Color(0xFF090C10),
+                        borderRadius: BorderRadius.circular(11 * scale),
+                        boxShadow: !isFlip
+                            ? const [
+                                BoxShadow(
+                                  color: Color(0x332BB673),
+                                  blurRadius: 4,
+                                  offset: Offset(0, 4),
+                                ),
+                              ]
+                            : null,
+                      ),
+                      child: Text(
+                        'Enter Result',
+                        style: TextStyle(
+                          color: !isFlip
+                              ? const Color(0xFF0E0C08)
+                              : const Color(0xFFA0A0A0),
+                          fontSize: 14 * scale,
+                          fontWeight:
+                              !isFlip ? FontWeight.w700 : FontWeight.w500,
+                        ),
                       ),
                     ),
                   ),
@@ -893,7 +1027,7 @@ class _ConductTossView extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: 16 * scale,
-        vertical: 14 * scale,
+        vertical: 4 * scale,
       ),
       decoration: BoxDecoration(
         color: const Color(0xFF12161C),
@@ -931,15 +1065,33 @@ class _ConductTossView extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          GestureDetector(
-            onTap: () =>
-                context.read<ConductTossBloc>().add(ResetCallingTeam()),
-            child: Text(
-              'Change',
-              style: TextStyle(
-                color: const Color(0xFF7AD3FF),
-                fontSize: 14 * scale,
-                fontWeight: FontWeight.w600,
+          Semantics(
+            button: true,
+            label: 'Change calling team',
+            excludeSemantics: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () =>
+                  context.read<ConductTossBloc>().add(ResetCallingTeam()),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minWidth: 44 * scale < 44 ? 44.0 : 44 * scale,
+                  minHeight: 44 * scale < 44 ? 44.0 : 44 * scale,
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 4 * scale),
+                  child: Center(
+                    widthFactor: 1,
+                    child: Text(
+                      'Change',
+                      style: TextStyle(
+                        color: const Color(0xFF7AD3FF),
+                        fontSize: 14 * scale,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -999,69 +1151,80 @@ class _ConductTossView extends StatelessWidget {
     required VoidCallback onTap,
     required double scale,
   }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        height: 160 * scale,
-        padding: EdgeInsets.symmetric(
-          horizontal: 10 * scale,
-          vertical: 16 * scale,
-        ),
-        decoration: BoxDecoration(
-          color: selected ? const Color(0x1A2BB673) : const Color(0x991B2335),
-          borderRadius: BorderRadius.circular(16 * scale),
-          border: Border.all(
-            color: selected ? const Color(0xFF2BB673) : const Color(0x4D7AD0FA),
-            width: selected ? 1.2 : 1.0,
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: team.name,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration:
+              reduceMotion ? Duration.zero : const Duration(milliseconds: 180),
+          height: 160 * scale,
+          padding: EdgeInsets.symmetric(
+            horizontal: 10 * scale,
+            vertical: 16 * scale,
           ),
-          boxShadow: selected
-              ? const [
-                  BoxShadow(
-                    color: Color(0x4D17A25F),
-                    blurRadius: 24,
-                    offset: Offset(2, 6),
-                  ),
-                  BoxShadow(
-                    color: Color(0x1A000000),
-                    blurRadius: 8,
-                    offset: Offset(0, 2),
-                  ),
-                ]
-              : null,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 90 * scale,
-              height: 90 * scale,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20 * scale),
-                color: const Color(0xFF1A2332),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: team.logoUrl != null && team.logoUrl!.isNotEmpty
-                  ? Image.network(
-                      team.logoUrl!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => _fallbackLogo(team, scale),
-                    )
-                  : _fallbackLogo(team, scale),
+          decoration: BoxDecoration(
+            color: selected ? const Color(0x1A2BB673) : const Color(0x991B2335),
+            borderRadius: BorderRadius.circular(16 * scale),
+            border: Border.all(
+              color:
+                  selected ? const Color(0xFF2BB673) : const Color(0x4D7AD0FA),
+              width: selected ? 1.2 : 1.0,
             ),
-            SizedBox(height: 10 * scale),
-            Text(
-              team.name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: selected ? const Color(0xFF2BB673) : Colors.white,
-                fontSize: 14 * scale,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+            boxShadow: selected
+                ? const [
+                    BoxShadow(
+                      color: Color(0x4D17A25F),
+                      blurRadius: 24,
+                      offset: Offset(2, 6),
+                    ),
+                    BoxShadow(
+                      color: Color(0x1A000000),
+                      blurRadius: 8,
+                      offset: Offset(0, 2),
+                    ),
+                  ]
+                : null,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 90 * scale,
+                height: 90 * scale,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20 * scale),
+                  color: const Color(0xFF1A2332),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: team.logoUrl != null && team.logoUrl!.isNotEmpty
+                    ? Image.network(
+                        team.logoUrl!,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) =>
+                            _fallbackLogo(team, scale),
+                      )
+                    : _fallbackLogo(team, scale),
               ),
-            ),
-          ],
+              SizedBox(height: 10 * scale),
+              Text(
+                team.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: selected ? const Color(0xFF2BB673) : Colors.white,
+                  fontSize: 14 * scale,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -1105,53 +1268,63 @@ class _ConductTossView extends StatelessWidget {
     required VoidCallback onTap,
     required double scale,
   }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        height: 160 * scale,
-        padding: EdgeInsets.symmetric(
-          horizontal: 10 * scale,
-          vertical: 16 * scale,
-        ),
-        decoration: BoxDecoration(
-          color: selected ? const Color(0x1A2BB673) : const Color(0x991B2335),
-          borderRadius: BorderRadius.circular(16 * scale),
-          border: Border.all(
-            color: selected ? const Color(0xFF2BB673) : const Color(0x4D7AD0FA),
-            width: selected ? 1.2 : 1.0,
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration:
+              reduceMotion ? Duration.zero : const Duration(milliseconds: 180),
+          height: 160 * scale,
+          padding: EdgeInsets.symmetric(
+            horizontal: 10 * scale,
+            vertical: 16 * scale,
           ),
-          boxShadow: selected
-              ? const [
-                  BoxShadow(
-                    color: Color(0x4D17A25F),
-                    blurRadius: 24,
-                    offset: Offset(2, 6),
-                  ),
-                ]
-              : null,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(
-              width: 86 * scale,
-              height: 86 * scale,
-              child: Image.asset(
-                asset,
-                fit: BoxFit.contain,
-              ),
+          decoration: BoxDecoration(
+            color: selected ? const Color(0x1A2BB673) : const Color(0x991B2335),
+            borderRadius: BorderRadius.circular(16 * scale),
+            border: Border.all(
+              color:
+                  selected ? const Color(0xFF2BB673) : const Color(0x4D7AD0FA),
+              width: selected ? 1.2 : 1.0,
             ),
-            SizedBox(height: 10 * scale),
-            Text(
-              label,
-              style: TextStyle(
-                color: selected ? const Color(0xFF2BB673) : Colors.white,
-                fontSize: 14 * scale,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+            boxShadow: selected
+                ? const [
+                    BoxShadow(
+                      color: Color(0x4D17A25F),
+                      blurRadius: 24,
+                      offset: Offset(2, 6),
+                    ),
+                  ]
+                : null,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                width: 86 * scale,
+                height: 86 * scale,
+                child: Image.asset(
+                  asset,
+                  fit: BoxFit.contain,
+                ),
               ),
-            ),
-          ],
+              SizedBox(height: 10 * scale),
+              Text(
+                label,
+                style: TextStyle(
+                  color: selected ? const Color(0xFF2BB673) : Colors.white,
+                  fontSize: 14 * scale,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -1357,47 +1530,69 @@ class _ConductTossView extends StatelessWidget {
     required VoidCallback onTap,
     required double scale,
   }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        height: 130 * scale,
-        decoration: BoxDecoration(
-          color: selected ? const Color(0xFF2A4250) : const Color(0xFF1B222F),
-          borderRadius: BorderRadius.circular(16 * scale),
-          border: Border.all(
-            color: selected ? const Color(0xFF5185A1) : const Color(0xFF28394B),
-            width: selected ? 1.8 : 1.0,
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          height: 130 * scale,
+          padding: EdgeInsets.all(12 * scale),
+          decoration: BoxDecoration(
+            color: selected ? const Color(0x1A2BB673) : const Color(0xFF12161C),
+            borderRadius: BorderRadius.circular(16 * scale),
+            border: Border.all(
+              color:
+                  selected ? const Color(0xFF2BB673) : const Color(0xFF28394B),
+              width: selected ? 1.4 : 1.0,
+            ),
+            boxShadow: selected
+                ? const [
+                    BoxShadow(
+                      color: Color(0x4D17A25F),
+                      blurRadius: 24,
+                      offset: Offset(2, 6),
+                    ),
+                  ]
+                : null,
           ),
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                    color: const Color(0xFF5185A1).withValues(alpha: 0.35),
-                    blurRadius: 16,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 64 * scale,
+                height: 64 * scale,
+                padding: EdgeInsets.all(6 * scale),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFD7ECF7),
+                  borderRadius: BorderRadius.circular(14 * scale),
+                ),
+                child: Image.asset(
+                  assetPath,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) => Icon(
+                    label.contains('Bat')
+                        ? Icons.sports_cricket
+                        : Icons.sports_baseball,
+                    color: const Color(0xFF1B2335),
+                    size: 32 * scale,
                   ),
-                ]
-              : null,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              label.contains('Bat')
-                  ? Icons.sports_cricket
-                  : Icons.sports_baseball,
-              color: selected ? Colors.white : const Color(0xFF7AD3FF),
-              size: 36 * scale,
-            ),
-            SizedBox(height: 10 * scale),
-            Text(
-              label,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 14 * scale,
-                fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
-          ],
+              SizedBox(height: 10 * scale),
+              Text(
+                label,
+                style: TextStyle(
+                  color: selected ? const Color(0xFF2BB673) : Colors.white,
+                  fontSize: 14 * scale,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -1435,13 +1630,20 @@ class _ConductTossView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _buildMatchStrip(
+          team1: battingTeam.name,
+          team2: bowlingTeam.name,
+          leftRole: 'Batting',
+          rightRole: 'Bowling',
+          scale: scale,
+        ),
+        SizedBox(height: 16 * scale),
         // ------------------------------------------------------
-        // CARD 1: SELECT STRIKER
+        // CARD 1: STRIKER
         // ------------------------------------------------------
         _FigmaPlayerSelector(
-          title: 'Select Striker',
-          teamSubtitle: '${battingTeam.name} Batting',
-          icon: Icons.sports_cricket,
+          title: 'Striker',
+          teamLabel: battingTeam.name,
           players: displayBattingPlayers,
           selectedId: activeStrikerId,
           excludedId: activeNonStrikerId,
@@ -1454,12 +1656,11 @@ class _ConductTossView extends StatelessWidget {
         SizedBox(height: 12 * scale),
 
         // ------------------------------------------------------
-        // CARD 2: SELECT NON-STRIKER
+        // CARD 2: NON-STRIKER
         // ------------------------------------------------------
         _FigmaPlayerSelector(
-          title: 'Select Non-Striker',
-          teamSubtitle: '${battingTeam.name} Batting',
-          icon: Icons.sports_cricket_outlined,
+          title: 'Non - Striker',
+          teamLabel: battingTeam.name,
           players: displayBattingPlayers,
           selectedId: activeNonStrikerId,
           excludedId: activeStrikerId,
@@ -1472,12 +1673,11 @@ class _ConductTossView extends StatelessWidget {
         SizedBox(height: 12 * scale),
 
         // ------------------------------------------------------
-        // CARD 3: SELECT OPENING BOWLER
+        // CARD 3: OPENING BOWLER
         // ------------------------------------------------------
         _FigmaPlayerSelector(
-          title: 'Select Opening Bowler',
-          teamSubtitle: '${bowlingTeam.name} Bowling',
-          icon: Icons.sports_baseball,
+          title: 'Opening Bowler',
+          teamLabel: bowlingTeam.name,
           players: displayBowlingPlayers,
           selectedId: activeBowlerId,
           excludedId: null,
@@ -1489,10 +1689,10 @@ class _ConductTossView extends StatelessWidget {
         SizedBox(height: 28 * scale),
 
         // ------------------------------------------------------
-        // CONFIRM OPENERS BUTTON
+        // START SCORING BUTTON
         // ------------------------------------------------------
         _buildGoldenButton(
-          label: 'Confirm Openers',
+          label: 'Start Scoring',
           scale: scale,
           disabled: false,
           onPressed: () {
@@ -1558,9 +1758,45 @@ class _ConductTossView extends StatelessWidget {
         bowlingPlayers.where((p) => p.id == activeBowlerId).firstOrNull ??
             bowlingPlayers.firstOrNull;
 
-    final strikerDisplay = striker?.displayName ?? 'Not selected';
-    final nonStrikerDisplay = nonStriker?.displayName ?? 'Not selected';
-    final openingBowlerDisplay = openingBowler?.displayName ?? 'Not selected';
+    Widget playerText(TossPlayer? player) {
+      if (player == null) {
+        return Text(
+          'Not selected',
+          textAlign: TextAlign.end,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: const Color(0xFFA0A0A0),
+            fontSize: 14 * scale,
+            fontWeight: FontWeight.w500,
+          ),
+        );
+      }
+      return Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(
+              text: player.name,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 14 * scale,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            if (player.captain)
+              TextSpan(
+                text: ' (Captain)',
+                style: TextStyle(
+                  color: const Color(0xFFFEBD38),
+                  fontSize: 14 * scale,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+          ],
+        ),
+        textAlign: TextAlign.end,
+        overflow: TextOverflow.ellipsis,
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1591,21 +1827,49 @@ class _ConductTossView extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 8 * scale),
-              Text(
-                '${battingTeam.name} First Batting',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 16 * scale,
-                  fontWeight: FontWeight.w600,
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: battingTeam.name,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16 * scale,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    TextSpan(
+                      text: ' First Batting',
+                      style: TextStyle(
+                        color: const Color(0xFFFEBD38),
+                        fontSize: 16 * scale,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               SizedBox(height: 3 * scale),
-              Text(
-                'Vs ${bowlingTeam.name} Bowling',
-                style: TextStyle(
-                  color: const Color(0xFFAAAAAA),
-                  fontSize: 14 * scale,
-                  fontWeight: FontWeight.w500,
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: 'Vs ',
+                      style: TextStyle(
+                        color: const Color(0xFFAAAAAA),
+                        fontSize: 14 * scale,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    TextSpan(
+                      text: '${bowlingTeam.name} Bowling',
+                      style: TextStyle(
+                        color: const Color(0xFF7AD3FF),
+                        fontSize: 14 * scale,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -1649,16 +1913,31 @@ class _ConductTossView extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    GestureDetector(
-                      onTap: () => context
-                          .read<ConductTossBloc>()
-                          .add(EditOpenersRequested()),
-                      child: Text(
-                        'Edit',
-                        style: TextStyle(
-                          color: const Color(0xFF7AD3FF),
-                          fontSize: 13 * scale,
-                          fontWeight: FontWeight.w600,
+                    Semantics(
+                      button: true,
+                      label: 'Edit openers',
+                      excludeSemantics: true,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => context
+                            .read<ConductTossBloc>()
+                            .add(EditOpenersRequested()),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minWidth: 44 * scale < 44 ? 44.0 : 44 * scale,
+                            minHeight: 44 * scale < 44 ? 44.0 : 44 * scale,
+                          ),
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: Text(
+                              'Edit',
+                              style: TextStyle(
+                                color: const Color(0xFF7AD3FF),
+                                fontSize: 13 * scale,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -1685,16 +1964,7 @@ class _ConductTossView extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: Text(
-                        strikerDisplay,
-                        textAlign: TextAlign.end,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 14 * scale,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
+                      child: playerText(striker),
                     ),
                   ],
                 ),
@@ -1719,16 +1989,7 @@ class _ConductTossView extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: Text(
-                        nonStrikerDisplay,
-                        textAlign: TextAlign.end,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 14 * scale,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
+                      child: playerText(nonStriker),
                     ),
                   ],
                 ),
@@ -1758,16 +2019,7 @@ class _ConductTossView extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: Text(
-                        openingBowlerDisplay,
-                        textAlign: TextAlign.end,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 14 * scale,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
+                      child: playerText(openingBowler),
                     ),
                   ],
                 ),
@@ -1782,7 +2034,7 @@ class _ConductTossView extends StatelessWidget {
         // PRIMARY BUTTON (Figma Primary Button: Ready)
         // ------------------------------------------------------
         _buildGoldenButton(
-          label: 'Ready',
+          label: 'Let’s Begin First Over',
           scale: scale,
           disabled: false,
           onPressed: () {
@@ -1816,55 +2068,62 @@ class _ConductTossView extends StatelessWidget {
     double? width,
   }) {
     return Center(
-      child: GestureDetector(
-        onTap: (disabled || loading) ? null : onPressed,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          width: width ?? (270 * scale),
-          height: 48 * scale,
-          decoration: BoxDecoration(
-            color: disabled ? const Color(0xFF161411) : null,
-            gradient: disabled
-                ? null
-                : const LinearGradient(
-                    colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
+      child: Semantics(
+        button: true,
+        enabled: !disabled && !loading,
+        label: label,
+        excludeSemantics: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: (disabled || loading) ? null : onPressed,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            width: width ?? (270 * scale),
+            height: 48 * scale,
+            decoration: BoxDecoration(
+              color: disabled ? const Color(0xFF161411) : null,
+              gradient: disabled
+                  ? null
+                  : const LinearGradient(
+                      colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                    ),
+              borderRadius: BorderRadius.circular(16 * scale),
+              boxShadow: disabled
+                  ? null
+                  : [
+                      BoxShadow(
+                        color: const Color(0xFFED7B00).withValues(alpha: 0.35),
+                        blurRadius: 30,
+                        offset: const Offset(2, 10),
+                      ),
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.1),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+            ),
+            alignment: Alignment.center,
+            child: loading
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2.5,
+                      color: Colors.white,
+                    ),
+                  )
+                : Text(
+                    label,
+                    style: TextStyle(
+                      color: disabled ? const Color(0xFF4A4540) : Colors.white,
+                      fontSize: 15 * scale,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-            borderRadius: BorderRadius.circular(16 * scale),
-            boxShadow: disabled
-                ? null
-                : [
-                    BoxShadow(
-                      color: const Color(0xFFED7B00).withValues(alpha: 0.35),
-                      blurRadius: 30,
-                      offset: const Offset(2, 10),
-                    ),
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.1),
-                      blurRadius: 8,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
           ),
-          alignment: Alignment.center,
-          child: loading
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: Colors.white,
-                  ),
-                )
-              : Text(
-                  label,
-                  style: TextStyle(
-                    color: disabled ? const Color(0xFF4A4540) : Colors.white,
-                    fontSize: 15 * scale,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
         ),
       ),
     );
@@ -1930,8 +2189,7 @@ Future<String?> _showTossOtpDialog(BuildContext context) async {
 
 class _FigmaPlayerSelector extends StatefulWidget {
   final String title;
-  final String teamSubtitle;
-  final IconData icon;
+  final String teamLabel;
   final List<TossPlayer> players;
   final String? selectedId;
   final String? excludedId;
@@ -1941,8 +2199,7 @@ class _FigmaPlayerSelector extends StatefulWidget {
 
   const _FigmaPlayerSelector({
     required this.title,
-    required this.teamSubtitle,
-    required this.icon,
+    required this.teamLabel,
     required this.players,
     required this.selectedId,
     this.excludedId,
@@ -1956,17 +2213,14 @@ class _FigmaPlayerSelector extends StatefulWidget {
 }
 
 class _FigmaPlayerSelectorState extends State<_FigmaPlayerSelector> {
-  bool _isExpanded = false;
+  bool _isExpanded = true;
   bool _showAll = false;
 
   @override
   Widget build(BuildContext context) {
     final scale = widget.scale;
-    final selectedPlayer =
-        widget.players.where((p) => p.id == widget.selectedId).firstOrNull;
-
     final displayedPlayers =
-        _showAll ? widget.players : widget.players.take(4).toList();
+        _showAll ? widget.players : widget.players.take(5).toList();
 
     return Container(
       width: double.infinity,
@@ -1981,115 +2235,57 @@ class _FigmaPlayerSelectorState extends State<_FigmaPlayerSelector> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header Row
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () {
-              setState(() {
-                _isExpanded = !_isExpanded;
-              });
-            },
-            child: Padding(
-              padding: EdgeInsets.all(14 * scale),
-              child: Row(
-                children: [
-                  Container(
-                    width: 34 * scale,
-                    height: 34 * scale,
-                    decoration: BoxDecoration(
-                      color: const Color(0x1A7AD3FF),
-                      borderRadius: BorderRadius.circular(8 * scale),
-                    ),
-                    alignment: Alignment.center,
-                    child: Icon(
-                      widget.icon,
-                      color: const Color(0xFF7AD3FF),
-                      size: 18 * scale,
-                    ),
+          Semantics(
+            button: true,
+            expanded: _isExpanded,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                setState(() {
+                  _isExpanded = !_isExpanded;
+                });
+              },
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: 48 * scale),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 14 * scale,
+                    vertical: 12 * scale,
                   ),
-                  SizedBox(width: 10 * scale),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
                           widget.title,
                           style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 15 * scale,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        SizedBox(height: 2 * scale),
-                        Text(
-                          widget.teamSubtitle,
-                          style: TextStyle(
                             color: const Color(0xFF7AD3FF),
-                            fontSize: 12 * scale,
+                            fontSize: 14 * scale,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(width: 8 * scale),
-                  Container(
-                    constraints: BoxConstraints(maxWidth: 140 * scale),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 8 * scale,
-                      vertical: 4 * scale,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0x1A2BB673),
-                      borderRadius: BorderRadius.circular(12 * scale),
-                      border: Border.all(
-                        color: const Color(0xFF2BB673),
-                        width: 0.8,
                       ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.check_circle_rounded,
-                          color: const Color(0xFF2BB673),
-                          size: 12 * scale,
-                        ),
-                        SizedBox(width: 4 * scale),
-                        Flexible(
-                          child: Text(
-                            selectedPlayer?.name ?? 'Select',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: const Color(0xFF2BB673),
-                              fontSize: 12 * scale,
-                              fontWeight: FontWeight.w600,
-                            ),
+                      SizedBox(width: 8 * scale),
+                      Flexible(
+                        child: Text(
+                          widget.teamLabel,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.end,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 14 * scale,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                  SizedBox(width: 6 * scale),
-                  Icon(
-                    _isExpanded
-                        ? Icons.keyboard_arrow_up_rounded
-                        : Icons.keyboard_arrow_down_rounded,
-                    color: const Color(0xFFAAAAAA),
-                    size: 20 * scale,
-                  ),
-                ],
+                ),
               ),
             ),
           ),
-
-          // Expanded List
           if (_isExpanded) ...[
-            Container(
-              height: 0.8,
-              color: const Color(0x1AFFFFFF),
-            ),
+            Container(height: 0.8, color: const Color(0x1AFFFFFF)),
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: 10 * scale,
@@ -2098,28 +2294,34 @@ class _FigmaPlayerSelectorState extends State<_FigmaPlayerSelector> {
               child: Column(
                 children: [
                   for (final p in displayedPlayers)
-                    _buildPlayerRow(
-                      player: p,
-                      scale: scale,
-                    ),
-                  if (widget.players.length > 4)
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          _showAll = !_showAll;
-                        });
-                      },
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: 8 * scale),
-                        child: Center(
-                          child: Text(
-                            _showAll
-                                ? 'Show Less'
-                                : 'Show all ${widget.players.length} players',
-                            style: TextStyle(
-                              color: const Color(0xFF7AD3FF),
-                              fontSize: 13 * scale,
-                              fontWeight: FontWeight.w600,
+                    _buildPlayerRow(player: p, scale: scale),
+                  if (widget.players.length > 5)
+                    Semantics(
+                      button: true,
+                      label: _showAll
+                          ? 'Show fewer players'
+                          : 'Show all ${widget.players.length} players',
+                      excludeSemantics: true,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () {
+                          setState(() {
+                            _showAll = !_showAll;
+                          });
+                        },
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                              minHeight: 44 * scale < 44 ? 44.0 : 44 * scale),
+                          child: Center(
+                            child: Text(
+                              _showAll
+                                  ? 'Show Less'
+                                  : 'Show all ${widget.players.length} players',
+                              style: TextStyle(
+                                color: const Color(0xFF7AD3FF),
+                                fontSize: 13 * scale,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),
@@ -2141,130 +2343,96 @@ class _FigmaPlayerSelectorState extends State<_FigmaPlayerSelector> {
     final isSelected = player.id == widget.selectedId;
     final isExcluded = player.id == widget.excludedId;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: isExcluded
-          ? null
-          : () {
-              widget.onSelected(player.id);
-            },
-      child: Container(
-        margin: EdgeInsets.symmetric(vertical: 3 * scale),
-        padding: EdgeInsets.symmetric(
-          horizontal: 10 * scale,
-          vertical: 8 * scale,
-        ),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? const Color(0x1A2BB673)
-              : isExcluded
-                  ? const Color(0x08FFFFFF)
-                  : const Color(0xFF181D26),
-          borderRadius: BorderRadius.circular(8 * scale),
-          border: Border.all(
-            color:
-                isSelected ? const Color(0xFF2BB673) : const Color(0x0DFFFFFF),
-            width: isSelected ? 1.0 : 0.6,
-          ),
-        ),
-        child: Row(
-          children: [
-            // Radio Indicator
-            Container(
-              width: 18 * scale,
-              height: 18 * scale,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: isSelected
-                      ? const Color(0xFF2BB673)
-                      : isExcluded
-                          ? const Color(0xFF444444)
-                          : const Color(0xFF556070),
-                  width: 1.5,
-                ),
-              ),
-              alignment: Alignment.center,
-              child: isSelected
-                  ? Container(
-                      width: 10 * scale,
-                      height: 10 * scale,
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Color(0xFF2BB673),
-                      ),
-                    )
-                  : null,
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      enabled: !isExcluded,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: isExcluded
+            ? null
+            : () {
+                widget.onSelected(player.id);
+              },
+        child: ConstrainedBox(
+          constraints:
+              BoxConstraints(minHeight: 44 * scale < 44 ? 44.0 : 44 * scale),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 4 * scale,
+              vertical: 6 * scale,
             ),
-            SizedBox(width: 10 * scale),
-
-            // Player Name
-            Expanded(
-              child: Row(
-                children: [
-                  Flexible(
-                    child: Text(
-                      player.name,
-                      style: TextStyle(
-                        color: isExcluded
-                            ? const Color(0xFF555555)
-                            : isSelected
-                                ? const Color(0xFF2BB673)
-                                : Colors.white,
-                        fontSize: 14 * scale,
-                        fontWeight:
-                            isSelected ? FontWeight.w600 : FontWeight.w500,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
+            child: Row(
+              children: [
+                Container(
+                  width: 18 * scale,
+                  height: 18 * scale,
+                  decoration: BoxDecoration(
+                    color: isSelected
+                        ? const Color(0xFF2BB673)
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(5 * scale),
+                    border: isSelected
+                        ? null
+                        : Border.all(
+                            color: isExcluded
+                                ? const Color(0xFF444444)
+                                : const Color(0xFF8A8A8A),
+                            width: 1.2,
+                          ),
                   ),
-                  if (player.captain) ...[
-                    SizedBox(width: 6 * scale),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 6 * scale,
-                        vertical: 1.5 * scale,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0x26FEBD38),
-                        borderRadius: BorderRadius.circular(4 * scale),
-                        border: Border.all(
-                          color: const Color(0x66FEBD38),
-                          width: 0.6,
-                        ),
-                      ),
-                      child: Text(
-                        'Captain',
+                  alignment: Alignment.center,
+                  child: isSelected
+                      ? Icon(
+                          Icons.check_rounded,
+                          color: Colors.white,
+                          size: 13 * scale,
+                        )
+                      : null,
+                ),
+                SizedBox(width: 10 * scale),
+                Expanded(
+                  child: Wrap(
+                    spacing: 4 * scale,
+                    runSpacing: 2 * scale,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        player.name,
                         style: TextStyle(
-                          color: const Color(0xFFFEBD38),
-                          fontSize: 10 * scale,
-                          fontWeight: FontWeight.w700,
+                          color: isExcluded
+                              ? const Color(0xFF8A8A8A)
+                              : isSelected
+                                  ? Colors.white
+                                  : const Color(0xFF8A8A8A),
+                          fontSize: 14 * scale,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
-                    ),
-                  ],
-                  if (isExcluded && widget.excludedReason != null) ...[
-                    SizedBox(width: 6 * scale),
-                    Text(
-                      '(${widget.excludedReason})',
-                      style: TextStyle(
-                        color: const Color(0xFF666666),
-                        fontSize: 11 * scale,
-                        fontStyle: FontStyle.italic,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
+                      if (player.captain)
+                        Text(
+                          '(Captain)',
+                          style: TextStyle(
+                            color: const Color(0xFFFEBD38),
+                            fontSize: 12 * scale,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      if (isExcluded && widget.excludedReason != null)
+                        Text(
+                          '(${widget.excludedReason})',
+                          style: TextStyle(
+                            color: const Color(0xFF8A8A8A),
+                            fontSize: 11 * scale,
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-
-            if (isSelected)
-              Icon(
-                Icons.check_rounded,
-                color: const Color(0xFF2BB673),
-                size: 18 * scale,
-              ),
-          ],
+          ),
         ),
       ),
     );

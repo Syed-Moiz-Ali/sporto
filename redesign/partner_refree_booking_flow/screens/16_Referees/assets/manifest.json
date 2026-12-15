@@ -1,0 +1,997 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:40:53.542Z",
+  "screen": {
+    "id": "4532:22203",
+    "name": "Referees"
+  },
+  "assets": [
+    {
+      "ref": "svg-4532_22230",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "a5e8f9c3c79f",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-a5e8f9c3c79f.svg",
+      "pngFileName": "assets/png/vector-a5e8f9c3c79f@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-a5e8f9c3c79f.svg",
+        "png": "assets/png/vector-a5e8f9c3c79f@2x.png"
+      },
+      "nodeId": "4532:22230",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 994,
+      "pngByteLength": 694
+    },
+    {
+      "ref": "svg-4532_22239",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "9354ce6aa75a",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-9354ce6aa75a.svg",
+      "pngFileName": "assets/png/vector-9354ce6aa75a@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-9354ce6aa75a.svg",
+        "png": "assets/png/vector-9354ce6aa75a@2x.png"
+      },
+      "nodeId": "4532:22239",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 28.3882999420166,
+      "height": 26,
+      "byteLength": 1206,
+      "pngByteLength": 765
+    },
+    {
+      "ref": "svg-4532_22246",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "be7d03b4f244",
+      "originalName": "Subtract",
+      "originalFileName": "Subtract.svg",
+      "fileName": "assets/svg/subtract-be7d03b4f244.svg",
+      "pngFileName": "assets/png/subtract-be7d03b4f244@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/subtract-be7d03b4f244.svg",
+        "png": "assets/png/subtract-be7d03b4f244@2x.png"
+      },
+      "nodeId": "4532:22246",
+      "nodeName": "Subtract",
+      "nodeType": "BOOLEAN_OPERATION",
+      "width": 24.3779296875,
+      "height": 23.7890625,
+      "byteLength": 1479,
+      "pngByteLength": 1074
+    },
+    {
+      "ref": "svg-4532_22249",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "e0ac05fc3c8d",
+      "originalName": "Fill-1",
+      "originalFileName": "Fill-1.svg",
+      "fileName": "assets/svg/fill_1-e0ac05fc3c8d.svg",
+      "pngFileName": "assets/png/fill_1-e0ac05fc3c8d@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/fill_1-e0ac05fc3c8d.svg",
+        "png": "assets/png/fill_1-e0ac05fc3c8d@2x.png"
+      },
+      "nodeId": "4532:22249",
+      "nodeName": "Fill-1",
+      "nodeType": "VECTOR",
+      "width": 24.378143310546875,
+      "height": 24.397783279418945,
+      "byteLength": 356,
+      "pngByteLength": 768
+    },
+    {
+      "ref": "svg-4532_22250",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "54c2ef8e3640",
+      "originalName": "Union",
+      "originalFileName": "Union.svg",
+      "fileName": "assets/svg/union-54c2ef8e3640.svg",
+      "pngFileName": "assets/png/union-54c2ef8e3640@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/union-54c2ef8e3640.svg",
+        "png": "assets/png/union-54c2ef8e3640@2x.png"
+      },
+      "nodeId": "4532:22250",
+      "nodeName": "Union",
+      "nodeType": "VECTOR",
+      "width": 26.732364654541016,
+      "height": 26,
+      "byteLength": 2664,
+      "pngByteLength": 2244
+    },
+    {
+      "ref": "composed-4532_22245",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "864d1a86f175",
+      "originalName": "11",
+      "originalFileName": "11.svg",
+      "fileName": "assets/composed/svg/11-864d1a86f175.svg",
+      "pngFileName": "assets/composed/png/11-864d1a86f175@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/11-864d1a86f175.svg",
+        "png": "assets/composed/png/11-864d1a86f175@2x.png"
+      },
+      "nodeId": "4532:22245",
+      "nodeName": "11",
+      "nodeType": "GROUP",
+      "width": 26.732364654541016,
+      "height": 26,
+      "byteLength": 4346,
+      "childVectorRefs": [
+        "svg-4532_22246",
+        "svg-4532_22249",
+        "svg-4532_22250"
+      ],
+      "compositionStats": {
+        "total": 5,
+        "vectors": 5,
+        "shapes": 5,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 2408
+    },
+    {
+      "ref": "composed-4532_22244",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "3a8162cf38e2",
+      "originalName": "Soccer",
+      "originalFileName": "Soccer.svg",
+      "fileName": "assets/composed/svg/soccer-3a8162cf38e2.svg",
+      "pngFileName": "assets/composed/png/soccer-3a8162cf38e2@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/soccer-3a8162cf38e2.svg",
+        "png": "assets/composed/png/soccer-3a8162cf38e2@2x.png"
+      },
+      "nodeId": "4532:22244",
+      "nodeName": "Soccer",
+      "nodeType": "GROUP",
+      "width": 26.732364654541016,
+      "height": 26,
+      "byteLength": 4367,
+      "childVectorRefs": [
+        "svg-4532_22246",
+        "svg-4532_22249",
+        "svg-4532_22250"
+      ],
+      "compositionStats": {
+        "total": 6,
+        "vectors": 5,
+        "shapes": 5,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 2408
+    },
+    {
+      "ref": "composed-4532_22243",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "f6405fa8149d",
+      "originalName": "SVG",
+      "originalFileName": "SVG.svg",
+      "fileName": "assets/composed/svg/svg-f6405fa8149d.svg",
+      "pngFileName": "assets/composed/png/svg-f6405fa8149d@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/svg-f6405fa8149d.svg",
+        "png": "assets/composed/png/svg-f6405fa8149d@2x.png"
+      },
+      "nodeId": "4532:22243",
+      "nodeName": "SVG",
+      "nodeType": "GROUP",
+      "width": 26.732364654541016,
+      "height": 26,
+      "byteLength": 4385,
+      "childVectorRefs": [
+        "svg-4532_22246",
+        "svg-4532_22249",
+        "svg-4532_22250"
+      ],
+      "compositionStats": {
+        "total": 7,
+        "vectors": 5,
+        "shapes": 5,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 2408
+    },
+    {
+      "ref": "composed-4532_22242",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "e9afa6e8fc20",
+      "originalName": "Frame 1171275310",
+      "originalFileName": "Frame 1171275310.svg",
+      "fileName": "assets/composed/svg/frame_1171275310-e9afa6e8fc20.svg",
+      "pngFileName": "assets/composed/png/frame_1171275310-e9afa6e8fc20@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/frame_1171275310-e9afa6e8fc20.svg",
+        "png": "assets/composed/png/frame_1171275310-e9afa6e8fc20@2x.png"
+      },
+      "nodeId": "4532:22242",
+      "nodeName": "Frame 1171275310",
+      "nodeType": "FRAME",
+      "width": 50,
+      "height": 50,
+      "byteLength": 6698,
+      "childVectorRefs": [
+        "svg-4532_22246",
+        "svg-4532_22249",
+        "svg-4532_22250"
+      ],
+      "compositionStats": {
+        "total": 8,
+        "vectors": 5,
+        "shapes": 5,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 9394
+    },
+    {
+      "ref": "svg-4532_22265",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "be7d03b4f244",
+      "originalName": "Subtract",
+      "originalFileName": "Subtract.svg",
+      "fileName": "assets/svg/subtract-be7d03b4f244.svg",
+      "pngFileName": "assets/png/subtract-be7d03b4f244@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/subtract-be7d03b4f244.svg",
+        "png": "assets/png/subtract-be7d03b4f244@2x.png"
+      },
+      "nodeId": "4532:22265",
+      "nodeName": "Subtract",
+      "nodeType": "BOOLEAN_OPERATION",
+      "width": 24.3779296875,
+      "height": 23.7890625,
+      "byteLength": 1479,
+      "pngByteLength": 1074
+    },
+    {
+      "ref": "svg-4532_22268",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "e0ac05fc3c8d",
+      "originalName": "Fill-1",
+      "originalFileName": "Fill-1.svg",
+      "fileName": "assets/svg/fill_1-e0ac05fc3c8d.svg",
+      "pngFileName": "assets/png/fill_1-e0ac05fc3c8d@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/fill_1-e0ac05fc3c8d.svg",
+        "png": "assets/png/fill_1-e0ac05fc3c8d@2x.png"
+      },
+      "nodeId": "4532:22268",
+      "nodeName": "Fill-1",
+      "nodeType": "VECTOR",
+      "width": 24.378143310546875,
+      "height": 24.397783279418945,
+      "byteLength": 356,
+      "pngByteLength": 768
+    },
+    {
+      "ref": "svg-4532_22269",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "54c2ef8e3640",
+      "originalName": "Union",
+      "originalFileName": "Union.svg",
+      "fileName": "assets/svg/union-54c2ef8e3640.svg",
+      "pngFileName": "assets/png/union-54c2ef8e3640@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/union-54c2ef8e3640.svg",
+        "png": "assets/png/union-54c2ef8e3640@2x.png"
+      },
+      "nodeId": "4532:22269",
+      "nodeName": "Union",
+      "nodeType": "VECTOR",
+      "width": 26.732364654541016,
+      "height": 26,
+      "byteLength": 2664,
+      "pngByteLength": 2244
+    },
+    {
+      "ref": "composed-4532_22264",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "864d1a86f175",
+      "originalName": "11",
+      "originalFileName": "11.svg",
+      "fileName": "assets/composed/svg/11-864d1a86f175.svg",
+      "pngFileName": "assets/composed/png/11-864d1a86f175@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/11-864d1a86f175.svg",
+        "png": "assets/composed/png/11-864d1a86f175@2x.png"
+      },
+      "nodeId": "4532:22264",
+      "nodeName": "11",
+      "nodeType": "GROUP",
+      "width": 26.732364654541016,
+      "height": 26,
+      "byteLength": 4346,
+      "childVectorRefs": [
+        "svg-4532_22265",
+        "svg-4532_22268",
+        "svg-4532_22269"
+      ],
+      "compositionStats": {
+        "total": 5,
+        "vectors": 5,
+        "shapes": 5,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 2408
+    },
+    {
+      "ref": "composed-4532_22263",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "3a8162cf38e2",
+      "originalName": "Soccer",
+      "originalFileName": "Soccer.svg",
+      "fileName": "assets/composed/svg/soccer-3a8162cf38e2.svg",
+      "pngFileName": "assets/composed/png/soccer-3a8162cf38e2@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/soccer-3a8162cf38e2.svg",
+        "png": "assets/composed/png/soccer-3a8162cf38e2@2x.png"
+      },
+      "nodeId": "4532:22263",
+      "nodeName": "Soccer",
+      "nodeType": "GROUP",
+      "width": 26.732364654541016,
+      "height": 26,
+      "byteLength": 4367,
+      "childVectorRefs": [
+        "svg-4532_22265",
+        "svg-4532_22268",
+        "svg-4532_22269"
+      ],
+      "compositionStats": {
+        "total": 6,
+        "vectors": 5,
+        "shapes": 5,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 2408
+    },
+    {
+      "ref": "composed-4532_22262",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "f6405fa8149d",
+      "originalName": "SVG",
+      "originalFileName": "SVG.svg",
+      "fileName": "assets/composed/svg/svg-f6405fa8149d.svg",
+      "pngFileName": "assets/composed/png/svg-f6405fa8149d@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/svg-f6405fa8149d.svg",
+        "png": "assets/composed/png/svg-f6405fa8149d@2x.png"
+      },
+      "nodeId": "4532:22262",
+      "nodeName": "SVG",
+      "nodeType": "GROUP",
+      "width": 26.732364654541016,
+      "height": 26,
+      "byteLength": 4385,
+      "childVectorRefs": [
+        "svg-4532_22265",
+        "svg-4532_22268",
+        "svg-4532_22269"
+      ],
+      "compositionStats": {
+        "total": 7,
+        "vectors": 5,
+        "shapes": 5,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 2408
+    },
+    {
+      "ref": "composed-4532_22261",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "731b1e82c253",
+      "originalName": "Frame 1171275310",
+      "originalFileName": "Frame 1171275310.svg",
+      "fileName": "assets/composed/svg/frame_1171275310-731b1e82c253.svg",
+      "pngFileName": "assets/composed/png/frame_1171275310-731b1e82c253@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/frame_1171275310-731b1e82c253.svg",
+        "png": "assets/composed/png/frame_1171275310-731b1e82c253@2x.png"
+      },
+      "nodeId": "4532:22261",
+      "nodeName": "Frame 1171275310",
+      "nodeType": "FRAME",
+      "width": 50,
+      "height": 50,
+      "byteLength": 6698,
+      "childVectorRefs": [
+        "svg-4532_22265",
+        "svg-4532_22268",
+        "svg-4532_22269"
+      ],
+      "compositionStats": {
+        "total": 8,
+        "vectors": 5,
+        "shapes": 5,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 9394
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "4532:22230",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1000003334 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-be7d03b4f244",
+      "file": "shared/assets/svg/Subtract-be7d03b4.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Subtract-be7d03b4.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 1479,
+      "usedAt": [
+        {
+          "nodeId": "4532:22246",
+          "nodeName": "Subtract",
+          "nodeType": "BOOLEAN_OPERATION",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Subtract",
+          "usage": "vector",
+          "x": 12.811306953430176,
+          "y": 13.010706186294556,
+          "width": 24.3779296875,
+          "height": 23.7890625
+        },
+        {
+          "nodeId": "4532:22265",
+          "nodeName": "Subtract",
+          "nodeType": "BOOLEAN_OPERATION",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Subtract",
+          "usage": "vector",
+          "x": 12.811306953430176,
+          "y": 13.010706186294556,
+          "width": 24.3779296875,
+          "height": 23.7890625
+        },
+        {
+          "nodeId": "4532:22246",
+          "nodeName": "Subtract",
+          "nodeType": "BOOLEAN_OPERATION",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Subtract",
+          "usage": "vector",
+          "x": 12.811306953430176,
+          "y": 13.010706186294556,
+          "width": 24.3779296875,
+          "height": 23.7890625
+        },
+        {
+          "nodeId": "4532:22265",
+          "nodeName": "Subtract",
+          "nodeType": "BOOLEAN_OPERATION",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Subtract",
+          "usage": "vector",
+          "x": 12.811306953430176,
+          "y": 13.010706186294556,
+          "width": 24.3779296875,
+          "height": 23.7890625
+        }
+      ]
+    },
+    {
+      "id": "shared-f513d98d5420",
+      "file": "shared/assets/png/Subtract-f513d98d.png",
+      "relativeFromScreen": "../../shared/assets/png/Subtract-f513d98d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 1074,
+      "usedAt": [
+        {
+          "nodeId": "4532:22246",
+          "nodeName": "Subtract",
+          "nodeType": "BOOLEAN_OPERATION",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Subtract",
+          "usage": "vector",
+          "x": 12.811306953430176,
+          "y": 13.010706186294556,
+          "width": 24.3779296875,
+          "height": 23.7890625
+        },
+        {
+          "nodeId": "4532:22265",
+          "nodeName": "Subtract",
+          "nodeType": "BOOLEAN_OPERATION",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Subtract",
+          "usage": "vector",
+          "x": 12.811306953430176,
+          "y": 13.010706186294556,
+          "width": 24.3779296875,
+          "height": 23.7890625
+        },
+        {
+          "nodeId": "4532:22246",
+          "nodeName": "Subtract",
+          "nodeType": "BOOLEAN_OPERATION",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Subtract",
+          "usage": "vector",
+          "x": 12.811306953430176,
+          "y": 13.010706186294556,
+          "width": 24.3779296875,
+          "height": 23.7890625
+        },
+        {
+          "nodeId": "4532:22265",
+          "nodeName": "Subtract",
+          "nodeType": "BOOLEAN_OPERATION",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Subtract",
+          "usage": "vector",
+          "x": 12.811306953430176,
+          "y": 13.010706186294556,
+          "width": 24.3779296875,
+          "height": 23.7890625
+        }
+      ]
+    },
+    {
+      "id": "shared-e0ac05fc3c8d",
+      "file": "shared/assets/svg/Fill-1-e0ac05fc.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Fill-1-e0ac05fc.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 356,
+      "usedAt": [
+        {
+          "nodeId": "4532:22249",
+          "nodeName": "Fill-1",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Fill-1",
+          "usage": "vector",
+          "x": 12.810871481895447,
+          "y": 12.402009069919586,
+          "width": 24.378143310546875,
+          "height": 24.397783279418945
+        },
+        {
+          "nodeId": "4532:22268",
+          "nodeName": "Fill-1",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Fill-1",
+          "usage": "vector",
+          "x": 12.810871481895447,
+          "y": 12.402009069919586,
+          "width": 24.378143310546875,
+          "height": 24.397783279418945
+        },
+        {
+          "nodeId": "4532:22249",
+          "nodeName": "Fill-1",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Fill-1",
+          "usage": "vector",
+          "x": 12.810871481895447,
+          "y": 12.402009069919586,
+          "width": 24.378143310546875,
+          "height": 24.397783279418945
+        },
+        {
+          "nodeId": "4532:22268",
+          "nodeName": "Fill-1",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Fill-1",
+          "usage": "vector",
+          "x": 12.810871481895447,
+          "y": 12.402009069919586,
+          "width": 24.378143310546875,
+          "height": 24.397783279418945
+        }
+      ]
+    },
+    {
+      "id": "shared-701e5df95b5c",
+      "file": "shared/assets/png/Fill-1-701e5df9.png",
+      "relativeFromScreen": "../../shared/assets/png/Fill-1-701e5df9.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 768,
+      "usedAt": [
+        {
+          "nodeId": "4532:22249",
+          "nodeName": "Fill-1",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Fill-1",
+          "usage": "vector",
+          "x": 12.810871481895447,
+          "y": 12.402009069919586,
+          "width": 24.378143310546875,
+          "height": 24.397783279418945
+        },
+        {
+          "nodeId": "4532:22268",
+          "nodeName": "Fill-1",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Fill-1",
+          "usage": "vector",
+          "x": 12.810871481895447,
+          "y": 12.402009069919586,
+          "width": 24.378143310546875,
+          "height": 24.397783279418945
+        },
+        {
+          "nodeId": "4532:22249",
+          "nodeName": "Fill-1",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Fill-1",
+          "usage": "vector",
+          "x": 12.810871481895447,
+          "y": 12.402009069919586,
+          "width": 24.378143310546875,
+          "height": 24.397783279418945
+        },
+        {
+          "nodeId": "4532:22268",
+          "nodeName": "Fill-1",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Fill-1",
+          "usage": "vector",
+          "x": 12.810871481895447,
+          "y": 12.402009069919586,
+          "width": 24.378143310546875,
+          "height": 24.397783279418945
+        }
+      ]
+    },
+    {
+      "id": "shared-54c2ef8e3640",
+      "file": "shared/assets/svg/Union-54c2ef8e.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Union-54c2ef8e.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 2664,
+      "usedAt": [
+        {
+          "nodeId": "4532:22250",
+          "nodeName": "Union",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Union",
+          "usage": "vector",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22269",
+          "nodeName": "Union",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Union",
+          "usage": "vector",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22250",
+          "nodeName": "Union",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Union",
+          "usage": "vector",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22269",
+          "nodeName": "Union",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Union",
+          "usage": "vector",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        }
+      ]
+    },
+    {
+      "id": "shared-b825d7d2c53b",
+      "file": "shared/assets/png/Union-b825d7d2.png",
+      "relativeFromScreen": "../../shared/assets/png/Union-b825d7d2.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 2244,
+      "usedAt": [
+        {
+          "nodeId": "4532:22250",
+          "nodeName": "Union",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Union",
+          "usage": "vector",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22269",
+          "nodeName": "Union",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Union",
+          "usage": "vector",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22250",
+          "nodeName": "Union",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Union",
+          "usage": "vector",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22269",
+          "nodeName": "Union",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Union",
+          "usage": "vector",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        }
+      ]
+    },
+    {
+      "id": "shared-3829aad09953",
+      "file": "shared/assets/png/11-3829aad0.png",
+      "relativeFromScreen": "../../shared/assets/png/11-3829aad0.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 2408,
+      "usedAt": [
+        {
+          "nodeId": "4532:22245",
+          "nodeName": "11",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11",
+          "usage": "composed-graphic",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22264",
+          "nodeName": "11",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11",
+          "usage": "composed-graphic",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22244",
+          "nodeName": "Soccer",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer",
+          "usage": "composed-graphic",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22263",
+          "nodeName": "Soccer",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer",
+          "usage": "composed-graphic",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22243",
+          "nodeName": "SVG",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG",
+          "usage": "composed-graphic",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22262",
+          "nodeName": "SVG",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG",
+          "usage": "composed-graphic",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22245",
+          "nodeName": "11",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11",
+          "usage": "composed-graphic",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22264",
+          "nodeName": "11",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11",
+          "usage": "composed-graphic",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22244",
+          "nodeName": "Soccer",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer",
+          "usage": "composed-graphic",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22263",
+          "nodeName": "Soccer",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer",
+          "usage": "composed-graphic",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22243",
+          "nodeName": "SVG",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG",
+          "usage": "composed-graphic",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        },
+        {
+          "nodeId": "4532:22262",
+          "nodeName": "SVG",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG",
+          "usage": "composed-graphic",
+          "x": 11.633817672729492,
+          "y": 12,
+          "width": 26.732364654541016,
+          "height": 26
+        }
+      ]
+    },
+    {
+      "id": "shared-5f9653ccc90c",
+      "file": "shared/assets/png/Frame-1171275310-5f9653cc.png",
+      "relativeFromScreen": "../../shared/assets/png/Frame-1171275310-5f9653cc.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 9394,
+      "usedAt": [
+        {
+          "nodeId": "4532:22242",
+          "nodeName": "Frame 1171275310",
+          "nodeType": "FRAME",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310",
+          "usage": "composed-graphic",
+          "x": 58.5,
+          "y": 11.5,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "nodeId": "4532:22261",
+          "nodeName": "Frame 1171275310",
+          "nodeType": "FRAME",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310",
+          "usage": "composed-graphic",
+          "x": 58.5,
+          "y": 11.5,
+          "width": 50,
+          "height": 50
+        }
+      ]
+    }
+  ]
+}

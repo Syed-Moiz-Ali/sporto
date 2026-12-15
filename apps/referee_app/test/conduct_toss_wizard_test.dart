@@ -220,7 +220,8 @@ void main() {
 
       // Coin landed on TAILS
       expect(find.text('TAILS'), findsOneWidget);
-      expect(find.textContaining('Delhi Warriors Won The Toss'), findsOneWidget);
+      expect(
+          find.textContaining('Delhi Warriors Won The Toss'), findsOneWidget);
 
       // Tap Continue to Step 2
       await tester.tap(find.text('Continue'));
@@ -288,10 +289,10 @@ void main() {
 
       // Should now be on Step 3: Select Openers (accordion player selectors)
       expect(find.text('Select Openers'), findsOneWidget);
-      expect(find.text('Select Striker'), findsWidgets);
-      expect(find.text('Select Non-Striker'), findsWidgets);
-      expect(find.text('Select Opening Bowler'), findsWidgets);
-      expect(find.text('Confirm Openers'), findsOneWidget);
+      expect(find.text('Striker'), findsWidgets);
+      expect(find.text('Non - Striker'), findsWidgets);
+      expect(find.text('Opening Bowler'), findsWidgets);
+      expect(find.text('Start Scoring'), findsOneWidget);
     });
 
     testWidgets(
@@ -321,13 +322,13 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap Confirm Openers -> reach matchReady step
-      expect(find.text('Confirm Openers'), findsOneWidget);
-      await tester.tap(find.text('Confirm Openers'));
+      expect(find.text('Start Scoring'), findsOneWidget);
+      await tester.tap(find.text('Start Scoring'));
       await tester.pumpAndSettle();
 
       // On Step 4 (Match Ready): Tap Ready
-      expect(find.text('Ready'), findsOneWidget);
-      await tester.tap(find.text('Ready'));
+      expect(find.text('Let’s Begin First Over'), findsOneWidget);
+      await tester.tap(find.text('Let’s Begin First Over'));
       await tester.pumpAndSettle();
     });
 
@@ -356,9 +357,9 @@ void main() {
       await tester.pumpAndSettle();
 
       // Verify the 3 selector cards are rendered on Step 3
-      expect(find.text('Select Striker'), findsWidgets);
-      expect(find.text('Select Non-Striker'), findsWidgets);
-      expect(find.text('Select Opening Bowler'), findsWidgets);
+      expect(find.text('Striker'), findsWidgets);
+      expect(find.text('Non - Striker'), findsWidgets);
+      expect(find.text('Opening Bowler'), findsWidgets);
 
       // Verify default selected player pills
       expect(find.text('Shrvn Prajapati'), findsWidgets);
@@ -366,7 +367,7 @@ void main() {
       expect(find.text('Dev Kumar'), findsWidgets);
 
       // Verify Confirm Openers button is present
-      expect(find.text('Confirm Openers'), findsOneWidget);
+      expect(find.text('Start Scoring'), findsOneWidget);
     });
 
     testWidgets(
@@ -393,19 +394,16 @@ void main() {
       await tester.tap(find.text('Confirm & Select Openers'));
       await tester.pumpAndSettle();
 
-      // Tap on Select Striker header to expand
-      await tester.tap(find.text('Select Striker').first);
-      await tester.pumpAndSettle();
-
-      // Verify captain badge is shown for Shrvn Prajapati
-      expect(find.text('Captain'), findsWidgets);
+      // Both opener lists are expanded by default (Figma 59);
+      // verify captain badge is shown for Shrvn Prajapati.
+      expect(find.text('(Captain)'), findsWidgets);
 
       // Non-striker (Amit Kumar) should show as excluded in Striker list
       expect(find.text('(Selected as Non-Striker)'), findsOneWidget);
 
-      // Select R. Sharma from the expanded list
-      expect(find.text('R. Sharma'), findsOneWidget);
-      await tester.tap(find.text('R. Sharma'));
+      // Select R. Sharma from the expanded Striker list
+      expect(find.text('R. Sharma'), findsWidgets);
+      await tester.tap(find.text('R. Sharma').first);
       await tester.pumpAndSettle();
 
       // Striker pill should now be R. Sharma
@@ -434,10 +432,6 @@ void main() {
       await tester.tap(find.text('Bat First'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Confirm & Select Openers'));
-      await tester.pumpAndSettle();
-
-      // Tap on Select Non-Striker header to expand
-      await tester.tap(find.text('Select Non-Striker').first);
       await tester.pumpAndSettle();
 
       // Striker (Shrvn Prajapati) should show as excluded in Non-Striker list

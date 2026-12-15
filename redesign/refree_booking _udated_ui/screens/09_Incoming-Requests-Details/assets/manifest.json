@@ -1,0 +1,277 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T17:47:30.162Z",
+  "screen": {
+    "id": "4219:9140",
+    "name": "Incoming Requests Details"
+  },
+  "assets": [
+    {
+      "ref": "svg-4219_9147",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "72ed81c08d17",
+      "originalName": "Ellipse 1",
+      "originalFileName": "Ellipse 1.svg",
+      "fileName": "assets/svg/ellipse_1-72ed81c08d17.svg",
+      "pngFileName": "assets/png/ellipse_1-72ed81c08d17@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_1-72ed81c08d17.svg",
+        "png": "assets/png/ellipse_1-72ed81c08d17@2x.png"
+      },
+      "nodeId": "4219:9147",
+      "nodeName": "Ellipse 1",
+      "nodeType": "ELLIPSE",
+      "width": 2,
+      "height": 2,
+      "byteLength": 159,
+      "pngByteLength": 191
+    },
+    {
+      "ref": "svg-4219_9155",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "8717f9c00d83",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-8717f9c00d83.svg",
+      "pngFileName": "assets/png/vector-8717f9c00d83@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-8717f9c00d83.svg",
+        "png": "assets/png/vector-8717f9c00d83@2x.png"
+      },
+      "nodeId": "4219:9155",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 20,
+      "height": 20,
+      "byteLength": 1211,
+      "pngByteLength": 3224
+    },
+    {
+      "ref": "svg-4219_9168",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "e6ddc27bb37f",
+      "originalName": "Ellipse 1",
+      "originalFileName": "Ellipse 1.svg",
+      "fileName": "assets/svg/ellipse_1-e6ddc27bb37f.svg",
+      "pngFileName": "assets/png/ellipse_1-e6ddc27bb37f@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_1-e6ddc27bb37f.svg",
+        "png": "assets/png/ellipse_1-e6ddc27bb37f@2x.png"
+      },
+      "nodeId": "4219:9168",
+      "nodeName": "Ellipse 1",
+      "nodeType": "ELLIPSE",
+      "width": 2,
+      "height": 2,
+      "byteLength": 388,
+      "pngByteLength": 212
+    },
+    {
+      "ref": "svg-4219_9176",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "43dc7d075b34",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-43dc7d075b34.svg",
+      "pngFileName": "assets/png/vector-43dc7d075b34@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-43dc7d075b34.svg",
+        "png": "assets/png/vector-43dc7d075b34@2x.png"
+      },
+      "nodeId": "4219:9176",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 10.919116973876953,
+      "height": 12.375,
+      "byteLength": 1726,
+      "pngByteLength": 1030
+    },
+    {
+      "ref": "svg-4219_9206",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "2ea81f65f898",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-2ea81f65f898.svg",
+      "pngFileName": "assets/png/vector-2ea81f65f898@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-2ea81f65f898.svg",
+        "png": "assets/png/vector-2ea81f65f898@2x.png"
+      },
+      "nodeId": "4219:9206",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 990,
+      "pngByteLength": 694
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-72ed81c08d17",
+      "file": "shared/assets/svg/Ellipse-1-72ed81c0.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Ellipse-1-72ed81c0.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 159,
+      "usedAt": [
+        {
+          "nodeId": "4219:9147",
+          "nodeName": "Ellipse 1",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Incoming Requests Details / Frame 1261154968 / Frame 1261154190 / DocCard / Frame 1171275256 / Container / Ellipse 1",
+          "usage": "vector",
+          "x": 53,
+          "y": 8,
+          "width": 2,
+          "height": 2
+        }
+      ]
+    },
+    {
+      "id": "shared-37e576776dc0",
+      "file": "shared/assets/png/Ellipse-1-37e57677.png",
+      "relativeFromScreen": "../../shared/assets/png/Ellipse-1-37e57677.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 191,
+      "usedAt": [
+        {
+          "nodeId": "4219:9147",
+          "nodeName": "Ellipse 1",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Incoming Requests Details / Frame 1261154968 / Frame 1261154190 / DocCard / Frame 1171275256 / Container / Ellipse 1",
+          "usage": "vector",
+          "x": 53,
+          "y": 8,
+          "width": 2,
+          "height": 2
+        }
+      ]
+    },
+    {
+      "id": "shared-646805815a47",
+      "file": "shared/assets/png/Ellipse-1-64680581.png",
+      "relativeFromScreen": "../../shared/assets/png/Ellipse-1-64680581.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 212,
+      "usedAt": [
+        {
+          "nodeId": "4219:9168",
+          "nodeName": "Ellipse 1",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Incoming Requests Details / Frame 1261154968 / Frame 1261154190 / Frame 1261154778 / Frame 1261154764 / Frame 1261154265 / Frame 1261154773 / Ellipse 1",
+          "usage": "vector",
+          "x": 71,
+          "y": 6.5,
+          "width": 2,
+          "height": 2
+        }
+      ]
+    },
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "4219:9206",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Incoming Requests Details / Frame 1000003334 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-f489df749869",
+      "file": "shared/assets/png/Vector-f489df74.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-f489df74.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 1030,
+      "usedAt": [
+        {
+          "nodeId": "4219:9176",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Incoming Requests Details / Frame 1261154968 / Frame 1261154190 / Frame 1261154778 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Frame 1261154293 / Vector",
+          "usage": "vector",
+          "x": 3.5404415130615234,
+          "y": 2.8125,
+          "width": 10.919116973876953,
+          "height": 12.375
+        }
+      ]
+    },
+    {
+      "id": "shared-58ac6dff4fee",
+      "file": "shared/assets/png/Vector-58ac6dff.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-58ac6dff.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 3224,
+      "usedAt": [
+        {
+          "nodeId": "4219:9155",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Incoming Requests Details / Frame 1261154968 / Frame 1261154190 / Frame 1261154967 / Back / Vector",
+          "usage": "vector",
+          "x": 20,
+          "y": 20,
+          "width": 20,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "id": "shared-43dc7d075b34",
+      "file": "shared/assets/svg/Vector-43dc7d07.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-43dc7d07.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 1726,
+      "usedAt": [
+        {
+          "nodeId": "4219:9176",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Incoming Requests Details / Frame 1261154968 / Frame 1261154190 / Frame 1261154778 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Frame 1261154293 / Vector",
+          "usage": "vector",
+          "x": 3.5404415130615234,
+          "y": 2.8125,
+          "width": 10.919116973876953,
+          "height": 12.375
+        }
+      ]
+    }
+  ]
+}

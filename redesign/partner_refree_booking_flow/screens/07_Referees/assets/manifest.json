@@ -1,0 +1,617 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:40:38.759Z",
+  "screen": {
+    "id": "4532:22479",
+    "name": "Referees"
+  },
+  "assets": [
+    {
+      "ref": "svg-4532_22506",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "2a6abc5b1106",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-2a6abc5b1106.svg",
+      "pngFileName": "assets/png/vector-2a6abc5b1106@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-2a6abc5b1106.svg",
+        "png": "assets/png/vector-2a6abc5b1106@2x.png"
+      },
+      "nodeId": "4532:22506",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 994,
+      "pngByteLength": 694
+    },
+    {
+      "ref": "svg-4532_22516",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "4a1670614357",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-4a1670614357.svg",
+      "pngFileName": "assets/png/vector-4a1670614357@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-4a1670614357.svg",
+        "png": "assets/png/vector-4a1670614357@2x.png"
+      },
+      "nodeId": "4532:22516",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 17.03297996520996,
+      "height": 15.600000381469727,
+      "byteLength": 1202,
+      "pngByteLength": 492
+    },
+    {
+      "ref": "svg-4532_22526",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "4512ea3d62e9",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-4512ea3d62e9.svg",
+      "pngFileName": "assets/png/vector-4512ea3d62e9@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-4512ea3d62e9.svg",
+        "png": "assets/png/vector-4512ea3d62e9@2x.png"
+      },
+      "nodeId": "4532:22526",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6.400000095367432,
+      "height": 6.400000095367432,
+      "byteLength": 930,
+      "pngByteLength": 585
+    },
+    {
+      "ref": "svg-4532_22527",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "eee9230f6261",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-eee9230f6261.svg",
+      "pngFileName": "assets/png/vector-eee9230f6261@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-eee9230f6261.svg",
+        "png": "assets/png/vector-eee9230f6261@2x.png"
+      },
+      "nodeId": "4532:22527",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 0,
+      "height": 1.9999996423721313,
+      "byteLength": 489,
+      "pngByteLength": 217
+    },
+    {
+      "ref": "svg-4532_22528",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "b7d1ad7d99f2",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-b7d1ad7d99f2.svg",
+      "pngFileName": "assets/png/vector-b7d1ad7d99f2@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-b7d1ad7d99f2.svg",
+        "png": "assets/png/vector-b7d1ad7d99f2@2x.png"
+      },
+      "nodeId": "4532:22528",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 1.9999996423721313,
+      "height": 0,
+      "byteLength": 489,
+      "pngByteLength": 217
+    },
+    {
+      "ref": "svg-4532_22529",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "e4a098c14223",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-e4a098c14223.svg",
+      "pngFileName": "assets/png/vector-e4a098c14223@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-e4a098c14223.svg",
+        "png": "assets/png/vector-e4a098c14223@2x.png"
+      },
+      "nodeId": "4532:22529",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 0,
+      "height": 1.9999996423721313,
+      "byteLength": 489,
+      "pngByteLength": 217
+    },
+    {
+      "ref": "svg-4532_22530",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "65fc5efa8698",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-65fc5efa8698.svg",
+      "pngFileName": "assets/png/vector-65fc5efa8698@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-65fc5efa8698.svg",
+        "png": "assets/png/vector-65fc5efa8698@2x.png"
+      },
+      "nodeId": "4532:22530",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 1.9999996423721313,
+      "height": 0,
+      "byteLength": 489,
+      "pngByteLength": 217
+    },
+    {
+      "ref": "svg-4532_22531",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "fe5b06a46ade",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-fe5b06a46ade.svg",
+      "pngFileName": "assets/png/vector-fe5b06a46ade@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-fe5b06a46ade.svg",
+        "png": "assets/png/vector-fe5b06a46ade@2x.png"
+      },
+      "nodeId": "4532:22531",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 14.399999618530273,
+      "height": 14.399999618530273,
+      "byteLength": 424,
+      "pngByteLength": 614
+    },
+    {
+      "ref": "composed-4532_22525",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "10b3846f3310",
+      "originalName": "gps",
+      "originalFileName": "gps.svg",
+      "fileName": "assets/composed/svg/gps-10b3846f3310.svg",
+      "pngFileName": "assets/composed/png/gps-10b3846f3310@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/gps-10b3846f3310.svg",
+        "png": "assets/composed/png/gps-10b3846f3310@2x.png"
+      },
+      "nodeId": "4532:22525",
+      "nodeName": "gps",
+      "nodeType": "GROUP",
+      "width": 19.999998092651367,
+      "height": 20.000125885009766,
+      "byteLength": 2762,
+      "childVectorRefs": [
+        "svg-4532_22526",
+        "svg-4532_22527",
+        "svg-4532_22528",
+        "svg-4532_22529",
+        "svg-4532_22530",
+        "svg-4532_22531"
+      ],
+      "compositionStats": {
+        "total": 6,
+        "vectors": 6,
+        "shapes": 6,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 1384
+    },
+    {
+      "ref": "composed-4532_22524",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "3417f855057d",
+      "originalName": "gps",
+      "originalFileName": "gps.svg",
+      "fileName": "assets/composed/svg/gps-3417f855057d.svg",
+      "pngFileName": "assets/composed/png/gps-3417f855057d@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/gps-3417f855057d.svg",
+        "png": "assets/composed/png/gps-3417f855057d@2x.png"
+      },
+      "nodeId": "4532:22524",
+      "nodeName": "gps",
+      "nodeType": "FRAME",
+      "width": 24,
+      "height": 24,
+      "byteLength": 2779,
+      "childVectorRefs": [
+        "svg-4532_22526",
+        "svg-4532_22527",
+        "svg-4532_22528",
+        "svg-4532_22529",
+        "svg-4532_22530",
+        "svg-4532_22531"
+      ],
+      "compositionStats": {
+        "total": 7,
+        "vectors": 6,
+        "shapes": 6,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 1419
+    },
+    {
+      "ref": "svg-4532_22539",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "026f89779e0a",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-026f89779e0a.svg",
+      "pngFileName": "assets/png/vector-026f89779e0a@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-026f89779e0a.svg",
+        "png": "assets/png/vector-026f89779e0a@2x.png"
+      },
+      "nodeId": "4532:22539",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 19.5238094329834,
+      "height": 20,
+      "byteLength": 714,
+      "pngByteLength": 1572
+    },
+    {
+      "ref": "svg-4532_22549",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "0a58b312985f",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-0a58b312985f.svg",
+      "pngFileName": "assets/png/vector-0a58b312985f@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-0a58b312985f.svg",
+        "png": "assets/png/vector-0a58b312985f@2x.png"
+      },
+      "nodeId": "4532:22549",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 10.919116973876953,
+      "height": 12.375,
+      "byteLength": 1680,
+      "pngByteLength": 1029
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-4a1670614357",
+      "file": "shared/assets/svg/Vector-4a167061.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-4a167061.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 1202,
+      "usedAt": [
+        {
+          "nodeId": "4532:22516",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154775 / DocCard / SIGNATURE: MATCH TICKET / Vector",
+          "usage": "vector",
+          "x": 0,
+          "y": 0,
+          "width": 17.03297996520996,
+          "height": 15.600000381469727
+        }
+      ]
+    },
+    {
+      "id": "shared-d7b245fed290",
+      "file": "shared/assets/png/Vector-d7b245fe.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-d7b245fe.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 492,
+      "usedAt": [
+        {
+          "nodeId": "4532:22516",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154775 / DocCard / SIGNATURE: MATCH TICKET / Vector",
+          "usage": "vector",
+          "x": 0,
+          "y": 0,
+          "width": 17.03297996520996,
+          "height": 15.600000381469727
+        }
+      ]
+    },
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "4532:22506",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1000003334 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-8ed5fc71ae9b",
+      "file": "shared/assets/png/Vector-8ed5fc71.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-8ed5fc71.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 585,
+      "usedAt": [
+        {
+          "nodeId": "4532:22526",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "usage": "vector",
+          "x": 9.199609279632568,
+          "y": 8.39990246295929,
+          "width": 6.400000095367432,
+          "height": 6.400000095367432
+        }
+      ]
+    },
+    {
+      "id": "shared-6558c3ead217",
+      "file": "shared/assets/png/Vector-6558c3ea.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-6558c3ea.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 217,
+      "usedAt": [
+        {
+          "nodeId": "4532:22527",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "usage": "vector",
+          "x": 12.399609088897705,
+          "y": 1.5999023675904027,
+          "width": 0,
+          "height": 1.9999996423721313
+        },
+        {
+          "nodeId": "4532:22529",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "usage": "vector",
+          "x": 12.399609088897705,
+          "y": 19.599902749061584,
+          "width": 0,
+          "height": 1.9999996423721313
+        }
+      ]
+    },
+    {
+      "id": "shared-c0f5ab6f313f",
+      "file": "shared/assets/png/Vector-c0f5ab6f.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-c0f5ab6f.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 217,
+      "usedAt": [
+        {
+          "nodeId": "4532:22528",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "usage": "vector",
+          "x": 2.399609470361611,
+          "y": 11.599902749061584,
+          "width": 1.9999996423721313,
+          "height": 0
+        },
+        {
+          "nodeId": "4532:22530",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "usage": "vector",
+          "x": 20.399609088897705,
+          "y": 11.599902749061584,
+          "width": 1.9999996423721313,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-fe5b06a46ade",
+      "file": "shared/assets/svg/Vector-fe5b06a4.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-fe5b06a4.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 424,
+      "usedAt": [
+        {
+          "nodeId": "4532:22531",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "usage": "vector",
+          "x": 5.1996095180511475,
+          "y": 4.3999024629592896,
+          "width": 14.399999618530273,
+          "height": 14.399999618530273
+        }
+      ]
+    },
+    {
+      "id": "shared-2df006b4dc46",
+      "file": "shared/assets/png/Vector-2df006b4.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-2df006b4.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 614,
+      "usedAt": [
+        {
+          "nodeId": "4532:22531",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "usage": "vector",
+          "x": 5.1996095180511475,
+          "y": 4.3999024629592896,
+          "width": 14.399999618530273,
+          "height": 14.399999618530273
+        }
+      ]
+    },
+    {
+      "id": "shared-ae859caba20e",
+      "file": "shared/assets/png/gps-ae859cab.png",
+      "relativeFromScreen": "../../shared/assets/png/gps-ae859cab.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 1384,
+      "usedAt": [
+        {
+          "nodeId": "4532:22525",
+          "nodeName": "gps",
+          "nodeType": "GROUP",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps",
+          "usage": "composed-graphic",
+          "x": 2.4000000953674316,
+          "y": 1.600000023841858,
+          "width": 19.999998092651367,
+          "height": 20.000125885009766
+        }
+      ]
+    },
+    {
+      "id": "shared-ce25beff6887",
+      "file": "shared/assets/png/gps-ce25beff.png",
+      "relativeFromScreen": "../../shared/assets/png/gps-ce25beff.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 1419,
+      "usedAt": [
+        {
+          "nodeId": "4532:22524",
+          "nodeName": "gps",
+          "nodeType": "FRAME",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps",
+          "usage": "composed-graphic",
+          "x": 78,
+          "y": 12,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "id": "shared-8053b726ad3d",
+      "file": "shared/assets/png/Vector-8053b726.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-8053b726.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 1572,
+      "usedAt": [
+        {
+          "nodeId": "4532:22539",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154376 / DocCard / Search / Vector",
+          "usage": "vector",
+          "x": 4.738095283508301,
+          "y": 5,
+          "width": 19.5238094329834,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "id": "shared-0a58b312985f",
+      "file": "shared/assets/svg/Vector-0a58b312.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-0a58b312.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 1680,
+      "usedAt": [
+        {
+          "nodeId": "4532:22549",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154774 / Frame 1261154765 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Frame 1261154293 / Vector",
+          "usage": "vector",
+          "x": 3.5404415130615234,
+          "y": 2.8125,
+          "width": 10.919116973876953,
+          "height": 12.375
+        }
+      ]
+    },
+    {
+      "id": "shared-2c452fdaff0a",
+      "file": "shared/assets/png/Vector-2c452fda.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-2c452fda.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 1029,
+      "usedAt": [
+        {
+          "nodeId": "4532:22549",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Referees / Frame 1261154190 / Frame 1261154774 / Frame 1261154765 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Frame 1261154293 / Vector",
+          "usage": "vector",
+          "x": 3.5404415130615234,
+          "y": 2.8125,
+          "width": 10.919116973876953,
+          "height": 12.375
+        }
+      ]
+    }
+  ]
+}

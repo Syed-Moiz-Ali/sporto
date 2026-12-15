@@ -36,7 +36,7 @@ class SportoPaymentMethodTile extends StatelessWidget {
       child: SportoGlassSurface(
         width: width,
         height: 50,
-        radius: selected ? layout.radius16 : layout.radius14,
+        radius: selected ? 15 : layout.radius14,
         gradient: selected ? selectedGradient : null,
         color: selected ? null : tokens.cardElevated,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -50,9 +50,10 @@ class SportoPaymentMethodTile extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: SportoTextStyles.text(
-                  size: SportoTextStyles.size16,
+                  size: SportoTextStyles.size14,
                   weight: SportoTextStyles.medium,
-                  color: Theme.of(context).colorScheme.onSurface,
+                  color: Colors.white,
+                  letterSpacing: 0,
                 ),
               ),
             ),

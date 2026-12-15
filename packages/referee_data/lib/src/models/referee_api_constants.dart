@@ -143,3 +143,24 @@ class RefereeMatchStatusLabels {
   static const String completed = 'COMPLETED';
   static const String cancelled = 'CANCELLED';
 }
+
+/// Canonical participant slots for captain OTP verification.
+class RefereeCaptainSlots {
+  const RefereeCaptainSlots._();
+
+  static const String a = 'A';
+  static const String b = 'B';
+}
+
+/// Paths for the two Referee endpoints added in the Dec 2026 API delta.
+///
+/// Kept here (instead of `packages/core` endpoints owned by other apps) until
+/// the shared endpoint catalog is updated by its owner.
+class RefereeVerifyEndpoints {
+  const RefereeVerifyEndpoints._();
+
+  static String verifyCaptain(Object matchId) =>
+      '/v1/referee/matches/$matchId/captains/verify';
+  static String startExtension(Object bookingId) =>
+      '/v1/referee/bookings/$bookingId/session/start-extension';
+}

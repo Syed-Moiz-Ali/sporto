@@ -1,3 +1,4 @@
+// Figma 07_Incoming-Requests — rebuilt request list.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:referee_data/referee_data.dart';
@@ -6,13 +7,28 @@ import 'package:ui_kit/ui_kit.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/di/dependency_injector.dart';
 import '../../../../core/match_request/match_request_refresh.dart';
+import '../widgets/bookings/bookings_request_card.dart';
 import '../widgets/referee_request_widgets.dart';
+import '../widgets/requests/decline_request_sheet.dart';
+import '../widgets/requests/request_flow_helpers.dart';
+import '../widgets/requests/request_state_views.dart';
+import '../widgets/requests/request_tokens.dart';
+import '../widgets/requests/requests_regions.dart';
 
-/// Figma `04_Incoming_Requests` — full list of booking requests.
 class IncomingRequestsScreen extends StatefulWidget {
   final Future<List<RefereeMatchRequestResponse>>? requestsFuture;
+  final Future<List<RefereeMatchRequestResponse>> Function()? requestsLoader;
+  final Future<void> Function(
+    RefereeMatchRequestResponse request,
+    String reason,
+  )? declineRequest;
 
-  const IncomingRequestsScreen({super.key, this.requestsFuture});
+  const IncomingRequestsScreen({
+    super.key,
+    this.requestsFuture,
+    this.requestsLoader,
+    this.declineRequest,
+  });
 
   @override
   State<IncomingRequestsScreen> createState() => _IncomingRequestsScreenState();
@@ -39,10 +55,14 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
   }
 
   void _onRequestsChanged() {
-    if (mounted) _refresh();
+    if (mounted) _retry();
   }
 
   Future<List<RefereeMatchRequestResponse>> _load() async {
+    final loader = widget.requestsLoader;
+    if (loader != null) return loader();
+    final injected = widget.requestsFuture;
+    if (injected != null) return injected;
     final bundle = await _remote.listIncomingRequestsData(retryOnEmpty: true);
     final merged = List<RefereeMatchRequestResponse>.of(bundle.requests);
     merged.sort((a, b) {
@@ -56,38 +76,18 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
     return merged;
   }
 
-  Future<void> _refresh() async {
+  void _retry() {
     setState(() {
       _future = _load();
     });
-    await _future;
   }
 
-  Future<void> _decline(RefereeMatchRequestResponse request) async {
-    final id = request.assignmentId ?? request.id;
-    setState(() => _processingId = id);
+  Future<void> _refresh() async {
+    _retry();
     try {
-      if (request.isBooking) {
-        await _remote.rejectBookingRequest(
-          request.assignmentId ?? request.id,
-          reason: 'Unavailable for this request',
-        );
-      } else {
-        await _remote.rejectMatchRequest(id);
-      }
-      MatchRequestRefresh.bump();
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Request declined.')),
-      );
-      await _refresh();
-    } catch (error) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Unable to decline request: $error')),
-      );
-    } finally {
-      if (mounted) setState(() => _processingId = null);
+      await _future;
+    } catch (_) {
+      // FutureBuilder renders the scoped error state.
     }
   }
 
@@ -107,56 +107,81 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
     if (mounted) await _refresh();
   }
 
+  Future<void> _decline(RefereeMatchRequestResponse request) async {
+    final result = await showDeclineRequestSheet(context, request: request);
+    if (result == null || !mounted) return;
+    final id = request.assignmentId ?? request.id;
+    setState(() => _processingId = id);
+    try {
+      final callback = widget.declineRequest;
+      if (callback != null) {
+        await callback(request, result.reason);
+      } else if (request.isBooking) {
+        await _remote.rejectBookingRequest(id, reason: result.reason);
+      } else {
+        await _remote.rejectMatchRequest(id, reason: result.reason);
+      }
+      MatchRequestRefresh.bump();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Request declined.')),
+      );
+      await _refresh();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Unable to decline request. Please try again.'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _processingId = null);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final scale = context.sportoScale;
     return Scaffold(
-      backgroundColor: const Color(0xFF090C10),
+      backgroundColor: RequestTokens.background,
       body: SafeArea(
         bottom: false,
         child: Column(
           children: [
-            _RequestsHeader(scale: scale),
-            SizedBox(height: 12 * scale),
+            RequestHeader(
+              scale: scale,
+              title: 'Incoming Requests',
+              titleSize: 18,
+              bottomInset: 4,
+              onBack: () => context.pop(),
+            ),
             Expanded(
               child: FutureBuilder<List<RefereeMatchRequestResponse>>(
                 future: _future,
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
-                    return _RequestsSkeleton(scale: scale);
+                    return RequestListSkeleton(scale: scale);
                   }
                   if (snapshot.hasError) {
-                    return Center(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 24 * scale),
-                        child: Text(
-                          'Unable to load requests\n${snapshot.error}',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 13 * scale,
-                            color: const Color(0xFFA0A0A0),
-                          ),
-                        ),
-                      ),
+                    return RequestErrorState(
+                      scale: scale,
+                      onRetry: _retry,
                     );
                   }
                   final requests =
                       snapshot.data ?? const <RefereeMatchRequestResponse>[];
                   if (requests.isEmpty) {
-                    return Center(
-                      child: Text(
-                        'No incoming requests',
-                        style: TextStyle(
-                          fontSize: 14 * scale,
-                          fontWeight: FontWeight.w500,
-                          color: const Color(0xFFA0A0A0),
-                        ),
-                      ),
+                    return RequestEmptyState(
+                      scale: scale,
+                      onRefresh: _refresh,
                     );
                   }
                   return RefreshIndicator(
+                    color: RequestTokens.amber,
+                    backgroundColor: RequestTokens.cardBase,
                     onRefresh: _refresh,
                     child: ListView.separated(
+                      key: const ValueKey('incoming_requests_list'),
                       physics: const AlwaysScrollableScrollPhysics(
                         parent: BouncingScrollPhysics(),
                       ),
@@ -170,15 +195,20 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
                       separatorBuilder: (_, __) => SizedBox(height: 12 * scale),
                       itemBuilder: (context, index) {
                         final request = requests[index];
+                        final info = RequestFlowInfo.from(request);
                         final processing = _processingId ==
                             (request.assignmentId ?? request.id);
-                        return RefereeRequestCard(
+                        return BookingsRequestCard(
                           scale: scale,
                           request: request,
                           isProcessing: processing,
                           onTap: () => _openDetails(request),
-                          onAccept: () => _openAccept(request),
-                          onDecline: () => _decline(request),
+                          onAccept: info.canAccept == false
+                              ? null
+                              : () => _openAccept(request),
+                          onDecline: info.canReject == false
+                              ? null
+                              : () => _decline(request),
                         );
                       },
                     ),
@@ -189,88 +219,6 @@ class _IncomingRequestsScreenState extends State<IncomingRequestsScreen> {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _RequestsHeader extends StatelessWidget {
-  final double scale;
-
-  const _RequestsHeader({required this.scale});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 44 * scale,
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20 * scale),
-        child: Row(
-          children: [
-            GestureDetector(
-              onTap: () => context.pop(),
-              child: Container(
-                width: 36 * scale,
-                height: 36 * scale,
-                decoration: BoxDecoration(
-                  color: const Color(0x1AFFFFFF),
-                  borderRadius: BorderRadius.circular(10 * scale),
-                ),
-                child: Center(
-                  child: SportoSvgIcon(
-                    SportoRefereeBookingIcons.back,
-                    width: 6 * scale,
-                    height: 12 * scale,
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(width: 10 * scale),
-            Expanded(
-              child: Text(
-                'Incoming Requests',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 18 * scale,
-                  fontWeight: FontWeight.w700,
-                  color: const Color(0xFFFFFFFF),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _RequestsSkeleton extends StatelessWidget {
-  final double scale;
-
-  const _RequestsSkeleton({required this.scale});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.fromLTRB(
-        20 * scale,
-        6 * scale,
-        20 * scale,
-        40 * scale,
-      ),
-      children: [
-        for (var i = 0; i < 2; i++) ...[
-          Container(
-            height: 170 * scale,
-            decoration: BoxDecoration(
-              color: const Color(0xFF1C2026),
-              borderRadius: BorderRadius.circular(16 * scale),
-            ),
-          ),
-          SizedBox(height: 12 * scale),
-        ],
-      ],
     );
   }
 }

@@ -1,0 +1,717 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:06:27.120Z",
+  "screen": {
+    "id": "3169:1905",
+    "name": "Manage Availability"
+  },
+  "assets": [
+    {
+      "ref": "svg-3169_1912",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "c3b5c551fab5",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-c3b5c551fab5.svg",
+      "pngFileName": "assets/png/ellipse_46-c3b5c551fab5@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_46-c3b5c551fab5.svg",
+        "png": "assets/png/ellipse_46-c3b5c551fab5@2x.png"
+      },
+      "nodeId": "3169:1912",
+      "nodeName": "Ellipse 46",
+      "nodeType": "ELLIPSE",
+      "width": 8,
+      "height": 8,
+      "byteLength": 1098,
+      "pngByteLength": 2715
+    },
+    {
+      "ref": "svg-I3169_1914_1661_922",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "1f62f08bdb9c",
+      "originalName": "Line 5 (Stroke)",
+      "originalFileName": "Line 5 (Stroke).svg",
+      "fileName": "assets/svg/line_5_stroke-1f62f08bdb9c.svg",
+      "pngFileName": "assets/png/line_5_stroke-1f62f08bdb9c@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_5_stroke-1f62f08bdb9c.svg",
+        "png": "assets/png/line_5_stroke-1f62f08bdb9c@2x.png"
+      },
+      "nodeId": "I3169:1914;1661:922",
+      "nodeName": "Line 5 (Stroke)",
+      "nodeType": "VECTOR",
+      "width": 40,
+      "height": 20,
+      "byteLength": 1185,
+      "pngByteLength": 1180
+    },
+    {
+      "ref": "svg-I3169_1914_1661_923",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "12d9381bba3d",
+      "originalName": "Ellipse 816",
+      "originalFileName": "Ellipse 816.svg",
+      "fileName": "assets/svg/ellipse_816-12d9381bba3d.svg",
+      "pngFileName": "assets/png/ellipse_816-12d9381bba3d@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_816-12d9381bba3d.svg",
+        "png": "assets/png/ellipse_816-12d9381bba3d@2x.png"
+      },
+      "nodeId": "I3169:1914;1661:923",
+      "nodeName": "Ellipse 816",
+      "nodeType": "ELLIPSE",
+      "width": 16,
+      "height": 16,
+      "byteLength": 917,
+      "pngByteLength": 1450
+    },
+    {
+      "ref": "svg-3169_1919",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "74f448f67c10",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-74f448f67c10.svg",
+      "pngFileName": "assets/png/ellipse_46-74f448f67c10@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_46-74f448f67c10.svg",
+        "png": "assets/png/ellipse_46-74f448f67c10@2x.png"
+      },
+      "nodeId": "3169:1919",
+      "nodeName": "Ellipse 46",
+      "nodeType": "ELLIPSE",
+      "width": 8,
+      "height": 8,
+      "byteLength": 1097,
+      "pngByteLength": 2394
+    },
+    {
+      "ref": "svg-I3169_1921_1661_919",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "503d7a0288b8",
+      "originalName": "Line 5 (Stroke)",
+      "originalFileName": "Line 5 (Stroke).svg",
+      "fileName": "assets/svg/line_5_stroke-503d7a0288b8.svg",
+      "pngFileName": "assets/png/line_5_stroke-503d7a0288b8@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_5_stroke-503d7a0288b8.svg",
+        "png": "assets/png/line_5_stroke-503d7a0288b8@2x.png"
+      },
+      "nodeId": "I3169:1921;1661:919",
+      "nodeName": "Line 5 (Stroke)",
+      "nodeType": "VECTOR",
+      "width": 40,
+      "height": 20,
+      "byteLength": 1217,
+      "pngByteLength": 1177
+    },
+    {
+      "ref": "svg-I3169_1921_1661_920",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "664e86316cb4",
+      "originalName": "Ellipse 816",
+      "originalFileName": "Ellipse 816.svg",
+      "fileName": "assets/svg/ellipse_816-664e86316cb4.svg",
+      "pngFileName": "assets/png/ellipse_816-664e86316cb4@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_816-664e86316cb4.svg",
+        "png": "assets/png/ellipse_816-664e86316cb4@2x.png"
+      },
+      "nodeId": "I3169:1921;1661:920",
+      "nodeName": "Ellipse 816",
+      "nodeType": "ELLIPSE",
+      "width": 16,
+      "height": 16,
+      "byteLength": 919,
+      "pngByteLength": 1669
+    },
+    {
+      "ref": "svg-3169_1926",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "929325496fdd",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-929325496fdd.svg",
+      "pngFileName": "assets/png/ellipse_46-929325496fdd@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_46-929325496fdd.svg",
+        "png": "assets/png/ellipse_46-929325496fdd@2x.png"
+      },
+      "nodeId": "3169:1926",
+      "nodeName": "Ellipse 46",
+      "nodeType": "ELLIPSE",
+      "width": 8,
+      "height": 8,
+      "byteLength": 1098,
+      "pngByteLength": 2715
+    },
+    {
+      "ref": "svg-I3169_1928_1661_922",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "690b36529352",
+      "originalName": "Line 5 (Stroke)",
+      "originalFileName": "Line 5 (Stroke).svg",
+      "fileName": "assets/svg/line_5_stroke-690b36529352.svg",
+      "pngFileName": "assets/png/line_5_stroke-690b36529352@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_5_stroke-690b36529352.svg",
+        "png": "assets/png/line_5_stroke-690b36529352@2x.png"
+      },
+      "nodeId": "I3169:1928;1661:922",
+      "nodeName": "Line 5 (Stroke)",
+      "nodeType": "VECTOR",
+      "width": 40,
+      "height": 20,
+      "byteLength": 1185,
+      "pngByteLength": 1180
+    },
+    {
+      "ref": "svg-I3169_1928_1661_923",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "c75298750634",
+      "originalName": "Ellipse 816",
+      "originalFileName": "Ellipse 816.svg",
+      "fileName": "assets/svg/ellipse_816-c75298750634.svg",
+      "pngFileName": "assets/png/ellipse_816-c75298750634@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_816-c75298750634.svg",
+        "png": "assets/png/ellipse_816-c75298750634@2x.png"
+      },
+      "nodeId": "I3169:1928;1661:923",
+      "nodeName": "Ellipse 816",
+      "nodeType": "ELLIPSE",
+      "width": 16,
+      "height": 16,
+      "byteLength": 917,
+      "pngByteLength": 1450
+    },
+    {
+      "ref": "svg-3169_1933",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "bc3729c55872",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-bc3729c55872.svg",
+      "pngFileName": "assets/png/ellipse_46-bc3729c55872@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_46-bc3729c55872.svg",
+        "png": "assets/png/ellipse_46-bc3729c55872@2x.png"
+      },
+      "nodeId": "3169:1933",
+      "nodeName": "Ellipse 46",
+      "nodeType": "ELLIPSE",
+      "width": 8,
+      "height": 8,
+      "byteLength": 1098,
+      "pngByteLength": 2715
+    },
+    {
+      "ref": "svg-I3169_1935_1661_922",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "5959b7e853d9",
+      "originalName": "Line 5 (Stroke)",
+      "originalFileName": "Line 5 (Stroke).svg",
+      "fileName": "assets/svg/line_5_stroke-5959b7e853d9.svg",
+      "pngFileName": "assets/png/line_5_stroke-5959b7e853d9@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_5_stroke-5959b7e853d9.svg",
+        "png": "assets/png/line_5_stroke-5959b7e853d9@2x.png"
+      },
+      "nodeId": "I3169:1935;1661:922",
+      "nodeName": "Line 5 (Stroke)",
+      "nodeType": "VECTOR",
+      "width": 40,
+      "height": 20,
+      "byteLength": 1185,
+      "pngByteLength": 1180
+    },
+    {
+      "ref": "svg-I3169_1935_1661_923",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "b454a56e39ca",
+      "originalName": "Ellipse 816",
+      "originalFileName": "Ellipse 816.svg",
+      "fileName": "assets/svg/ellipse_816-b454a56e39ca.svg",
+      "pngFileName": "assets/png/ellipse_816-b454a56e39ca@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_816-b454a56e39ca.svg",
+        "png": "assets/png/ellipse_816-b454a56e39ca@2x.png"
+      },
+      "nodeId": "I3169:1935;1661:923",
+      "nodeName": "Ellipse 816",
+      "nodeType": "ELLIPSE",
+      "width": 16,
+      "height": 16,
+      "byteLength": 917,
+      "pngByteLength": 1450
+    },
+    {
+      "ref": "svg-3169_1940",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "361a154d109d",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-361a154d109d.svg",
+      "pngFileName": "assets/png/ellipse_46-361a154d109d@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_46-361a154d109d.svg",
+        "png": "assets/png/ellipse_46-361a154d109d@2x.png"
+      },
+      "nodeId": "3169:1940",
+      "nodeName": "Ellipse 46",
+      "nodeType": "ELLIPSE",
+      "width": 8,
+      "height": 8,
+      "byteLength": 1098,
+      "pngByteLength": 2715
+    },
+    {
+      "ref": "svg-I3169_1942_1661_922",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "991126e5910c",
+      "originalName": "Line 5 (Stroke)",
+      "originalFileName": "Line 5 (Stroke).svg",
+      "fileName": "assets/svg/line_5_stroke-991126e5910c.svg",
+      "pngFileName": "assets/png/line_5_stroke-991126e5910c@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_5_stroke-991126e5910c.svg",
+        "png": "assets/png/line_5_stroke-991126e5910c@2x.png"
+      },
+      "nodeId": "I3169:1942;1661:922",
+      "nodeName": "Line 5 (Stroke)",
+      "nodeType": "VECTOR",
+      "width": 40,
+      "height": 20,
+      "byteLength": 1185,
+      "pngByteLength": 1180
+    },
+    {
+      "ref": "svg-I3169_1942_1661_923",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "30d98ddeaaf6",
+      "originalName": "Ellipse 816",
+      "originalFileName": "Ellipse 816.svg",
+      "fileName": "assets/svg/ellipse_816-30d98ddeaaf6.svg",
+      "pngFileName": "assets/png/ellipse_816-30d98ddeaaf6@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_816-30d98ddeaaf6.svg",
+        "png": "assets/png/ellipse_816-30d98ddeaaf6@2x.png"
+      },
+      "nodeId": "I3169:1942;1661:923",
+      "nodeName": "Ellipse 816",
+      "nodeType": "ELLIPSE",
+      "width": 16,
+      "height": 16,
+      "byteLength": 917,
+      "pngByteLength": 1450
+    },
+    {
+      "ref": "svg-3169_1947",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "0be246259c3b",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-0be246259c3b.svg",
+      "pngFileName": "assets/png/ellipse_46-0be246259c3b@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_46-0be246259c3b.svg",
+        "png": "assets/png/ellipse_46-0be246259c3b@2x.png"
+      },
+      "nodeId": "3169:1947",
+      "nodeName": "Ellipse 46",
+      "nodeType": "ELLIPSE",
+      "width": 8,
+      "height": 8,
+      "byteLength": 1098,
+      "pngByteLength": 2715
+    },
+    {
+      "ref": "svg-I3169_1949_1661_922",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "648f484eebb7",
+      "originalName": "Line 5 (Stroke)",
+      "originalFileName": "Line 5 (Stroke).svg",
+      "fileName": "assets/svg/line_5_stroke-648f484eebb7.svg",
+      "pngFileName": "assets/png/line_5_stroke-648f484eebb7@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_5_stroke-648f484eebb7.svg",
+        "png": "assets/png/line_5_stroke-648f484eebb7@2x.png"
+      },
+      "nodeId": "I3169:1949;1661:922",
+      "nodeName": "Line 5 (Stroke)",
+      "nodeType": "VECTOR",
+      "width": 40,
+      "height": 20,
+      "byteLength": 1181,
+      "pngByteLength": 1180
+    },
+    {
+      "ref": "svg-I3169_1949_1661_923",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "3fa8d17fcb86",
+      "originalName": "Ellipse 816",
+      "originalFileName": "Ellipse 816.svg",
+      "fileName": "assets/svg/ellipse_816-3fa8d17fcb86.svg",
+      "pngFileName": "assets/png/ellipse_816-3fa8d17fcb86@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_816-3fa8d17fcb86.svg",
+        "png": "assets/png/ellipse_816-3fa8d17fcb86@2x.png"
+      },
+      "nodeId": "I3169:1949;1661:923",
+      "nodeName": "Ellipse 816",
+      "nodeType": "ELLIPSE",
+      "width": 16,
+      "height": 16,
+      "byteLength": 913,
+      "pngByteLength": 1450
+    },
+    {
+      "ref": "svg-3169_1954",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "b50eec59363c",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-b50eec59363c.svg",
+      "pngFileName": "assets/png/ellipse_46-b50eec59363c@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_46-b50eec59363c.svg",
+        "png": "assets/png/ellipse_46-b50eec59363c@2x.png"
+      },
+      "nodeId": "3169:1954",
+      "nodeName": "Ellipse 46",
+      "nodeType": "ELLIPSE",
+      "width": 8,
+      "height": 8,
+      "byteLength": 1098,
+      "pngByteLength": 2715
+    },
+    {
+      "ref": "svg-I3169_1956_1661_922",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "0e0268fda172",
+      "originalName": "Line 5 (Stroke)",
+      "originalFileName": "Line 5 (Stroke).svg",
+      "fileName": "assets/svg/line_5_stroke-0e0268fda172.svg",
+      "pngFileName": "assets/png/line_5_stroke-0e0268fda172@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_5_stroke-0e0268fda172.svg",
+        "png": "assets/png/line_5_stroke-0e0268fda172@2x.png"
+      },
+      "nodeId": "I3169:1956;1661:922",
+      "nodeName": "Line 5 (Stroke)",
+      "nodeType": "VECTOR",
+      "width": 40,
+      "height": 20,
+      "byteLength": 1181,
+      "pngByteLength": 1180
+    },
+    {
+      "ref": "svg-I3169_1956_1661_923",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "01ec58f41cc6",
+      "originalName": "Ellipse 816",
+      "originalFileName": "Ellipse 816.svg",
+      "fileName": "assets/svg/ellipse_816-01ec58f41cc6.svg",
+      "pngFileName": "assets/png/ellipse_816-01ec58f41cc6@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_816-01ec58f41cc6.svg",
+        "png": "assets/png/ellipse_816-01ec58f41cc6@2x.png"
+      },
+      "nodeId": "I3169:1956;1661:923",
+      "nodeName": "Ellipse 816",
+      "nodeType": "ELLIPSE",
+      "width": 16,
+      "height": 16,
+      "byteLength": 913,
+      "pngByteLength": 1450
+    },
+    {
+      "ref": "svg-3169_1984",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "799b48cd6124",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-799b48cd6124.svg",
+      "pngFileName": "assets/png/vector-799b48cd6124@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-799b48cd6124.svg",
+        "png": "assets/png/vector-799b48cd6124@2x.png"
+      },
+      "nodeId": "3169:1984",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 990,
+      "pngByteLength": 694
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "3169:1984",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Manage Availability / Frame 1261154402 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-5dbf5224b377",
+      "file": "shared/assets/png/Line-5-Stroke-5dbf5224.png",
+      "relativeFromScreen": "../../shared/assets/png/Line-5-Stroke-5dbf5224.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 1180,
+      "usedAt": [
+        {
+          "nodeId": "I3169:1914;1661:922",
+          "nodeName": "Line 5 (Stroke)",
+          "nodeType": "VECTOR",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154425 / Toggle / Line 5 (Stroke)",
+          "usage": "vector",
+          "x": 0,
+          "y": 0.000003496911176625872,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "nodeId": "I3169:1928;1661:922",
+          "nodeName": "Line 5 (Stroke)",
+          "nodeType": "VECTOR",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154433 / Toggle / Line 5 (Stroke)",
+          "usage": "vector",
+          "x": 0,
+          "y": 0.000003496911176625872,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "nodeId": "I3169:1935;1661:922",
+          "nodeName": "Line 5 (Stroke)",
+          "nodeType": "VECTOR",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154434 / Toggle / Line 5 (Stroke)",
+          "usage": "vector",
+          "x": 0,
+          "y": 0.000003496911176625872,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "nodeId": "I3169:1942;1661:922",
+          "nodeName": "Line 5 (Stroke)",
+          "nodeType": "VECTOR",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154435 / Toggle / Line 5 (Stroke)",
+          "usage": "vector",
+          "x": 0,
+          "y": 0.000003496911176625872,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "nodeId": "I3169:1949;1661:922",
+          "nodeName": "Line 5 (Stroke)",
+          "nodeType": "VECTOR",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154436 / Toggle / Line 5 (Stroke)",
+          "usage": "vector",
+          "x": 0,
+          "y": 0.000003496911176625872,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "nodeId": "I3169:1956;1661:922",
+          "nodeName": "Line 5 (Stroke)",
+          "nodeType": "VECTOR",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154437 / Toggle / Line 5 (Stroke)",
+          "usage": "vector",
+          "x": 0,
+          "y": 0.000003496911176625872,
+          "width": 40,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "id": "shared-8115300b95ba",
+      "file": "shared/assets/png/Ellipse-816-8115300b.png",
+      "relativeFromScreen": "../../shared/assets/png/Ellipse-816-8115300b.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 1450,
+      "usedAt": [
+        {
+          "nodeId": "I3169:1914;1661:923",
+          "nodeName": "Ellipse 816",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154425 / Toggle / Ellipse 816",
+          "usage": "vector",
+          "x": 22,
+          "y": 18.000001907348633,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "nodeId": "I3169:1928;1661:923",
+          "nodeName": "Ellipse 816",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154433 / Toggle / Ellipse 816",
+          "usage": "vector",
+          "x": 22,
+          "y": 18.000001907348633,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "nodeId": "I3169:1935;1661:923",
+          "nodeName": "Ellipse 816",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154434 / Toggle / Ellipse 816",
+          "usage": "vector",
+          "x": 22,
+          "y": 18.000001907348633,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "nodeId": "I3169:1942;1661:923",
+          "nodeName": "Ellipse 816",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154435 / Toggle / Ellipse 816",
+          "usage": "vector",
+          "x": 22,
+          "y": 18.000001907348633,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "nodeId": "I3169:1949;1661:923",
+          "nodeName": "Ellipse 816",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154436 / Toggle / Ellipse 816",
+          "usage": "vector",
+          "x": 22,
+          "y": 18.000001907348633,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "nodeId": "I3169:1956;1661:923",
+          "nodeName": "Ellipse 816",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154437 / Toggle / Ellipse 816",
+          "usage": "vector",
+          "x": 22,
+          "y": 18.000001907348633,
+          "width": 16,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "shared-d8dbaa94e991",
+      "file": "shared/assets/png/Ellipse-816-d8dbaa94.png",
+      "relativeFromScreen": "../../shared/assets/png/Ellipse-816-d8dbaa94.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 1669,
+      "usedAt": [
+        {
+          "nodeId": "I3169:1921;1661:920",
+          "nodeName": "Ellipse 816",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154432 / Toggle / Ellipse 816",
+          "usage": "vector",
+          "x": 2.0000009536743164,
+          "y": 18.000001907348633,
+          "width": 16,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "id": "shared-f8fa8e92095b",
+      "file": "shared/assets/png/Line-5-Stroke-f8fa8e92.png",
+      "relativeFromScreen": "../../shared/assets/png/Line-5-Stroke-f8fa8e92.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 1177,
+      "usedAt": [
+        {
+          "nodeId": "I3169:1921;1661:919",
+          "nodeName": "Line 5 (Stroke)",
+          "nodeType": "VECTOR",
+          "layerPath": "Manage Availability / Frame 1261154190 / Frame 1261154192 / Frame 1261154432 / Toggle / Line 5 (Stroke)",
+          "usage": "vector",
+          "x": 0,
+          "y": 0.000003496911176625872,
+          "width": 40,
+          "height": 20
+        }
+      ]
+    }
+  ]
+}

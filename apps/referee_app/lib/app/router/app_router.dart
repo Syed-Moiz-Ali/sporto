@@ -15,6 +15,8 @@ import '../../../features/bank/presentation/screens/bank_accounts_screen.dart';
 import '../../../features/bank/presentation/screens/bank_onboarding_screen.dart';
 import '../../../features/matches/presentation/screens/accept_booking_screen.dart';
 import '../../../features/matches/presentation/screens/booking_confirmed_screen.dart';
+import '../../../features/matches/presentation/screens/booking_detail_screen.dart';
+import '../../../features/matches/presentation/screens/booking_history_screen.dart';
 import '../../../features/matches/presentation/screens/booking_session_screen.dart';
 import '../../../features/matches/presentation/screens/conduct_toss_wizard.dart';
 import '../../../features/matches/presentation/screens/full_scorecard_screen.dart';
@@ -24,6 +26,8 @@ import '../../../features/matches/presentation/screens/match_result_screen.dart'
 import '../../../features/matches/presentation/screens/match_summary_screen.dart';
 import '../../../features/matches/presentation/screens/schedule_matches_screen.dart';
 import '../../../features/matches/presentation/screens/match_verification_screen.dart';
+import '../../../features/matches/presentation/screens/my_achievements_screen.dart';
+import '../../../features/matches/presentation/screens/my_sports_screen.dart';
 import '../../../features/matches/presentation/screens/referee_match_history_screen.dart';
 import '../../../features/matches/presentation/screens/request_details_screen.dart';
 import '../../../features/matches/presentation/screens/start_match_screen.dart';
@@ -45,6 +49,10 @@ abstract final class AppRouter {
   static const String conductTossPath = '/conduct-toss';
   static const String liveScoringPath = '/live-scoring';
   static const String matchHistoryPath = '/match-history';
+  static const String bookingHistoryPath = '/booking-history';
+  static const String bookingDetailPath = '/booking-detail';
+  static const String myAchievementsPath = '/my-achievements';
+  static const String mySportsPath = '/my-sports';
   static const String incomingRequestsPath = '/incoming-requests';
   static const String requestDetailsPath = '/request-details';
   static const String acceptBookingPath = '/accept-booking';
@@ -69,6 +77,10 @@ abstract final class AppRouter {
 
   static const String matchesRoute = matchesPath;
   static const String matchVerificationRoute = matchVerificationPath;
+  static const String bookingHistoryRoute = bookingHistoryPath;
+  static const String bookingDetailRoute = bookingDetailPath;
+  static const String myAchievementsRoute = myAchievementsPath;
+  static const String mySportsRoute = mySportsPath;
   static const String conductTossRoute = conductTossPath;
   static const String liveScoringRoute = liveScoringPath;
   static const String incomingRequestsRoute = incomingRequestsPath;
@@ -133,6 +145,32 @@ abstract final class AppRouter {
       GoRoute(
         path: matchHistoryPath,
         builder: (context, state) => const RefereeMatchHistoryScreen(),
+      ),
+      GoRoute(
+        path: bookingHistoryPath,
+        name: 'bookingHistory',
+        builder: (context, state) => const BookingHistoryScreen(),
+      ),
+      GoRoute(
+        path: bookingDetailPath,
+        name: 'bookingDetail',
+        builder: (context, state) => BookingDetailScreen(
+          bookingId: state.uri.queryParameters['bookingId'],
+          matchId: state.uri.queryParameters['matchId'],
+          initialBooking: state.extra is RefereeMatchResponse
+              ? state.extra as RefereeMatchResponse
+              : null,
+        ),
+      ),
+      GoRoute(
+        path: myAchievementsPath,
+        name: 'myAchievements',
+        builder: (context, state) => const MyAchievementsScreen(),
+      ),
+      GoRoute(
+        path: mySportsPath,
+        name: 'mySports',
+        builder: (context, state) => const MySportsScreen(),
       ),
       GoRoute(
         path: matchResultPath,

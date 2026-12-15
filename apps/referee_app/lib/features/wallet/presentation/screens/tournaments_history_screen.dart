@@ -73,6 +73,7 @@ class _TournamentsHistoryScreenState extends State<TournamentsHistoryScreen> {
           children: [
             WalletScreenHeader(
               title: 'Tournaments History',
+              showDivider: false,
               trailing: WalletPill(
                 label: 'Create',
                 gradient: const LinearGradient(
@@ -261,8 +262,7 @@ class _TournamentCard extends StatelessWidget {
           SizedBox(height: 12 * scale),
           Text(
             tournament.name.isEmpty ? '—' : tournament.name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            softWrap: true,
             style: TextStyle(
               fontSize: 14 * scale,
               fontWeight: FontWeight.w600,

@@ -1,5 +1,6 @@
 ﻿import 'package:core/core.dart';
 
+import '../models/referee_api_constants.dart';
 import '../models/referee_api_models.dart';
 
 class RefereeRemoteDataSource {
@@ -606,6 +607,17 @@ class RefereeRemoteDataSource {
     return _bookingSessionFromData(response.data);
   }
 
+  /// `POST /v1/referee/bookings/{booking}/session/start-extension` (strict `{}`).
+  Future<RefereeBookingSessionResponse> startExtendedSession(
+    Object bookingId,
+  ) async {
+    final response = await _post(
+      SportoApiEndpoints.refereeBookings.startExtension(bookingId),
+      const {},
+    );
+    return _bookingSessionFromData(response.data);
+  }
+
   RefereeBookingSessionResponse _bookingSessionFromData(Object? data) {
     if (data is! Map) {
       throw const SportoApiException(
@@ -750,13 +762,32 @@ class RefereeRemoteDataSource {
     return _sessionFromData(response.data);
   }
 
-  Future<RefereeMatchSessionResponse> startMatchSession(
+  /// `POST /v1/referee/matches/{matchId}/captains/verify`.
+  Future<RefereeMatchSessionResponse> verifyMatchCaptain(
     Object matchId, {
+    required String teamSlot,
     required String otp,
   }) async {
+    final slot = teamSlot.trim().toUpperCase();
+    final response = await _post(
+      RefereeVerifyEndpoints.verifyCaptain(matchId),
+      {'team_slot': slot, 'otp': otp.trim()},
+    );
+    return _sessionFromData(response.data);
+  }
+
+  /// `POST /v1/referee/matches/{matchId}/session/start`.
+  ///
+  /// Match Start does not take an OTP; when [otp] is supplied by a legacy
+  /// caller it is still forwarded unchanged for backward compatibility.
+  Future<RefereeMatchSessionResponse> startMatchSession(
+    Object matchId, {
+    String? otp,
+  }) async {
+    final trimmed = otp?.trim() ?? '';
     final response = await _post(
       SportoApiEndpoints.refereeMatches.sessionStart(matchId),
-      {'otp': otp.trim()},
+      trimmed.isEmpty ? const {} : {'otp': trimmed},
     );
     return _sessionFromData(response.data);
   }

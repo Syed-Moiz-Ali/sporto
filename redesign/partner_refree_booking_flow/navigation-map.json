@@ -1,0 +1,352 @@
+{
+  "schema": "dev-export-navigation-map",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:38:54.522Z",
+  "note": "Named-route stubs for every screen. Interactions are populated only when Figma prototype reactions exist.",
+  "manualRouteMapRequired": true,
+  "screens": [
+    {
+      "index": 1,
+      "name": "New Referee Booking",
+      "folder": "screens/01_New-Referee-Booking",
+      "route": "/new-referee-booking"
+    },
+    {
+      "index": 2,
+      "name": "Line 19",
+      "folder": "screens/02_Line-19",
+      "route": "/line-19"
+    },
+    {
+      "index": 3,
+      "name": "Home",
+      "folder": "screens/03_Home",
+      "route": "/home"
+    },
+    {
+      "index": 4,
+      "name": "Referees",
+      "folder": "screens/04_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 5,
+      "name": "Referees",
+      "folder": "screens/05_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 6,
+      "name": "Referees",
+      "folder": "screens/06_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 7,
+      "name": "Referees",
+      "folder": "screens/07_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 8,
+      "name": "Referees",
+      "folder": "screens/08_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 9,
+      "name": "Referees",
+      "folder": "screens/09_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 10,
+      "name": "Your Sponsorship",
+      "folder": "screens/10_Your-Sponsorship",
+      "route": "/your-sponsorship"
+    },
+    {
+      "index": 11,
+      "name": "Confirm Booking",
+      "folder": "screens/11_Confirm-Booking",
+      "route": "/confirm-booking"
+    },
+    {
+      "index": 12,
+      "name": "Payment",
+      "folder": "screens/12_Payment",
+      "route": "/payment"
+    },
+    {
+      "index": 13,
+      "name": "Cricket Match",
+      "folder": "screens/13_Cricket-Match",
+      "route": "/cricket-match"
+    },
+    {
+      "index": 14,
+      "name": "Referees Bookings",
+      "folder": "screens/14_Referees-Bookings",
+      "route": "/referees-bookings"
+    },
+    {
+      "index": 15,
+      "name": "Quick Booking",
+      "folder": "screens/15_Quick-Booking",
+      "route": "/quick-booking"
+    },
+    {
+      "index": 16,
+      "name": "Referees",
+      "folder": "screens/16_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 17,
+      "name": "Referees",
+      "folder": "screens/17_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 18,
+      "name": "Referees",
+      "folder": "screens/18_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 19,
+      "name": "Referees",
+      "folder": "screens/19_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 20,
+      "name": "Referees",
+      "folder": "screens/20_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 21,
+      "name": "Your Sponsorship",
+      "folder": "screens/21_Your-Sponsorship",
+      "route": "/your-sponsorship"
+    },
+    {
+      "index": 22,
+      "name": "Your Sponsorship",
+      "folder": "screens/22_Your-Sponsorship",
+      "route": "/your-sponsorship"
+    },
+    {
+      "index": 23,
+      "name": "Confirm Booking",
+      "folder": "screens/23_Confirm-Booking",
+      "route": "/confirm-booking"
+    },
+    {
+      "index": 24,
+      "name": "Confirm Booking",
+      "folder": "screens/24_Confirm-Booking",
+      "route": "/confirm-booking"
+    },
+    {
+      "index": 25,
+      "name": "Payment",
+      "folder": "screens/25_Payment",
+      "route": "/payment"
+    },
+    {
+      "index": 26,
+      "name": "Cricket Match",
+      "folder": "screens/26_Cricket-Match",
+      "route": "/cricket-match"
+    },
+    {
+      "index": 27,
+      "name": "Choose Your Referee Booking",
+      "folder": "screens/27_Choose-Your-Referee-Booking",
+      "route": "/choose-your-referee-booking"
+    },
+    {
+      "index": 28,
+      "name": "Referees",
+      "folder": "screens/28_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 29,
+      "name": "Referees",
+      "folder": "screens/29_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 30,
+      "name": "Referees",
+      "folder": "screens/30_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 31,
+      "name": "Your Sponsorship",
+      "folder": "screens/31_Your-Sponsorship",
+      "route": "/your-sponsorship"
+    },
+    {
+      "index": 32,
+      "name": "Confirm Booking",
+      "folder": "screens/32_Confirm-Booking",
+      "route": "/confirm-booking"
+    },
+    {
+      "index": 33,
+      "name": "Confirm Booking",
+      "folder": "screens/33_Confirm-Booking",
+      "route": "/confirm-booking"
+    },
+    {
+      "index": 34,
+      "name": "Payment",
+      "folder": "screens/34_Payment",
+      "route": "/payment"
+    },
+    {
+      "index": 35,
+      "name": "Cricket Match",
+      "folder": "screens/35_Cricket-Match",
+      "route": "/cricket-match"
+    },
+    {
+      "index": 36,
+      "name": "Rebooking Referee",
+      "folder": "screens/36_Rebooking-Referee",
+      "route": "/rebooking-referee"
+    },
+    {
+      "index": 37,
+      "name": "Group 1000007056",
+      "folder": "screens/37_Group-1000007056",
+      "route": "/group-1000007056"
+    },
+    {
+      "index": 38,
+      "name": "Referees",
+      "folder": "screens/38_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 39,
+      "name": "Booking Details - Upcoming",
+      "folder": "screens/39_Booking-Details-Upcoming",
+      "route": "/booking-details-upcoming"
+    },
+    {
+      "index": 40,
+      "name": "Booking Details - Upcoming",
+      "folder": "screens/40_Booking-Details-Upcoming",
+      "route": "/booking-details-upcoming"
+    },
+    {
+      "index": 41,
+      "name": "Booking Details - Upcoming",
+      "folder": "screens/41_Booking-Details-Upcoming",
+      "route": "/booking-details-upcoming"
+    },
+    {
+      "index": 42,
+      "name": "Booking Details - Ongoing",
+      "folder": "screens/42_Booking-Details-Ongoing",
+      "route": "/booking-details-ongoing"
+    },
+    {
+      "index": 43,
+      "name": "Booking Details - Completed",
+      "folder": "screens/43_Booking-Details-Completed",
+      "route": "/booking-details-completed"
+    },
+    {
+      "index": 44,
+      "name": "Group 1000007054",
+      "folder": "screens/44_Group-1000007054",
+      "route": "/group-1000007054"
+    },
+    {
+      "index": 45,
+      "name": "Referees",
+      "folder": "screens/45_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 46,
+      "name": "Booking Details - Ongoing",
+      "folder": "screens/46_Booking-Details-Ongoing",
+      "route": "/booking-details-ongoing"
+    },
+    {
+      "index": 47,
+      "name": "Booking Details - Completed",
+      "folder": "screens/47_Booking-Details-Completed",
+      "route": "/booking-details-completed"
+    },
+    {
+      "index": 48,
+      "name": "Booking Details - Upcoming",
+      "folder": "screens/48_Booking-Details-Upcoming",
+      "route": "/booking-details-upcoming"
+    },
+    {
+      "index": 49,
+      "name": "Ongoing",
+      "folder": "screens/49_Ongoing",
+      "route": "/ongoing"
+    },
+    {
+      "index": 50,
+      "name": "Booking Details - Upcoming",
+      "folder": "screens/50_Booking-Details-Upcoming",
+      "route": "/booking-details-upcoming"
+    },
+    {
+      "index": 51,
+      "name": "Payment",
+      "folder": "screens/51_Payment",
+      "route": "/payment"
+    },
+    {
+      "index": 52,
+      "name": "Cricket Match",
+      "folder": "screens/52_Cricket-Match",
+      "route": "/cricket-match"
+    },
+    {
+      "index": 53,
+      "name": "Booking Details - Upcoming",
+      "folder": "screens/53_Booking-Details-Upcoming",
+      "route": "/booking-details-upcoming"
+    },
+    {
+      "index": 54,
+      "name": "Extend Booking",
+      "folder": "screens/54_Extend-Booking",
+      "route": "/extend-booking"
+    },
+    {
+      "index": 55,
+      "name": "Referees",
+      "folder": "screens/55_Referees",
+      "route": "/referees"
+    },
+    {
+      "index": 56,
+      "name": "Booking Details - Ongoing",
+      "folder": "screens/56_Booking-Details-Ongoing",
+      "route": "/booking-details-ongoing"
+    },
+    {
+      "index": 57,
+      "name": "Group 1000007055",
+      "folder": "screens/57_Group-1000007055",
+      "route": "/group-1000007055"
+    }
+  ],
+  "interactions": []
+}

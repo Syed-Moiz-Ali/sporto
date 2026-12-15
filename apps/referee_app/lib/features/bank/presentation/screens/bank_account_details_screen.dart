@@ -161,7 +161,7 @@ class _BankAccountDetailsScreenState extends State<BankAccountDetailsScreen>
               child: SingleChildScrollView(
                 padding: EdgeInsets.fromLTRB(
                   20 * scale,
-                  10 * scale,
+                  14 * scale,
                   20 * scale,
                   24 * scale,
                 ),
@@ -273,7 +273,7 @@ class _DetailsCard extends StatelessWidget {
 
   String _value(String? value) {
     final trimmed = value?.trim() ?? '';
-    return trimmed.isEmpty ? 'â€”' : trimmed;
+    return trimmed.isEmpty ? '—' : trimmed;
   }
 
   @override
@@ -284,13 +284,14 @@ class _DetailsCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(14 * scale),
       decoration: BoxDecoration(
-        color: sporto.cardElevated,
+        color: sporto.section,
         borderRadius: BorderRadius.circular(16 * scale),
+        border: Border.all(color: const Color(0x14FFFFFF)),
       ),
       child: Column(
         children: [
           SizedBox(
-            height: 44 * scale,
+            height: 44,
             child: Row(
               children: [
                 Expanded(
@@ -311,7 +312,7 @@ class _DetailsCard extends StatelessWidget {
                       if (showReveal) ...[
                         SizedBox(width: 8 * scale),
                         SizedBox.square(
-                          dimension: 44 * scale,
+                          dimension: 44,
                           child: IconButton(
                             key: const ValueKey('bank_eye_toggle'),
                             tooltip: revealed
@@ -439,7 +440,7 @@ class _DetailActionButton extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: SizedBox(
-          height: 44 * scale,
+          height: 44,
           width: double.infinity,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 12 * scale),

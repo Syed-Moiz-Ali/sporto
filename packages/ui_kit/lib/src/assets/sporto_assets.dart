@@ -40,7 +40,14 @@ abstract final class SportoRefereeBookingIcons {
   static const gps = '$_dir/ic_gps.svg';
   static const gpsSmall = '$_dir/ic_gps_sm.svg';
   static const clockOrange = '$_dir/ic_clock_orange.svg';
+  static const clockBlue = '$_dir/ic_clock_blue.svg';
   static const clockGreen = '$_dir/ic_clock_green.svg';
+  static const tickCircle = '$_dir/ic_tick_circle.svg';
+  static const timerOrange = '$_dir/ic_timer_orange.svg';
+  static const stepArrow = '$_dir/ic_step_arrow.svg';
+  static const locationPin = '$_dir/ic_location_pin.svg';
+  static const checkHero = '$_dir/ic_check_hero.svg';
+  static const arrowMuted = '$_dir/ic_arrow_muted.svg';
   static const pinGreen = '$_dir/ic_pin_green.svg';
   static const pinGreenSmall = '$_dir/ic_pin_green_sm.svg';
   static const pinGold = '$_dir/ic_pin_gold.svg';
@@ -79,7 +86,14 @@ abstract final class SportoRefereeBookingIcons {
     gps,
     gpsSmall,
     clockOrange,
+    clockBlue,
     clockGreen,
+    tickCircle,
+    timerOrange,
+    stepArrow,
+    locationPin,
+    checkHero,
+    arrowMuted,
     pinGreen,
     pinGreenSmall,
     pinGold,
@@ -107,6 +121,12 @@ abstract final class SportoRefereeBookingIcons {
 
   static const avatarReferee =
       'assets/referee_booking/images/avatar_referee.png';
+
+  /// Figma `Frame 2` referee photo (shared `Frame-2-*.jpg`, same bytes in
+  /// every partner referee-booking screen). Used wherever Figma shows a
+  /// photo avatar instead of the illustrated placeholder above.
+  static const avatarRefereePhoto =
+      'assets/referee_booking/images/avatar_referee_photo.jpg';
 }
 
 /// Icons exported from the "Referee App Home Redesign" Figma package.
@@ -127,6 +147,18 @@ abstract final class SportoHomeRedesignIcons {
   static const navScoring = '$_dir/nav_scoring.svg';
   static const navProfile = '$_dir/nav_profile.svg';
 
+  // Exact full_figma_refree_figma Navbar variants (active + inactive).
+  static const navHomeActive = '$_dir/nav_home_active.svg';
+  static const navHomeInactive = '$_dir/nav_home_inactive.svg';
+  static const navBookingsActive = '$_dir/nav_bookings_active.svg';
+  static const navBookingsInactive = '$_dir/nav_bookings_inactive.svg';
+  static const navScoringActive = '$_dir/nav_scoring_active.svg';
+  static const navScoringInactive = '$_dir/nav_scoring_inactive.svg';
+  static const navMatchesActive = '$_dir/nav_matches_active.svg';
+  static const navMatchesInactive = '$_dir/nav_matches_inactive.svg';
+  static const navProfileActive = '$_dir/nav_profile_active.svg';
+  static const navProfileInactive = '$_dir/nav_profile_inactive.svg';
+
   static const List<String> all = [
     bell,
     search,
@@ -140,6 +172,16 @@ abstract final class SportoHomeRedesignIcons {
     navSchedule,
     navScoring,
     navProfile,
+    navHomeActive,
+    navHomeInactive,
+    navBookingsActive,
+    navBookingsInactive,
+    navScoringActive,
+    navScoringInactive,
+    navMatchesActive,
+    navMatchesInactive,
+    navProfileActive,
+    navProfileInactive,
   ];
 }
 

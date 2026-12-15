@@ -1,0 +1,499 @@
+{
+  "schema": "dev-export-screen",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:38:56.500Z",
+  "packageContext": {
+    "packageSchema": "dev-export-multiscreen-package",
+    "packageSchemaVersion": "1.1.0",
+    "screenIndex": 2,
+    "totalScreens": 57,
+    "screenFolder": "screens/02_Line-19",
+    "assetPathsAreRelativeToScreenFolder": true
+  },
+  "source": {
+    "editorType": "figma",
+    "fileName": "🏏 SPOTO (Copy)",
+    "page": {
+      "id": "359:508",
+      "name": "Partner App"
+    },
+    "selectedNodeCount": 1,
+    "serializedNodeCount": 1,
+    "screenNodeId": "4532:26689",
+    "screenNodeName": "Line 19"
+  },
+  "guidance": {
+    "purpose": "High-fidelity Figma design export for frontend implementation across web, mobile and desktop UI frameworks.",
+    "coordinateSystem": "x/y are relative to the immediate parent; absoluteBoundingBox is page-space when available.",
+    "layerOrder": "children are preserved in Figma layer order (back-to-front).",
+    "nodesShape": "nodes is the root serialized node object; traverse node.children for the hierarchy.",
+    "mixedValueMarker": "__MIXED__",
+    "assetStrategy": "Asset paths in this JSON are relative to this screen folder. Prefer composed SVGs for decorative groups and individual SVGs for reusable icons.",
+    "implementationNote": "Read developerSummary first, then assetIndex, then nodes. Use the exported PNG as the final visual reference."
+  },
+  "developerSummary": {
+    "screen": {
+      "id": "4532:26689",
+      "name": "Line 19",
+      "type": "LINE",
+      "width": 7618,
+      "height": 0,
+      "backgrounds": []
+    },
+    "source": {
+      "editorType": "figma",
+      "fileName": "🏏 SPOTO (Copy)",
+      "page": {
+        "id": "359:508",
+        "name": "Partner App"
+      },
+      "selectedNodeCount": 1,
+      "serializedNodeCount": 1,
+      "screenNodeId": "4532:26689",
+      "screenNodeName": "Line 19"
+    },
+    "rootChildren": [],
+    "nodeTypes": {
+      "LINE": 1
+    },
+    "layoutModes": {},
+    "designSystemObserved": {
+      "colors": [],
+      "fonts": [],
+      "fontSizes": [],
+      "cornerRadiusCandidates": [],
+      "spacingTokenCandidates": [],
+      "computedOrLargeLayoutSpacing": []
+    },
+    "assets": {
+      "total": 1,
+      "svg": 1,
+      "composedSvg": 0,
+      "raster": 0,
+      "semanticRoleCounts": {
+        "vector": 1
+      },
+      "items": [
+        {
+          "ref": "svg-4532_26689",
+          "kind": "svg",
+          "semanticRole": "vector",
+          "fileName": "assets/svg/line_19-ac97fdf226ff.svg",
+          "pngFileName": "assets/png/line_19-ac97fdf226ff@2x.png",
+          "formats": {
+            "svg": "assets/svg/line_19-ac97fdf226ff.svg",
+            "png": "assets/png/line_19-ac97fdf226ff@2x.png"
+          },
+          "nodeName": "Line 19",
+          "width": 7618,
+          "height": 0,
+          "byteLength": 465,
+          "skippedFromAssetZip": false
+        }
+      ]
+    },
+    "developerExport": {
+      "target": "Responsive frontend implementation",
+      "readOrder": [
+        "developerSummary",
+        "assetIndex",
+        "nodes"
+      ],
+      "visualReference": "Use the exported 2× PNG as the final visual reference.",
+      "layoutRule": "Translate Auto Layout, FILL/HUG sizing, constraints and wrapping into the responsive layout primitives of the target framework instead of defaulting to absolute positioning.",
+      "assetRule": "Prefer SVG for implementation fidelity; use the matching PNG copy for quick visual inspection and QA. Prefer composed SVGs for decorative multi-vector groups.",
+      "designSystemRule": "Promote recurring colors, typography, radii, spacing and reusable UI patterns into the target project’s centralized design system/tokens."
+    },
+    "representativeText": [],
+    "warnings": [
+      "Figma-generated CSS is enabled. It may be useful for web targets, but it duplicates structural layout data and can make the JSON much larger.",
+      "No composed SVG groups were detected in this screen. Individual SVG vectors are still preserved."
+    ],
+    "implementationGuidance": [
+      "Use this summary first, then inspect nodes for exact measurements and styling.",
+      "Do not reproduce Figma frame nesting one-to-one in code; build semantic, reusable frontend components.",
+      "Prefer Auto Layout/FILL/HUG/constraints over absolute positioning for responsive code.",
+      "Use composed SVGs for vector-only decorative groups and individual SVGs for reusable icons.",
+      "Centralize recurring colors, typography, radii and spacing candidates in the target project design system."
+    ]
+  },
+  "assetIndex": {
+    "byNodeId": {
+      "4532:26689": [
+        "svg-4532_26689"
+      ]
+    },
+    "byRole": {
+      "vector": [
+        "svg-4532_26689"
+      ]
+    },
+    "composed": {},
+    "assets": [
+      {
+        "ref": "svg-4532_26689",
+        "kind": "svg",
+        "semanticRole": "vector",
+        "assetId": "ac97fdf226ff",
+        "originalName": "Line 19",
+        "originalFileName": "Line 19.svg",
+        "fileName": "assets/svg/line_19-ac97fdf226ff.svg",
+        "pngFileName": "assets/png/line_19-ac97fdf226ff@2x.png",
+        "pngScale": 2,
+        "formats": {
+          "svg": "assets/svg/line_19-ac97fdf226ff.svg",
+          "png": "assets/png/line_19-ac97fdf226ff@2x.png"
+        },
+        "nodeId": "4532:26689",
+        "nodeName": "Line 19",
+        "width": 7618,
+        "height": 0,
+        "byteLength": 465
+      }
+    ]
+  },
+  "warnings": [
+    "Figma-generated CSS is enabled. It may be useful for web targets, but it duplicates structural layout data and can make the JSON much larger.",
+    "No composed SVG groups were detected in this screen. Individual SVG vectors are still preserved."
+  ],
+  "interactions": {
+    "count": 0,
+    "status": "none",
+    "requiresManualRouteMap": true
+  },
+  "assetManifest": [
+    {
+      "ref": "svg-4532_26689",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "assetId": "ac97fdf226ff",
+      "originalName": "Line 19",
+      "originalFileName": "Line 19.svg",
+      "fileName": "assets/svg/line_19-ac97fdf226ff.svg",
+      "pngFileName": "assets/png/line_19-ac97fdf226ff@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_19-ac97fdf226ff.svg",
+        "png": "assets/png/line_19-ac97fdf226ff@2x.png"
+      },
+      "nodeId": "4532:26689",
+      "nodeName": "Line 19",
+      "nodeType": "LINE",
+      "width": 7618,
+      "height": 0,
+      "byteLength": 465,
+      "pngByteLength": 44373
+    }
+  ],
+  "variableCollections": {},
+  "variables": {},
+  "nodes": {
+    "id": "4532:26689",
+    "name": "Line 19",
+    "type": "LINE",
+    "depth": 0,
+    "parentId": null,
+    "path": "Line 19",
+    "siblingIndex": 0,
+    "layoutStrategy": "asset",
+    "visible": true,
+    "locked": false,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "rotation": 0.000005008956538086317,
+    "isMask": false,
+    "maskType": "ALPHA",
+    "isAsset": false,
+    "x": 20080.5,
+    "y": 14941.0009765625,
+    "width": 7618,
+    "height": 0,
+    "absoluteBoundingBox": {
+      "x": 20080.5,
+      "y": 14941.000310575733,
+      "width": 7618,
+      "height": 0.0006659867667622166
+    },
+    "absoluteRenderBounds": {
+      "x": 20080.5,
+      "y": 14910,
+      "width": 7618,
+      "height": 31.0009765625
+    },
+    "minWidth": null,
+    "maxWidth": null,
+    "minHeight": null,
+    "maxHeight": null,
+    "layoutAlign": "INHERIT",
+    "layoutGrow": 0,
+    "layoutPositioning": "AUTO",
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "FIXED",
+    "constraints": {
+      "horizontal": "MIN",
+      "vertical": "MIN"
+    },
+    "strokeWeight": 31,
+    "strokeAlign": "CENTER",
+    "strokeCap": "NONE",
+    "strokeJoin": "MITER",
+    "dashPattern": [],
+    "fills": [],
+    "strokes": [
+      {
+        "type": "GRADIENT_LINEAR",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "gradientStops": [
+          {
+            "color": {
+              "r": 0.6000000238418579,
+              "g": 1,
+              "b": 0.6399999856948853,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.40833336114883423,
+              "g": 0.9333333373069763,
+              "b": 0.4608333110809326,
+              "a": 1
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "gradientTransform": [
+          [
+            6.123234262925839e-17,
+            1,
+            0
+          ],
+          [
+            -1,
+            6.123234262925839e-17,
+            1
+          ]
+        ]
+      }
+    ],
+    "paintStack": [],
+    "strokeStack": [
+      {
+        "type": "GRADIENT_LINEAR",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "gradientStops": [
+          {
+            "color": {
+              "r": 0.6000000238418579,
+              "g": 1,
+              "b": 0.6399999856948853,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.40833336114883423,
+              "g": 0.9333333373069763,
+              "b": 0.4608333110809326,
+              "a": 1
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "gradientTransform": [
+          [
+            6.123234262925839e-17,
+            1,
+            0
+          ],
+          [
+            -1,
+            6.123234262925839e-17,
+            1
+          ]
+        ],
+        "stackIndex": 0,
+        "gradient": {
+          "start": {
+            "x": 0.5,
+            "y": 1
+          },
+          "end": {
+            "x": 0.5000000000000001,
+            "y": 0
+          },
+          "angle": 0
+        }
+      }
+    ],
+    "effectStack": [],
+    "vectorAsset": {
+      "ref": "svg-4532_26689",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "assetId": "ac97fdf226ff",
+      "originalName": "Line 19",
+      "originalFileName": "Line 19.svg",
+      "fileName": "assets/svg/line_19-ac97fdf226ff.svg",
+      "pngFileName": "assets/png/line_19-ac97fdf226ff@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_19-ac97fdf226ff.svg",
+        "png": "assets/png/line_19-ac97fdf226ff@2x.png"
+      },
+      "byteLength": 465,
+      "pngByteLength": 44373,
+      "svg": "<svg width=\"7618\" height=\"31\" viewBox=\"0 0 7618 31\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<line id=\"Line 19\" x1=\"-1.35505e-06\" y1=\"15.501\" x2=\"7618\" y2=\"15.5003\" stroke-width=\"31\" stroke=\"url(#paint0_linear_4532_26689)\"/>\n<defs>\n<linearGradient id=\"paint0_linear_4532_26689\" x1=\"3809\" y1=\"31.0006\" x2=\"3809\" y2=\"32.0006\" gradientUnits=\"userSpaceOnUse\">\n<stop stop-color=\"#99FFA3\"/>\n<stop offset=\"1\" stop-color=\"#68EE76\"/>\n</linearGradient>\n</defs>\n</svg>\n"
+    },
+    "effects": [],
+    "effectStyleId": "",
+    "fillStyleId": "",
+    "strokeStyleId": "S:a19371410bb08bc64f74aee9649023e41c7a7280,",
+    "exportSettings": [],
+    "reactions": [],
+    "interactions": [],
+    "interactionStatus": "none",
+    "requiresManualRouteMap": true,
+    "boundVariables": {},
+    "resolvedVariableModes": {},
+    "explicitVariableModes": {},
+    "figmaCSS": {
+      "width": "7618px",
+      "height": "31px",
+      "background": "linear-gradient(180deg, #99FFA3 0%, #68EE76 100%)"
+    },
+    "styleRefs": {
+      "stroke": {
+        "id": "S:a19371410bb08bc64f74aee9649023e41c7a7280,",
+        "name": "G Gradient",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.6000000238418579,
+                  "g": 1,
+                  "b": 0.6399999856948853,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.40833336114883423,
+                  "g": 0.9333333373069763,
+                  "b": 0.4608333110809326,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {}
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "role": "icon",
+    "wrapper": false,
+    "boxModel": {
+      "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "margin": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "offset": {
+        "x": 20080.5,
+        "y": 14941
+      },
+      "size": {
+        "width": 7618,
+        "height": 0
+      }
+    },
+    "drawable": true,
+    "renderPlan": {
+      "mode": "individual",
+      "suppressChildren": true,
+      "assetRef": "svg-4532_26689",
+      "assetKind": "svg"
+    },
+    "css": {
+      "layout": {
+        "width": "7618px",
+        "height": "0px"
+      },
+      "box": {
+        "position": "relative"
+      },
+      "visual": {
+        "border": "31px solid rgba(153, 255, 163, 1)",
+        "borderImage": "linear-gradient(0deg, rgba(153, 255, 163, 1) 0%, rgba(104, 238, 118, 1) 100%) 1",
+        "transform": "rotate(0deg)"
+      },
+      "assetHints": {
+        "svg": "assets/svg/line_19-ac97fdf226ff.svg",
+        "png": "assets/png/line_19-ac97fdf226ff@2x.png",
+        "assetId": "ac97fdf226ff",
+        "originalName": "Line 19",
+        "pngScale": 2,
+        "preferred": "inline SVG or <img> using the exported SVG"
+      }
+    }
+  },
+  "logicalScreen": {
+    "id": "logical-dcb547d5bb",
+    "name": "Line 19",
+    "width": 7618,
+    "height": 0,
+    "variantType": "default",
+    "variantName": "Default",
+    "isDefault": true,
+    "variantCount": 1
+  },
+  "centralUi": {
+    "note": "Screens are composed from centralized components where possible. Unmatched nodes remain available in nodes[].",
+    "components": [],
+    "fallbackTopLevelNodeIds": []
+  },
+  "coverage": {
+    "warningCount": 0,
+    "truncated": false,
+    "warnings": [],
+    "note": "Items here may require manual verification for pixel-perfect output."
+  }
+}

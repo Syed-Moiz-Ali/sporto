@@ -1,0 +1,349 @@
+{
+  "schema": "dev-export-screen-variants",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T17:46:16.428Z",
+  "note": "Screens that are states or tabs of the same logical screen are grouped here. Code generation creates one screen with variant handling instead of duplicate screens.",
+  "logicalScreenCount": 9,
+  "variantScreenCount": 24,
+  "screens": [
+    {
+      "id": "logical-3f5b295693",
+      "name": "Home - Schedule",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 1,
+          "screenName": "Home - Schedule",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/01_Home-Schedule",
+          "json": "screens/01_Home-Schedule/Home-Schedule.json",
+          "preview": "screens/01_Home-Schedule/Home-Schedule@2x.png"
+        },
+        {
+          "screenIndex": 17,
+          "screenName": "Home - Schedule",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/17_Home-Schedule",
+          "json": "screens/17_Home-Schedule/Home-Schedule.json",
+          "preview": "screens/17_Home-Schedule/Home-Schedule@2x.png"
+        },
+        {
+          "screenIndex": 19,
+          "screenName": "Home - Schedule",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/19_Home-Schedule",
+          "json": "screens/19_Home-Schedule/Home-Schedule.json",
+          "preview": "screens/19_Home-Schedule/Home-Schedule@2x.png"
+        },
+        {
+          "screenIndex": 23,
+          "screenName": "Home - Schedule",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/23_Home-Schedule",
+          "json": "screens/23_Home-Schedule/Home-Schedule.json",
+          "preview": "screens/23_Home-Schedule/Home-Schedule@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-06d314d168",
+      "name": "Incoming Requests",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 2,
+          "screenName": "Incoming Requests",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/02_Incoming-Requests",
+          "json": "screens/02_Incoming-Requests/Incoming-Requests.json",
+          "preview": "screens/02_Incoming-Requests/Incoming-Requests@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-55126d2cf7",
+      "name": "Incoming Requests Details",
+      "width": 390,
+      "height": 939,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 3,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/03_Incoming-Requests-Details",
+          "json": "screens/03_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/03_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-b7d5910f1e",
+      "name": "Incoming Requests Details",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 4,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/04_Incoming-Requests-Details",
+          "json": "screens/04_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/04_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 6,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/06_Incoming-Requests-Details",
+          "json": "screens/06_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/06_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 7,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/07_Incoming-Requests-Details",
+          "json": "screens/07_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/07_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 8,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/08_Incoming-Requests-Details",
+          "json": "screens/08_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/08_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 9,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/09_Incoming-Requests-Details",
+          "json": "screens/09_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/09_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 12,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/12_Incoming-Requests-Details",
+          "json": "screens/12_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/12_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 15,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/15_Incoming-Requests-Details",
+          "json": "screens/15_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/15_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 20,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/20_Incoming-Requests-Details",
+          "json": "screens/20_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/20_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        },
+        {
+          "screenIndex": 24,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/24_Incoming-Requests-Details",
+          "json": "screens/24_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/24_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-6b06609597",
+      "name": "BOOKING CONFIRMED",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 5,
+          "screenName": "BOOKING CONFIRMED",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/05_BOOKING-CONFIRMED",
+          "json": "screens/05_BOOKING-CONFIRMED/BOOKING-CONFIRMED.json",
+          "preview": "screens/05_BOOKING-CONFIRMED/BOOKING-CONFIRMED@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-12640ad1e7",
+      "name": "Home - Schedule",
+      "width": 390,
+      "height": 1169,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 10,
+          "screenName": "Home - Schedule",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/10_Home-Schedule",
+          "json": "screens/10_Home-Schedule/Home-Schedule.json",
+          "preview": "screens/10_Home-Schedule/Home-Schedule@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-4d12790e65",
+      "name": "Incoming Requests Details",
+      "width": 390,
+      "height": 1095,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 11,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/11_Incoming-Requests-Details",
+          "json": "screens/11_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/11_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-6e2277d824",
+      "name": "Verify Teams - Start Match",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 13,
+          "screenName": "Verify Teams - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/13_Verify-Teams-Start-Match",
+          "json": "screens/13_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+          "preview": "screens/13_Verify-Teams-Start-Match/Verify-Teams-Start-Match@2x.png"
+        },
+        {
+          "screenIndex": 16,
+          "screenName": "Verify Teams - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/16_Verify-Teams-Start-Match",
+          "json": "screens/16_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+          "preview": "screens/16_Verify-Teams-Start-Match/Verify-Teams-Start-Match@2x.png"
+        },
+        {
+          "screenIndex": 18,
+          "screenName": "Verify Teams - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/18_Verify-Teams-Start-Match",
+          "json": "screens/18_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+          "preview": "screens/18_Verify-Teams-Start-Match/Verify-Teams-Start-Match@2x.png"
+        },
+        {
+          "screenIndex": 21,
+          "screenName": "Verify Teams - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/21_Verify-Teams-Start-Match",
+          "json": "screens/21_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+          "preview": "screens/21_Verify-Teams-Start-Match/Verify-Teams-Start-Match@2x.png"
+        },
+        {
+          "screenIndex": 22,
+          "screenName": "Verify Teams - Start Match",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": false,
+          "folder": "screens/22_Verify-Teams-Start-Match",
+          "json": "screens/22_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json",
+          "preview": "screens/22_Verify-Teams-Start-Match/Verify-Teams-Start-Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-c92b4128ce",
+      "name": "Incoming Requests Details",
+      "width": 390,
+      "height": 1035,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 14,
+          "screenName": "Incoming Requests Details",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/14_Incoming-Requests-Details",
+          "json": "screens/14_Incoming-Requests-Details/Incoming-Requests-Details.json",
+          "preview": "screens/14_Incoming-Requests-Details/Incoming-Requests-Details@2x.png"
+        }
+      ]
+    }
+  ]
+}

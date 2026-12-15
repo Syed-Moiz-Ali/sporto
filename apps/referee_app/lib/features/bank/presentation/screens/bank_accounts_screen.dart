@@ -269,25 +269,29 @@ class _AccountsLoadingState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sporto = context.sporto;
+    final scale = context.sportoScale;
 
     return Semantics(
+      key: const ValueKey<String>('bank_accounts_loading'),
+      container: true,
       liveRegion: true,
       label: 'Loading bank accounts',
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+      child: ExcludeSemantics(
+        child: ListView(
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.fromLTRB(
+            20 * scale,
+            20 * scale,
+            20 * scale,
+            24 * scale,
+          ),
           children: [
-            CircularProgressIndicator(color: sporto.gold),
-            SizedBox(height: 16 * context.sportoScale),
-            Text(
-              'Loading bank accounts…',
-              style: SportoTextStyles.text(
-                size: 14,
-                weight: FontWeight.w400,
-                color: sporto.muted,
-              ),
-            ),
+            SportoShimmer(height: 52 * scale, borderRadius: 16 * scale),
+            SizedBox(height: 20 * scale),
+            for (var i = 0; i < 3; i++) ...[
+              SportoShimmer(height: 80 * scale, borderRadius: 14 * scale),
+              if (i < 2) SizedBox(height: 12 * scale),
+            ],
           ],
         ),
       ),
@@ -383,6 +387,7 @@ class _AccountsSummary extends StatelessWidget {
             const Color(0xFF4FBAF0).withValues(alpha: .10),
           ],
         ),
+        border: Border.all(color: const Color(0x337AD3FF)),
       ),
       child: Row(
         children: [
@@ -406,7 +411,7 @@ class _AccountsSummary extends StatelessWidget {
             onTap: onAdd,
             excludeSemantics: true,
             child: SizedBox(
-              height: 44 * scale,
+              height: 44,
               child: Center(
                 child: Material(
                   color: Colors.transparent,
@@ -488,8 +493,11 @@ class _BankAccountCard extends StatelessWidget {
     final logoAsset = BankIcons.logoForBank(title);
 
     final card = Material(
-      color: sporto.cardElevated,
-      borderRadius: BorderRadius.circular(14 * scale),
+      color: sporto.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14 * scale),
+        side: const BorderSide(color: Color(0x1F7BD0FA)),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,

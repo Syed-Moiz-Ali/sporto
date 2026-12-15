@@ -301,6 +301,7 @@ class _MatchesListScreenState extends State<MatchesListScreen> {
                       // Header Bar (Frame 1000003337: 350x43)
                       _FigmaMatchesHeader(
                         scale: scale,
+                        greeting: _matchesListGreeting(DateTime.now()),
                         isRequestsTab: isRequestsTab,
                         count: count,
                         onBack: Navigator.of(context).canPop()
@@ -504,17 +505,25 @@ class _MatchesListScreenState extends State<MatchesListScreen> {
   }
 }
 
+String _matchesListGreeting(DateTime now) {
+  if (now.hour < 12) return 'Good Morning';
+  if (now.hour < 17) return 'Good Afternoon';
+  return 'Good Evening';
+}
+
 // =============================================================================
 // HEADER BAR (Frame 1000003337: 350x43)
 // =============================================================================
 class _FigmaMatchesHeader extends StatelessWidget {
   final double scale;
+  final String greeting;
   final bool isRequestsTab;
   final int count;
   final VoidCallback? onBack;
 
   const _FigmaMatchesHeader({
     required this.scale,
+    required this.greeting,
     required this.isRequestsTab,
     required this.count,
     this.onBack,
@@ -532,32 +541,44 @@ class _FigmaMatchesHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            isRequestsTab ? 'Match Requests' : "Today's Matches",
-            style: TextStyle(
-              fontSize: 18 * scale,
-              fontWeight: FontWeight.w600,
-              color: const Color(0xFFFFFFFF),
-              height: 1.15,
-            ),
-          ),
-          SizedBox(height: 2 * scale),
           _GradientText(
-            isRequestsTab
-                ? '$count Pending Requests'
-                : '$count Matches Assigned',
+            greeting,
             gradient: const LinearGradient(
-              colors: [
-                Color(0xFF7AD2FF),
-                Color(0xFF4FBAF0),
-              ],
+              colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
             ),
             style: TextStyle(
               fontSize: 14 * scale,
-              fontWeight: FontWeight.w500,
-              height: 1.15,
+              fontWeight: FontWeight.w400,
+              height: 18 / 14,
             ),
           ),
+          SizedBox(height: 2 * scale),
+          Text(
+            isRequestsTab ? 'Match Requests' : 'Matches',
+            style: TextStyle(
+              fontSize: 18 * scale,
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFFFFFFFF),
+              height: 23 / 18,
+            ),
+          ),
+          if (isRequestsTab) ...[
+            SizedBox(height: 2 * scale),
+            _GradientText(
+              '$count Pending Requests',
+              gradient: const LinearGradient(
+                colors: [
+                  Color(0xFF7AD2FF),
+                  Color(0xFF4FBAF0),
+                ],
+              ),
+              style: TextStyle(
+                fontSize: 14 * scale,
+                fontWeight: FontWeight.w500,
+                height: 1.15,
+              ),
+            ),
+          ],
         ],
       ),
     );

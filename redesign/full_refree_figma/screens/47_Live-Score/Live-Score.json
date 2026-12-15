@@ -1,0 +1,524 @@
+{
+  "schema": "dev-export-screen",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:03:34.470Z",
+  "packageContext": {
+    "packageSchema": "dev-export-multiscreen-package",
+    "packageSchemaVersion": "1.1.0",
+    "screenIndex": 47,
+    "totalScreens": 134,
+    "screenFolder": "screens/47_Live-Score",
+    "assetPathsAreRelativeToScreenFolder": true
+  },
+  "source": {
+    "editorType": "figma",
+    "fileName": "🏏 SPOTO (Copy)",
+    "page": {
+      "id": "133:342",
+      "name": "Referee App"
+    },
+    "selectedNodeCount": 1,
+    "serializedNodeCount": 1,
+    "screenNodeId": "3087:11027",
+    "screenNodeName": "Live Score"
+  },
+  "guidance": {
+    "purpose": "High-fidelity Figma design export for frontend implementation across web, mobile and desktop UI frameworks.",
+    "coordinateSystem": "x/y are relative to the immediate parent; absoluteBoundingBox is page-space when available.",
+    "layerOrder": "children are preserved in Figma layer order (back-to-front).",
+    "nodesShape": "nodes is the root serialized node object; traverse node.children for the hierarchy.",
+    "mixedValueMarker": "__MIXED__",
+    "assetStrategy": "Asset paths in this JSON are relative to this screen folder. Prefer composed SVGs for decorative groups and individual SVGs for reusable icons.",
+    "implementationNote": "Read developerSummary first, then assetIndex, then nodes. Use the exported PNG as the final visual reference."
+  },
+  "developerSummary": {
+    "screen": {
+      "id": "3087:11027",
+      "name": "Live Score",
+      "type": "TEXT",
+      "width": 649,
+      "height": 390,
+      "backgrounds": []
+    },
+    "source": {
+      "editorType": "figma",
+      "fileName": "🏏 SPOTO (Copy)",
+      "page": {
+        "id": "133:342",
+        "name": "Referee App"
+      },
+      "selectedNodeCount": 1,
+      "serializedNodeCount": 1,
+      "screenNodeId": "3087:11027",
+      "screenNodeName": "Live Score"
+    },
+    "rootChildren": [],
+    "nodeTypes": {
+      "TEXT": 1
+    },
+    "layoutModes": {},
+    "designSystemObserved": {
+      "colors": [],
+      "fonts": [
+        {
+          "value": "Quicksand · Bold · 700",
+          "count": 1
+        }
+      ],
+      "fontSizes": [
+        {
+          "value": "200",
+          "count": 1
+        }
+      ],
+      "cornerRadiusCandidates": [],
+      "spacingTokenCandidates": [],
+      "computedOrLargeLayoutSpacing": []
+    },
+    "assets": {
+      "total": 0,
+      "svg": 0,
+      "composedSvg": 0,
+      "raster": 0,
+      "semanticRoleCounts": {},
+      "items": []
+    },
+    "developerExport": {
+      "target": "Responsive frontend implementation",
+      "readOrder": [
+        "developerSummary",
+        "assetIndex",
+        "nodes"
+      ],
+      "visualReference": "Use the exported 2× PNG as the final visual reference.",
+      "layoutRule": "Translate Auto Layout, FILL/HUG sizing, constraints and wrapping into the responsive layout primitives of the target framework instead of defaulting to absolute positioning.",
+      "assetRule": "Prefer SVG for implementation fidelity; use the matching PNG copy for quick visual inspection and QA. Prefer composed SVGs for decorative multi-vector groups.",
+      "designSystemRule": "Promote recurring colors, typography, radii, spacing and reusable UI patterns into the target project’s centralized design system/tokens."
+    },
+    "representativeText": [
+      "Live\nScore"
+    ],
+    "warnings": [
+      "No composed SVG groups were detected in this screen. Individual SVG vectors are still preserved."
+    ],
+    "implementationGuidance": [
+      "Use this summary first, then inspect nodes for exact measurements and styling.",
+      "Do not reproduce Figma frame nesting one-to-one in code; build semantic, reusable frontend components.",
+      "Prefer Auto Layout/FILL/HUG/constraints over absolute positioning for responsive code.",
+      "Use composed SVGs for vector-only decorative groups and individual SVGs for reusable icons.",
+      "Centralize recurring colors, typography, radii and spacing candidates in the target project design system."
+    ]
+  },
+  "assetIndex": {
+    "byNodeId": {},
+    "byRole": {},
+    "composed": {},
+    "assets": []
+  },
+  "warnings": [
+    "No composed SVG groups were detected in this screen. Individual SVG vectors are still preserved."
+  ],
+  "interactions": {
+    "count": 0,
+    "status": "none",
+    "requiresManualRouteMap": true
+  },
+  "assetManifest": [],
+  "variableCollections": {},
+  "variables": {},
+  "nodes": {
+    "id": "3087:11027",
+    "name": "Live Score",
+    "type": "TEXT",
+    "depth": 0,
+    "parentId": null,
+    "path": "Live Score",
+    "siblingIndex": 0,
+    "layoutStrategy": "text",
+    "visible": true,
+    "locked": false,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "rotation": 0,
+    "isMask": false,
+    "maskType": "ALPHA",
+    "isAsset": false,
+    "x": -4785,
+    "y": -30476,
+    "width": 649,
+    "height": 390,
+    "absoluteBoundingBox": {
+      "x": -4785,
+      "y": -30476,
+      "width": 649,
+      "height": 390
+    },
+    "absoluteRenderBounds": {
+      "x": -4776.2421875,
+      "y": -30476.599609375,
+      "width": 632.18896484375,
+      "height": 392.599609375
+    },
+    "minWidth": null,
+    "maxWidth": null,
+    "minHeight": null,
+    "maxHeight": null,
+    "layoutAlign": "INHERIT",
+    "layoutGrow": 0,
+    "layoutPositioning": "AUTO",
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "FIXED",
+    "constraints": {
+      "horizontal": "MIN",
+      "vertical": "MIN"
+    },
+    "strokeWeight": 1,
+    "strokeAlign": "OUTSIDE",
+    "strokeCap": "NONE",
+    "strokeJoin": "MITER",
+    "dashPattern": [],
+    "fills": [
+      {
+        "type": "GRADIENT_LINEAR",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "gradientStops": [
+          {
+            "color": {
+              "r": 0.9301945567131042,
+              "g": 0.480600506067276,
+              "b": 0,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.8100022673606873,
+              "g": 0.6210288405418396,
+              "b": 0.1430373191833496,
+              "a": 1
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "gradientTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "strokes": [],
+    "paintStack": [
+      {
+        "type": "GRADIENT_LINEAR",
+        "visible": true,
+        "opacity": 1,
+        "blendMode": "NORMAL",
+        "gradientStops": [
+          {
+            "color": {
+              "r": 0.9301945567131042,
+              "g": 0.480600506067276,
+              "b": 0,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.8100022673606873,
+              "g": 0.6210288405418396,
+              "b": 0.1430373191833496,
+              "a": 1
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "gradientTransform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "stackIndex": 0,
+        "gradient": {
+          "start": {
+            "x": 0,
+            "y": 0.5
+          },
+          "end": {
+            "x": 1,
+            "y": 0.5
+          },
+          "angle": 90
+        }
+      }
+    ],
+    "strokeStack": [],
+    "effectStack": [],
+    "effects": [],
+    "effectStyleId": "",
+    "fillStyleId": "S:421d496523d8a4cc3416fa21c84bcd1e241c3a4a,",
+    "strokeStyleId": "",
+    "exportSettings": [],
+    "text": {
+      "characters": "Live\nScore",
+      "charactersRaw": "Live\nScore",
+      "unicode": {
+        "rawHex": "004c 0069 0076 0065 000a 0053 0063 006f 0072 0065",
+        "rawLength": 10,
+        "repaired": "Live\nScore",
+        "changed": false,
+        "issues": [],
+        "confidence": 1,
+        "hasEmoji": false,
+        "hasFlagEmoji": false
+      },
+      "fontName": {
+        "family": "Quicksand",
+        "style": "Bold",
+        "variationSettings": {
+          "wght": 700
+        }
+      },
+      "fontSize": 200,
+      "fontWeight": 700,
+      "textStyleId": "",
+      "textAlignHorizontal": "RIGHT",
+      "textAlignVertical": "CENTER",
+      "textAutoResize": "WIDTH_AND_HEIGHT",
+      "textCase": "UPPER",
+      "textDecoration": "NONE",
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0
+      },
+      "lineHeight": {
+        "unit": "AUTO"
+      },
+      "paragraphIndent": 0,
+      "paragraphSpacing": 0,
+      "listSpacing": 0,
+      "hangingPunctuation": false,
+      "hangingList": false,
+      "hyperlink": null,
+      "styledSegments": [
+        {
+          "characters": "Live\nScore",
+          "start": 0,
+          "end": 10,
+          "fontSize": 200,
+          "fontName": {
+            "family": "Quicksand",
+            "style": "Bold",
+            "variationSettings": {
+              "wght": 700
+            }
+          },
+          "fontWeight": 700,
+          "textDecoration": "NONE",
+          "textCase": "UPPER",
+          "lineHeight": {
+            "unit": "AUTO"
+          },
+          "letterSpacing": {
+            "unit": "PERCENT",
+            "value": 0
+          },
+          "fills": [
+            {
+              "type": "GRADIENT_LINEAR",
+              "visible": true,
+              "opacity": 1,
+              "blendMode": "NORMAL",
+              "gradientStops": [
+                {
+                  "color": {
+                    "r": 0.9301945567131042,
+                    "g": 0.480600506067276,
+                    "b": 0,
+                    "a": 1
+                  },
+                  "position": 0,
+                  "boundVariables": {}
+                },
+                {
+                  "color": {
+                    "r": 0.8100022673606873,
+                    "g": 0.6210288405418396,
+                    "b": 0.1430373191833496,
+                    "a": 1
+                  },
+                  "position": 1,
+                  "boundVariables": {}
+                }
+              ],
+              "gradientTransform": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ]
+            }
+          ],
+          "textStyleId": ""
+        }
+      ],
+      "isIconFont": false,
+      "iconLigature": false
+    },
+    "reactions": [],
+    "interactions": [],
+    "interactionStatus": "none",
+    "requiresManualRouteMap": true,
+    "boundVariables": {},
+    "resolvedVariableModes": {},
+    "explicitVariableModes": {},
+    "styleRefs": {
+      "fill": {
+        "id": "S:421d496523d8a4cc3416fa21c84bcd1e241c3a4a,",
+        "name": "PP Gra",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.9301945567131042,
+                  "g": 0.480600506067276,
+                  "b": 0,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.8100022673606873,
+                  "g": 0.6210288405418396,
+                  "b": 0.1430373191833496,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {}
+              }
+            ],
+            "gradientTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "role": "text",
+    "wrapper": false,
+    "boxModel": {
+      "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "margin": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "offset": {
+        "x": -4785,
+        "y": -30476
+      },
+      "size": {
+        "width": 649,
+        "height": 390
+      }
+    },
+    "drawable": true,
+    "renderPlan": {
+      "mode": "text",
+      "suppressChildren": true
+    },
+    "css": {
+      "layout": {
+        "display": "inline-block",
+        "width": "649px"
+      },
+      "box": {
+        "position": "relative"
+      },
+      "typography": {
+        "fontFamily": "Quicksand",
+        "fontStyle": "normal",
+        "fontSize": "200px",
+        "fontWeight": 700,
+        "lineHeight": "normal",
+        "letterSpacing": "0em",
+        "textAlign": "right",
+        "verticalAlign": "center",
+        "textTransform": "uppercase",
+        "color": "rgba(237, 123, 0, 1)"
+      }
+    }
+  },
+  "logicalScreen": {
+    "id": "logical-38950bd0f9",
+    "name": "Live Score",
+    "width": 649,
+    "height": 390,
+    "variantType": "default",
+    "variantName": "Default",
+    "isDefault": true,
+    "variantCount": 1
+  },
+  "centralUi": {
+    "note": "Screens are composed from centralized components where possible. Unmatched nodes remain available in nodes[].",
+    "components": [],
+    "fallbackTopLevelNodeIds": []
+  },
+  "coverage": {
+    "warningCount": 0,
+    "truncated": false,
+    "warnings": [],
+    "note": "Items here may require manual verification for pixel-perfect output."
+  }
+}

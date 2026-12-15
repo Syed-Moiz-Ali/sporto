@@ -152,6 +152,8 @@ class RefereeBookingApiEndpoints {
       '/v1/referee/bookings/$bookingId/session/toss/verify';
   String verifyStart(Object bookingId) =>
       '/v1/referee/bookings/$bookingId/session/start/verify';
+  String startExtension(Object bookingId) =>
+      '/v1/referee/bookings/$bookingId/session/start-extension';
   String verifyEnd(Object bookingId) =>
       '/v1/referee/bookings/$bookingId/session/end/verify';
 }
@@ -172,6 +174,8 @@ class PartnerRefereeBookingApiEndpoints {
       '/v1/partner/referee-bookings/$bookingId/payment/initiate';
   String verifyPayment(Object bookingId) =>
       '/v1/partner/referee-bookings/$bookingId/payment/verify';
+  String payWallet(Object bookingId) =>
+      '/v1/partner/referee-bookings/$bookingId/pay-wallet';
   String payments(Object bookingId) =>
       '/v1/partner/referee-bookings/$bookingId/payments';
   String sessionOtp(Object bookingId) =>

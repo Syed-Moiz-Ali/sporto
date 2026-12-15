@@ -1,0 +1,843 @@
+{
+  "schema": "dev-export-screen-groups",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:38:54.522Z",
+  "note": "Groups are inferred from frame dimensions and screen names. Use them to plan breakpoints and variants.",
+  "suggestedBreakpoints": [
+    390,
+    454,
+    580,
+    723,
+    908,
+    932,
+    965,
+    1027,
+    1044,
+    1171,
+    4629,
+    7618
+  ],
+  "dimensions": [
+    {
+      "key": "390x844",
+      "width": 390,
+      "height": 844,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 3,
+          "name": "Home",
+          "folder": "screens/03_Home",
+          "json": "screens/03_Home/Home.json"
+        },
+        {
+          "index": 4,
+          "name": "Referees",
+          "folder": "screens/04_Referees",
+          "json": "screens/04_Referees/Referees.json"
+        },
+        {
+          "index": 5,
+          "name": "Referees",
+          "folder": "screens/05_Referees",
+          "json": "screens/05_Referees/Referees.json"
+        },
+        {
+          "index": 6,
+          "name": "Referees",
+          "folder": "screens/06_Referees",
+          "json": "screens/06_Referees/Referees.json"
+        },
+        {
+          "index": 7,
+          "name": "Referees",
+          "folder": "screens/07_Referees",
+          "json": "screens/07_Referees/Referees.json"
+        },
+        {
+          "index": 8,
+          "name": "Referees",
+          "folder": "screens/08_Referees",
+          "json": "screens/08_Referees/Referees.json"
+        },
+        {
+          "index": 9,
+          "name": "Referees",
+          "folder": "screens/09_Referees",
+          "json": "screens/09_Referees/Referees.json"
+        },
+        {
+          "index": 10,
+          "name": "Your Sponsorship",
+          "folder": "screens/10_Your-Sponsorship",
+          "json": "screens/10_Your-Sponsorship/Your-Sponsorship.json"
+        },
+        {
+          "index": 12,
+          "name": "Payment",
+          "folder": "screens/12_Payment",
+          "json": "screens/12_Payment/Payment.json"
+        },
+        {
+          "index": 16,
+          "name": "Referees",
+          "folder": "screens/16_Referees",
+          "json": "screens/16_Referees/Referees.json"
+        },
+        {
+          "index": 17,
+          "name": "Referees",
+          "folder": "screens/17_Referees",
+          "json": "screens/17_Referees/Referees.json"
+        },
+        {
+          "index": 18,
+          "name": "Referees",
+          "folder": "screens/18_Referees",
+          "json": "screens/18_Referees/Referees.json"
+        },
+        {
+          "index": 19,
+          "name": "Referees",
+          "folder": "screens/19_Referees",
+          "json": "screens/19_Referees/Referees.json"
+        },
+        {
+          "index": 20,
+          "name": "Referees",
+          "folder": "screens/20_Referees",
+          "json": "screens/20_Referees/Referees.json"
+        },
+        {
+          "index": 21,
+          "name": "Your Sponsorship",
+          "folder": "screens/21_Your-Sponsorship",
+          "json": "screens/21_Your-Sponsorship/Your-Sponsorship.json"
+        },
+        {
+          "index": 22,
+          "name": "Your Sponsorship",
+          "folder": "screens/22_Your-Sponsorship",
+          "json": "screens/22_Your-Sponsorship/Your-Sponsorship.json"
+        },
+        {
+          "index": 25,
+          "name": "Payment",
+          "folder": "screens/25_Payment",
+          "json": "screens/25_Payment/Payment.json"
+        },
+        {
+          "index": 28,
+          "name": "Referees",
+          "folder": "screens/28_Referees",
+          "json": "screens/28_Referees/Referees.json"
+        },
+        {
+          "index": 29,
+          "name": "Referees",
+          "folder": "screens/29_Referees",
+          "json": "screens/29_Referees/Referees.json"
+        },
+        {
+          "index": 30,
+          "name": "Referees",
+          "folder": "screens/30_Referees",
+          "json": "screens/30_Referees/Referees.json"
+        },
+        {
+          "index": 31,
+          "name": "Your Sponsorship",
+          "folder": "screens/31_Your-Sponsorship",
+          "json": "screens/31_Your-Sponsorship/Your-Sponsorship.json"
+        },
+        {
+          "index": 34,
+          "name": "Payment",
+          "folder": "screens/34_Payment",
+          "json": "screens/34_Payment/Payment.json"
+        },
+        {
+          "index": 38,
+          "name": "Referees",
+          "folder": "screens/38_Referees",
+          "json": "screens/38_Referees/Referees.json"
+        },
+        {
+          "index": 43,
+          "name": "Booking Details - Completed",
+          "folder": "screens/43_Booking-Details-Completed",
+          "json": "screens/43_Booking-Details-Completed/Booking-Details-Completed.json"
+        },
+        {
+          "index": 45,
+          "name": "Referees",
+          "folder": "screens/45_Referees",
+          "json": "screens/45_Referees/Referees.json"
+        },
+        {
+          "index": 47,
+          "name": "Booking Details - Completed",
+          "folder": "screens/47_Booking-Details-Completed",
+          "json": "screens/47_Booking-Details-Completed/Booking-Details-Completed.json"
+        },
+        {
+          "index": 51,
+          "name": "Payment",
+          "folder": "screens/51_Payment",
+          "json": "screens/51_Payment/Payment.json"
+        },
+        {
+          "index": 55,
+          "name": "Referees",
+          "folder": "screens/55_Referees",
+          "json": "screens/55_Referees/Referees.json"
+        }
+      ]
+    },
+    {
+      "key": "390x935",
+      "width": 390,
+      "height": 935,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 11,
+          "name": "Confirm Booking",
+          "folder": "screens/11_Confirm-Booking",
+          "json": "screens/11_Confirm-Booking/Confirm-Booking.json"
+        },
+        {
+          "index": 23,
+          "name": "Confirm Booking",
+          "folder": "screens/23_Confirm-Booking",
+          "json": "screens/23_Confirm-Booking/Confirm-Booking.json"
+        },
+        {
+          "index": 24,
+          "name": "Confirm Booking",
+          "folder": "screens/24_Confirm-Booking",
+          "json": "screens/24_Confirm-Booking/Confirm-Booking.json"
+        },
+        {
+          "index": 32,
+          "name": "Confirm Booking",
+          "folder": "screens/32_Confirm-Booking",
+          "json": "screens/32_Confirm-Booking/Confirm-Booking.json"
+        },
+        {
+          "index": 33,
+          "name": "Confirm Booking",
+          "folder": "screens/33_Confirm-Booking",
+          "json": "screens/33_Confirm-Booking/Confirm-Booking.json"
+        },
+        {
+          "index": 40,
+          "name": "Booking Details - Upcoming",
+          "folder": "screens/40_Booking-Details-Upcoming",
+          "json": "screens/40_Booking-Details-Upcoming/Booking-Details-Upcoming.json"
+        },
+        {
+          "index": 41,
+          "name": "Booking Details - Upcoming",
+          "folder": "screens/41_Booking-Details-Upcoming",
+          "json": "screens/41_Booking-Details-Upcoming/Booking-Details-Upcoming.json"
+        },
+        {
+          "index": 50,
+          "name": "Booking Details - Upcoming",
+          "folder": "screens/50_Booking-Details-Upcoming",
+          "json": "screens/50_Booking-Details-Upcoming/Booking-Details-Upcoming.json"
+        }
+      ]
+    },
+    {
+      "key": "390x976",
+      "width": 390,
+      "height": 976,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 13,
+          "name": "Cricket Match",
+          "folder": "screens/13_Cricket-Match",
+          "json": "screens/13_Cricket-Match/Cricket-Match.json"
+        },
+        {
+          "index": 26,
+          "name": "Cricket Match",
+          "folder": "screens/26_Cricket-Match",
+          "json": "screens/26_Cricket-Match/Cricket-Match.json"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match",
+          "folder": "screens/35_Cricket-Match",
+          "json": "screens/35_Cricket-Match/Cricket-Match.json"
+        }
+      ]
+    },
+    {
+      "key": "390x880",
+      "width": 390,
+      "height": 880,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 39,
+          "name": "Booking Details - Upcoming",
+          "folder": "screens/39_Booking-Details-Upcoming",
+          "json": "screens/39_Booking-Details-Upcoming/Booking-Details-Upcoming.json"
+        },
+        {
+          "index": 48,
+          "name": "Booking Details - Upcoming",
+          "folder": "screens/48_Booking-Details-Upcoming",
+          "json": "screens/48_Booking-Details-Upcoming/Booking-Details-Upcoming.json"
+        },
+        {
+          "index": 53,
+          "name": "Booking Details - Upcoming",
+          "folder": "screens/53_Booking-Details-Upcoming",
+          "json": "screens/53_Booking-Details-Upcoming/Booking-Details-Upcoming.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1073",
+      "width": 390,
+      "height": 1073,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 42,
+          "name": "Booking Details - Ongoing",
+          "folder": "screens/42_Booking-Details-Ongoing",
+          "json": "screens/42_Booking-Details-Ongoing/Booking-Details-Ongoing.json"
+        },
+        {
+          "index": 46,
+          "name": "Booking Details - Ongoing",
+          "folder": "screens/46_Booking-Details-Ongoing",
+          "json": "screens/46_Booking-Details-Ongoing/Booking-Details-Ongoing.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1150",
+      "width": 390,
+      "height": 1150,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 52,
+          "name": "Cricket Match",
+          "folder": "screens/52_Cricket-Match",
+          "json": "screens/52_Cricket-Match/Cricket-Match.json"
+        }
+      ]
+    },
+    {
+      "key": "390x877",
+      "width": 390,
+      "height": 877,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 56,
+          "name": "Booking Details - Ongoing",
+          "folder": "screens/56_Booking-Details-Ongoing",
+          "json": "screens/56_Booking-Details-Ongoing/Booking-Details-Ongoing.json"
+        }
+      ]
+    },
+    {
+      "key": "454x195",
+      "width": 454,
+      "height": 195,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 15,
+          "name": "Quick Booking",
+          "folder": "screens/15_Quick-Booking",
+          "json": "screens/15_Quick-Booking/Quick-Booking.json"
+        }
+      ]
+    },
+    {
+      "key": "580x195",
+      "width": 580,
+      "height": 195,
+      "device": "tablet",
+      "screens": [
+        {
+          "index": 36,
+          "name": "Rebooking Referee",
+          "folder": "screens/36_Rebooking-Referee",
+          "json": "screens/36_Rebooking-Referee/Rebooking-Referee.json"
+        }
+      ]
+    },
+    {
+      "key": "723x320",
+      "width": 723,
+      "height": 320,
+      "device": "tablet",
+      "screens": [
+        {
+          "index": 27,
+          "name": "Choose Your Referee Booking",
+          "folder": "screens/27_Choose-Your-Referee-Booking",
+          "json": "screens/27_Choose-Your-Referee-Booking/Choose-Your-Referee-Booking.json"
+        }
+      ]
+    },
+    {
+      "key": "908x390",
+      "width": 908,
+      "height": 390,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 54,
+          "name": "Extend Booking",
+          "folder": "screens/54_Extend-Booking",
+          "json": "screens/54_Extend-Booking/Extend-Booking.json"
+        }
+      ]
+    },
+    {
+      "key": "932x140",
+      "width": 932,
+      "height": 140,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 49,
+          "name": "Ongoing",
+          "folder": "screens/49_Ongoing",
+          "json": "screens/49_Ongoing/Ongoing.json"
+        }
+      ]
+    },
+    {
+      "key": "965x780",
+      "width": 965,
+      "height": 780,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 37,
+          "name": "Group 1000007056",
+          "folder": "screens/37_Group-1000007056",
+          "json": "screens/37_Group-1000007056/Group-1000007056.json"
+        }
+      ]
+    },
+    {
+      "key": "1027x390",
+      "width": 1027,
+      "height": 390,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 14,
+          "name": "Referees Bookings",
+          "folder": "screens/14_Referees-Bookings",
+          "json": "screens/14_Referees-Bookings/Referees-Bookings.json"
+        }
+      ]
+    },
+    {
+      "key": "1044x140",
+      "width": 1044,
+      "height": 140,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 44,
+          "name": "Group 1000007054",
+          "folder": "screens/44_Group-1000007054",
+          "json": "screens/44_Group-1000007054/Group-1000007054.json"
+        }
+      ]
+    },
+    {
+      "key": "1171x140",
+      "width": 1171,
+      "height": 140,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 57,
+          "name": "Group 1000007055",
+          "folder": "screens/57_Group-1000007055",
+          "json": "screens/57_Group-1000007055/Group-1000007055.json"
+        }
+      ]
+    },
+    {
+      "key": "4629x280",
+      "width": 4629,
+      "height": 280,
+      "device": "wide",
+      "screens": [
+        {
+          "index": 1,
+          "name": "New Referee Booking",
+          "folder": "screens/01_New-Referee-Booking",
+          "json": "screens/01_New-Referee-Booking/New-Referee-Booking.json"
+        }
+      ]
+    },
+    {
+      "key": "7618x0",
+      "width": 7618,
+      "height": 0,
+      "device": "wide",
+      "screens": [
+        {
+          "index": 2,
+          "name": "Line 19",
+          "folder": "screens/02_Line-19",
+          "json": "screens/02_Line-19/Line-19.json"
+        }
+      ]
+    }
+  ],
+  "byName": [
+    {
+      "key": "referees",
+      "screens": [
+        {
+          "index": 4,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 5,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 6,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 7,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 8,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 9,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 16,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 17,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 18,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 19,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 20,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 28,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 29,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 30,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 38,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 45,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 55,
+          "name": "Referees",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "your sponsorship",
+      "screens": [
+        {
+          "index": 10,
+          "name": "Your Sponsorship",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 21,
+          "name": "Your Sponsorship",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 22,
+          "name": "Your Sponsorship",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 31,
+          "name": "Your Sponsorship",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "confirm booking",
+      "screens": [
+        {
+          "index": 11,
+          "name": "Confirm Booking",
+          "width": 390,
+          "height": 935
+        },
+        {
+          "index": 23,
+          "name": "Confirm Booking",
+          "width": 390,
+          "height": 935
+        },
+        {
+          "index": 24,
+          "name": "Confirm Booking",
+          "width": 390,
+          "height": 935
+        },
+        {
+          "index": 32,
+          "name": "Confirm Booking",
+          "width": 390,
+          "height": 935
+        },
+        {
+          "index": 33,
+          "name": "Confirm Booking",
+          "width": 390,
+          "height": 935
+        }
+      ]
+    },
+    {
+      "key": "payment",
+      "screens": [
+        {
+          "index": 12,
+          "name": "Payment",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 25,
+          "name": "Payment",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 34,
+          "name": "Payment",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 51,
+          "name": "Payment",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "cricket match",
+      "screens": [
+        {
+          "index": 13,
+          "name": "Cricket Match",
+          "width": 390,
+          "height": 976
+        },
+        {
+          "index": 26,
+          "name": "Cricket Match",
+          "width": 390,
+          "height": 976
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match",
+          "width": 390,
+          "height": 976
+        },
+        {
+          "index": 52,
+          "name": "Cricket Match",
+          "width": 390,
+          "height": 1150
+        }
+      ]
+    },
+    {
+      "key": "group",
+      "screens": [
+        {
+          "index": 37,
+          "name": "Group 1000007056",
+          "width": 965,
+          "height": 780
+        },
+        {
+          "index": 44,
+          "name": "Group 1000007054",
+          "width": 1044,
+          "height": 140
+        },
+        {
+          "index": 57,
+          "name": "Group 1000007055",
+          "width": 1171,
+          "height": 140
+        }
+      ]
+    },
+    {
+      "key": "booking details upcoming",
+      "screens": [
+        {
+          "index": 39,
+          "name": "Booking Details - Upcoming",
+          "width": 390,
+          "height": 880
+        },
+        {
+          "index": 40,
+          "name": "Booking Details - Upcoming",
+          "width": 390,
+          "height": 935
+        },
+        {
+          "index": 41,
+          "name": "Booking Details - Upcoming",
+          "width": 390,
+          "height": 935
+        },
+        {
+          "index": 48,
+          "name": "Booking Details - Upcoming",
+          "width": 390,
+          "height": 880
+        },
+        {
+          "index": 50,
+          "name": "Booking Details - Upcoming",
+          "width": 390,
+          "height": 935
+        },
+        {
+          "index": 53,
+          "name": "Booking Details - Upcoming",
+          "width": 390,
+          "height": 880
+        }
+      ]
+    },
+    {
+      "key": "booking details ongoing",
+      "screens": [
+        {
+          "index": 42,
+          "name": "Booking Details - Ongoing",
+          "width": 390,
+          "height": 1073
+        },
+        {
+          "index": 46,
+          "name": "Booking Details - Ongoing",
+          "width": 390,
+          "height": 1073
+        },
+        {
+          "index": 56,
+          "name": "Booking Details - Ongoing",
+          "width": 390,
+          "height": 877
+        }
+      ]
+    },
+    {
+      "key": "booking details completed",
+      "screens": [
+        {
+          "index": 43,
+          "name": "Booking Details - Completed",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 47,
+          "name": "Booking Details - Completed",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    }
+  ]
+}

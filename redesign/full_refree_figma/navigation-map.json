@@ -1,0 +1,1548 @@
+{
+  "schema": "dev-export-navigation-map",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:02:10.557Z",
+  "note": "Named-route stubs for every screen. Interactions are populated only when Figma prototype reactions exist.",
+  "manualRouteMapRequired": false,
+  "screens": [
+    {
+      "index": 1,
+      "name": "Home",
+      "folder": "screens/01_Home",
+      "route": "/home"
+    },
+    {
+      "index": 2,
+      "name": "Home - Today's Match",
+      "folder": "screens/02_Home-Today-s-Match",
+      "route": "/home-today-s-match"
+    },
+    {
+      "index": 3,
+      "name": "Home - Today's Match",
+      "folder": "screens/03_Home-Today-s-Match",
+      "route": "/home-today-s-match"
+    },
+    {
+      "index": 4,
+      "name": "Home - Today's Match",
+      "folder": "screens/04_Home-Today-s-Match",
+      "route": "/home-today-s-match"
+    },
+    {
+      "index": 5,
+      "name": "Home",
+      "folder": "screens/05_Home",
+      "route": "/home"
+    },
+    {
+      "index": 6,
+      "name": "Home - Schedule",
+      "folder": "screens/06_Home-Schedule",
+      "route": "/home-schedule"
+    },
+    {
+      "index": 7,
+      "name": "Incoming Requests",
+      "folder": "screens/07_Incoming-Requests",
+      "route": "/incoming-requests"
+    },
+    {
+      "index": 8,
+      "name": "Incoming Requests Details",
+      "folder": "screens/08_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 9,
+      "name": "Incoming Requests Details",
+      "folder": "screens/09_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 10,
+      "name": "BOOKING CONFIRMED",
+      "folder": "screens/10_BOOKING-CONFIRMED",
+      "route": "/booking-confirmed"
+    },
+    {
+      "index": 11,
+      "name": "Incoming Requests Details",
+      "folder": "screens/11_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 12,
+      "name": "Incoming Requests Details",
+      "folder": "screens/12_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 13,
+      "name": "Incoming Requests Details",
+      "folder": "screens/13_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 14,
+      "name": "Incoming Requests Details",
+      "folder": "screens/14_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 15,
+      "name": "Home - Schedule",
+      "folder": "screens/15_Home-Schedule",
+      "route": "/home-schedule"
+    },
+    {
+      "index": 16,
+      "name": "Incoming Requests Details",
+      "folder": "screens/16_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 17,
+      "name": "Incoming Requests Details",
+      "folder": "screens/17_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 18,
+      "name": "Verify Teams - Start Match",
+      "folder": "screens/18_Verify-Teams-Start-Match",
+      "route": "/verify-teams-start-match"
+    },
+    {
+      "index": 19,
+      "name": "Incoming Requests Details",
+      "folder": "screens/19_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 20,
+      "name": "Incoming Requests Details",
+      "folder": "screens/20_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 21,
+      "name": "Verify Teams - Start Match",
+      "folder": "screens/21_Verify-Teams-Start-Match",
+      "route": "/verify-teams-start-match"
+    },
+    {
+      "index": 22,
+      "name": "Partner Extend Booking Updated on 04 Dec",
+      "folder": "screens/22_Partner-Extend-Booking-Updated-on-04-Dec",
+      "route": "/partner-extend-booking-updated-on-04-dec"
+    },
+    {
+      "index": 23,
+      "name": "User Extend Booking Updated on 04 Dec",
+      "folder": "screens/23_User-Extend-Booking-Updated-on-04-Dec",
+      "route": "/user-extend-booking-updated-on-04-dec"
+    },
+    {
+      "index": 24,
+      "name": "Needs Attention Booking Requests",
+      "folder": "screens/24_Needs-Attention-Booking-Requests",
+      "route": "/needs-attention-booking-requests"
+    },
+    {
+      "index": 25,
+      "name": "Bookings",
+      "folder": "screens/25_Bookings",
+      "route": "/bookings"
+    },
+    {
+      "index": 26,
+      "name": "ExtenD Booking Requests",
+      "folder": "screens/26_ExtenD-Booking-Requests",
+      "route": "/extend-booking-requests"
+    },
+    {
+      "index": 27,
+      "name": "Home - Schedule",
+      "folder": "screens/27_Home-Schedule",
+      "route": "/home-schedule"
+    },
+    {
+      "index": 28,
+      "name": "Verify Teams - Start Match",
+      "folder": "screens/28_Verify-Teams-Start-Match",
+      "route": "/verify-teams-start-match"
+    },
+    {
+      "index": 29,
+      "name": "Home - Schedule",
+      "folder": "screens/29_Home-Schedule",
+      "route": "/home-schedule"
+    },
+    {
+      "index": 30,
+      "name": "Incoming Requests Details",
+      "folder": "screens/30_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 31,
+      "name": "Verify Teams - Start Match",
+      "folder": "screens/31_Verify-Teams-Start-Match",
+      "route": "/verify-teams-start-match"
+    },
+    {
+      "index": 32,
+      "name": "Verify Teams - Start Match",
+      "folder": "screens/32_Verify-Teams-Start-Match",
+      "route": "/verify-teams-start-match"
+    },
+    {
+      "index": 33,
+      "name": "Home - Schedule",
+      "folder": "screens/33_Home-Schedule",
+      "route": "/home-schedule"
+    },
+    {
+      "index": 34,
+      "name": "Incoming Requests Details",
+      "folder": "screens/34_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 35,
+      "name": "Cricket Match",
+      "folder": "screens/35_Cricket-Match",
+      "route": "/cricket-match"
+    },
+    {
+      "index": 36,
+      "name": "Live Booking",
+      "folder": "screens/36_Live-Booking",
+      "route": "/live-booking"
+    },
+    {
+      "index": 37,
+      "name": "Upcoming Booking",
+      "folder": "screens/37_Upcoming-Booking",
+      "route": "/upcoming-booking"
+    },
+    {
+      "index": 38,
+      "name": "Completed Booking",
+      "folder": "screens/38_Completed-Booking",
+      "route": "/completed-booking"
+    },
+    {
+      "index": 39,
+      "name": "Home - Schedule",
+      "folder": "screens/39_Home-Schedule",
+      "route": "/home-schedule"
+    },
+    {
+      "index": 40,
+      "name": "Cricket Score Entry - Cricket Match",
+      "folder": "screens/40_Cricket-Score-Entry-Cricket-Match",
+      "route": "/cricket-score-entry-cricket-match"
+    },
+    {
+      "index": 41,
+      "name": "Cricket Score Entry - Cricket Match",
+      "folder": "screens/41_Cricket-Score-Entry-Cricket-Match",
+      "route": "/cricket-score-entry-cricket-match"
+    },
+    {
+      "index": 42,
+      "name": "Cricket Score Entry - Cricket Match",
+      "folder": "screens/42_Cricket-Score-Entry-Cricket-Match",
+      "route": "/cricket-score-entry-cricket-match"
+    },
+    {
+      "index": 43,
+      "name": "Final Result - Cricket Match",
+      "folder": "screens/43_Final-Result-Cricket-Match",
+      "route": "/final-result-cricket-match"
+    },
+    {
+      "index": 44,
+      "name": "Final Result - Cricket Match",
+      "folder": "screens/44_Final-Result-Cricket-Match",
+      "route": "/final-result-cricket-match"
+    },
+    {
+      "index": 45,
+      "name": "Result Submitted",
+      "folder": "screens/45_Result-Submitted",
+      "route": "/result-submitted"
+    },
+    {
+      "index": 46,
+      "name": "Scoring Live",
+      "folder": "screens/46_Scoring-Live",
+      "route": "/scoring-live"
+    },
+    {
+      "index": 47,
+      "name": "Live Score",
+      "folder": "screens/47_Live-Score",
+      "route": "/live-score"
+    },
+    {
+      "index": 48,
+      "name": "Home - Matches",
+      "folder": "screens/48_Home-Matches",
+      "route": "/home-matches"
+    },
+    {
+      "index": 49,
+      "name": "Incoming Requests Details",
+      "folder": "screens/49_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 50,
+      "name": "Verify Player - Start Match",
+      "folder": "screens/50_Verify-Player-Start-Match",
+      "route": "/verify-player-start-match"
+    },
+    {
+      "index": 51,
+      "name": "Verify Teams - Start Match",
+      "folder": "screens/51_Verify-Teams-Start-Match",
+      "route": "/verify-teams-start-match"
+    },
+    {
+      "index": 52,
+      "name": "Match Verification - Start Match",
+      "folder": "screens/52_Match-Verification-Start-Match",
+      "route": "/match-verification-start-match"
+    },
+    {
+      "index": 53,
+      "name": "Flip Coin - Conduct Toss",
+      "folder": "screens/53_Flip-Coin-Conduct-Toss",
+      "route": "/flip-coin-conduct-toss"
+    },
+    {
+      "index": 54,
+      "name": "Conduct Toss",
+      "folder": "screens/54_Conduct-Toss",
+      "route": "/conduct-toss"
+    },
+    {
+      "index": 55,
+      "name": "Conduct Toss",
+      "folder": "screens/55_Conduct-Toss",
+      "route": "/conduct-toss"
+    },
+    {
+      "index": 56,
+      "name": "Conduct Toss",
+      "folder": "screens/56_Conduct-Toss",
+      "route": "/conduct-toss"
+    },
+    {
+      "index": 57,
+      "name": "Conduct Toss",
+      "folder": "screens/57_Conduct-Toss",
+      "route": "/conduct-toss"
+    },
+    {
+      "index": 58,
+      "name": "Conduct Toss",
+      "folder": "screens/58_Conduct-Toss",
+      "route": "/conduct-toss"
+    },
+    {
+      "index": 59,
+      "name": "Conduct Toss",
+      "folder": "screens/59_Conduct-Toss",
+      "route": "/conduct-toss"
+    },
+    {
+      "index": 60,
+      "name": "Conduct Toss",
+      "folder": "screens/60_Conduct-Toss",
+      "route": "/conduct-toss"
+    },
+    {
+      "index": 61,
+      "name": "Cricket Score Entry - Cricket Match",
+      "folder": "screens/61_Cricket-Score-Entry-Cricket-Match",
+      "route": "/cricket-score-entry-cricket-match"
+    },
+    {
+      "index": 62,
+      "name": "Cricket Score Entry - Cricket Match",
+      "folder": "screens/62_Cricket-Score-Entry-Cricket-Match",
+      "route": "/cricket-score-entry-cricket-match"
+    },
+    {
+      "index": 63,
+      "name": "Cricket Score Entry - Cricket Match",
+      "folder": "screens/63_Cricket-Score-Entry-Cricket-Match",
+      "route": "/cricket-score-entry-cricket-match"
+    },
+    {
+      "index": 64,
+      "name": "Cricket Score Entry - Cricket Match",
+      "folder": "screens/64_Cricket-Score-Entry-Cricket-Match",
+      "route": "/cricket-score-entry-cricket-match"
+    },
+    {
+      "index": 65,
+      "name": "Final Result - Cricket Match",
+      "folder": "screens/65_Final-Result-Cricket-Match",
+      "route": "/final-result-cricket-match"
+    },
+    {
+      "index": 66,
+      "name": "Final Result - Cricket Match",
+      "folder": "screens/66_Final-Result-Cricket-Match",
+      "route": "/final-result-cricket-match"
+    },
+    {
+      "index": 67,
+      "name": "Result Submitted",
+      "folder": "screens/67_Result-Submitted",
+      "route": "/result-submitted"
+    },
+    {
+      "index": 68,
+      "name": "MATCH Upcoming & Completed",
+      "folder": "screens/68_MATCH-Upcoming-Completed",
+      "route": "/match-upcoming-completed"
+    },
+    {
+      "index": 69,
+      "name": "Cricket Score Entry",
+      "folder": "screens/69_Cricket-Score-Entry",
+      "route": "/cricket-score-entry"
+    },
+    {
+      "index": 70,
+      "name": "Upcoming START MATCH",
+      "folder": "screens/70_Upcoming-START-MATCH",
+      "route": "/upcoming-start-match"
+    },
+    {
+      "index": 71,
+      "name": "Flip Coin",
+      "folder": "screens/71_Flip-Coin",
+      "route": "/flip-coin"
+    },
+    {
+      "index": 72,
+      "name": "Enter Result - Conduct Toss",
+      "folder": "screens/72_Enter-Result-Conduct-Toss",
+      "route": "/enter-result-conduct-toss"
+    },
+    {
+      "index": 73,
+      "name": "Conduct Toss",
+      "folder": "screens/73_Conduct-Toss",
+      "route": "/conduct-toss"
+    },
+    {
+      "index": 74,
+      "name": "Conduct Toss",
+      "folder": "screens/74_Conduct-Toss",
+      "route": "/conduct-toss"
+    },
+    {
+      "index": 75,
+      "name": "Conduct Toss",
+      "folder": "screens/75_Conduct-Toss",
+      "route": "/conduct-toss"
+    },
+    {
+      "index": 76,
+      "name": "Conduct Toss",
+      "folder": "screens/76_Conduct-Toss",
+      "route": "/conduct-toss"
+    },
+    {
+      "index": 77,
+      "name": "Tied - Cricket Match",
+      "folder": "screens/77_Tied-Cricket-Match",
+      "route": "/tied-cricket-match"
+    },
+    {
+      "index": 78,
+      "name": "Cricket Score Entry - Cricket Match",
+      "folder": "screens/78_Cricket-Score-Entry-Cricket-Match",
+      "route": "/cricket-score-entry-cricket-match"
+    },
+    {
+      "index": 79,
+      "name": "Cricket Score Entry - Cricket Match",
+      "folder": "screens/79_Cricket-Score-Entry-Cricket-Match",
+      "route": "/cricket-score-entry-cricket-match"
+    },
+    {
+      "index": 80,
+      "name": "Cricket Score Entry - Cricket Match",
+      "folder": "screens/80_Cricket-Score-Entry-Cricket-Match",
+      "route": "/cricket-score-entry-cricket-match"
+    },
+    {
+      "index": 81,
+      "name": "Final Result - Cricket Match",
+      "folder": "screens/81_Final-Result-Cricket-Match",
+      "route": "/final-result-cricket-match"
+    },
+    {
+      "index": 82,
+      "name": "Final Result - Cricket Match",
+      "folder": "screens/82_Final-Result-Cricket-Match",
+      "route": "/final-result-cricket-match"
+    },
+    {
+      "index": 83,
+      "name": "Result Submitted",
+      "folder": "screens/83_Result-Submitted",
+      "route": "/result-submitted"
+    },
+    {
+      "index": 84,
+      "name": "Enter toss Result",
+      "folder": "screens/84_Enter-toss-Result",
+      "route": "/enter-toss-result"
+    },
+    {
+      "index": 85,
+      "name": "Tied Cricket Match",
+      "folder": "screens/85_Tied-Cricket-Match",
+      "route": "/tied-cricket-match"
+    },
+    {
+      "index": 86,
+      "name": "Home - Matches",
+      "folder": "screens/86_Home-Matches",
+      "route": "/home-matches"
+    },
+    {
+      "index": 87,
+      "name": "Cricket Match",
+      "folder": "screens/87_Cricket-Match",
+      "route": "/cricket-match"
+    },
+    {
+      "index": 88,
+      "name": "Cricket Match",
+      "folder": "screens/88_Cricket-Match",
+      "route": "/cricket-match"
+    },
+    {
+      "index": 89,
+      "name": "Cricket Match",
+      "folder": "screens/89_Cricket-Match",
+      "route": "/cricket-match"
+    },
+    {
+      "index": 90,
+      "name": "Completed MATCH",
+      "folder": "screens/90_Completed-MATCH",
+      "route": "/completed-match"
+    },
+    {
+      "index": 91,
+      "name": "Profile",
+      "folder": "screens/91_Profile",
+      "route": "/profile"
+    },
+    {
+      "index": 92,
+      "name": "Wallet",
+      "folder": "screens/92_Wallet",
+      "route": "/wallet"
+    },
+    {
+      "index": 93,
+      "name": "Wallet",
+      "folder": "screens/93_Wallet",
+      "route": "/wallet"
+    },
+    {
+      "index": 94,
+      "name": "Wallet & Transactions",
+      "folder": "screens/94_Wallet-Transactions",
+      "route": "/wallet-transactions"
+    },
+    {
+      "index": 95,
+      "name": "Profile",
+      "folder": "screens/95_Profile",
+      "route": "/profile"
+    },
+    {
+      "index": 96,
+      "name": "My Tournaments",
+      "folder": "screens/96_My-Tournaments",
+      "route": "/my-tournaments"
+    },
+    {
+      "index": 97,
+      "name": "Transaction Details",
+      "folder": "screens/97_Transaction-Details",
+      "route": "/transaction-details"
+    },
+    {
+      "index": 98,
+      "name": "My Achievements",
+      "folder": "screens/98_My-Achievements",
+      "route": "/my-achievements"
+    },
+    {
+      "index": 99,
+      "name": "My Achievements",
+      "folder": "screens/99_My-Achievements",
+      "route": "/my-achievements"
+    },
+    {
+      "index": 100,
+      "name": "Booking History",
+      "folder": "screens/100_Booking-History",
+      "route": "/booking-history"
+    },
+    {
+      "index": 101,
+      "name": "Booking History",
+      "folder": "screens/101_Booking-History",
+      "route": "/booking-history"
+    },
+    {
+      "index": 102,
+      "name": "Incoming Requests Details",
+      "folder": "screens/102_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 103,
+      "name": "Booking History",
+      "folder": "screens/103_Booking-History",
+      "route": "/booking-history"
+    },
+    {
+      "index": 104,
+      "name": "Cricket Match",
+      "folder": "screens/104_Cricket-Match",
+      "route": "/cricket-match"
+    },
+    {
+      "index": 105,
+      "name": "Cricket Match",
+      "folder": "screens/105_Cricket-Match",
+      "route": "/cricket-match"
+    },
+    {
+      "index": 106,
+      "name": "Booking History",
+      "folder": "screens/106_Booking-History",
+      "route": "/booking-history"
+    },
+    {
+      "index": 107,
+      "name": "Incoming Requests Details",
+      "folder": "screens/107_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 108,
+      "name": "Booking History",
+      "folder": "screens/108_Booking-History",
+      "route": "/booking-history"
+    },
+    {
+      "index": 109,
+      "name": "Incoming Requests Details",
+      "folder": "screens/109_Incoming-Requests-Details",
+      "route": "/incoming-requests-details"
+    },
+    {
+      "index": 110,
+      "name": "Booking History",
+      "folder": "screens/110_Booking-History",
+      "route": "/booking-history"
+    },
+    {
+      "index": 111,
+      "name": "My Pricing",
+      "folder": "screens/111_My-Pricing",
+      "route": "/my-pricing"
+    },
+    {
+      "index": 112,
+      "name": "My Pricing",
+      "folder": "screens/112_My-Pricing",
+      "route": "/my-pricing"
+    },
+    {
+      "index": 113,
+      "name": "My Pricing",
+      "folder": "screens/113_My-Pricing",
+      "route": "/my-pricing"
+    },
+    {
+      "index": 114,
+      "name": "On-boarding Screen",
+      "folder": "screens/114_On-boarding-Screen",
+      "route": "/on-boarding-screen"
+    },
+    {
+      "index": 115,
+      "name": "Add Bank Account",
+      "folder": "screens/115_Add-Bank-Account",
+      "route": "/add-bank-account"
+    },
+    {
+      "index": 116,
+      "name": "Back Account",
+      "folder": "screens/116_Back-Account",
+      "route": "/back-account"
+    },
+    {
+      "index": 117,
+      "name": "Bank Account Details",
+      "folder": "screens/117_Bank-Account-Details",
+      "route": "/bank-account-details"
+    },
+    {
+      "index": 118,
+      "name": "Back Account",
+      "folder": "screens/118_Back-Account",
+      "route": "/back-account"
+    },
+    {
+      "index": 119,
+      "name": "Manage Availability",
+      "folder": "screens/119_Manage-Availability",
+      "route": "/manage-availability"
+    },
+    {
+      "index": 120,
+      "name": "Manage Availability",
+      "folder": "screens/120_Manage-Availability",
+      "route": "/manage-availability"
+    },
+    {
+      "index": 121,
+      "name": "Manage Availability",
+      "folder": "screens/121_Manage-Availability",
+      "route": "/manage-availability"
+    },
+    {
+      "index": 122,
+      "name": "Manage Availability",
+      "folder": "screens/122_Manage-Availability",
+      "route": "/manage-availability"
+    },
+    {
+      "index": 123,
+      "name": "Notification Settings",
+      "folder": "screens/123_Notification-Settings",
+      "route": "/notification-settings"
+    },
+    {
+      "index": 124,
+      "name": "Match Notifications - Notification Settings",
+      "folder": "screens/124_Match-Notifications-Notification-Settings",
+      "route": "/match-notifications-notification-settings"
+    },
+    {
+      "index": 125,
+      "name": "Tournament Updates - Notification Settings",
+      "folder": "screens/125_Tournament-Updates-Notification-Settings",
+      "route": "/tournament-updates-notification-settings"
+    },
+    {
+      "index": 126,
+      "name": "Team & Requests - Notification Settings",
+      "folder": "screens/126_Team-Requests-Notification-Settings",
+      "route": "/team-requests-notification-settings"
+    },
+    {
+      "index": 127,
+      "name": "Registration & Payments - Notification Settings",
+      "folder": "screens/127_Registration-Payments-Notification-Settings",
+      "route": "/registration-payments-notification-settings"
+    },
+    {
+      "index": 128,
+      "name": "Others - Notification Settings",
+      "folder": "screens/128_Others-Notification-Settings",
+      "route": "/others-notification-settings"
+    },
+    {
+      "index": 129,
+      "name": "Notification Setting",
+      "folder": "screens/129_Notification-Setting",
+      "route": "/notification-setting"
+    },
+    {
+      "index": 130,
+      "name": "Home",
+      "folder": "screens/130_Home",
+      "route": "/home"
+    },
+    {
+      "index": 131,
+      "name": "Home",
+      "folder": "screens/131_Home",
+      "route": "/home"
+    },
+    {
+      "index": 132,
+      "name": "Home",
+      "folder": "screens/132_Home",
+      "route": "/home"
+    },
+    {
+      "index": 133,
+      "name": "My Sports",
+      "folder": "screens/133_My-Sports",
+      "route": "/my-sports"
+    },
+    {
+      "index": 134,
+      "name": "My Sports",
+      "folder": "screens/134_My-Sports",
+      "route": "/my-sports"
+    }
+  ],
+  "interactions": [
+    {
+      "screenIndex": 1,
+      "screenName": "Home",
+      "nodeId": "2956:3375",
+      "nodeName": "Toggle",
+      "sourceRoute": "/home",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 2,
+      "screenName": "Home - Today's Match",
+      "nodeId": "2958:4330",
+      "nodeName": "Toggle",
+      "sourceRoute": "/home-today-s-match",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 3,
+      "screenName": "Home - Today's Match",
+      "nodeId": "4373:21376",
+      "nodeName": "Toggle",
+      "sourceRoute": "/home-today-s-match",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 4,
+      "screenName": "Home - Today's Match",
+      "nodeId": "4373:21729",
+      "nodeName": "Toggle",
+      "sourceRoute": "/home-today-s-match",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 6,
+      "screenName": "Home - Schedule",
+      "nodeId": "4383:7692",
+      "nodeName": "Frame 43938",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 6,
+      "screenName": "Home - Schedule",
+      "nodeId": "4383:7700",
+      "nodeName": "Frame 43937",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 6,
+      "screenName": "Home - Schedule",
+      "nodeId": "4383:7703",
+      "nodeName": "Frame 43934",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 15,
+      "screenName": "Home - Schedule",
+      "nodeId": "4592:12484",
+      "nodeName": "Frame 43938",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 15,
+      "screenName": "Home - Schedule",
+      "nodeId": "4592:12492",
+      "nodeName": "Frame 43937",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 15,
+      "screenName": "Home - Schedule",
+      "nodeId": "4592:12495",
+      "nodeName": "Frame 43934",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 27,
+      "screenName": "Home - Schedule",
+      "nodeId": "4575:9892",
+      "nodeName": "Frame 43939",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 27,
+      "screenName": "Home - Schedule",
+      "nodeId": "4373:22581",
+      "nodeName": "Frame 43937",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 27,
+      "screenName": "Home - Schedule",
+      "nodeId": "4373:22632",
+      "nodeName": "Frame 43938",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 27,
+      "screenName": "Home - Schedule",
+      "nodeId": "4373:22584",
+      "nodeName": "Frame 43934",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 29,
+      "screenName": "Home - Schedule",
+      "nodeId": "4575:9904",
+      "nodeName": "Frame 43939",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 29,
+      "screenName": "Home - Schedule",
+      "nodeId": "4373:22864",
+      "nodeName": "Frame 43937",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 29,
+      "screenName": "Home - Schedule",
+      "nodeId": "4373:22869",
+      "nodeName": "Frame 43938",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 29,
+      "screenName": "Home - Schedule",
+      "nodeId": "4373:22872",
+      "nodeName": "Frame 43934",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 33,
+      "screenName": "Home - Schedule",
+      "nodeId": "4575:9909",
+      "nodeName": "Frame 43939",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 33,
+      "screenName": "Home - Schedule",
+      "nodeId": "4373:23474",
+      "nodeName": "Frame 43937",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 33,
+      "screenName": "Home - Schedule",
+      "nodeId": "4373:23479",
+      "nodeName": "Frame 43938",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 33,
+      "screenName": "Home - Schedule",
+      "nodeId": "4373:23482",
+      "nodeName": "Frame 43934",
+      "sourceRoute": "/home-schedule",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 35,
+      "screenName": "Cricket Match",
+      "nodeId": "2976:4249",
+      "nodeName": "Frame 43932",
+      "sourceRoute": "/cricket-match",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 35,
+      "screenName": "Cricket Match",
+      "nodeId": "2976:4252",
+      "nodeName": "Frame 43934",
+      "sourceRoute": "/cricket-match",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 48,
+      "screenName": "Home - Matches",
+      "nodeId": "4373:18528",
+      "nodeName": "Frame 43937",
+      "sourceRoute": "/home-matches",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 48,
+      "screenName": "Home - Matches",
+      "nodeId": "4373:18531",
+      "nodeName": "Frame 43934",
+      "sourceRoute": "/home-matches",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 86,
+      "screenName": "Home - Matches",
+      "nodeId": "3087:9483",
+      "nodeName": "Frame 43937",
+      "sourceRoute": "/home-matches",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 86,
+      "screenName": "Home - Matches",
+      "nodeId": "3087:9486",
+      "nodeName": "Frame 43934",
+      "sourceRoute": "/home-matches",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 92,
+      "screenName": "Wallet",
+      "nodeId": "3172:7915",
+      "nodeName": "Select City",
+      "sourceRoute": "/wallet",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 111,
+      "screenName": "My Pricing",
+      "nodeId": "4005:32359",
+      "nodeName": "Toggle",
+      "sourceRoute": "/my-pricing",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 111,
+      "screenName": "My Pricing",
+      "nodeId": "4005:32688",
+      "nodeName": "Toggle",
+      "sourceRoute": "/my-pricing",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 111,
+      "screenName": "My Pricing",
+      "nodeId": "4005:32715",
+      "nodeName": "Toggle",
+      "sourceRoute": "/my-pricing",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 111,
+      "screenName": "My Pricing",
+      "nodeId": "4005:32697",
+      "nodeName": "Toggle",
+      "sourceRoute": "/my-pricing",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 111,
+      "screenName": "My Pricing",
+      "nodeId": "4005:32706",
+      "nodeName": "Toggle",
+      "sourceRoute": "/my-pricing",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 112,
+      "screenName": "My Pricing",
+      "nodeId": "4005:32751",
+      "nodeName": "Toggle",
+      "sourceRoute": "/my-pricing",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 112,
+      "screenName": "My Pricing",
+      "nodeId": "4005:32756",
+      "nodeName": "Toggle",
+      "sourceRoute": "/my-pricing",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 112,
+      "screenName": "My Pricing",
+      "nodeId": "4005:32761",
+      "nodeName": "Toggle",
+      "sourceRoute": "/my-pricing",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 112,
+      "screenName": "My Pricing",
+      "nodeId": "4005:32766",
+      "nodeName": "Toggle",
+      "sourceRoute": "/my-pricing",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 112,
+      "screenName": "My Pricing",
+      "nodeId": "4005:32771",
+      "nodeName": "Toggle",
+      "sourceRoute": "/my-pricing",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 116,
+      "screenName": "Back Account",
+      "nodeId": "3172:6964",
+      "nodeName": "Select City",
+      "sourceRoute": "/back-account",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "navigation": "NAVIGATE"
+    },
+    {
+      "screenIndex": 119,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:1914",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 119,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:1921",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 119,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:1928",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 119,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:1935",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 119,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:1942",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 119,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:1949",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 119,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:1956",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 120,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:2005",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 120,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:2010",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 120,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:2015",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 120,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:2020",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 121,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:2091",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 121,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:2096",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 121,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:2101",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 121,
+      "screenName": "Manage Availability",
+      "nodeId": "3169:2106",
+      "nodeName": "Toggle",
+      "sourceRoute": "/manage-availability",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 124,
+      "screenName": "Match Notifications - Notification Settings",
+      "nodeId": "3172:7571",
+      "nodeName": "Toggle",
+      "sourceRoute": "/match-notifications-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 124,
+      "screenName": "Match Notifications - Notification Settings",
+      "nodeId": "3172:7576",
+      "nodeName": "Toggle",
+      "sourceRoute": "/match-notifications-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 124,
+      "screenName": "Match Notifications - Notification Settings",
+      "nodeId": "3172:7581",
+      "nodeName": "Toggle",
+      "sourceRoute": "/match-notifications-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 124,
+      "screenName": "Match Notifications - Notification Settings",
+      "nodeId": "3172:7586",
+      "nodeName": "Toggle",
+      "sourceRoute": "/match-notifications-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 125,
+      "screenName": "Tournament Updates - Notification Settings",
+      "nodeId": "3172:7625",
+      "nodeName": "Toggle",
+      "sourceRoute": "/tournament-updates-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 125,
+      "screenName": "Tournament Updates - Notification Settings",
+      "nodeId": "3172:7630",
+      "nodeName": "Toggle",
+      "sourceRoute": "/tournament-updates-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 125,
+      "screenName": "Tournament Updates - Notification Settings",
+      "nodeId": "3172:7635",
+      "nodeName": "Toggle",
+      "sourceRoute": "/tournament-updates-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 126,
+      "screenName": "Team & Requests - Notification Settings",
+      "nodeId": "3172:7674",
+      "nodeName": "Toggle",
+      "sourceRoute": "/team-requests-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 126,
+      "screenName": "Team & Requests - Notification Settings",
+      "nodeId": "3172:7679",
+      "nodeName": "Toggle",
+      "sourceRoute": "/team-requests-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 126,
+      "screenName": "Team & Requests - Notification Settings",
+      "nodeId": "3172:7684",
+      "nodeName": "Toggle",
+      "sourceRoute": "/team-requests-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:918",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 127,
+      "screenName": "Registration & Payments - Notification Settings",
+      "nodeId": "3172:7723",
+      "nodeName": "Toggle",
+      "sourceRoute": "/registration-payments-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 127,
+      "screenName": "Registration & Payments - Notification Settings",
+      "nodeId": "3172:7728",
+      "nodeName": "Toggle",
+      "sourceRoute": "/registration-payments-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 128,
+      "screenName": "Others - Notification Settings",
+      "nodeId": "3172:7767",
+      "nodeName": "Toggle",
+      "sourceRoute": "/others-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    },
+    {
+      "screenIndex": 128,
+      "screenName": "Others - Notification Settings",
+      "nodeId": "3172:7772",
+      "nodeName": "Toggle",
+      "sourceRoute": "/others-notification-settings",
+      "trigger": "ON_CLICK",
+      "action": "NODE",
+      "destinationId": "1661:921",
+      "navigation": "CHANGE_TO"
+    }
+  ]
+}

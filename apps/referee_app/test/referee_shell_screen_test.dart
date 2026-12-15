@@ -2,11 +2,12 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:referee_app/features/matches/presentation/screens/schedule_matches_screen.dart';
+import 'package:referee_app/features/matches/presentation/screens/bookings_screen.dart';
+import 'package:referee_app/features/matches/presentation/screens/home_dashboard_screen.dart';
 import 'package:referee_app/features/matches/presentation/screens/profile_screen.dart';
-import 'package:referee_app/features/matches/presentation/screens/referee_home_screen.dart';
 import 'package:referee_app/features/matches/presentation/screens/referee_scoring_tab_screen.dart';
 import 'package:referee_app/features/matches/presentation/screens/referee_shell_screen.dart';
+import 'package:referee_app/features/matches/presentation/screens/schedule_matches_screen.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 void main() {
@@ -25,18 +26,20 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
   }
 
-  group('RefereeShellScreen - Exact Figma Scoring.json Navbar Tests', () {
+  group('RefereeShellScreen - Full Figma 5-tab Navbar Tests', () {
     testWidgets(
-        'Renders all 4 navigation tabs: Home, Matches, Scoring, Profile',
+        'Renders all 5 navigation tabs: Home, Bookings, Scoring, Matches, Profile',
         (tester) async {
       await tester.pumpWidget(createTestWidget());
       await pumpScreen(tester);
 
       expect(
           find.byKey(const ValueKey('referee_nav_tab_Home')), findsOneWidget);
-      expect(find.byKey(const ValueKey('referee_nav_tab_Matches')),
+      expect(find.byKey(const ValueKey('referee_nav_tab_Bookings')),
           findsOneWidget);
       expect(find.byKey(const ValueKey('referee_nav_tab_Scoring')),
+          findsOneWidget);
+      expect(find.byKey(const ValueKey('referee_nav_tab_Matches')),
           findsOneWidget);
       expect(find.byKey(const ValueKey('referee_nav_tab_Profile')),
           findsOneWidget);
@@ -46,11 +49,26 @@ void main() {
       await tester.pumpWidget(createTestWidget(initialIndex: 0));
       await pumpScreen(tester);
 
-      expect(find.byType(RefereeHomeScreen), findsOneWidget);
+      expect(find.byType(RefereeHomeDashboardScreen), findsOneWidget);
       final homeSemantics = tester.getSemantics(
         find.byKey(const ValueKey('referee_nav_tab_Home')),
       );
       expect(homeSemantics.hasFlag(SemanticsFlag.isSelected), isTrue);
+    });
+
+    testWidgets('Tapping Bookings tab switches to RefereeBookingsScreen',
+        (tester) async {
+      await tester.pumpWidget(createTestWidget());
+      await pumpScreen(tester);
+
+      await tester.tap(find.byKey(const ValueKey('referee_nav_tab_Bookings')));
+      await pumpScreen(tester);
+
+      expect(find.byType(RefereeBookingsScreen), findsOneWidget);
+      final bookingsSemantics = tester.getSemantics(
+        find.byKey(const ValueKey('referee_nav_tab_Bookings')),
+      );
+      expect(bookingsSemantics.hasFlag(SemanticsFlag.isSelected), isTrue);
     });
 
     testWidgets('Tapping Matches tab switches to ScheduleMatchesScreen',

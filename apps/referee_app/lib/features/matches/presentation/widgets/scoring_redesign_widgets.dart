@@ -21,38 +21,52 @@ class ScoringRedesignHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hit = 44 * scale < 44 ? 44.0 : 44 * scale;
     return SizedBox(
-      height: 44 * scale,
+      height: hit,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20 * scale),
         child: Row(
           children: [
-            GestureDetector(
-              onTap: onBack,
-              child: Container(
-                width: 36 * scale,
-                height: 36 * scale,
-                decoration: BoxDecoration(
-                  color: const Color(0x1AFFFFFF),
-                  borderRadius: BorderRadius.circular(10 * scale),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0x1F000000),
-                      blurRadius: 4 * scale,
-                      offset: Offset(0, 2 * scale),
+            Semantics(
+              button: true,
+              label: 'Back',
+              excludeSemantics: true,
+              child: SizedBox(
+                width: hit,
+                height: hit,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: onBack,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      width: 36 * scale,
+                      height: 36 * scale,
+                      decoration: BoxDecoration(
+                        color: const Color(0x1AFFFFFF),
+                        borderRadius: BorderRadius.circular(10 * scale),
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0x1F000000),
+                            blurRadius: 4 * scale,
+                            offset: Offset(0, 2 * scale),
+                          ),
+                        ],
+                      ),
+                      child: Center(
+                        child: SportoSvgIcon(
+                          SportoRefereeBookingIcons.back,
+                          width: 6 * scale,
+                          height: 12 * scale,
+                        ),
+                      ),
                     ),
-                  ],
-                ),
-                child: Center(
-                  child: SportoSvgIcon(
-                    SportoRefereeBookingIcons.back,
-                    width: 6 * scale,
-                    height: 12 * scale,
                   ),
                 ),
               ),
             ),
-            SizedBox(width: 10 * scale),
+            SizedBox(width: 2 * scale),
             Expanded(
               child: Text(
                 title,
@@ -87,8 +101,8 @@ class ScoringRedesignSportCard extends StatelessWidget {
     required this.scale,
     required this.sport,
     required this.code,
-    this.source = 'by Partner',
-    this.status = 'Ongoing',
+    this.source = '',
+    this.status = '',
   });
 
   @override
@@ -110,34 +124,43 @@ class ScoringRedesignSportCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Flexible(
-            child: Text(
-              sport,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 14 * scale,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFF2BB673),
-              ),
+          Expanded(
+            child: Row(
+              children: [
+                if (sport.trim().isNotEmpty)
+                  Flexible(
+                    child: Text(
+                      sport,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14 * scale,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF2BB673),
+                      ),
+                    ),
+                  ),
+                if (sport.trim().isNotEmpty && code.trim().isNotEmpty)
+                  _dot(scale),
+                if (code.trim().isNotEmpty)
+                  Flexible(
+                    child: Text(
+                      code,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14 * scale,
+                        fontWeight: FontWeight.w500,
+                        color: const Color(0xFFA0A0A0),
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
-          _dot(scale),
-          Flexible(
-            child: Text(
-              code,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 14 * scale,
-                fontWeight: FontWeight.w500,
-                color: const Color(0xFF666666),
-              ),
-            ),
-          ),
-          const Spacer(),
-          Flexible(
-            child: _Pill(
+          if (source.trim().isNotEmpty) ...[
+            SizedBox(width: 8 * scale),
+            _Pill(
               scale: scale,
               label: source,
               gradient: isPartner
@@ -156,10 +179,10 @@ class ScoringRedesignSportCard extends StatelessWidget {
                     ),
               vertical: 2,
             ),
-          ),
-          SizedBox(width: 8 * scale),
-          Flexible(
-            child: _Pill(
+          ],
+          if (status.trim().isNotEmpty) ...[
+            SizedBox(width: 8 * scale),
+            _Pill(
               scale: scale,
               label: status,
               gradient: const LinearGradient(
@@ -170,7 +193,7 @@ class ScoringRedesignSportCard extends StatelessWidget {
               ),
               vertical: 4,
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -246,6 +269,15 @@ class ScoringRedesignMatchSummary extends StatelessWidget {
   final String rightRole;
   final String? rightScore;
   final bool showScores;
+  final bool showTeams;
+
+  /// Optional super-over rows rendered inside the same ticket card
+  /// (Figma 45/83 `Result Submitted`).
+  final String? superOverLabel;
+  final String? superOverLeftTeam;
+  final String? superOverRightTeam;
+  final String? superOverLeftScore;
+  final String? superOverRightScore;
 
   const ScoringRedesignMatchSummary({
     super.key,
@@ -261,6 +293,12 @@ class ScoringRedesignMatchSummary extends StatelessWidget {
     this.leftScore,
     this.rightScore,
     this.showScores = false,
+    this.showTeams = true,
+    this.superOverLabel,
+    this.superOverLeftTeam,
+    this.superOverRightTeam,
+    this.superOverLeftScore,
+    this.superOverRightScore,
   });
 
   @override
@@ -364,47 +402,144 @@ class ScoringRedesignMatchSummary extends StatelessWidget {
                 SizedBox(height: 10 * scale),
                 _DashedDivider(color: const Color(0x2EF3EEE2), scale: scale),
                 SizedBox(height: 8 * scale),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: _teamColumn(
-                        name: leftTeam,
-                        role: leftRole,
-                        score: leftScore,
-                        roleGradient: false,
-                        scoreColor: const Color(0xFFF4B41A),
-                        alignEnd: false,
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8 * scale),
-                      child: Text(
-                        'Vs',
-                        style: TextStyle(
-                          fontSize: 12 * scale,
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFFAAAAAA),
+                if (showTeams)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _teamColumn(
+                          name: leftTeam,
+                          role: leftRole,
+                          score: leftScore,
+                          roleGradient: false,
+                          scoreColor: const Color(0xFFF4B41A),
+                          alignEnd: false,
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: _teamColumn(
-                        name: rightTeam,
-                        role: rightRole,
-                        score: rightScore,
-                        roleGradient: true,
-                        scoreColor: const Color(0xFFA0A0A0),
-                        alignEnd: true,
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8 * scale),
+                        child: Text(
+                          'Vs',
+                          style: TextStyle(
+                            fontSize: 12 * scale,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFFAAAAAA),
+                          ),
+                        ),
                       ),
+                      Expanded(
+                        child: _teamColumn(
+                          name: rightTeam,
+                          role: rightRole,
+                          score: rightScore,
+                          roleGradient: true,
+                          scoreColor: const Color(0xFFA0A0A0),
+                          alignEnd: true,
+                        ),
+                      ),
+                    ],
+                  ),
+                if (superOverLabel != null) ...[
+                  if (showTeams) SizedBox(height: 10 * scale),
+                  _DashedDivider(
+                    color: const Color(0x2EF3EEE2),
+                    scale: scale,
+                  ),
+                  SizedBox(height: 8 * scale),
+                  Text(
+                    superOverLabel!,
+                    style: TextStyle(
+                      fontSize: 14 * scale,
+                      fontWeight: FontWeight.w500,
+                      color: const Color(0xFFFFFFFF),
                     ),
-                  ],
-                ),
+                  ),
+                  SizedBox(height: 8 * scale),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _plainTeamColumn(
+                          name: superOverLeftTeam ?? leftTeam,
+                          score: superOverLeftScore ?? '\u2014',
+                          alignEnd: false,
+                          scoreGradient: true,
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 8 * scale),
+                        child: Text(
+                          'Vs',
+                          style: TextStyle(
+                            fontSize: 12 * scale,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFFAAAAAA),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: _plainTeamColumn(
+                          name: superOverRightTeam ?? rightTeam,
+                          score: superOverRightScore ?? '\u2014',
+                          alignEnd: true,
+                          scoreGradient: false,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _plainTeamColumn({
+    required String name,
+    required String score,
+    required bool alignEnd,
+    required bool scoreGradient,
+  }) {
+    return Column(
+      crossAxisAlignment:
+          alignEnd ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+      children: [
+        Text(
+          name,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: alignEnd ? TextAlign.right : TextAlign.left,
+          style: TextStyle(
+            fontSize: 14 * scale,
+            fontWeight: FontWeight.w500,
+            color: const Color(0xFFFFFFFF),
+          ),
+        ),
+        SizedBox(height: 2 * scale),
+        if (scoreGradient)
+          RefereeGradientText(
+            score,
+            gradient: const LinearGradient(
+              colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
+            ),
+            style: TextStyle(
+              fontSize: 16 * scale,
+              fontWeight: FontWeight.w600,
+            ),
+          )
+        else
+          Text(
+            score,
+            textAlign: alignEnd ? TextAlign.right : TextAlign.left,
+            style: TextStyle(
+              fontSize: 16 * scale,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFFA0A0A0),
+            ),
+          ),
+      ],
     );
   }
 
@@ -541,6 +676,7 @@ class ScoringRedesignScoreCard extends StatelessWidget {
   final String overText;
   final String ballText;
   final bool showThisOver;
+  final bool showOverText;
   final String bowlerName;
   final List<ScoringRedesignBall> balls;
 
@@ -552,6 +688,7 @@ class ScoringRedesignScoreCard extends StatelessWidget {
     required this.ballText,
     this.title,
     this.showThisOver = false,
+    this.showOverText = true,
     this.bowlerName = '',
     this.balls = const [],
   });
@@ -655,25 +792,27 @@ class ScoringRedesignScoreCard extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      overText,
-                      style: TextStyle(
-                        fontSize: 14 * scale,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xFFF3EEE2),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 6 * scale),
-                      child: Container(
-                        width: 3 * scale,
-                        height: 3 * scale,
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Color(0xFFA0A0A0),
+                    if (showOverText) ...[
+                      Text(
+                        overText,
+                        style: TextStyle(
+                          fontSize: 14 * scale,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFFF3EEE2),
                         ),
                       ),
-                    ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 6 * scale),
+                        child: Container(
+                          width: 3 * scale,
+                          height: 3 * scale,
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Color(0xFFA0A0A0),
+                          ),
+                        ),
+                      ),
+                    ],
                     Text(
                       ballText,
                       style: TextStyle(
@@ -861,57 +1000,71 @@ class ScoringRedesignBowlerList extends StatelessWidget {
 
   Widget _row(ScoringRedesignBowlerOption option) {
     final selected = option.selected;
-    return GestureDetector(
-      onTap: option.enabled ? () => onSelected(option.id) : null,
-      child: Container(
-        width: double.infinity,
-        padding: EdgeInsets.symmetric(
-          horizontal: 14 * scale,
-          vertical: 10 * scale,
-        ),
-        decoration: BoxDecoration(
-          color: const Color(0x991B2335),
-          borderRadius: BorderRadius.circular(12 * scale),
-          border: selected
-              ? Border.all(color: const Color(0x332BB673), width: 1)
-              : null,
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 16 * scale,
-              height: 16 * scale,
-              decoration: BoxDecoration(
-                color: selected ? const Color(0xFF2BB673) : Colors.transparent,
-                borderRadius: BorderRadius.circular(4 * scale),
-                border: selected
-                    ? null
-                    : Border.all(color: const Color(0xFF666666), width: 1),
+    return Semantics(
+      button: true,
+      selected: selected,
+      enabled: option.enabled,
+      label: option.name,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: option.enabled ? () => onSelected(option.id) : null,
+        child: Container(
+          width: double.infinity,
+          constraints: BoxConstraints(
+            minHeight: 44 * scale < 44 ? 44.0 : 44 * scale,
+          ),
+          padding: EdgeInsets.symmetric(
+            horizontal: 14 * scale,
+            vertical: 10 * scale,
+          ),
+          decoration: BoxDecoration(
+            color: const Color(0x991B2335),
+            borderRadius: BorderRadius.circular(12 * scale),
+            border: selected
+                ? Border.all(color: const Color(0x332BB673), width: 1)
+                : null,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 16 * scale,
+                height: 16 * scale,
+                decoration: BoxDecoration(
+                  color:
+                      selected ? const Color(0xFF2BB673) : Colors.transparent,
+                  borderRadius: BorderRadius.circular(4 * scale),
+                  border: selected
+                      ? null
+                      : Border.all(color: const Color(0xFF8A8A8A), width: 1),
+                ),
+                child: selected
+                    ? Icon(
+                        Icons.check_rounded,
+                        size: 11 * scale,
+                        color: const Color(0xFFFFFFFF),
+                      )
+                    : null,
               ),
-              child: selected
-                  ? Icon(
-                      Icons.check_rounded,
-                      size: 11 * scale,
-                      color: const Color(0xFFFFFFFF),
-                    )
-                  : null,
-            ),
-            SizedBox(width: 8 * scale),
-            Expanded(
-              child: Text(
-                option.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 14 * scale,
-                  fontWeight: FontWeight.w500,
-                  color: selected
-                      ? const Color(0xFFA0A0A0)
-                      : const Color(0xFF666666),
+              SizedBox(width: 8 * scale),
+              Expanded(
+                child: Text(
+                  option.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14 * scale,
+                    fontWeight: FontWeight.w500,
+                    color: !option.enabled
+                        ? const Color(0xFF8A8A8A)
+                        : selected
+                            ? const Color(0xFFFFFFFF)
+                            : const Color(0xFF8A8A8A),
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -929,6 +1082,9 @@ class ScoringRedesignRunPad extends StatelessWidget {
   final VoidCallback onWicket;
   final VoidCallback onWide;
   final VoidCallback onNoBall;
+  final bool showWicket;
+  final bool showWide;
+  final bool showNoBall;
   final bool showExtraNote;
 
   const ScoringRedesignRunPad({
@@ -940,11 +1096,59 @@ class ScoringRedesignRunPad extends StatelessWidget {
     required this.onWicket,
     required this.onWide,
     required this.onNoBall,
+    this.showWicket = true,
+    this.showWide = true,
+    this.showNoBall = true,
     this.showExtraNote = true,
   });
 
   @override
   Widget build(BuildContext context) {
+    final extras = <Widget>[
+      if (showWicket)
+        Expanded(
+          child: _button(
+            height: 45,
+            label: 'WKT',
+            textColor: const Color(0xFFFFFFFF),
+            fontWeight: FontWeight.w700,
+            gradient: const LinearGradient(
+              colors: [Color(0xFFFE6C6C), Color(0xFFFE464B)],
+            ),
+            onTap: onWicket,
+          ),
+        ),
+      if (showWide)
+        Expanded(
+          child: _button(
+            height: 45,
+            label: 'Wide',
+            textColor: const Color(0xFFED7B00),
+            textGradient: const LinearGradient(
+              colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
+            ),
+            fontWeight: FontWeight.w600,
+            fill: const Color(0x991B2335),
+            border: true,
+            onTap: onWide,
+          ),
+        ),
+      if (showNoBall)
+        Expanded(
+          child: _button(
+            height: 45,
+            label: 'No Ball',
+            textColor: const Color(0xFFED7B00),
+            textGradient: const LinearGradient(
+              colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
+            ),
+            fontWeight: FontWeight.w600,
+            fill: const Color(0x991B2335),
+            border: true,
+            onTap: onNoBall,
+          ),
+        ),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -960,72 +1164,38 @@ class ScoringRedesignRunPad extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
         ),
-        SizedBox(height: 14 * scale),
-        Row(
-          children: [
-            for (var i = 0; i < runValues.length; i++) ...[
-              if (i > 0) SizedBox(width: 16 * scale),
-              Expanded(
-                child: _button(
-                  height: 45,
-                  label: '${runValues[i]}',
-                  textColor: const Color(0xFFFFFFFF),
-                  fontWeight: FontWeight.w600,
-                  fill: const Color(0x991B2335),
-                  border: true,
-                  onTap: () => onRun(runValues[i]),
+        if (runValues.isNotEmpty) ...[
+          SizedBox(height: 14 * scale),
+          Row(
+            children: [
+              for (var i = 0; i < runValues.length; i++) ...[
+                if (i > 0) SizedBox(width: 16 * scale),
+                Expanded(
+                  child: _button(
+                    height: 45,
+                    label: '${runValues[i]}',
+                    textColor: const Color(0xFFFFFFFF),
+                    fontWeight: FontWeight.w600,
+                    fill: const Color(0x991B2335),
+                    border: true,
+                    onTap: () => onRun(runValues[i]),
+                  ),
                 ),
-              ),
+              ],
             ],
-          ],
-        ),
-        SizedBox(height: 20 * scale),
-        Row(
-          children: [
-            Expanded(
-              child: _button(
-                height: 45,
-                label: 'WKT',
-                textColor: const Color(0xFFFFFFFF),
-                fontWeight: FontWeight.w700,
-                gradient: const LinearGradient(
-                  colors: [Color(0xFFFE6C6C), Color(0xFFFE464B)],
-                ),
-                onTap: onWicket,
-              ),
-            ),
-            SizedBox(width: 16 * scale),
-            Expanded(
-              child: _button(
-                height: 45,
-                label: 'Wide',
-                textColor: const Color(0xFFED7B00),
-                textGradient: const LinearGradient(
-                  colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
-                ),
-                fontWeight: FontWeight.w600,
-                fill: const Color(0x991B2335),
-                border: true,
-                onTap: onWide,
-              ),
-            ),
-            SizedBox(width: 16 * scale),
-            Expanded(
-              child: _button(
-                height: 45,
-                label: 'No Ball',
-                textColor: const Color(0xFFED7B00),
-                textGradient: const LinearGradient(
-                  colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
-                ),
-                fontWeight: FontWeight.w600,
-                fill: const Color(0x991B2335),
-                border: true,
-                onTap: onNoBall,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
+        if (extras.isNotEmpty) ...[
+          SizedBox(height: 20 * scale),
+          Row(
+            children: [
+              for (var i = 0; i < extras.length; i++) ...[
+                if (i > 0) SizedBox(width: 16 * scale),
+                extras[i],
+              ],
+            ],
+          ),
+        ],
         if (showExtraNote) ...[
           SizedBox(height: 24 * scale),
           Container(height: 0.8 * scale, color: const Color(0xFF283040)),
@@ -1073,40 +1243,46 @@ class ScoringRedesignRunPad extends StatelessWidget {
     bool border = false,
     required VoidCallback onTap,
   }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: height * scale,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: gradient == null ? fill : null,
-          gradient: gradient,
-          borderRadius: BorderRadius.circular(12 * scale),
-          border: border
-              ? Border.all(color: const Color(0x4D7BD0FA), width: 0.8)
-              : null,
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          height: height * scale < 44 ? 44.0 : height * scale,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: gradient == null ? fill : null,
+            gradient: gradient,
+            borderRadius: BorderRadius.circular(12 * scale),
+            border: border
+                ? Border.all(color: const Color(0x4D7BD0FA), width: 0.8)
+                : null,
+          ),
+          child: textGradient != null
+              ? RefereeGradientText(
+                  label,
+                  gradient: textGradient,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 20 * scale,
+                    fontWeight: fontWeight,
+                  ),
+                )
+              : Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 20 * scale,
+                    fontWeight: fontWeight,
+                    color: textColor,
+                  ),
+                ),
         ),
-        child: textGradient != null
-            ? RefereeGradientText(
-                label,
-                gradient: textGradient,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 20 * scale,
-                  fontWeight: fontWeight,
-                ),
-              )
-            : Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 20 * scale,
-                  fontWeight: fontWeight,
-                  color: textColor,
-                ),
-              ),
       ),
     );
   }
@@ -1265,6 +1441,8 @@ class ScoringRedesignWinnerCard extends StatelessWidget {
 
 class ScoringRedesignInningsCompletedCard extends StatelessWidget {
   final double scale;
+  final String title;
+  final bool showRoles;
   final String leftTeam;
   final String leftRole;
   final String leftScore;
@@ -1281,6 +1459,8 @@ class ScoringRedesignInningsCompletedCard extends StatelessWidget {
     required this.rightTeam,
     required this.rightRole,
     required this.rightScore,
+    this.title = 'Innings Completed',
+    this.showRoles = true,
   });
 
   @override
@@ -1314,7 +1494,7 @@ class ScoringRedesignInningsCompletedCard extends StatelessWidget {
               ),
               SizedBox(width: 8 * scale),
               Text(
-                'Innings Completed',
+                title,
                 style: TextStyle(
                   fontSize: 14 * scale,
                   fontWeight: FontWeight.w500,
@@ -1368,30 +1548,33 @@ class ScoringRedesignInningsCompletedCard extends StatelessWidget {
             color: const Color(0xFFFFFFFF),
           ),
         ),
-        SizedBox(height: 2 * scale),
-        end
-            ? RefereeGradientText(
-                role,
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF7AD3FF), Color(0xFF4FBAF0)],
+        if (showRoles) ...[
+          SizedBox(height: 2 * scale),
+          end
+              ? RefereeGradientText(
+                  role,
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF7AD3FF), Color(0xFF4FBAF0)],
+                  ),
+                  style: TextStyle(
+                    fontSize: 12 * scale,
+                    fontWeight: FontWeight.w500,
+                  ),
+                )
+              : Text(
+                  role,
+                  style: TextStyle(
+                    fontSize: 12 * scale,
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFF2BB673),
+                  ),
                 ),
-                style: TextStyle(
-                  fontSize: 12 * scale,
-                  fontWeight: FontWeight.w500,
-                ),
-              )
-            : Text(
-                role,
-                style: TextStyle(
-                  fontSize: 12 * scale,
-                  fontWeight: FontWeight.w500,
-                  color: const Color(0xFF2BB673),
-                ),
-              ),
+        ],
         SizedBox(height: 2 * scale),
         end
             ? Text(
                 score,
+                textAlign: TextAlign.right,
                 style: TextStyle(
                   fontSize: 16 * scale,
                   fontWeight: FontWeight.w600,
@@ -1493,7 +1676,7 @@ class ScoringRedesignEndOtpCard extends StatelessWidget {
           ],
           SizedBox(height: 16 * scale),
           RefereeGradientText(
-            'Enter 6-digit End OTP',
+            'Enter 6-digit match OTP',
             gradient: const LinearGradient(
               colors: [Color(0xFF7AD3FF), Color(0xFF4FBAF0)],
             ),
@@ -1642,7 +1825,7 @@ class ScoringRedesignHelpCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Haven't received the End OTP?",
+                  "Haven't received the OTP?",
                   style: TextStyle(
                     fontSize: 14 * scale,
                     fontWeight: FontWeight.w500,
@@ -1651,8 +1834,8 @@ class ScoringRedesignHelpCard extends StatelessWidget {
                 ),
                 SizedBox(height: 4 * scale),
                 Text(
-                  'Ask the organiser to open the match in the partner app and '
-                  'issue the End OTP after you submit the final score.',
+                  'Ask the user or partner who booked you to open their '
+                  'booking and show you the match OTP.',
                   style: TextStyle(
                     fontSize: 12 * scale,
                     fontWeight: FontWeight.w400,
@@ -1697,44 +1880,172 @@ class ScoringRedesignPrimaryButton extends StatelessWidget {
           colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
         );
     return Center(
-      child: Container(
-        width: width ?? 270 * scale,
-        height: 48 * scale,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16 * scale),
-          gradient: resolvedGradient,
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0x59ED7B00),
-              blurRadius: 30 * scale,
-              offset: Offset(2 * scale, 10 * scale),
-            ),
-            BoxShadow(
-              color: const Color(0x1A000000),
-              blurRadius: 8 * scale,
-              offset: Offset(0, 2 * scale),
-            ),
-          ],
-        ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: onTap,
+      child: Semantics(
+        button: true,
+        enabled: onTap != null,
+        label: label,
+        excludeSemantics: true,
+        child: Container(
+          width: width ?? 270 * scale,
+          height: 48 * scale < 44 ? 44.0 : 48 * scale,
+          decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16 * scale),
-            child: Center(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 16 * scale,
-                  fontWeight: FontWeight.w700,
-                  color: textColor,
+            gradient: resolvedGradient,
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0x59ED7B00),
+                blurRadius: 30 * scale,
+                offset: Offset(2 * scale, 10 * scale),
+              ),
+              BoxShadow(
+                color: const Color(0x1A000000),
+                blurRadius: 8 * scale,
+                offset: Offset(0, 2 * scale),
+              ),
+            ],
+          ),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(16 * scale),
+              child: Center(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 16 * scale,
+                    fontWeight: FontWeight.w700,
+                    color: textColor,
+                  ),
                 ),
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+// =============================================================================
+// Tie warning + tie-breaker (Figma 42/63, 78)
+// =============================================================================
+class ScoringRedesignTieWarning extends StatelessWidget {
+  final double scale;
+  final String message;
+
+  const ScoringRedesignTieWarning({
+    super.key,
+    required this.scale,
+    required this.message,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(
+        horizontal: 14 * scale,
+        vertical: 14 * scale,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12 * scale),
+        gradient: const LinearGradient(
+          colors: [Color(0x1AFE464B), Color(0x0DFE464B)],
+        ),
+        border: Border.all(color: const Color(0x80FE464B), width: 0.8),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.warning_amber_rounded,
+            size: 18 * scale,
+            color: const Color(0xFFFE6C6C),
+          ),
+          SizedBox(width: 8 * scale),
+          Expanded(
+            child: Text(
+              message,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13 * scale,
+                fontWeight: FontWeight.w500,
+                color: const Color(0xFFFE9A9C),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class ScoringRedesignTieBreakerCard extends StatelessWidget {
+  final double scale;
+  final String message;
+
+  const ScoringRedesignTieBreakerCard({
+    super.key,
+    required this.scale,
+    required this.message,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(14 * scale),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12 * scale),
+        gradient: const LinearGradient(
+          colors: [Color(0xFF241D12), Color(0xFF1B1912)],
+        ),
+        border: Border.all(color: const Color(0x4DF4B41A), width: 0.8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 16 * scale,
+                height: 16 * scale,
+                decoration: const BoxDecoration(
+                  color: Color(0xFF2BB673),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.check_rounded,
+                  size: 11 * scale,
+                  color: const Color(0xFFFFFFFF),
+                ),
+              ),
+              SizedBox(width: 8 * scale),
+              Text(
+                'Tie - Breaker',
+                style: TextStyle(
+                  fontSize: 14 * scale,
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0xFFF4B41A),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 10 * scale),
+          _DashedDivider(color: const Color(0x2EF3EEE2), scale: scale),
+          SizedBox(height: 8 * scale),
+          Text(
+            message,
+            style: TextStyle(
+              fontSize: 13 * scale,
+              fontWeight: FontWeight.w500,
+              color: const Color(0xFFF3EEE2),
+              height: 1.35,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -1757,6 +2068,10 @@ class ScoringRedesignResultSubmitted extends StatelessWidget {
   final String rightScore;
   final String winner;
   final VoidCallback onViewHistory;
+  final String? superOverLeftTeam;
+  final String? superOverRightTeam;
+  final String? superOverLeftScore;
+  final String? superOverRightScore;
 
   const ScoringRedesignResultSubmitted({
     super.key,
@@ -1773,6 +2088,10 @@ class ScoringRedesignResultSubmitted extends StatelessWidget {
     required this.rightScore,
     required this.winner,
     required this.onViewHistory,
+    this.superOverLeftTeam,
+    this.superOverRightTeam,
+    this.superOverLeftScore,
+    this.superOverRightScore,
   });
 
   @override
@@ -1875,6 +2194,14 @@ class ScoringRedesignResultSubmitted extends StatelessWidget {
           rightRole: 'Bowling',
           rightScore: rightScore,
           showScores: true,
+          superOverLabel:
+              superOverLeftScore != null && superOverRightScore != null
+                  ? 'Super Over Innings Completed'
+                  : null,
+          superOverLeftTeam: superOverLeftTeam,
+          superOverRightTeam: superOverRightTeam,
+          superOverLeftScore: superOverLeftScore,
+          superOverRightScore: superOverRightScore,
         ),
         SizedBox(height: 20 * scale),
         ScoringRedesignWinnerCard(scale: scale, winner: winner),
@@ -1961,6 +2288,13 @@ class ScoringRedesignFinalFlow extends StatefulWidget {
   final Future<bool> Function()? onWithdraw;
   final ValueChanged<String> onHeaderTitle;
 
+  /// When present, the flow renders the regulation + super-over tickets
+  /// (Figma 80/81/82) instead of the regulation-only result.
+  final String? superOverLeftTeam;
+  final String? superOverRightTeam;
+  final String? superOverLeftScore;
+  final String? superOverRightScore;
+
   const ScoringRedesignFinalFlow({
     super.key,
     required this.scale,
@@ -1982,7 +2316,11 @@ class ScoringRedesignFinalFlow extends StatefulWidget {
     required this.onComplete,
     this.onWithdraw,
     required this.onHeaderTitle,
-    this.source = 'by Partner',
+    this.source = '',
+    this.superOverLeftTeam,
+    this.superOverRightTeam,
+    this.superOverLeftScore,
+    this.superOverRightScore,
   });
 
   @override
@@ -2099,6 +2437,9 @@ class _ScoringRedesignFinalFlowState extends State<ScoringRedesignFinalFlow> {
   @override
   Widget build(BuildContext context) {
     final scale = widget.scale;
+    final hasSuperOver =
+        widget.superOverLeftScore != null && widget.superOverRightScore != null;
+    final inResultStage = _stage != _FinalFlowStage.summary;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -2122,26 +2463,42 @@ class _ScoringRedesignFinalFlowState extends State<ScoringRedesignFinalFlow> {
           rightRole: 'Bowling',
           rightScore: widget.rightScore,
           showScores: true,
+          showTeams: !(hasSuperOver && inResultStage),
         ),
         if (_stage == _FinalFlowStage.summary) ...[
-          SizedBox(height: 20 * scale),
-          ScoringRedesignScoreCard(
-            scale: scale,
-            title: widget.leftTeam,
-            score: widget.leftScore,
-            overText: widget.scoreOverText,
-            ballText: widget.scoreBallText,
-          ),
-          SizedBox(height: 20 * scale),
-          ScoringRedesignInningsCompletedCard(
-            scale: scale,
-            leftTeam: widget.leftTeam,
-            leftRole: 'Batting',
-            leftScore: widget.leftScore,
-            rightTeam: widget.rightTeam,
-            rightRole: 'Bowling',
-            rightScore: widget.rightScore,
-          ),
+          if (hasSuperOver) ...[
+            SizedBox(height: 20 * scale),
+            ScoringRedesignScoreCard(
+              scale: scale,
+              title:
+                  'Super Over - ${widget.superOverLeftTeam ?? widget.leftTeam}',
+              score: widget.superOverLeftScore!,
+              overText: widget.scoreOverText,
+              ballText: widget.scoreBallText,
+              showOverText: false,
+            ),
+            SizedBox(height: 20 * scale),
+            ScoringRedesignInningsCompletedCard(
+              scale: scale,
+              title: 'Super Over Innings Completed',
+              showRoles: false,
+              leftTeam: widget.superOverLeftTeam ?? widget.leftTeam,
+              leftRole: '',
+              leftScore: widget.superOverLeftScore!,
+              rightTeam: widget.superOverRightTeam ?? widget.rightTeam,
+              rightRole: '',
+              rightScore: widget.superOverRightScore!,
+            ),
+          ] else
+            ScoringRedesignInningsCompletedCard(
+              scale: scale,
+              leftTeam: widget.leftTeam,
+              leftRole: 'Batting',
+              leftScore: widget.leftScore,
+              rightTeam: widget.rightTeam,
+              rightRole: 'Bowling',
+              rightScore: widget.rightScore,
+            ),
           SizedBox(height: 20 * scale),
           ScoringRedesignPrimaryButton(
             scale: scale,
@@ -2152,6 +2509,31 @@ class _ScoringRedesignFinalFlowState extends State<ScoringRedesignFinalFlow> {
             },
           ),
         ] else ...[
+          if (hasSuperOver) ...[
+            SizedBox(height: 20 * scale),
+            ScoringRedesignInningsCompletedCard(
+              scale: scale,
+              title: 'Regulation',
+              leftTeam: widget.leftTeam,
+              leftRole: 'Batting',
+              leftScore: widget.leftScore,
+              rightTeam: widget.rightTeam,
+              rightRole: 'Bowling',
+              rightScore: widget.rightScore,
+            ),
+            SizedBox(height: 20 * scale),
+            ScoringRedesignInningsCompletedCard(
+              scale: scale,
+              title: 'Super Over Innings Completed',
+              showRoles: false,
+              leftTeam: widget.superOverLeftTeam ?? widget.leftTeam,
+              leftRole: '',
+              leftScore: widget.superOverLeftScore!,
+              rightTeam: widget.superOverRightTeam ?? widget.rightTeam,
+              rightRole: '',
+              rightScore: widget.superOverRightScore!,
+            ),
+          ],
           SizedBox(height: 20 * scale),
           ScoringRedesignWinnerCard(scale: scale, winner: widget.winner),
           if (_stage == _FinalFlowStage.result) ...[
@@ -2195,20 +2577,34 @@ class _ScoringRedesignFinalFlowState extends State<ScoringRedesignFinalFlow> {
             ],
             SizedBox(height: 20 * scale),
             Center(
-              child: GestureDetector(
-                onTap: _showHelp,
-                behavior: HitTestBehavior.opaque,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 12 * scale,
-                    vertical: 6 * scale,
-                  ),
-                  child: Text(
-                    'Having trouble?',
-                    style: TextStyle(
-                      fontSize: 14 * scale,
-                      fontWeight: FontWeight.w500,
-                      color: const Color(0xFFA0A0A0),
+              child: Semantics(
+                button: true,
+                label: 'Having trouble?',
+                excludeSemantics: true,
+                child: GestureDetector(
+                  onTap: _showHelp,
+                  behavior: HitTestBehavior.opaque,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: 44 * scale < 44 ? 44.0 : 44 * scale,
+                      minWidth: 44 * scale < 44 ? 44.0 : 44 * scale,
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12 * scale,
+                        vertical: 12 * scale,
+                      ),
+                      child: Center(
+                        widthFactor: 1,
+                        child: Text(
+                          'Having trouble?',
+                          style: TextStyle(
+                            fontSize: 14 * scale,
+                            fontWeight: FontWeight.w500,
+                            color: const Color(0xFFA0A0A0),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),

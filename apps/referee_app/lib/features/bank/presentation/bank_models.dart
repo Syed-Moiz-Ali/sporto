@@ -176,19 +176,13 @@ String? bankFullAccountNumber(RefereeBankDetails details) {
   return digits;
 }
 
-/// Temporary Figma reveal value while the API only returns a mask.
+/// Returns the unmasked number only when the API actually supplied one.
 ///
-/// Kept separate from [bankFullAccountNumber] so editing a saved bank account
-/// never prefills (or later saves) this placeholder.
-///
-/// TODO(backend): delete when a step-up endpoint returns the full number.
+/// The API normally returns a masked value such as `********9012`; in that
+/// case the details screen stays masked and explains that the full number is
+/// unavailable instead of fabricating digits.
 String? bankRevealAccountNumber(RefereeBankDetails details) {
-  final full = bankFullAccountNumber(details);
-  if (full != null) return full;
-  if (details.isUpi) return null;
-  final masked = _nonEmpty(details.maskedAccountNumber);
-  if (masked.isEmpty) return null;
-  return '50100234589012';
+  return bankFullAccountNumber(details);
 }
 
 /// Verification label straight from the API; unknown responses stay honest and

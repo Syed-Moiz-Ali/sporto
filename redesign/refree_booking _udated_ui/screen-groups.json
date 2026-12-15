@@ -1,0 +1,344 @@
+{
+  "schema": "dev-export-screen-groups",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T17:46:16.428Z",
+  "note": "Groups are inferred from frame dimensions and screen names. Use them to plan breakpoints and variants.",
+  "suggestedBreakpoints": [
+    390
+  ],
+  "dimensions": [
+    {
+      "key": "390x844",
+      "width": 390,
+      "height": 844,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home - Schedule",
+          "folder": "screens/01_Home-Schedule",
+          "json": "screens/01_Home-Schedule/Home-Schedule.json"
+        },
+        {
+          "index": 2,
+          "name": "Incoming Requests",
+          "folder": "screens/02_Incoming-Requests",
+          "json": "screens/02_Incoming-Requests/Incoming-Requests.json"
+        },
+        {
+          "index": 4,
+          "name": "Incoming Requests Details",
+          "folder": "screens/04_Incoming-Requests-Details",
+          "json": "screens/04_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 5,
+          "name": "BOOKING CONFIRMED",
+          "folder": "screens/05_BOOKING-CONFIRMED",
+          "json": "screens/05_BOOKING-CONFIRMED/BOOKING-CONFIRMED.json"
+        },
+        {
+          "index": 6,
+          "name": "Incoming Requests Details",
+          "folder": "screens/06_Incoming-Requests-Details",
+          "json": "screens/06_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests Details",
+          "folder": "screens/07_Incoming-Requests-Details",
+          "json": "screens/07_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 8,
+          "name": "Incoming Requests Details",
+          "folder": "screens/08_Incoming-Requests-Details",
+          "json": "screens/08_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 9,
+          "name": "Incoming Requests Details",
+          "folder": "screens/09_Incoming-Requests-Details",
+          "json": "screens/09_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 12,
+          "name": "Incoming Requests Details",
+          "folder": "screens/12_Incoming-Requests-Details",
+          "json": "screens/12_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 13,
+          "name": "Verify Teams - Start Match",
+          "folder": "screens/13_Verify-Teams-Start-Match",
+          "json": "screens/13_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json"
+        },
+        {
+          "index": 15,
+          "name": "Incoming Requests Details",
+          "folder": "screens/15_Incoming-Requests-Details",
+          "json": "screens/15_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 16,
+          "name": "Verify Teams - Start Match",
+          "folder": "screens/16_Verify-Teams-Start-Match",
+          "json": "screens/16_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json"
+        },
+        {
+          "index": 17,
+          "name": "Home - Schedule",
+          "folder": "screens/17_Home-Schedule",
+          "json": "screens/17_Home-Schedule/Home-Schedule.json"
+        },
+        {
+          "index": 18,
+          "name": "Verify Teams - Start Match",
+          "folder": "screens/18_Verify-Teams-Start-Match",
+          "json": "screens/18_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json"
+        },
+        {
+          "index": 19,
+          "name": "Home - Schedule",
+          "folder": "screens/19_Home-Schedule",
+          "json": "screens/19_Home-Schedule/Home-Schedule.json"
+        },
+        {
+          "index": 20,
+          "name": "Incoming Requests Details",
+          "folder": "screens/20_Incoming-Requests-Details",
+          "json": "screens/20_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 21,
+          "name": "Verify Teams - Start Match",
+          "folder": "screens/21_Verify-Teams-Start-Match",
+          "json": "screens/21_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json"
+        },
+        {
+          "index": 22,
+          "name": "Verify Teams - Start Match",
+          "folder": "screens/22_Verify-Teams-Start-Match",
+          "json": "screens/22_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json"
+        },
+        {
+          "index": 23,
+          "name": "Home - Schedule",
+          "folder": "screens/23_Home-Schedule",
+          "json": "screens/23_Home-Schedule/Home-Schedule.json"
+        },
+        {
+          "index": 24,
+          "name": "Incoming Requests Details",
+          "folder": "screens/24_Incoming-Requests-Details",
+          "json": "screens/24_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        }
+      ]
+    },
+    {
+      "key": "390x939",
+      "width": 390,
+      "height": 939,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 3,
+          "name": "Incoming Requests Details",
+          "folder": "screens/03_Incoming-Requests-Details",
+          "json": "screens/03_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1169",
+      "width": 390,
+      "height": 1169,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 10,
+          "name": "Home - Schedule",
+          "folder": "screens/10_Home-Schedule",
+          "json": "screens/10_Home-Schedule/Home-Schedule.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1095",
+      "width": 390,
+      "height": 1095,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 11,
+          "name": "Incoming Requests Details",
+          "folder": "screens/11_Incoming-Requests-Details",
+          "json": "screens/11_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1035",
+      "width": 390,
+      "height": 1035,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 14,
+          "name": "Incoming Requests Details",
+          "folder": "screens/14_Incoming-Requests-Details",
+          "json": "screens/14_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        }
+      ]
+    }
+  ],
+  "byName": [
+    {
+      "key": "home schedule",
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home - Schedule",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 10,
+          "name": "Home - Schedule",
+          "width": 390,
+          "height": 1169
+        },
+        {
+          "index": 17,
+          "name": "Home - Schedule",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 19,
+          "name": "Home - Schedule",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 23,
+          "name": "Home - Schedule",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "incoming requests details",
+      "screens": [
+        {
+          "index": 3,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 939
+        },
+        {
+          "index": 4,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 6,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 8,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 9,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 11,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 1095
+        },
+        {
+          "index": 12,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 14,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 1035
+        },
+        {
+          "index": 15,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 20,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 24,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "verify teams start match",
+      "screens": [
+        {
+          "index": 13,
+          "name": "Verify Teams - Start Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 16,
+          "name": "Verify Teams - Start Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 18,
+          "name": "Verify Teams - Start Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 21,
+          "name": "Verify Teams - Start Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 22,
+          "name": "Verify Teams - Start Match",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    }
+  ]
+}

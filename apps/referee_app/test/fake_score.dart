@@ -19,7 +19,7 @@ RefereeScoreResponse fakeLiveScoreResponse({
   bool includeSecondTeam = false,
 }) {
   return RefereeScoreResponse.fromJson({
-    'match': {'id': matchId, 'status': 2},
+    'match': {'id': matchId, 'status': 2, 'booking_source': 'PARTNER'},
     'teams': [
       {'id': battingTeamId, 'team_name': 'Batting Side', 'players': []},
       {'id': bowlingTeamId, 'team_name': 'Bowling Side', 'players': []},

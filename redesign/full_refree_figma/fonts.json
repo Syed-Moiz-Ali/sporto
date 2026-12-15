@@ -1,0 +1,1062 @@
+{
+  "schema": "dev-export-fonts",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:02:10.557Z",
+  "familyCount": 3,
+  "fonts": [
+    {
+      "family": "Quicksand",
+      "source": "system",
+      "license": "system-font",
+      "fallbackStack": [
+        "Quicksand",
+        "Noto Sans",
+        "Noto Sans Arabic",
+        "Noto Color Emoji",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "substitute": "Inter",
+      "isIconFont": false,
+      "iconLigatures": false,
+      "mixed": true,
+      "weights": {
+        "400": "Regular",
+        "500": "Regular",
+        "600": "SemiBold",
+        "700": "Regular"
+      },
+      "allWeights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "usageCount": 3275,
+      "styles": [
+        {
+          "style": "Regular",
+          "count": 254,
+          "weights": [
+            400,
+            500,
+            700
+          ],
+          "availableOnClient": true
+        },
+        {
+          "style": "SemiBold",
+          "count": 777,
+          "weights": [
+            400,
+            500,
+            600
+          ],
+          "availableOnClient": true
+        },
+        {
+          "style": "Bold",
+          "count": 515,
+          "weights": [
+            500,
+            700
+          ],
+          "availableOnClient": true
+        },
+        {
+          "style": "Medium",
+          "count": 1729,
+          "weights": [
+            500,
+            600,
+            700
+          ],
+          "availableOnClient": true
+        }
+      ],
+      "sizes": [
+        {
+          "value": 12,
+          "count": 1209
+        },
+        {
+          "value": 14,
+          "count": 1161
+        },
+        {
+          "value": 16,
+          "count": 444
+        },
+        {
+          "value": 18,
+          "count": 105
+        },
+        {
+          "value": 10,
+          "count": 94
+        },
+        {
+          "value": 11,
+          "count": 56
+        },
+        {
+          "value": 20,
+          "count": 48
+        },
+        {
+          "value": 13,
+          "count": 48
+        },
+        {
+          "value": 30,
+          "count": 15
+        },
+        {
+          "value": 24,
+          "count": 14
+        },
+        {
+          "value": 26,
+          "count": 11
+        },
+        {
+          "value": 15,
+          "count": 11
+        },
+        {
+          "value": 200,
+          "count": 5
+        },
+        {
+          "value": 120,
+          "count": 5
+        },
+        {
+          "value": 400,
+          "count": 3
+        },
+        {
+          "value": 36,
+          "count": 2
+        },
+        {
+          "value": 100,
+          "count": 2
+        },
+        {
+          "value": 140,
+          "count": 1
+        },
+        {
+          "value": 22,
+          "count": 1
+        }
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 5,
+          "name": "Home"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests"
+        },
+        {
+          "index": 8,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 9,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 10,
+          "name": "BOOKING CONFIRMED"
+        },
+        {
+          "index": 11,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 12,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 13,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 14,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 17,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 18,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 20,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 21,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 22,
+          "name": "Partner Extend Booking Updated on 04 Dec"
+        },
+        {
+          "index": 23,
+          "name": "User Extend Booking Updated on 04 Dec"
+        },
+        {
+          "index": 24,
+          "name": "Needs Attention Booking Requests"
+        },
+        {
+          "index": 25,
+          "name": "Bookings"
+        },
+        {
+          "index": 26,
+          "name": "ExtenD Booking Requests"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 28,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 30,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 31,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 32,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 35,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 36,
+          "name": "Live Booking"
+        },
+        {
+          "index": 37,
+          "name": "Upcoming Booking"
+        },
+        {
+          "index": 38,
+          "name": "Completed Booking"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 40,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 41,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 42,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 43,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 44,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 45,
+          "name": "Result Submitted"
+        },
+        {
+          "index": 46,
+          "name": "Scoring Live"
+        },
+        {
+          "index": 47,
+          "name": "Live Score"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 49,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 50,
+          "name": "Verify Player - Start Match"
+        },
+        {
+          "index": 51,
+          "name": "Verify Teams - Start Match"
+        },
+        {
+          "index": 52,
+          "name": "Match Verification - Start Match"
+        },
+        {
+          "index": 53,
+          "name": "Flip Coin - Conduct Toss"
+        },
+        {
+          "index": 54,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 55,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 56,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 57,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 58,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 59,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 60,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 61,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 62,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 63,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 64,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 65,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 66,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 67,
+          "name": "Result Submitted"
+        },
+        {
+          "index": 68,
+          "name": "MATCH Upcoming & Completed"
+        },
+        {
+          "index": 69,
+          "name": "Cricket Score Entry"
+        },
+        {
+          "index": 70,
+          "name": "Upcoming START MATCH"
+        },
+        {
+          "index": 71,
+          "name": "Flip Coin"
+        },
+        {
+          "index": 72,
+          "name": "Enter Result - Conduct Toss"
+        },
+        {
+          "index": 73,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 74,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 75,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 76,
+          "name": "Conduct Toss"
+        },
+        {
+          "index": 77,
+          "name": "Tied - Cricket Match"
+        },
+        {
+          "index": 78,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 79,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 80,
+          "name": "Cricket Score Entry - Cricket Match"
+        },
+        {
+          "index": 81,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 82,
+          "name": "Final Result - Cricket Match"
+        },
+        {
+          "index": 83,
+          "name": "Result Submitted"
+        },
+        {
+          "index": 84,
+          "name": "Enter toss Result"
+        },
+        {
+          "index": 85,
+          "name": "Tied Cricket Match"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 87,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 88,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 89,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 90,
+          "name": "Completed MATCH"
+        },
+        {
+          "index": 91,
+          "name": "Profile"
+        },
+        {
+          "index": 92,
+          "name": "Wallet"
+        },
+        {
+          "index": 93,
+          "name": "Wallet"
+        },
+        {
+          "index": 94,
+          "name": "Wallet & Transactions"
+        },
+        {
+          "index": 95,
+          "name": "Profile"
+        },
+        {
+          "index": 96,
+          "name": "My Tournaments"
+        },
+        {
+          "index": 97,
+          "name": "Transaction Details"
+        },
+        {
+          "index": 98,
+          "name": "My Achievements"
+        },
+        {
+          "index": 99,
+          "name": "My Achievements"
+        },
+        {
+          "index": 100,
+          "name": "Booking History"
+        },
+        {
+          "index": 101,
+          "name": "Booking History"
+        },
+        {
+          "index": 102,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 103,
+          "name": "Booking History"
+        },
+        {
+          "index": 104,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 105,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 106,
+          "name": "Booking History"
+        },
+        {
+          "index": 107,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 108,
+          "name": "Booking History"
+        },
+        {
+          "index": 109,
+          "name": "Incoming Requests Details"
+        },
+        {
+          "index": 110,
+          "name": "Booking History"
+        },
+        {
+          "index": 111,
+          "name": "My Pricing"
+        },
+        {
+          "index": 112,
+          "name": "My Pricing"
+        },
+        {
+          "index": 113,
+          "name": "My Pricing"
+        },
+        {
+          "index": 114,
+          "name": "On-boarding Screen"
+        },
+        {
+          "index": 115,
+          "name": "Add Bank Account"
+        },
+        {
+          "index": 116,
+          "name": "Back Account"
+        },
+        {
+          "index": 117,
+          "name": "Bank Account Details"
+        },
+        {
+          "index": 118,
+          "name": "Back Account"
+        },
+        {
+          "index": 119,
+          "name": "Manage Availability"
+        },
+        {
+          "index": 120,
+          "name": "Manage Availability"
+        },
+        {
+          "index": 121,
+          "name": "Manage Availability"
+        },
+        {
+          "index": 122,
+          "name": "Manage Availability"
+        },
+        {
+          "index": 123,
+          "name": "Notification Settings"
+        },
+        {
+          "index": 124,
+          "name": "Match Notifications - Notification Settings"
+        },
+        {
+          "index": 125,
+          "name": "Tournament Updates - Notification Settings"
+        },
+        {
+          "index": 126,
+          "name": "Team & Requests - Notification Settings"
+        },
+        {
+          "index": 127,
+          "name": "Registration & Payments - Notification Settings"
+        },
+        {
+          "index": 128,
+          "name": "Others - Notification Settings"
+        },
+        {
+          "index": 129,
+          "name": "Notification Setting"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        },
+        {
+          "index": 133,
+          "name": "My Sports"
+        },
+        {
+          "index": 134,
+          "name": "My Sports"
+        }
+      ],
+      "samples": [
+        {
+          "screenIndex": 1,
+          "screenName": "Home",
+          "nodeId": "2956:3338",
+          "path": "Home / Frame 1000003334 / Frame 1000003336 / Frame 1000003337 / Good Evening",
+          "characters": "Good Evening",
+          "fontSize": 14,
+          "fontWeight": 400
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Home",
+          "nodeId": "2956:3339",
+          "path": "Home / Frame 1000003334 / Frame 1000003336 / Frame 1000003337 / Shravan Prajapati",
+          "characters": "Shravan Prajapati",
+          "fontSize": 18,
+          "fontWeight": 700
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Home",
+          "nodeId": "2956:3372",
+          "path": "Home / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154607 / Frame 1261154608 / Dark Gray Wingback C",
+          "characters": "Referee Status",
+          "fontSize": 14,
+          "fontWeight": 600
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Home",
+          "nodeId": "2956:3374",
+          "path": "Home / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154607 / Frame 1261154609 / Dark Gray Wingback C",
+          "characters": "Off",
+          "fontSize": 14,
+          "fontWeight": 600
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Home",
+          "nodeId": "2956:3376",
+          "path": "Home / Frame 1261154190 / SIGNATURE: MATCH TICKET / Upto 3.5% Cashback",
+          "characters": "Not taking new matches",
+          "fontSize": 16,
+          "fontWeight": 700
+        }
+      ],
+      "notes": "System font. Confirm redistribution/licensing before packaging binaries."
+    },
+    {
+      "family": "Mulish",
+      "source": "system",
+      "license": "system-font",
+      "fallbackStack": [
+        "Mulish",
+        "Noto Sans",
+        "Noto Sans Arabic",
+        "Noto Color Emoji",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "substitute": "Inter",
+      "isIconFont": false,
+      "iconLigatures": false,
+      "mixed": false,
+      "weights": {
+        "400": "Regular",
+        "500": "Medium",
+        "600": "SemiBold",
+        "800": "ExtraBold"
+      },
+      "allWeights": [
+        400,
+        500,
+        600,
+        800
+      ],
+      "usageCount": 16,
+      "styles": [
+        {
+          "style": "Regular",
+          "count": 11,
+          "weights": [
+            400
+          ],
+          "availableOnClient": true
+        },
+        {
+          "style": "Medium",
+          "count": 1,
+          "weights": [
+            500
+          ],
+          "availableOnClient": true
+        },
+        {
+          "style": "SemiBold",
+          "count": 3,
+          "weights": [
+            600
+          ],
+          "availableOnClient": true
+        },
+        {
+          "style": "ExtraBold",
+          "count": 1,
+          "weights": [
+            800
+          ],
+          "availableOnClient": true
+        }
+      ],
+      "sizes": [
+        {
+          "value": 14,
+          "count": 11
+        },
+        {
+          "value": 12,
+          "count": 3
+        },
+        {
+          "value": 22,
+          "count": 1
+        },
+        {
+          "value": 16,
+          "count": 1
+        }
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches"
+        },
+        {
+          "index": 115,
+          "name": "Add Bank Account"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "samples": [
+        {
+          "screenIndex": 1,
+          "screenName": "Home",
+          "nodeId": "2956:3360",
+          "path": "Home / Frame 1000003334 / Frame 1000003337 / Shape / Prefix",
+          "characters": "Search cricket, football..",
+          "fontSize": 14,
+          "fontWeight": 400
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Home - Today's Match",
+          "nodeId": "2958:4314",
+          "path": "Home - Today's Match / Frame 1000003334 / Frame 1000003337 / Shape / Prefix",
+          "characters": "Search cricket, football..",
+          "fontSize": 14,
+          "fontWeight": 400
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Home - Today's Match",
+          "nodeId": "4373:21360",
+          "path": "Home - Today's Match / Frame 1000003334 / Frame 1000003337 / Shape / Prefix",
+          "characters": "Search cricket, football..",
+          "fontSize": 14,
+          "fontWeight": 400
+        },
+        {
+          "screenIndex": 4,
+          "screenName": "Home - Today's Match",
+          "nodeId": "4373:21713",
+          "path": "Home - Today's Match / Frame 1000003334 / Frame 1000003337 / Shape / Prefix",
+          "characters": "Search cricket, football..",
+          "fontSize": 14,
+          "fontWeight": 400
+        },
+        {
+          "screenIndex": 6,
+          "screenName": "Home - Schedule",
+          "nodeId": "4383:7681",
+          "path": "Home - Schedule / Frame 1000003334 / Frame 1000003337 / Shape / Prefix",
+          "characters": "Search cricket, football..",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "notes": "System font. Confirm redistribution/licensing before packaging binaries."
+    },
+    {
+      "family": "Inter",
+      "source": "google",
+      "downloadUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap",
+      "weightUrls": {
+        "600": "https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap"
+      },
+      "license": "OFL-1.1",
+      "licenseUrl": "https://openfontlicense.org",
+      "fallbackStack": [
+        "Inter",
+        "Noto Sans",
+        "Noto Sans Arabic",
+        "Noto Color Emoji",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "substitute": "Inter",
+      "isIconFont": false,
+      "iconLigatures": false,
+      "mixed": false,
+      "weights": {
+        "600": "Semi Bold"
+      },
+      "allWeights": [
+        600
+      ],
+      "usageCount": 7,
+      "styles": [
+        {
+          "style": "Semi Bold",
+          "count": 7,
+          "weights": [
+            600
+          ],
+          "availableOnClient": true
+        }
+      ],
+      "sizes": [
+        {
+          "value": 16,
+          "count": 7
+        }
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home"
+        },
+        {
+          "index": 2,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match"
+        },
+        {
+          "index": 130,
+          "name": "Home"
+        },
+        {
+          "index": 131,
+          "name": "Home"
+        },
+        {
+          "index": 132,
+          "name": "Home"
+        }
+      ],
+      "samples": [
+        {
+          "screenIndex": 1,
+          "screenName": "Home",
+          "nodeId": "2956:3345",
+          "path": "Home / Frame 1000003334 / Frame 1000003336 / Frame 1000003338 / Frame 1261154256 / Frame 1000003340 / 500",
+          "characters": "500",
+          "fontSize": 16,
+          "fontWeight": 600
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Home - Today's Match",
+          "nodeId": "2958:4299",
+          "path": "Home - Today's Match / Frame 1000003334 / Frame 1000003336 / Frame 1000003338 / Frame 1261154256 / Frame 1000003340 / 500",
+          "characters": "500",
+          "fontSize": 16,
+          "fontWeight": 600
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Home - Today's Match",
+          "nodeId": "4373:21345",
+          "path": "Home - Today's Match / Frame 1000003334 / Frame 1000003336 / Frame 1000003338 / Frame 1261154256 / Frame 1000003340 / 500",
+          "characters": "500",
+          "fontSize": 16,
+          "fontWeight": 600
+        },
+        {
+          "screenIndex": 4,
+          "screenName": "Home - Today's Match",
+          "nodeId": "4373:21698",
+          "path": "Home - Today's Match / Frame 1000003334 / Frame 1000003336 / Frame 1000003338 / Frame 1261154256 / Frame 1000003340 / 500",
+          "characters": "500",
+          "fontSize": 16,
+          "fontWeight": 600
+        },
+        {
+          "screenIndex": 130,
+          "screenName": "Home",
+          "nodeId": "1765:2314",
+          "path": "Home / Frame 1000003334 / Frame 1000003336 / Frame 1000003338 / Frame 1261154256 / Frame 1000003340 / 500",
+          "characters": "500",
+          "fontSize": 16,
+          "fontWeight": 600
+        }
+      ],
+      "googleFontsUrl": "https://fonts.google.com/specimen/Inter"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "MIXED_FONT_WEIGHT",
+      "family": "Quicksand",
+      "message": "Font Quicksand has mixed weights across text runs. Resolve weights from styledSegments when rendering."
+    }
+  ]
+}

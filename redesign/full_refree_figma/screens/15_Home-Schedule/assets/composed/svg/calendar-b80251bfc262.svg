@@ -1,0 +1,19 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Calendar">
+<path id="Rectangle 2" d="M5.75 19.2539H14.25C17.0114 19.2539 19.25 17.0153 19.25 14.2539V7.25391C19.25 4.49248 17.0114 2.25391 14.25 2.25391H5.75C2.98858 2.25391 0.75 4.49248 0.75 7.25391V14.2539C0.75 17.0153 2.98858 19.2539 5.75 19.2539Z" stroke-width="1.5" stroke="#A0A0A0"/>
+<path id="Line" d="M0.199951 7.25391H19.8" stroke-width="1.5" stroke-linejoin="round" stroke="#A0A0A0"/>
+<path id="Line_2" d="M14 0.753906V3.75391" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#A0A0A0"/>
+<path id="Line_3" d="M6 0.75V3.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#A0A0A0"/>
+<g id="Group 220">
+<g id="Group 219">
+<path id="Line_4" d="M4.79993 15.5039H6.19993" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#A0A0A0"/>
+<path id="Line_5" d="M9.29993 15.5039H10.6999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#A0A0A0"/>
+</g>
+<g id="Group 220_2">
+<path id="Line_6" d="M4.79993 11.5039H6.19993" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#A0A0A0"/>
+<path id="Line_7" d="M9.29993 11.5039H10.6999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#A0A0A0"/>
+<path id="Line_8" d="M13.7999 11.5039H15.1999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#A0A0A0"/>
+</g>
+</g>
+</g>
+</svg>

@@ -100,8 +100,8 @@ class ScorecardRedesignHeader extends StatelessWidget {
             label: 'Back',
             excludeSemantics: true,
             child: SizedBox(
-              width: 44 * scale,
-              height: 44 * scale,
+              width: 44 * scale < 44 ? 44.0 : 44 * scale,
+              height: 44 * scale < 44 ? 44.0 : 44 * scale,
               child: Material(
                 color: Colors.transparent,
                 child: InkWell(
@@ -243,56 +243,63 @@ class ScorecardRedesignMetaPills extends StatelessWidget {
             flex: 5,
             child: Row(
               children: [
-                Flexible(
-                  child: Text(
-                    sport,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14 * scale,
-                      fontWeight: FontWeight.w600,
-                      color: _green,
+                if (sport.isNotEmpty)
+                  Flexible(
+                    child: Text(
+                      sport,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14 * scale,
+                        fontWeight: FontWeight.w600,
+                        color: _green,
+                      ),
                     ),
                   ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 6 * scale),
-                  child: const _Dot(size: 2),
-                ),
-                Flexible(
-                  child: Text(
-                    code,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14 * scale,
-                      fontWeight: FontWeight.w500,
-                      color: _faint,
+                if (sport.isNotEmpty && code.isNotEmpty)
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 6 * scale),
+                    child: const _Dot(size: 2),
+                  ),
+                if (code.isNotEmpty)
+                  Flexible(
+                    child: Text(
+                      code,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14 * scale,
+                        fontWeight: FontWeight.w500,
+                        color: _faint,
+                      ),
                     ),
                   ),
-                ),
               ],
             ),
           ),
-          SizedBox(width: 6 * scale),
-          _MetaPill(
-            scale: scale,
-            label: source,
-            background: const LinearGradient(
-              colors: [Color(0x1AFF58DD), Color(0x1ADC65AC)],
+          if (source.isNotEmpty) ...[
+            SizedBox(width: 6 * scale),
+            _MetaPill(
+              scale: scale,
+              label: source,
+              background: const LinearGradient(
+                colors: [Color(0x1AFF58DD), Color(0x1ADC65AC)],
+              ),
+              textGradient: _pinkGradient,
             ),
-            textGradient: _pinkGradient,
-          ),
-          SizedBox(width: 6 * scale),
-          _MetaPill(
-            scale: scale,
-            label: status,
-            background: const LinearGradient(
-              colors: [Color(0x1A7AD3FF), Color(0x1A4FBAF0)],
+          ],
+          if (status.isNotEmpty) ...[
+            SizedBox(width: 6 * scale),
+            _MetaPill(
+              scale: scale,
+              label: status,
+              background: const LinearGradient(
+                colors: [Color(0x1A7AD3FF), Color(0x1A4FBAF0)],
+              ),
+              textGradient: _skyGradient,
+              vertical: 4,
             ),
-            textGradient: _skyGradient,
-            vertical: 4,
-          ),
+          ],
         ],
       ),
     );
@@ -696,7 +703,7 @@ class ScorecardRedesignViewScoreboardButton extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       child: SizedBox(
-        height: 44 * scale,
+        height: 44 * scale < 44 ? 44.0 : 44 * scale,
         child: Material(
           color: Colors.transparent,
           child: InkWell(
@@ -1080,7 +1087,7 @@ class _TeamToggle extends StatelessWidget {
       label: 'Show ${team.name} scorecard',
       excludeSemantics: true,
       child: SizedBox(
-        height: 44 * scale,
+        height: 44 * scale < 44 ? 44.0 : 44 * scale,
         child: Material(
           color: Colors.transparent,
           child: InkWell(
@@ -2603,9 +2610,9 @@ String? scorecardWinnerSubtitle(
     match?.raw['result_message'],
   ]);
   if (message != null) return message;
-  // TODO(backend): temporary Figma placeholder until result margins are
-  // projected for completed matches.
-  return '$winner won by 4 wickets';
+  // No real margin/message from the backend: keep only the winner name
+  // rather than inventing a margin.
+  return null;
 }
 
 int? _nullableInt(Object? value) {

@@ -201,6 +201,7 @@ class _AddBankAccountScreenState extends State<AddBankAccountScreen> {
                       child: Column(
                         children: [
                           BankTextField(
+                            enabled: !_isSaving,
                             label: 'Bank Name',
                             hint: 'Enter bank name',
                             fieldKey: const ValueKey('bank_field_bank_name'),
@@ -217,6 +218,7 @@ class _AddBankAccountScreenState extends State<AddBankAccountScreen> {
                           ),
                           SizedBox(height: 20 * scale),
                           BankTextField(
+                            enabled: !_isSaving,
                             label: 'Branch Name',
                             hint: 'Enter branch Name',
                             fieldKey: const ValueKey('bank_field_branch_name'),
@@ -233,6 +235,7 @@ class _AddBankAccountScreenState extends State<AddBankAccountScreen> {
                           ),
                           SizedBox(height: 20 * scale),
                           BankTextField(
+                            enabled: !_isSaving,
                             label: 'IFSC Code',
                             hint: 'Enter IFSC code',
                             fieldKey: const ValueKey('bank_field_ifsc'),
@@ -266,6 +269,7 @@ class _AddBankAccountScreenState extends State<AddBankAccountScreen> {
                           ),
                           SizedBox(height: 20 * scale),
                           BankTextField(
+                            enabled: !_isSaving,
                             label: 'Account Holder Name',
                             hint: 'Enter branch Name',
                             fieldKey: const ValueKey('bank_field_holder_name'),
@@ -285,6 +289,7 @@ class _AddBankAccountScreenState extends State<AddBankAccountScreen> {
                           ),
                           SizedBox(height: 20 * scale),
                           BankTextField(
+                            enabled: !_isSaving,
                             label: 'Account Number',
                             hint: _isEditing
                                 ? 'Re-enter account number'

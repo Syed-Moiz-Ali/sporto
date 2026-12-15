@@ -1,0 +1,942 @@
+{
+  "schema": "dev-export-screen",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:41:27.963Z",
+  "packageContext": {
+    "packageSchema": "dev-export-multiscreen-package",
+    "packageSchemaVersion": "1.1.0",
+    "screenIndex": 37,
+    "totalScreens": 57,
+    "screenFolder": "screens/37_Group-1000007056",
+    "assetPathsAreRelativeToScreenFolder": true
+  },
+  "source": {
+    "editorType": "figma",
+    "fileName": "🏏 SPOTO (Copy)",
+    "page": {
+      "id": "359:508",
+      "name": "Partner App"
+    },
+    "selectedNodeCount": 1,
+    "serializedNodeCount": 3,
+    "screenNodeId": "4532:21942",
+    "screenNodeName": "Group 1000007056"
+  },
+  "guidance": {
+    "purpose": "High-fidelity Figma design export for frontend implementation across web, mobile and desktop UI frameworks.",
+    "coordinateSystem": "x/y are relative to the immediate parent; absoluteBoundingBox is page-space when available.",
+    "layerOrder": "children are preserved in Figma layer order (back-to-front).",
+    "nodesShape": "nodes is the root serialized node object; traverse node.children for the hierarchy.",
+    "mixedValueMarker": "__MIXED__",
+    "assetStrategy": "Asset paths in this JSON are relative to this screen folder. Prefer composed SVGs for decorative groups and individual SVGs for reusable icons.",
+    "implementationNote": "Read developerSummary first, then assetIndex, then nodes. Use the exported PNG as the final visual reference."
+  },
+  "developerSummary": {
+    "screen": {
+      "id": "4532:21942",
+      "name": "Group 1000007056",
+      "type": "GROUP",
+      "width": 965,
+      "height": 780,
+      "backgrounds": []
+    },
+    "source": {
+      "editorType": "figma",
+      "fileName": "🏏 SPOTO (Copy)",
+      "page": {
+        "id": "359:508",
+        "name": "Partner App"
+      },
+      "selectedNodeCount": 1,
+      "serializedNodeCount": 3,
+      "screenNodeId": "4532:21942",
+      "screenNodeName": "Group 1000007056"
+    },
+    "rootChildren": [
+      {
+        "id": "4532:21943",
+        "name": "Extend Referees Booking",
+        "type": "TEXT",
+        "x": 20705,
+        "y": 19292,
+        "width": 965,
+        "height": 640
+      },
+      {
+        "id": "4532:21944",
+        "name": "Updated on 4 Nov",
+        "type": "TEXT",
+        "x": 20792,
+        "y": 20002,
+        "width": 878,
+        "height": 70
+      }
+    ],
+    "nodeTypes": {
+      "TEXT": 2,
+      "GROUP": 1
+    },
+    "layoutModes": {},
+    "designSystemObserved": {
+      "colors": [
+        {
+          "value": "#FFFFFF",
+          "count": 1
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Quicksand · Bold · 700",
+          "count": 2
+        }
+      ],
+      "fontSizes": [
+        {
+          "value": "100",
+          "count": 1
+        },
+        {
+          "value": "200",
+          "count": 1
+        }
+      ],
+      "cornerRadiusCandidates": [],
+      "spacingTokenCandidates": [],
+      "computedOrLargeLayoutSpacing": []
+    },
+    "assets": {
+      "total": 0,
+      "svg": 0,
+      "composedSvg": 0,
+      "raster": 0,
+      "semanticRoleCounts": {},
+      "items": []
+    },
+    "developerExport": {
+      "target": "Responsive frontend implementation",
+      "readOrder": [
+        "developerSummary",
+        "assetIndex",
+        "nodes"
+      ],
+      "visualReference": "Use the exported 2× PNG as the final visual reference.",
+      "layoutRule": "Translate Auto Layout, FILL/HUG sizing, constraints and wrapping into the responsive layout primitives of the target framework instead of defaulting to absolute positioning.",
+      "assetRule": "Prefer SVG for implementation fidelity; use the matching PNG copy for quick visual inspection and QA. Prefer composed SVGs for decorative multi-vector groups.",
+      "designSystemRule": "Promote recurring colors, typography, radii, spacing and reusable UI patterns into the target project’s centralized design system/tokens."
+    },
+    "representativeText": [
+      "Extend\nReferees\nBooking",
+      "Updated on 4 Nov"
+    ],
+    "warnings": [
+      "Figma-generated CSS is enabled. It may be useful for web targets, but it duplicates structural layout data and can make the JSON much larger.",
+      "No composed SVG groups were detected in this screen. Individual SVG vectors are still preserved."
+    ],
+    "implementationGuidance": [
+      "Use this summary first, then inspect nodes for exact measurements and styling.",
+      "Do not reproduce Figma frame nesting one-to-one in code; build semantic, reusable frontend components.",
+      "Prefer Auto Layout/FILL/HUG/constraints over absolute positioning for responsive code.",
+      "Use composed SVGs for vector-only decorative groups and individual SVGs for reusable icons.",
+      "Centralize recurring colors, typography, radii and spacing candidates in the target project design system."
+    ]
+  },
+  "assetIndex": {
+    "byNodeId": {},
+    "byRole": {},
+    "composed": {},
+    "assets": []
+  },
+  "warnings": [
+    "Figma-generated CSS is enabled. It may be useful for web targets, but it duplicates structural layout data and can make the JSON much larger.",
+    "No composed SVG groups were detected in this screen. Individual SVG vectors are still preserved."
+  ],
+  "interactions": {
+    "count": 0,
+    "status": "none",
+    "requiresManualRouteMap": true
+  },
+  "assetManifest": [],
+  "variableCollections": {},
+  "variables": {},
+  "nodes": {
+    "id": "4532:21942",
+    "name": "Group 1000007056",
+    "type": "GROUP",
+    "depth": 0,
+    "parentId": null,
+    "path": "Group 1000007056",
+    "siblingIndex": 0,
+    "layoutStrategy": "absolute",
+    "visible": true,
+    "locked": false,
+    "opacity": 1,
+    "blendMode": "PASS_THROUGH",
+    "rotation": 0,
+    "isMask": false,
+    "maskType": "ALPHA",
+    "isAsset": false,
+    "x": 20705,
+    "y": 19292,
+    "width": 965,
+    "height": 780,
+    "absoluteBoundingBox": {
+      "x": 20705,
+      "y": 19292,
+      "width": 965,
+      "height": 780
+    },
+    "absoluteRenderBounds": {
+      "x": 20705,
+      "y": 19291.400390625,
+      "width": 965,
+      "height": 800.599609375
+    },
+    "minWidth": null,
+    "maxWidth": null,
+    "minHeight": null,
+    "maxHeight": null,
+    "layoutAlign": "INHERIT",
+    "layoutGrow": 0,
+    "layoutPositioning": "AUTO",
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "FIXED",
+    "effectStack": [],
+    "effects": [],
+    "effectStyleId": "",
+    "exportSettings": [],
+    "reactions": [],
+    "expanded": false,
+    "interactions": [],
+    "interactionStatus": "none",
+    "requiresManualRouteMap": true,
+    "boundVariables": {},
+    "resolvedVariableModes": {},
+    "explicitVariableModes": {},
+    "figmaCSS": {
+      "width": "965px",
+      "height": "780px"
+    },
+    "children": [
+      {
+        "id": "4532:21943",
+        "name": "Extend Referees Booking",
+        "type": "TEXT",
+        "depth": 1,
+        "parentId": "4532:21942",
+        "path": "Group 1000007056 / Extend Referees Booking",
+        "siblingIndex": 0,
+        "layoutStrategy": "text",
+        "visible": true,
+        "locked": false,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "rotation": 0,
+        "isMask": false,
+        "maskType": "ALPHA",
+        "isAsset": false,
+        "x": 20705,
+        "y": 19292,
+        "width": 965,
+        "height": 640,
+        "absoluteBoundingBox": {
+          "x": 20705,
+          "y": 19292,
+          "width": 965,
+          "height": 640
+        },
+        "absoluteRenderBounds": {
+          "x": 20720.9375,
+          "y": 19291.400390625,
+          "width": 941.126953125,
+          "height": 642.599609375
+        },
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null,
+        "layoutAlign": "INHERIT",
+        "layoutGrow": 0,
+        "layoutPositioning": "AUTO",
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "constraints": {
+          "horizontal": "MIN",
+          "vertical": "MIN"
+        },
+        "strokeWeight": 1,
+        "strokeAlign": "OUTSIDE",
+        "strokeCap": "NONE",
+        "strokeJoin": "MITER",
+        "dashPattern": [],
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.9999624490737915,
+                  "g": 0.3437183201313019,
+                  "b": 0.8665794730186462,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.861741304397583,
+                  "g": 0.39460331201553345,
+                  "b": 0.6754592657089233,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {}
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ]
+          }
+        ],
+        "strokes": [],
+        "paintStack": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.9999624490737915,
+                  "g": 0.3437183201313019,
+                  "b": 0.8665794730186462,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.861741304397583,
+                  "g": 0.39460331201553345,
+                  "b": 0.6754592657089233,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {}
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ],
+            "stackIndex": 0,
+            "gradient": {
+              "start": {
+                "x": 0.5,
+                "y": 1
+              },
+              "end": {
+                "x": 0.5000000000000001,
+                "y": 0
+              },
+              "angle": 0
+            }
+          }
+        ],
+        "strokeStack": [],
+        "effectStack": [],
+        "effects": [],
+        "effectStyleId": "",
+        "fillStyleId": "S:7daf9a598a692af60411bc7fac8bd021459a00e3,",
+        "strokeStyleId": "",
+        "exportSettings": [],
+        "text": {
+          "characters": "Extend\nReferees\nBooking",
+          "charactersRaw": "Extend\nReferees\nBooking",
+          "unicode": {
+            "rawHex": "0045 0078 0074 0065 006e 0064 000a 0052 0065 0066 0065 0072 0065 0065 0073 000a 0042 006f 006f 006b 0069 006e 0067",
+            "rawLength": 23,
+            "repaired": "Extend\nReferees\nBooking",
+            "changed": false,
+            "issues": [],
+            "confidence": 1,
+            "hasEmoji": false,
+            "hasFlagEmoji": false
+          },
+          "fontName": {
+            "family": "Quicksand",
+            "style": "Bold",
+            "variationSettings": {
+              "wght": 700
+            }
+          },
+          "fontSize": 200,
+          "fontWeight": 700,
+          "textStyleId": "",
+          "textAlignHorizontal": "RIGHT",
+          "textAlignVertical": "CENTER",
+          "textAutoResize": "WIDTH_AND_HEIGHT",
+          "textCase": "UPPER",
+          "textDecoration": "NONE",
+          "letterSpacing": {
+            "unit": "PERCENT",
+            "value": 0
+          },
+          "lineHeight": {
+            "unit": "AUTO"
+          },
+          "paragraphIndent": 0,
+          "paragraphSpacing": 0,
+          "listSpacing": 0,
+          "hangingPunctuation": false,
+          "hangingList": false,
+          "hyperlink": null,
+          "styledSegments": [
+            {
+              "characters": "Extend\nReferees\nBooking",
+              "start": 0,
+              "end": 23,
+              "fontSize": 200,
+              "fontName": {
+                "family": "Quicksand",
+                "style": "Bold",
+                "variationSettings": {
+                  "wght": 700
+                }
+              },
+              "fontWeight": 700,
+              "textDecoration": "NONE",
+              "textCase": "UPPER",
+              "lineHeight": {
+                "unit": "AUTO"
+              },
+              "letterSpacing": {
+                "unit": "PERCENT",
+                "value": 0
+              },
+              "fills": [
+                {
+                  "type": "GRADIENT_LINEAR",
+                  "visible": true,
+                  "opacity": 1,
+                  "blendMode": "NORMAL",
+                  "gradientStops": [
+                    {
+                      "color": {
+                        "r": 0.9999624490737915,
+                        "g": 0.3437183201313019,
+                        "b": 0.8665794730186462,
+                        "a": 1
+                      },
+                      "position": 0,
+                      "boundVariables": {}
+                    },
+                    {
+                      "color": {
+                        "r": 0.861741304397583,
+                        "g": 0.39460331201553345,
+                        "b": 0.6754592657089233,
+                        "a": 1
+                      },
+                      "position": 1,
+                      "boundVariables": {}
+                    }
+                  ],
+                  "gradientTransform": [
+                    [
+                      6.123234262925839e-17,
+                      1,
+                      0
+                    ],
+                    [
+                      -1,
+                      6.123234262925839e-17,
+                      1
+                    ]
+                  ]
+                }
+              ],
+              "textStyleId": ""
+            }
+          ],
+          "isIconFont": false,
+          "iconLigature": false
+        },
+        "reactions": [],
+        "interactions": [],
+        "interactionStatus": "none",
+        "requiresManualRouteMap": true,
+        "boundVariables": {},
+        "resolvedVariableModes": {},
+        "explicitVariableModes": {},
+        "figmaCSS": {
+          "text-align": "right",
+          "leading-trim": "both",
+          "text-edge": "cap",
+          "font-family": "Quicksand",
+          "font-size": "200px",
+          "font-style": "normal",
+          "font-weight": "700",
+          "line-height": "normal",
+          "text-transform": "uppercase",
+          "background": "var(--Pink-Gra, linear-gradient(180deg, #FF58DD 0%, #DC65AC 100%))",
+          "background-clip": "text",
+          "-webkit-background-clip": "text",
+          "-webkit-text-fill-color": "transparent"
+        },
+        "styleRefs": {
+          "fill": {
+            "id": "S:7daf9a598a692af60411bc7fac8bd021459a00e3,",
+            "name": "Pink Gra",
+            "type": "PAINT",
+            "paints": [
+              {
+                "type": "GRADIENT_LINEAR",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "gradientStops": [
+                  {
+                    "color": {
+                      "r": 0.9999624490737915,
+                      "g": 0.3437183201313019,
+                      "b": 0.8665794730186462,
+                      "a": 1
+                    },
+                    "position": 0,
+                    "boundVariables": {}
+                  },
+                  {
+                    "color": {
+                      "r": 0.861741304397583,
+                      "g": 0.39460331201553345,
+                      "b": 0.6754592657089233,
+                      "a": 1
+                    },
+                    "position": 1,
+                    "boundVariables": {}
+                  }
+                ],
+                "gradientTransform": [
+                  [
+                    6.123234262925839e-17,
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    6.123234262925839e-17,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "role": "text",
+        "wrapper": false,
+        "boxModel": {
+          "padding": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "margin": {
+            "top": 19292,
+            "right": -20705,
+            "bottom": -19152,
+            "left": 20705
+          },
+          "offset": {
+            "x": 20705,
+            "y": 19292
+          },
+          "size": {
+            "width": 965,
+            "height": 640
+          }
+        },
+        "drawable": true,
+        "renderPlan": {
+          "mode": "text",
+          "suppressChildren": true
+        },
+        "css": {
+          "layout": {
+            "display": "inline-block",
+            "width": "965px"
+          },
+          "box": {
+            "position": "absolute",
+            "left": "20705px",
+            "top": "19292px"
+          },
+          "typography": {
+            "fontFamily": "Quicksand",
+            "fontStyle": "normal",
+            "fontSize": "200px",
+            "fontWeight": 700,
+            "lineHeight": "normal",
+            "letterSpacing": "0em",
+            "textAlign": "right",
+            "verticalAlign": "center",
+            "textTransform": "uppercase",
+            "color": "rgba(255, 88, 221, 1)"
+          }
+        }
+      },
+      {
+        "id": "4532:21944",
+        "name": "Updated on 4 Nov",
+        "type": "TEXT",
+        "depth": 1,
+        "parentId": "4532:21942",
+        "path": "Group 1000007056 / Updated on 4 Nov",
+        "siblingIndex": 1,
+        "layoutStrategy": "text",
+        "visible": true,
+        "locked": false,
+        "opacity": 1,
+        "blendMode": "PASS_THROUGH",
+        "rotation": 0,
+        "isMask": false,
+        "maskType": "ALPHA",
+        "isAsset": false,
+        "x": 20792,
+        "y": 20002,
+        "width": 878,
+        "height": 70,
+        "absoluteBoundingBox": {
+          "x": 20792,
+          "y": 20002,
+          "width": 878,
+          "height": 70
+        },
+        "absoluteRenderBounds": {
+          "x": 20799.9609375,
+          "y": 19998,
+          "width": 867.0859375,
+          "height": 94
+        },
+        "minWidth": null,
+        "maxWidth": null,
+        "minHeight": null,
+        "maxHeight": null,
+        "layoutAlign": "INHERIT",
+        "layoutGrow": 0,
+        "layoutPositioning": "AUTO",
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED",
+        "constraints": {
+          "horizontal": "MIN",
+          "vertical": "MIN"
+        },
+        "strokeWeight": 1,
+        "strokeAlign": "OUTSIDE",
+        "strokeCap": "NONE",
+        "strokeJoin": "MITER",
+        "dashPattern": [],
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "boundVariables": {},
+            "hex": "#FFFFFF"
+          }
+        ],
+        "strokes": [],
+        "paintStack": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "boundVariables": {},
+            "hex": "#FFFFFF",
+            "stackIndex": 0
+          }
+        ],
+        "strokeStack": [],
+        "effectStack": [],
+        "effects": [],
+        "effectStyleId": "",
+        "fillStyleId": "S:349edbceea465b90d7acfe29cbf196117ab0ad3a,",
+        "strokeStyleId": "",
+        "exportSettings": [],
+        "text": {
+          "characters": "Updated on 4 Nov",
+          "charactersRaw": "Updated on 4 Nov",
+          "unicode": {
+            "rawHex": "0055 0070 0064 0061 0074 0065 0064 0020 006f 006e 0020 0034 0020 004e 006f 0076",
+            "rawLength": 16,
+            "repaired": "Updated on 4 Nov",
+            "changed": false,
+            "issues": [],
+            "confidence": 1,
+            "hasEmoji": false,
+            "hasFlagEmoji": false
+          },
+          "fontName": {
+            "family": "Quicksand",
+            "style": "Bold",
+            "variationSettings": {
+              "wght": 700
+            }
+          },
+          "fontSize": 100,
+          "fontWeight": 700,
+          "textStyleId": "",
+          "textAlignHorizontal": "RIGHT",
+          "textAlignVertical": "CENTER",
+          "textAutoResize": "WIDTH_AND_HEIGHT",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE",
+          "letterSpacing": {
+            "unit": "PERCENT",
+            "value": 0
+          },
+          "lineHeight": {
+            "unit": "AUTO"
+          },
+          "paragraphIndent": 0,
+          "paragraphSpacing": 0,
+          "listSpacing": 0,
+          "hangingPunctuation": false,
+          "hangingList": false,
+          "hyperlink": null,
+          "styledSegments": [
+            {
+              "characters": "Updated on 4 Nov",
+              "start": 0,
+              "end": 16,
+              "fontSize": 100,
+              "fontName": {
+                "family": "Quicksand",
+                "style": "Bold",
+                "variationSettings": {
+                  "wght": 700
+                }
+              },
+              "fontWeight": 700,
+              "textDecoration": "NONE",
+              "textCase": "ORIGINAL",
+              "lineHeight": {
+                "unit": "AUTO"
+              },
+              "letterSpacing": {
+                "unit": "PERCENT",
+                "value": 0
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "visible": true,
+                  "opacity": 1,
+                  "blendMode": "NORMAL",
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                  },
+                  "boundVariables": {}
+                }
+              ],
+              "textStyleId": ""
+            }
+          ],
+          "isIconFont": false,
+          "iconLigature": false
+        },
+        "reactions": [],
+        "interactions": [],
+        "interactionStatus": "none",
+        "requiresManualRouteMap": true,
+        "boundVariables": {},
+        "resolvedVariableModes": {},
+        "explicitVariableModes": {},
+        "figmaCSS": {
+          "color": "var(--White, #FFF)",
+          "text-align": "right",
+          "leading-trim": "both",
+          "text-edge": "cap",
+          "font-family": "Quicksand",
+          "font-size": "100px",
+          "font-style": "normal",
+          "font-weight": "700",
+          "line-height": "normal"
+        },
+        "styleRefs": {
+          "fill": {
+            "id": "S:349edbceea465b90d7acfe29cbf196117ab0ad3a,",
+            "name": "White",
+            "type": "PAINT",
+            "paints": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "opacity": 1,
+                "blendMode": "NORMAL",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                },
+                "boundVariables": {},
+                "hex": "#FFFFFF"
+              }
+            ]
+          }
+        },
+        "role": "text",
+        "wrapper": false,
+        "boxModel": {
+          "padding": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "margin": {
+            "top": 20002,
+            "right": -20705,
+            "bottom": -19292,
+            "left": 20792
+          },
+          "offset": {
+            "x": 20792,
+            "y": 20002
+          },
+          "size": {
+            "width": 878,
+            "height": 70
+          }
+        },
+        "drawable": true,
+        "renderPlan": {
+          "mode": "text",
+          "suppressChildren": true
+        },
+        "css": {
+          "layout": {
+            "display": "inline-block",
+            "width": "878px"
+          },
+          "box": {
+            "position": "absolute",
+            "left": "20792px",
+            "top": "20002px"
+          },
+          "typography": {
+            "fontFamily": "Quicksand",
+            "fontStyle": "normal",
+            "fontSize": "100px",
+            "fontWeight": 700,
+            "lineHeight": "normal",
+            "letterSpacing": "0em",
+            "textAlign": "right",
+            "verticalAlign": "center",
+            "textTransform": "none",
+            "color": "rgba(255, 255, 255, 1)"
+          }
+        }
+      }
+    ],
+    "role": "container",
+    "wrapper": true,
+    "boxModel": {
+      "padding": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "margin": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "offset": {
+        "x": 20705,
+        "y": 19292
+      },
+      "size": {
+        "width": 965,
+        "height": 780
+      }
+    },
+    "drawable": true,
+    "renderPlan": {
+      "mode": "container",
+      "suppressChildren": false
+    },
+    "css": {
+      "layout": {
+        "width": "965px",
+        "height": "780px"
+      },
+      "box": {
+        "position": "relative"
+      }
+    }
+  },
+  "logicalScreen": {
+    "id": "logical-bb26f5dae6",
+    "name": "Group 1000007056",
+    "width": 965,
+    "height": 780,
+    "variantType": "default",
+    "variantName": "Default",
+    "isDefault": true,
+    "variantCount": 1
+  },
+  "centralUi": {
+    "note": "Screens are composed from centralized components where possible. Unmatched nodes remain available in nodes[].",
+    "components": [],
+    "fallbackTopLevelNodeIds": [
+      "4532:21943",
+      "4532:21944"
+    ]
+  },
+  "coverage": {
+    "warningCount": 0,
+    "truncated": false,
+    "warnings": [],
+    "note": "Items here may require manual verification for pixel-perfect output."
+  }
+}

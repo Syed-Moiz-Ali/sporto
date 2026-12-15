@@ -33,18 +33,44 @@ class TransactionDetailsScreen extends StatelessWidget {
           bottom: false,
           child: Column(
             children: [
-              const WalletScreenHeader(title: 'Transaction Details'),
+              const WalletScreenHeader(
+                title: 'Transaction Details',
+                showDivider: false,
+              ),
               Expanded(
                 child: Center(
                   child: Padding(
                     padding: EdgeInsets.all(20 * scale),
-                    child: Text(
-                      'Transaction details are not available yet.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 14 * scale,
-                        color: tokens.muted,
-                        height: 1.4,
+                    child: Container(
+                      width: double.infinity,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20 * scale,
+                        vertical: 32 * scale,
+                      ),
+                      decoration: BoxDecoration(
+                        color: tokens.card,
+                        borderRadius: BorderRadius.circular(16 * scale),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.receipt_long_outlined,
+                            size: 32 * scale,
+                            color: tokens.muted,
+                          ),
+                          SizedBox(height: 10 * scale),
+                          Text(
+                            'Transaction details are not available yet.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 14 * scale,
+                              fontWeight: FontWeight.w500,
+                              color: tokens.muted,
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -86,6 +112,7 @@ class TransactionDetailsScreen extends StatelessWidget {
             WalletScreenHeader(
               title: 'Transaction Details',
               subtitle: subtitle.isEmpty ? null : subtitle,
+              showDivider: false,
             ),
             Expanded(
               child: ListView(
@@ -174,7 +201,7 @@ class _HeroCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(14 * scale),
       decoration: BoxDecoration(
-        color: tokens.card,
+        color: tokens.section,
         borderRadius: BorderRadius.circular(16 * scale),
       ),
       child: Column(
@@ -287,7 +314,7 @@ class _StatusPill extends StatelessWidget {
       height: 21 * scale,
       padding: EdgeInsets.symmetric(horizontal: 8 * scale),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.10),
+        color: color.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(30 * scale),
       ),
       child: Row(

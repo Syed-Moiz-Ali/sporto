@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:referee_data/referee_data.dart';
 import 'package:ui_kit/ui_kit.dart';
@@ -7,20 +6,84 @@ import 'package:ui_kit/ui_kit.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/di/dependency_injector.dart';
 import '../widgets/before_toss_widgets.dart';
-import '../widgets/referee_request_widgets.dart';
+import '../widgets/verify/verify_captain_otp.dart';
+import '../widgets/verify/verify_cards.dart';
+import '../widgets/verify/verify_chrome.dart';
+import '../widgets/verify/verify_match_mapper.dart';
+import '../widgets/verify/verify_session.dart';
+import '../widgets/verify/verify_tokens.dart';
 
-/// Figma `02_Incoming-Requests-Details` & `03_Incoming-Requests-Details` —
-/// "Start Match" dual-player OTP verification gate.
+enum _StartPhase {
+  offline,
+  extensionStart,
+  bookingWaiting,
+  bookingOtp,
+  bookingInactive,
+  captain,
+  started,
+  independent,
+}
+
+class _StartLoadData {
+  const _StartLoadData({
+    required this.match,
+    this.matchResponse,
+    this.readiness,
+    this.bookingSession,
+  });
+
+  final BeforeTossMatch match;
+  final RefereeMatchResponse? matchResponse;
+  final RefereeMatchSessionResponse? readiness;
+  final RefereeBookingSessionResponse? bookingSession;
+}
+
+class _PrimaryAction {
+  const _PrimaryAction({
+    required this.label,
+    required this.enabled,
+    this.onTap,
+  });
+
+  final String label;
+  final bool enabled;
+  final VoidCallback? onTap;
+}
+
+class _InfoCopy {
+  const _InfoCopy({
+    required this.title,
+    required this.description,
+    this.icon = Icons.info_outline_rounded,
+    this.color = VerifyColors.green,
+  });
+
+  final String title;
+  final String description;
+  final IconData icon;
+  final Color color;
+}
+
+/// Figma `51/52 Verify Teams – Start Match` (Captain OTP), `31 Verify Teams`
+/// (original booking Start OTP) and the linked-extension Start gate.
+///
+/// Captain OTP is rendered only when the server returns
+/// `captain_verification_required == true`; independent tournament matches
+/// never show it (the backend returns 404 for `captains/verify` there).
 class StartMatchScreen extends StatefulWidget {
   final BeforeTossMatch? match;
   final String? matchId;
   final String? bookingId;
+
+  /// Optional injection point for tests; production resolves DI.
+  final RefereeRemoteDataSource? remoteDataSource;
 
   const StartMatchScreen({
     super.key,
     this.match,
     this.matchId,
     this.bookingId,
+    this.remoteDataSource,
   });
 
   @override
@@ -28,1104 +91,1047 @@ class StartMatchScreen extends StatefulWidget {
 }
 
 class _StartMatchScreenState extends State<StartMatchScreen> {
-  late Future<({BeforeTossMatch match, RefereeMatchSessionResponse? session})>
-      _future;
-  final TextEditingController _otp1Controller = TextEditingController();
-  final TextEditingController _otp2Controller = TextEditingController();
-  final FocusNode _otp1Focus = FocusNode();
-  final FocusNode _otp2Focus = FocusNode();
-  bool _submitting = false;
+  final TextEditingController _otpAController = TextEditingController();
+  final TextEditingController _otpBController = TextEditingController();
+  final TextEditingController _bookingOtpController = TextEditingController();
+  final FocusNode _otpAFocus = FocusNode();
+  final FocusNode _otpBFocus = FocusNode();
+  final FocusNode _bookingOtpFocus = FocusNode();
 
-  bool get _player1Verified => _otp1Controller.text.trim().length == 6;
-  bool get _player2Verified => _otp2Controller.text.trim().length == 6;
-  bool get _bothVerified => _player1Verified && _player2Verified;
-  bool _isPartnerBooking(BeforeTossMatch match) =>
-      match.sourceLabel.trim().toLowerCase() == 'by partner';
+  _StartLoadData? _data;
+  bool _loading = true;
+  Object? _error;
+
+  RefereeMatchSessionResponse? _readiness;
+  RefereeBookingSessionResponse? _bookingSession;
+
+  bool _verifyingA = false;
+  bool _verifyingB = false;
+  bool _verifyingBooking = false;
+  bool _starting = false;
+  bool _verifyingTeams = false;
+  bool _startingExtension = false;
+
+  String? _errorA;
+  String? _errorB;
+  String? _bookingOtpError;
+  String? _actionError;
+  String? _extensionError;
+
+  RefereeRemoteDataSource get _remote =>
+      widget.remoteDataSource ??
+      DependencyInjector.instance.refereeRemoteDataSource;
+
+  bool get _isOfflineEntityFlow =>
+      widget.match != null && widget.remoteDataSource == null;
+
+  bool get _requiresCaptains => _readiness?.captainVerificationRequired == true;
+  bool get _captainAVerified => _readiness?.captainA?.verified == true;
+  bool get _captainBVerified => _readiness?.captainB?.verified == true;
+  bool get _allCaptainsVerified => _captainAVerified && _captainBVerified;
+  bool get _captainsComplete =>
+      _allCaptainsVerified && _readiness?.captainVerificationComplete != false;
+
+  String? get _matchId =>
+      (_data?.match.matchId ?? widget.match?.matchId ?? widget.matchId)?.trim();
 
   @override
   void initState() {
     super.initState();
-    _future = _load();
-  }
-
-  Future<({BeforeTossMatch match, RefereeMatchSessionResponse? session})>
-      _load() async {
-    final id = (widget.match?.matchId ?? widget.matchId)?.trim();
-    BeforeTossMatch match;
-    if (widget.match != null) {
-      match = widget.match!;
-    } else {
-      if (id == null || id.isEmpty) {
-        throw const FormatException('Match id is missing.');
-      }
-      final response = await DependencyInjector.instance.refereeRemoteDataSource
-          .showMyMatchData(id);
-      match = BeforeTossMatch.fromResponse(response);
-    }
-    RefereeMatchSessionResponse? session;
-    final bookingId = _effectiveBookingId(match);
-    if (bookingId != null && bookingId.isNotEmpty) {
-      try {
-        final booking = await DependencyInjector
-            .instance.refereeRemoteDataSource
-            .getBookingSession(bookingId);
-        session = RefereeMatchSessionResponse(
-          matchId: booking.matchId ?? 0,
-          sessionStatus: booking.sessionStatus,
-          startedAt: booking.startedAt,
-          endedAt: booking.endedAt,
-          startedVia: 'otp',
-          otpVerified: booking.isStarted || booking.isEnded,
-          teamsVerified: true,
-          groundReady: true,
-          tossOtpVerified: booking.tossVerifiedAt != null,
-        );
-      } catch (_) {
-        // The OTP gate can still fall back to the API error on submit.
-      }
-    } else if (widget.match == null && id != null && id.isNotEmpty) {
-      try {
-        session = await DependencyInjector.instance.refereeRemoteDataSource
-            .getMatchSession(id);
-      } catch (_) {
-        // The OTP gate can still fall back to the API error on submit.
-      }
-    }
-    return (match: match, session: session);
+    _load();
   }
 
   @override
   void dispose() {
-    _otp1Controller.dispose();
-    _otp2Controller.dispose();
-    _otp1Focus.dispose();
-    _otp2Focus.dispose();
+    _otpAController.dispose();
+    _otpBController.dispose();
+    _bookingOtpController.dispose();
+    _otpAFocus.dispose();
+    _otpBFocus.dispose();
+    _bookingOtpFocus.dispose();
     super.dispose();
   }
 
-  String? _effectiveBookingId(BeforeTossMatch? match) {
-    final fromWidget = widget.bookingId?.trim();
-    if (fromWidget != null && fromWidget.isNotEmpty) return fromWidget;
-    final fromMatch = match?.bookingId?.trim();
-    if (fromMatch != null && fromMatch.isNotEmpty) return fromMatch;
-    return null;
+  Future<_StartLoadData> _fetch() async {
+    if (_isOfflineEntityFlow) {
+      return _StartLoadData(match: widget.match!);
+    }
+    final id = (widget.match?.matchId ?? widget.matchId)?.trim() ?? '';
+    if (id.isEmpty) {
+      throw const FormatException('Match id is missing.');
+    }
+    final remote = _remote;
+    RefereeMatchResponse? response;
+    BeforeTossMatch match;
+    if (widget.match != null && widget.remoteDataSource != null) {
+      match = widget.match!;
+      try {
+        response = await remote.showMyMatchData(id);
+      } catch (_) {
+        response = null;
+      }
+    } else {
+      response = await remote.showMyMatchData(id);
+      match = BeforeTossMatch.fromResponse(response);
+    }
+
+    RefereeMatchSessionResponse? readiness;
+    try {
+      readiness = await remote.getMatchReadiness(id);
+    } catch (_) {
+      try {
+        readiness = await remote.getMatchSession(id);
+      } catch (_) {
+        readiness = null;
+      }
+    }
+
+    final rawActive = response?.raw['active_service_booking_id'];
+    final rawBooking = response?.raw['booking_id'];
+    final bookingId = widget.bookingId?.trim().isNotEmpty == true
+        ? widget.bookingId!.trim()
+        : match.bookingId?.trim().isNotEmpty == true
+            ? match.bookingId!.trim()
+            : (rawActive is num ? rawActive.toInt().toString() : null) ??
+                readiness?.activeServiceBookingId?.toString() ??
+                readiness?.originalBookingId?.toString() ??
+                (rawBooking is num ? rawBooking.toInt().toString() : null);
+
+    RefereeBookingSessionResponse? booking;
+    if (bookingId != null && bookingId.isNotEmpty) {
+      try {
+        booking = await remote.getBookingSession(bookingId);
+      } catch (_) {
+        booking = null;
+      }
+    }
+
+    return _StartLoadData(
+      match: match,
+      matchResponse: response,
+      readiness: readiness,
+      bookingSession: booking,
+    );
+  }
+
+  Future<void> _load({bool silent = false}) async {
+    if (!silent && mounted) {
+      setState(() {
+        _loading = true;
+        _error = null;
+      });
+    }
+    try {
+      final data = await _fetch();
+      if (!mounted) return;
+      setState(() {
+        _data = data;
+        _readiness = data.readiness;
+        _bookingSession = data.bookingSession;
+        _loading = false;
+        _error = null;
+        _actionError = null;
+        _extensionError = null;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      if (silent && _data != null) return;
+      setState(() {
+        _loading = false;
+        _error = error;
+      });
+    }
+  }
+
+  Future<void> _reloadReadinessSilently() async {
+    final id = _matchId;
+    if (id == null || id.isEmpty || _isOfflineEntityFlow) return;
+    try {
+      final updated = await _remote.getMatchReadiness(id);
+      if (!mounted) return;
+      setState(() => _readiness = updated);
+    } catch (_) {
+      // Keep the last server snapshot; the next action revalidates.
+    }
   }
 
   void _snack(String message) {
+    if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
   }
 
-  void _onOtp1Changed() {
-    setState(() {});
-    if (_player1Verified && !_player2Verified) {
-      _otp2Focus.requestFocus();
-    }
+  String? _bookingIdForNavigation() {
+    final fromBooking = _bookingSession?.bookingId.toString();
+    if (fromBooking != null && fromBooking.isNotEmpty) return fromBooking;
+    final fromWidget = widget.bookingId?.trim();
+    if (fromWidget != null && fromWidget.isNotEmpty) return fromWidget;
+    return _data?.match.bookingId?.trim();
   }
 
-  Future<void> _verify(
-    BeforeTossMatch match,
-    RefereeMatchSessionResponse? session,
-  ) async {
-    final id = match.matchId ?? widget.matchId ?? '';
-    if (id.isEmpty) {
+  void _openToss() {
+    final id = _matchId;
+    if (id == null || id.isEmpty) {
       _snack('Match id is missing.');
       return;
     }
-    if (_submitting) return;
-    final bookingId = _effectiveBookingId(match);
-    if (session?.sessionStatus == 'STARTED' || session?.isEnded == true) {
-      _openScoring(id, bookingId: bookingId);
+    final bookingId = _bookingIdForNavigation();
+    context.pushReplacement(
+      '${AppRouter.conductTossRoute}?matchId=$id'
+      '${bookingId == null || bookingId.isEmpty ? '' : '&bookingId=$bookingId'}',
+    );
+  }
+
+  void _openScoring() {
+    final id = _matchId;
+    if (id == null || id.isEmpty) {
+      _snack('Match id is missing.');
       return;
     }
-    final isPartner = _isPartnerBooking(match);
-    final otp1 = _otp1Controller.text.trim();
-    final otp2 = _otp2Controller.text.trim();
-    if (isPartner) {
-      if (otp1.length != 6) {
-        _snack('Enter the 6-digit match OTP.');
-        _otp1Focus.requestFocus();
-        return;
-      }
-    } else if (otp1.length != 6 || otp2.length != 6) {
-      _snack('Enter the 6-digit OTP from both players.');
-      if (otp1.length != 6) {
-        _otp1Focus.requestFocus();
-      } else {
-        _otp2Focus.requestFocus();
-      }
-      return;
-    }
-    setState(() => _submitting = true);
+    final bookingId = _bookingIdForNavigation();
+    context.pushReplacement(
+      '${AppRouter.liveScoringRoute}?matchId=$id'
+      '${bookingId == null || bookingId.isEmpty ? '' : '&bookingId=$bookingId'}',
+    );
+  }
+
+  Future<void> _verifyExtension() async {
+    final session = _bookingSession;
+    if (session == null || _startingExtension) return;
+    if (session.canStartExtendedSession != true) return;
+    setState(() {
+      _startingExtension = true;
+      _extensionError = null;
+    });
     try {
-      final remote = DependencyInjector.instance.refereeRemoteDataSource;
-      if (bookingId != null && bookingId.isNotEmpty) {
-        await remote.verifyBookingStartOtp(bookingId, otp: otp1);
-      } else {
-        await remote.startMatchSession(id, otp: otp1);
-      }
+      final updated = await _remote.startExtendedSession(session.bookingId);
       if (!mounted) return;
-      if (bookingId != null &&
-          bookingId.isNotEmpty &&
-          session?.tossOtpVerified == true) {
-        _openScoring(id, bookingId: bookingId);
-      } else {
-        _openToss(id, match, bookingId: bookingId);
+      setState(() {
+        _bookingSession = updated;
+        _startingExtension = false;
+      });
+      await _reloadReadinessSilently();
+      if (mounted) _snack('Extended session started.');
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _startingExtension = false;
+        _extensionError = verifyErrorMessage(error);
+      });
+      _snack('Unable to start extension: ${verifyErrorMessage(error)}');
+    }
+  }
+
+  Future<void> _verifyBookingOtp() async {
+    final booking = _bookingSession;
+    if (booking == null || _verifyingBooking) return;
+    final code = _bookingOtpController.text.trim();
+    if (code.length != 6) {
+      setState(() => _bookingOtpError = 'Enter the 6-digit Start OTP.');
+      _bookingOtpFocus.requestFocus();
+      return;
+    }
+    setState(() {
+      _verifyingBooking = true;
+      _bookingOtpError = null;
+    });
+    try {
+      final updated = await _remote.verifyBookingStartOtp(
+        booking.bookingId,
+        otp: code,
+      );
+      if (!mounted) return;
+      _bookingOtpController.clear();
+      setState(() {
+        _bookingSession = updated;
+        _verifyingBooking = false;
+        _bookingOtpError = null;
+      });
+      await _reloadReadinessSilently();
+      if (mounted) _snack('Start OTP verified.');
+    } catch (error) {
+      if (!mounted) return;
+      final message = verifyErrorMessage(error);
+      setState(() {
+        _verifyingBooking = false;
+        _bookingOtpError = message;
+      });
+      _bookingOtpFocus.requestFocus();
+    }
+  }
+
+  TextEditingController _captainController(String slot) =>
+      slot == RefereeCaptainSlots.a ? _otpAController : _otpBController;
+
+  FocusNode _captainFocus(String slot) =>
+      slot == RefereeCaptainSlots.a ? _otpAFocus : _otpBFocus;
+
+  void _setCaptainError(String slot, String? message) {
+    if (slot == RefereeCaptainSlots.a) {
+      _errorA = message;
+    } else {
+      _errorB = message;
+    }
+  }
+
+  bool _captainVerifying(String slot) =>
+      slot == RefereeCaptainSlots.a ? _verifyingA : _verifyingB;
+
+  void _setCaptainVerifying(String slot, bool value) {
+    if (slot == RefereeCaptainSlots.a) {
+      _verifyingA = value;
+    } else {
+      _verifyingB = value;
+    }
+  }
+
+  Future<void> _verifyCaptain(String slot) async {
+    final id = _matchId;
+    if (id == null || id.isEmpty) {
+      _snack('Match id is missing.');
+      return;
+    }
+    if (_isOfflineEntityFlow) return;
+    if (_captainVerifying(slot)) return;
+    final controller = _captainController(slot);
+    final focus = _captainFocus(slot);
+    final code = controller.text.trim();
+    if (code.length != 6) {
+      setState(() => _setCaptainError(slot, 'Enter the 6-digit OTP.'));
+      focus.requestFocus();
+      return;
+    }
+    setState(() {
+      _setCaptainVerifying(slot, true);
+      _setCaptainError(slot, null);
+    });
+    try {
+      final updated = await _remote.verifyMatchCaptain(
+        id,
+        teamSlot: slot,
+        otp: code,
+      );
+      if (!mounted) return;
+      final verified = updated.captainForSlot(slot)?.verified == true;
+      setState(() {
+        _readiness = updated;
+        _setCaptainVerifying(slot, false);
+        if (verified) {
+          controller.clear();
+          _setCaptainError(slot, null);
+        } else {
+          _setCaptainError(slot, 'Captain verification was not confirmed.');
+        }
+      });
+      if (verified) {
+        focus.unfocus();
       }
     } catch (error) {
       if (!mounted) return;
-      _snack('Unable to start session: $error');
-      _otp1Focus.requestFocus();
-    } finally {
-      if (mounted) setState(() => _submitting = false);
+      final message = verifyErrorMessage(error);
+      setState(() {
+        _setCaptainVerifying(slot, false);
+        _setCaptainError(slot, message);
+      });
     }
   }
 
-  void _openToss(String id, BeforeTossMatch match, {String? bookingId}) {
-    final effectiveBookingId = bookingId ?? _effectiveBookingId(match);
-    context.pushReplacement(
-      '${AppRouter.conductTossRoute}?matchId=$id'
-      '${effectiveBookingId == null || effectiveBookingId.isEmpty ? '' : '&bookingId=$effectiveBookingId'}',
-      extra: match,
-    );
+  Future<void> _verifyTeamsAndGround() async {
+    final id = _matchId;
+    if (id == null || id.isEmpty || _verifyingTeams) return;
+    setState(() {
+      _verifyingTeams = true;
+      _actionError = null;
+    });
+    try {
+      final updated = await _remote.verifyMatchTeams(id);
+      if (!mounted) return;
+      setState(() {
+        _readiness = updated;
+        _verifyingTeams = false;
+      });
+      if (!updated.teamsVerified || !updated.groundReady) {
+        setState(
+            () => _actionError = 'The server did not confirm readiness yet.');
+      }
+    } catch (error) {
+      if (!mounted) return;
+      final message = verifyErrorMessage(error);
+      setState(() {
+        _verifyingTeams = false;
+        _actionError = message;
+      });
+      _snack('Unable to verify teams: $message');
+    }
   }
 
-  void _openScoring(String id, {String? bookingId}) {
-    final effectiveBookingId = bookingId ?? widget.bookingId?.trim();
-    context.pushReplacement(
-      '${AppRouter.liveScoringRoute}?matchId=$id'
-      '${effectiveBookingId == null || effectiveBookingId.isEmpty ? '' : '&bookingId=$effectiveBookingId'}',
-    );
+  Future<void> _startMatch() async {
+    final id = _matchId;
+    if (id == null || id.isEmpty || _starting) return;
+    setState(() {
+      _starting = true;
+      _actionError = null;
+    });
+    try {
+      final updated = await _remote.startMatchSession(id);
+      if (!mounted) return;
+      setState(() {
+        _readiness = updated;
+        _starting = false;
+      });
+      if (updated.isStarted) {
+        _openScoring();
+      } else {
+        setState(() => _actionError =
+            'Match did not start. Check readiness and try again.');
+      }
+    } catch (error) {
+      if (!mounted) return;
+      final message = verifyErrorMessage(error);
+      setState(() {
+        _starting = false;
+        _actionError = message;
+      });
+      _snack('Unable to start match: $message');
+    }
   }
 
-  void _showHelp() {
-    showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1C2026),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        title: const Text(
-          'Having trouble?',
-          style: TextStyle(
-            color: Color(0xFFFFFFFF),
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        content: const Text(
-          'Ask both players or team captains to share their 6-digit Start '
-          'OTP from the app, or contact the organiser in the partner app.',
-          style: TextStyle(color: Color(0xFFA0A0A0), height: 1.4),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Got it'),
-          ),
-        ],
-      ),
-    );
+  _StartPhase _resolvePhase() {
+    if (_isOfflineEntityFlow) return _StartPhase.offline;
+    final booking = _bookingSession;
+    if (booking != null && booking.isChildExtension) {
+      if (booking.isStarted || booking.isEnded) {
+        return _StartPhase.started;
+      }
+      return _StartPhase.extensionStart;
+    }
+    if (booking != null &&
+        !booking.isChildExtension &&
+        !booking.isStarted &&
+        !booking.isEnded) {
+      final status = booking.bookingStatus?.toUpperCase();
+      if (status == 'EXPIRED' || status == 'CANCELLED') {
+        return _StartPhase.bookingInactive;
+      }
+      if (status == 'COMPLETED') return _StartPhase.started;
+      return booking.canStartSession == true
+          ? _StartPhase.bookingOtp
+          : _StartPhase.bookingWaiting;
+    }
+    final matchStarted = _readiness?.isStarted == true ||
+        _readiness?.isEnded == true ||
+        _data?.matchResponse?.isCompleted == true;
+    if (matchStarted) return _StartPhase.started;
+    if (_requiresCaptains) return _StartPhase.captain;
+    if (booking?.isStarted == true &&
+        !_requiresCaptains &&
+        _readiness == null) {
+      return _StartPhase.started;
+    }
+    return _StartPhase.independent;
   }
 
   @override
   Widget build(BuildContext context) {
-    final scale = context.sportoScale;
     return Scaffold(
-      backgroundColor: const Color(0xFF090C10),
+      backgroundColor: VerifyColors.background,
       body: SafeArea(
         bottom: false,
         child: Column(
           children: [
-            BeforeTossHeader(
-              scale: scale,
-              title: 'Start Match',
-              subtitle: 'Match verification',
+            VerifyHeader(
+              title: 'Verify Teams',
               onBack: () {
                 if (context.canPop()) context.pop();
               },
             ),
             Expanded(
-              child: FutureBuilder<
-                  ({
-                    BeforeTossMatch match,
-                    RefereeMatchSessionResponse? session
-                  })>(
-                future: _future,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Center(
-                      child: CircularProgressIndicator(
-                        color: Color(0xFF2BB673),
-                      ),
-                    );
-                  }
-                  if (snapshot.hasError || !snapshot.hasData) {
-                    return Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(24 * scale),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              'Unable to load match details',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: const Color(0xFFFFFFFF),
-                                fontSize: 16 * scale,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            SizedBox(height: 6 * scale),
-                            Text(
-                              snapshot.error?.toString() ?? '',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: const Color(0xFFA0A0A0),
-                                fontSize: 12 * scale,
-                              ),
-                            ),
-                            SizedBox(height: 18 * scale),
-                            FilledButton(
-                              onPressed: () => setState(() {
-                                _future = _load();
-                              }),
-                              child: const Text('Retry'),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  }
-                  final payload = snapshot.data!;
-                  final match = payload.match;
-                  final session = payload.session;
-                  final alreadyStarted = session?.sessionStatus == 'STARTED' ||
-                      session?.isEnded == true;
-                  final skipOtp = alreadyStarted;
-                  final isPartner = _isPartnerBooking(match);
-                  return ScrollConfiguration(
-                    behavior: ScrollConfiguration.of(context).copyWith(
-                      scrollbars: false,
-                    ),
-                    child: SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
-                      padding: EdgeInsets.fromLTRB(
-                        20 * scale,
-                        10 * scale,
-                        20 * scale,
-                        40 * scale,
-                      ),
-                      child: Column(
-                        children: [
-                          BeforeTossSportCard(scale: scale, match: match),
-                          SizedBox(height: 20 * scale),
-                          BeforeTossMatchTicket(scale: scale, match: match),
-                          SizedBox(height: 20 * scale),
-                          if (!skipOtp && isPartner) ...[
-                            _PartnerStartSessionCard(
-                              scale: scale,
-                              otpController: _otp1Controller,
-                              otpFocus: _otp1Focus,
-                              onChanged: () => setState(() {}),
-                              onSubmitted: () => _verify(match, session),
-                            ),
-                            SizedBox(height: 20 * scale),
-                            _PartnerOtpHelpCard(scale: scale),
-                            SizedBox(height: 20 * scale),
-                          ] else if (!skipOtp) ...[
-                            _StartSessionCard(
-                              scale: scale,
-                              player1Name: match.displayPlayer1,
-                              player2Name: match.displayPlayer2,
-                              otp1Controller: _otp1Controller,
-                              otp2Controller: _otp2Controller,
-                              otp1Focus: _otp1Focus,
-                              otp2Focus: _otp2Focus,
-                              onOtp1Changed: _onOtp1Changed,
-                              onOtp2Changed: () => setState(() {}),
-                              onSubmitted: () => _verify(match, session),
-                            ),
-                            SizedBox(height: 20 * scale),
-                            _OtpHelpCard(scale: scale),
-                            SizedBox(height: 20 * scale),
-                          ] else ...[
-                            _StartedCard(
-                              scale: scale,
-                              isBooking: match.isBooking,
-                              isEnded: session?.isEnded == true,
-                            ),
-                            SizedBox(height: 20 * scale),
-                          ],
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 10 * scale,
-                              vertical: 10 * scale,
-                            ),
-                            child: skipOtp
-                                ? BeforeTossPrimaryButton(
-                                    scale: scale,
-                                    label: _submitting
-                                        ? 'Starting…'
-                                        : 'CONTINUE TO SCORING',
-                                    onTap: _submitting
-                                        ? () {}
-                                        : () => _verify(match, session),
-                                  )
-                                : isPartner
-                                    ? BeforeTossPrimaryButton(
-                                        scale: scale,
-                                        label: _submitting
-                                            ? 'Verifying…'
-                                            : 'Verify OTP & Start Match',
-                                        onTap: _submitting
-                                            ? () {}
-                                            : () => _verify(match, session),
-                                      )
-                                    : _bothVerified && !_submitting
-                                        ? BeforeTossPrimaryButton(
-                                            scale: scale,
-                                            label: 'Verify OTP & Start Match',
-                                            onTap: () =>
-                                                _verify(match, session),
-                                          )
-                                        : _DisabledVerifyButton(
-                                            scale: scale,
-                                            label: _submitting
-                                                ? 'Verifying…'
-                                                : 'Verify OTP & Start Match',
-                                            onTap: _submitting
-                                                ? () {}
-                                                : () =>
-                                                    _verify(match, session),
-                                          ),
-                          ),
-                          SizedBox(height: 16 * scale),
-                          GestureDetector(
-                            onTap: _showHelp,
-                            behavior: HitTestBehavior.opaque,
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 12 * scale,
-                                vertical: 6 * scale,
-                              ),
-                              child: isPartner
-                                  ? Text(
-                                      'Having trouble?',
-                                      style: TextStyle(
-                                        fontSize: 14 * scale,
-                                        fontWeight: FontWeight.w500,
-                                        color: const Color(0xFFA0A0A0),
-                                      ),
-                                    )
-                                  : Text.rich(
-                                      TextSpan(
-                                        text: 'Having trouble? ',
-                                        style: TextStyle(
-                                          fontSize: 14 * scale,
-                                          fontWeight: FontWeight.w500,
-                                          color: const Color(0xFFA0A0A0),
-                                        ),
-                                        children: const [
-                                          TextSpan(
-                                            text: 'Contact the teams',
-                                            style: TextStyle(
-                                              color: Color(0xFF4FBAF0),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
+              child: _loading
+                  ? const VerifySkeleton()
+                  : _error != null || _data == null
+                      ? VerifyErrorView(
+                          message: _error != null
+                              ? verifyErrorMessage(_error!)
+                              : 'Unable to load match details.',
+                          onRetry: _load,
+                        )
+                      : _buildBody(context, _data!),
             ),
           ],
         ),
       ),
     );
   }
-}
 
-class _DisabledVerifyButton extends StatelessWidget {
-  final double scale;
-  final String label;
-  final VoidCallback onTap;
+  Widget _buildBody(BuildContext context, _StartLoadData data) {
+    final scale = context.sportoScale;
+    final phase = _resolvePhase();
+    final match = data.match;
+    final response = data.matchResponse;
+    final booking = _bookingSession;
+    final statusLabel = verifySessionStatusLabel(
+      readiness: _readiness,
+      bookingSession: booking,
+      match: response,
+    );
+    final tournament = verifyTournamentTitle(response, match);
+    final venue = verifyVenue(response, match);
+    final customerName = verifyCustomerName(response, match);
+    final ownerLabel = customerName ?? 'the booking owner';
 
-  const _DisabledVerifyButton({
-    required this.scale,
-    required this.label,
-    required this.onTap,
-  });
+    final children = <Widget>[
+      VerifySportCard(
+        sport: match.sport,
+        code: match.code,
+        sourceLabel: match.sourceLabel,
+        statusLabel: statusLabel,
+      ),
+      SizedBox(height: 16 * scale),
+    ];
 
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: double.infinity,
-        height: 48 * scale,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: const Color(0x33373435),
-          borderRadius: BorderRadius.circular(16 * scale),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0x0F000000),
-              blurRadius: 12 * scale,
-              offset: Offset(2 * scale, 8 * scale),
-            ),
-            BoxShadow(
-              color: const Color(0x1A000000),
-              blurRadius: 8 * scale,
-              offset: Offset(0, 2 * scale),
-            ),
-          ],
+    // Figma 51 (both captains pending) omits the match ticket; Figma 52
+    // (one or both verified) includes it above the Start Session card.
+    final showMatchTicket = (phase == _StartPhase.captain &&
+            (_captainAVerified || _captainBVerified)) ||
+        phase == _StartPhase.started ||
+        phase == _StartPhase.independent ||
+        phase == _StartPhase.offline ||
+        phase == _StartPhase.bookingInactive;
+    if (showMatchTicket && tournament != null) {
+      children.add(
+        VerifyMatchInfoCard(
+          tournament: tournament,
+          venue: venue ?? '',
+          teamA: match.teamA,
+          teamB: match.teamB,
         ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 16 * scale,
-            fontWeight: FontWeight.w600,
-            color: const Color(0xFF373435),
-          ),
-        ),
-      ),
-    );
-  }
-}
+      );
+      children.add(SizedBox(height: 16 * scale));
+    }
 
-class _StartedCard extends StatelessWidget {
-  final double scale;
-  final bool isBooking;
-  final bool isEnded;
+    _PrimaryAction? action;
+    _InfoCopy? info;
 
-  const _StartedCard({
-    required this.scale,
-    required this.isBooking,
-    required this.isEnded,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(16 * scale),
-      decoration: BoxDecoration(
-        color: const Color(0x0D2BB673),
-        borderRadius: BorderRadius.circular(20 * scale),
-        border: Border.all(color: const Color(0x802BB673), width: 0.8),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            isEnded ? Icons.flag_rounded : Icons.play_circle_fill_rounded,
-            color: const Color(0xFF2BB673),
-            size: 22 * scale,
-          ),
-          SizedBox(width: 10 * scale),
-          Expanded(
-            child: Text(
-              isEnded
-                  ? 'This session has ended. Open scoring for the result view.'
-                  : isBooking
-                      ? 'Standalone booking match — no session OTP required.'
-                      : 'Session already started. Continue to scoring.',
-              style: TextStyle(
-                fontSize: 13 * scale,
-                fontWeight: FontWeight.w500,
-                color: const Color(0xFFA0A0A0),
-                height: 1.4,
-              ),
+    switch (phase) {
+      case _StartPhase.extensionStart:
+        if (booking != null) {
+          children.add(
+            VerifyExtensionStartCard(
+              canStart: booking.canStartExtendedSession == true,
+              windowOpen: booking.extensionStartWindowOpen,
+              windowExpired: booking.extensionStartWindowExpired,
+              parentCompleted: booking.extensionParentServiceCompleted,
+              reviewReason: booking.extensionStartReviewReason,
+              deadlineAt: booking.extensionStartDeadlineAt,
+              serverTime: booking.serverTime,
+              busy: _startingExtension,
+              actionError: _extensionError,
+              onStart: booking.canStartExtendedSession == true
+                  ? _verifyExtension
+                  : null,
+              onElapsed: () => _load(silent: true),
             ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+          );
+        }
+        break;
 
-class _PartnerStartSessionCard extends StatelessWidget {
-  final double scale;
-  final TextEditingController otpController;
-  final FocusNode otpFocus;
-  final VoidCallback onChanged;
-  final VoidCallback onSubmitted;
-
-  const _PartnerStartSessionCard({
-    required this.scale,
-    required this.otpController,
-    required this.otpFocus,
-    required this.onChanged,
-    required this.onSubmitted,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.fromLTRB(
-        16 * scale,
-        20 * scale,
-        16 * scale,
-        16 * scale,
-      ),
-      decoration: BoxDecoration(
-        color: const Color(0x0D2BB673),
-        borderRadius: BorderRadius.circular(20 * scale),
-        border: Border.all(color: const Color(0x802BB673), width: 0.8),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0x332BB673),
-            blurRadius: 10 * scale,
-            offset: Offset(1 * scale, 4 * scale),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          RefereeGradientText(
-            'Start Session?',
-            gradient: const LinearGradient(
-              colors: [Color(0xFF99FFA3), Color(0xFF68EE76)],
-            ),
-            style: TextStyle(
-              fontSize: 18 * scale,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          SizedBox(height: 10 * scale),
-          Text(
-            'Share this OTP with your referee to start the session.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 12 * scale,
-              fontWeight: FontWeight.w500,
-              color: const Color(0xFFA0A0A0),
-              height: 1.3,
-            ),
-          ),
-          SizedBox(height: 24 * scale),
-          RefereeGradientText(
-            'Enter 6-digit match OTP',
-            gradient: const LinearGradient(
-              colors: [Color(0xFF7AD3FF), Color(0xFF4FBAF0)],
-            ),
-            style: TextStyle(
-              fontSize: 14 * scale,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          SizedBox(height: 10 * scale),
-          _OtpBoxes(
-            scale: scale,
-            controller: otpController,
-            focusNode: otpFocus,
-            autofocus: true,
-            textInputAction: TextInputAction.done,
-            onChanged: onChanged,
-            onSubmitted: onSubmitted,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PartnerOtpHelpCard extends StatelessWidget {
-  final double scale;
-
-  const _PartnerOtpHelpCard({required this.scale});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(10 * scale),
-      decoration: BoxDecoration(
-        color: const Color(0x6612161C),
-        borderRadius: BorderRadius.circular(14 * scale),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            Icons.info_outline_rounded,
-            size: 18 * scale,
-            color: const Color(0xFF2BB673),
-          ),
-          SizedBox(width: 8 * scale),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Haven't received the OTP?",
-                  style: TextStyle(
-                    fontSize: 14 * scale,
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFFFFFFFF),
-                  ),
-                ),
-                SizedBox(height: 4 * scale),
-                Text(
-                  'Ask the user or partner who booked you to open their '
-                  'booking and show you the match OTP.',
-                  style: TextStyle(
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w400,
-                    color: const Color(0xFFA0A0A0),
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StartSessionCard extends StatelessWidget {
-  final double scale;
-  final String player1Name;
-  final String player2Name;
-  final TextEditingController otp1Controller;
-  final TextEditingController otp2Controller;
-  final FocusNode otp1Focus;
-  final FocusNode otp2Focus;
-  final VoidCallback onOtp1Changed;
-  final VoidCallback onOtp2Changed;
-  final VoidCallback onSubmitted;
-
-  const _StartSessionCard({
-    required this.scale,
-    required this.player1Name,
-    required this.player2Name,
-    required this.otp1Controller,
-    required this.otp2Controller,
-    required this.otp1Focus,
-    required this.otp2Focus,
-    required this.onOtp1Changed,
-    required this.onOtp2Changed,
-    required this.onSubmitted,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.fromLTRB(
-        14 * scale,
-        14 * scale,
-        14 * scale,
-        10 * scale,
-      ),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.bottomCenter,
-          end: Alignment.topCenter,
-          colors: [Color(0x0F7AD3FF), Color(0x004FBAF0)],
-        ),
-        borderRadius: BorderRadius.circular(20 * scale),
-        border: Border.all(color: const Color(0x337AD3FF), width: 0.5 * scale),
-      ),
-      child: Column(
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 14 * scale),
-            child: Column(
-              children: [
-                RefereeGradientText(
-                  'Start Session?',
+      case _StartPhase.bookingWaiting:
+        children.add(
+          VerifyStartSessionContainer(
+            caption: 'Enter the 6-digit Start OTP shared by the booking owner.',
+            cards: [
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(14 * scale),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20 * scale),
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF99FFA3), Color(0xFF68EE76)],
+                    colors: [Color(0x0F7AD3FF), Color(0x0F4FBAF0)],
                   ),
-                  style: TextStyle(
-                    fontSize: 18 * scale,
-                    fontWeight: FontWeight.w700,
+                  border: Border.all(
+                    color: const Color(0x3364C6F7),
+                    width: 0.5,
                   ),
                 ),
-                SizedBox(height: 8 * scale),
-                Text(
-                  'Collect the 6-digit OTP from both Player and enter it below.',
+                child: Text(
+                  'Waiting for the booking owner to issue a 6-digit Start OTP in their app.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFFA0A0A0),
-                    height: 1.3,
+                  style: verifyText(
+                    size: 13 * scale,
+                    weight: FontWeight.w500,
+                    color: VerifyColors.muted,
+                    height: 1.35,
                   ),
                 ),
-              ],
-            ),
-          ),
-          SizedBox(height: 16 * scale),
-          _PlayerOtpCard(
-            scale: scale,
-            playerName: player1Name,
-            subtitle: 'Enter OTP shared by Player 1',
-            controller: otp1Controller,
-            focusNode: otp1Focus,
-            autofocus: true,
-            textInputAction: TextInputAction.next,
-            onChanged: onOtp1Changed,
-            onSubmitted: onSubmitted,
-          ),
-          SizedBox(height: 16 * scale),
-          _PlayerOtpCard(
-            scale: scale,
-            playerName: player2Name,
-            subtitle: 'Enter OTP shared by Player 2',
-            controller: otp2Controller,
-            focusNode: otp2Focus,
-            autofocus: false,
-            textInputAction: TextInputAction.done,
-            onChanged: onOtp2Changed,
-            onSubmitted: onSubmitted,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PlayerOtpCard extends StatelessWidget {
-  final double scale;
-  final String playerName;
-  final String subtitle;
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final bool autofocus;
-  final TextInputAction textInputAction;
-  final VoidCallback onChanged;
-  final VoidCallback onSubmitted;
-
-  const _PlayerOtpCard({
-    required this.scale,
-    required this.playerName,
-    required this.subtitle,
-    required this.controller,
-    required this.focusNode,
-    required this.autofocus,
-    required this.textInputAction,
-    required this.onChanged,
-    required this.onSubmitted,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final verified = controller.text.trim().length == 6;
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(14 * scale),
-      decoration: BoxDecoration(
-        color: verified ? const Color(0x0D2BB673) : null,
-        gradient: verified
-            ? null
-            : const LinearGradient(
-                begin: Alignment.bottomCenter,
-                end: Alignment.topCenter,
-                colors: [Color(0x0F7AD3FF), Color(0x0F4FBAF0)],
               ),
-        borderRadius: BorderRadius.circular(20 * scale),
-        border: Border.all(
-          color: verified ? const Color(0x802BB673) : const Color(0x3364C6F7),
-          width: (verified ? 1.0 : 0.5) * scale,
+            ],
+          ),
+        );
+        info = const _InfoCopy(
+          title: 'Waiting for Start OTP',
+          description:
+              'Reopen this screen after the owner issues and shares the Start OTP.',
+          color: VerifyColors.amber,
+        );
+        action = const _PrimaryAction(
+          label: 'Verify OTP & Continue',
+          enabled: false,
+        );
+        break;
+
+      case _StartPhase.bookingOtp:
+        children.add(
+          VerifyStartSessionContainer(
+            caption: 'Enter the 6-digit Start OTP shared by the booking owner.',
+            cards: [
+              VerifyBookingOtpCard(
+                ownerLabel: ownerLabel,
+                controller: _bookingOtpController,
+                focusNode: _bookingOtpFocus,
+                errorText: _bookingOtpError,
+                verifying: _verifyingBooking,
+                enabled: booking?.canStartSession == true,
+                onChanged: (_) => setState(() => _bookingOtpError = null),
+                onSubmit: _verifyBookingOtp,
+              ),
+            ],
+          ),
+        );
+        info = const _InfoCopy(
+          title: 'OTPs required',
+          description:
+              'The Session can only start after OTP successfully verified.',
+        );
+        final digits = _bookingOtpController.text.trim().length == 6;
+        action = _PrimaryAction(
+          label: 'Verify OTP & Continue',
+          enabled:
+              digits && booking?.canStartSession == true && !_verifyingBooking,
+          onTap: _verifyBookingOtp,
+        );
+        break;
+
+      case _StartPhase.bookingInactive:
+        info = _InfoCopy(
+          title: 'Booking ${booking?.bookingStatus ?? 'inactive'}',
+          description:
+              'This booking can no longer be started from this screen.',
+          color: VerifyColors.amber,
+        );
+        action = const _PrimaryAction(
+          label: 'Verify OTP & Continue',
+          enabled: false,
+        );
+        break;
+
+      case _StartPhase.captain:
+        final teamA = match.teamA;
+        final teamB = match.teamB;
+        final captainA = verifyCaptainName(
+          response: response,
+          display: match,
+          slot: RefereeCaptainSlots.a,
+        );
+        final captainB = verifyCaptainName(
+          response: response,
+          display: match,
+          slot: RefereeCaptainSlots.b,
+        );
+        children.add(
+          VerifyStartSessionContainer(
+            cards: [
+              VerifyCaptainOtpCard(
+                slot: RefereeCaptainSlots.a,
+                teamName: teamA,
+                captainName: captainA,
+                controller: _otpAController,
+                focusNode: _otpAFocus,
+                verified: _captainAVerified,
+                blockingReason: _readiness?.captainA?.blockingReason,
+                errorText: _errorA,
+                verifying: _verifyingA,
+                onChanged: (_) => setState(() => _errorA = null),
+                onSubmit: () => _verifyCaptain(RefereeCaptainSlots.a),
+              ),
+              VerifyCaptainOtpCard(
+                slot: RefereeCaptainSlots.b,
+                teamName: teamB,
+                captainName: captainB,
+                controller: _otpBController,
+                focusNode: _otpBFocus,
+                verified: _captainBVerified,
+                blockingReason: _readiness?.captainB?.blockingReason,
+                errorText: _errorB,
+                verifying: _verifyingB,
+                onChanged: (_) => setState(() => _errorB = null),
+                onSubmit: () => _verifyCaptain(RefereeCaptainSlots.b),
+              ),
+            ],
+          ),
+        );
+        final readiness = _readiness;
+        final serviceBlocked = readiness?.serviceAuthorized == false;
+        final teamsReady =
+            readiness?.teamsVerified == true && readiness?.groundReady == true;
+        final canStartMatch = readiness?.canStartMatch == true;
+        final canStartToss = readiness?.canStartToss == true;
+
+        info = _captainInfo(
+          readiness: readiness,
+          serviceBlocked: serviceBlocked,
+          teamsReady: teamsReady,
+          canStartMatch: canStartMatch,
+          canStartToss: canStartToss,
+        );
+
+        if (_captainsComplete && teamsReady && !serviceBlocked) {
+          if (canStartMatch) {
+            action = _PrimaryAction(
+              label: 'Verify OTP & Start Match',
+              enabled: !_starting,
+              onTap: _startMatch,
+            );
+          } else if (canStartToss) {
+            action = _PrimaryAction(
+              label: 'Continue to Toss',
+              enabled: !_starting,
+              onTap: _openToss,
+            );
+          } else {
+            action = const _PrimaryAction(
+              label: 'Verify OTP & Continue',
+              enabled: false,
+            );
+          }
+        } else {
+          action = const _PrimaryAction(
+            label: 'Verify OTP & Continue',
+            enabled: false,
+          );
+        }
+        break;
+
+      case _StartPhase.started:
+        info = _InfoCopy(
+          title: (_readiness?.isEnded == true ||
+                  _data?.matchResponse?.isCompleted == true)
+              ? 'Session ended'
+              : 'Session already started',
+          description: 'Continue to scoring to use the live match state.',
+        );
+        action = _PrimaryAction(
+          label: 'CONTINUE TO SCORING',
+          enabled: _matchId != null && _matchId!.isNotEmpty,
+          onTap: _openScoring,
+        );
+        break;
+
+      case _StartPhase.independent:
+        final readiness = _readiness;
+        if (readiness == null) {
+          info = const _InfoCopy(
+            title: 'Readiness unavailable',
+            description:
+                'Match readiness could not be loaded from the server. Return to Verify Teams and retry.',
+            color: VerifyColors.amber,
+          );
+          action = const _PrimaryAction(
+            label: 'START MATCH',
+            enabled: false,
+          );
+        } else if (!readiness.teamsVerified || !readiness.groundReady) {
+          info = const _InfoCopy(
+            title: 'Teams & ground not verified',
+            description:
+                'Confirm both team rosters and ground readiness before starting the match.',
+            color: VerifyColors.amber,
+          );
+          action = _PrimaryAction(
+            label: 'Verify Teams & Ground',
+            enabled: !_verifyingTeams,
+            onTap: _verifyTeamsAndGround,
+          );
+        } else if (readiness.serviceAuthorized == false) {
+          info = const _InfoCopy(
+            title: 'Service not active',
+            description:
+                'The booked service is not authorized right now. Start or resume the service before continuing.',
+            icon: Icons.pause_circle_outline_rounded,
+            color: VerifyColors.amber,
+          );
+          action = const _PrimaryAction(
+            label: 'START MATCH',
+            enabled: false,
+          );
+        } else if (readiness.canStartMatch == true) {
+          info = const _InfoCopy(
+            title: 'Ready to start',
+            description:
+                'Teams, ground and toss requirements are complete. Start the match when ready.',
+          );
+          action = _PrimaryAction(
+            label: 'START MATCH',
+            enabled: !_starting,
+            onTap: _startMatch,
+          );
+        } else if (readiness.canStartToss == true) {
+          info = const _InfoCopy(
+            title: 'Toss required',
+            description: 'Conduct the toss before starting the match.',
+          );
+          action = _PrimaryAction(
+            label: 'Continue to Toss',
+            enabled: !_starting,
+            onTap: _openToss,
+          );
+        } else if (readiness.canStartMatch == false &&
+            readiness.canStartToss == false) {
+          info = const _InfoCopy(
+            title: 'Start not available',
+            description:
+                'Match Start is not allowed yet. Complete the remaining readiness steps first.',
+            color: VerifyColors.amber,
+          );
+          action = const _PrimaryAction(
+            label: 'START MATCH',
+            enabled: false,
+          );
+        } else {
+          // Independent match contract: no can_start_* flags returned.
+          final tossDone =
+              readiness.tossOtpVerified || readiness.tossVerifiedAt != null;
+          if (tossDone) {
+            info = const _InfoCopy(
+              title: 'Ready to start',
+              description: 'Toss is complete. Start the match when ready.',
+            );
+            action = _PrimaryAction(
+              label: 'START MATCH',
+              enabled: !_starting,
+              onTap: _startMatch,
+            );
+          } else {
+            info = const _InfoCopy(
+              title: 'Toss required',
+              description: 'Conduct the toss before starting the match.',
+            );
+            action = _PrimaryAction(
+              label: 'Conduct Toss',
+              enabled: !_starting,
+              onTap: _openToss,
+            );
+          }
+        }
+        break;
+
+      case _StartPhase.offline:
+        info = const _InfoCopy(
+          title: 'Readiness unavailable',
+          description:
+              'This match was opened without a live API session. Load the match from the server to start it.',
+          color: VerifyColors.amber,
+        );
+        action = const _PrimaryAction(
+          label: 'START MATCH',
+          enabled: false,
+        );
+        break;
+    }
+
+    if (info != null) {
+      children.add(SizedBox(height: 16 * scale));
+      children.add(
+        VerifyInfoCard(
+          title: info.title,
+          description: info.description,
+          icon: info.icon,
+          iconColor: info.color,
         ),
-        boxShadow: verified
-            ? [
-                BoxShadow(
-                  color: const Color(0x1F2BB673),
-                  blurRadius: 6 * scale,
-                  offset: Offset(1 * scale, 4 * scale),
-                ),
-              ]
-            : null,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            playerName,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 14 * scale,
-              fontWeight: FontWeight.w600,
-              color: const Color(0xFFFFFFFF),
+      );
+    }
+
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            padding: EdgeInsets.fromLTRB(
+              20 * scale,
+              10 * scale,
+              20 * scale,
+              16 * scale,
             ),
-          ),
-          SizedBox(height: 2 * scale),
-          Text(
-            subtitle,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 12 * scale,
-              fontWeight: FontWeight.w600,
-              color: const Color(0xFF666666),
-            ),
-          ),
-          SizedBox(height: 12 * scale),
-          _OtpBoxes(
-            scale: scale,
-            controller: controller,
-            focusNode: focusNode,
-            autofocus: autofocus,
-            textInputAction: textInputAction,
-            onChanged: onChanged,
-            onSubmitted: onSubmitted,
-          ),
-          SizedBox(height: 12 * scale),
-          Align(
-            alignment: Alignment.centerRight,
-            child: Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: 11 * scale,
-                vertical: 6 * scale,
-              ),
-              decoration: BoxDecoration(
-                color: verified
-                    ? const Color(0x0F2BB673)
-                    : const Color(0x0F666666),
-                borderRadius: BorderRadius.circular(16 * scale),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (verified) ...[
-                    Container(
-                      width: 14 * scale,
-                      height: 14 * scale,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: const Color(0xFF2BB673),
-                          width: 1.2 * scale,
-                        ),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          Icons.check_rounded,
-                          size: 9 * scale,
-                          color: const Color(0xFF2BB673),
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 5 * scale),
-                  ],
-                  Flexible(
-                    child: Text(
-                      verified ? 'Otp Verified' : 'Enter Otp to verify',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14 * scale,
-                        fontWeight: FontWeight.w500,
-                        height: 1.15,
-                        color: verified
-                            ? const Color(0xFF2BB673)
-                            : const Color(0xFF666666),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _OtpBoxes extends StatelessWidget {
-  final double scale;
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final bool autofocus;
-  final TextInputAction textInputAction;
-  final VoidCallback onChanged;
-  final VoidCallback onSubmitted;
-
-  const _OtpBoxes({
-    required this.scale,
-    required this.controller,
-    required this.focusNode,
-    required this.autofocus,
-    required this.textInputAction,
-    required this.onChanged,
-    required this.onSubmitted,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final text = controller.text;
-    final hasFocus = focusNode.hasFocus;
-    final activeIndex = text.isEmpty ? 0 : (text.length - 1).clamp(0, 5);
-    return SizedBox(
-      height: 46 * scale,
-      child: Stack(
-        children: [
-          Row(
-            children: List.generate(6, (index) {
-              final hasDigit = index < text.length;
-              final active =
-                  (hasFocus || text.isNotEmpty) && index == activeIndex;
-              final showCursorBar =
-                  hasFocus && index == text.length && text.length < 6;
-              final char = hasDigit
-                  ? text[index]
-                  : showCursorBar
-                      ? '|'
-                      : '';
-              return Expanded(
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    right: index == 5 ? 0 : 8 * scale,
-                  ),
-                  child: Container(
-                    height: 46 * scale,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14 * scale),
-                      color: active
-                          ? null
-                          : hasDigit
-                              ? const Color(0xFF1C2026)
-                              : const Color(0x331C2026),
-                      gradient: active
-                          ? const LinearGradient(
-                              begin: Alignment.bottomCenter,
-                              end: Alignment.topCenter,
-                              colors: [Color(0x0F7AD3FF), Color(0x0F4FBAF0)],
-                            )
-                          : null,
-                      border: Border.all(
-                        color: active
-                            ? const Color(0xFF7AD3FF)
-                            : const Color(0x80666666),
-                        width: 0.5 * scale,
-                      ),
-                    ),
-                    child: char.isEmpty
-                        ? const SizedBox.shrink()
-                        : Text(
-                            char,
-                            style: TextStyle(
-                              fontSize: 16 * scale,
-                              fontWeight: FontWeight.w700,
-                              color: active && hasDigit
-                                  ? const Color(0xFFFFFFFF)
-                                  : const Color(0xFFA0A0A0),
-                              height: 1.0,
-                            ),
-                          ),
-                  ),
-                ),
-              );
-            }),
-          ),
-          Positioned.fill(
-            child: Opacity(
-              opacity: 0,
-              child: TextField(
-                controller: controller,
-                focusNode: focusNode,
-                autofocus: autofocus,
-                showCursor: false,
-                enableInteractiveSelection: false,
-                keyboardType: TextInputType.number,
-                textInputAction: textInputAction,
-                maxLength: 6,
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(6),
-                ],
-                style: const TextStyle(
-                  color: Colors.transparent,
-                  fontSize: 1,
-                  height: 1,
-                ),
-                cursorColor: Colors.transparent,
-                decoration: const InputDecoration(
-                  filled: false,
-                  fillColor: Colors.transparent,
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  counterText: '',
-                  contentPadding: EdgeInsets.zero,
-                  isCollapsed: true,
-                ),
-                onTap: onChanged,
-                onChanged: (_) => onChanged(),
-                onSubmitted: (_) => onSubmitted(),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _OtpHelpCard extends StatelessWidget {
-  final double scale;
-
-  const _OtpHelpCard({required this.scale});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(10 * scale),
-      decoration: BoxDecoration(
-        color: const Color(0x6612161C),
-        borderRadius: BorderRadius.circular(14 * scale),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            Icons.info_outline_rounded,
-            size: 18 * scale,
-            color: const Color(0xFF2BB673),
-          ),
-          SizedBox(width: 8 * scale),
-          Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Both OTPs are required',
-                  style: TextStyle(
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFFFFFFFF),
-                  ),
-                ),
-                SizedBox(height: 2 * scale),
-                Text(
-                  'The match can only start after both teams are successfully verified.',
-                  style: TextStyle(
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w400,
-                    color: const Color(0xFFA0A0A0),
-                    height: 1.3,
-                  ),
-                ),
-              ],
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
             ),
+          ),
+        ),
+        _buildBottomArea(context, phase, action),
+      ],
+    );
+  }
+
+  _InfoCopy _captainInfo({
+    required RefereeMatchSessionResponse? readiness,
+    required bool serviceBlocked,
+    required bool teamsReady,
+    required bool canStartMatch,
+    required bool canStartToss,
+  }) {
+    if (serviceBlocked) {
+      return const _InfoCopy(
+        title: 'Service not active',
+        description:
+            'The booked service is not authorized right now. Start or resume the service before continuing.',
+        icon: Icons.pause_circle_outline_rounded,
+        color: VerifyColors.amber,
+      );
+    }
+    if (!teamsReady) {
+      return const _InfoCopy(
+        title: 'Teams & ground not verified',
+        description:
+            'Verify teams and ground readiness before verifying the captains.',
+        color: VerifyColors.amber,
+      );
+    }
+    if (!_captainsComplete) {
+      if (!_captainAVerified && !_captainBVerified) {
+        return const _InfoCopy(
+          title: 'Both OTPs are required',
+          description:
+              'The match can only start after both teams are successfully verified.',
+        );
+      }
+      if (_allCaptainsVerified) {
+        return const _InfoCopy(
+          title: 'Captain verification incomplete',
+          description:
+              'The server has not marked both captain verifications complete yet.',
+          color: VerifyColors.amber,
+        );
+      }
+      return const _InfoCopy(
+        title: "Haven't received the OTP?",
+        description:
+            'Ask the team captain to request a new code in the Sporto User app.',
+      );
+    }
+    if (canStartMatch) {
+      return const _InfoCopy(
+        title: 'Ready to start',
+        description: 'Both captains are verified. Start the match when ready.',
+      );
+    }
+    if (canStartToss) {
+      return const _InfoCopy(
+        title: 'Toss required',
+        description:
+            'Both captains are verified. Conduct the toss to continue.',
+      );
+    }
+    return const _InfoCopy(
+      title: 'Match Start locked',
+      description:
+          'Captain verification is complete, but Toss and Match Start are not allowed by the server yet.',
+      color: VerifyColors.amber,
+    );
+  }
+
+  Widget _buildBottomArea(
+    BuildContext context,
+    _StartPhase phase,
+    _PrimaryAction? action,
+  ) {
+    final scale = context.sportoScale;
+    final isBusy = _starting ||
+        _verifyingTeams ||
+        (phase == _StartPhase.bookingOtp && _verifyingBooking);
+    return SafeArea(
+      top: false,
+      minimum: EdgeInsets.only(bottom: 4 * scale),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          20 * scale,
+          8 * scale,
+          20 * scale,
+          4 * scale,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (_actionError != null) ...[
+              Text(
+                _actionError!,
+                textAlign: TextAlign.center,
+                style: verifyText(
+                  size: 12 * scale,
+                  weight: FontWeight.w500,
+                  color: VerifyColors.error,
+                ),
+              ),
+              SizedBox(height: 6 * scale),
+            ],
+            if (action != null) ...[
+              VerifyPrimaryButton(
+                label: action.label,
+                enabled: action.enabled,
+                busy: isBusy && action.enabled,
+                onTap: action.enabled ? action.onTap : null,
+              ),
+              SizedBox(height: 4 * scale),
+            ],
+            VerifyHelpLink(
+              onTap: () => _showHelp(phase),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showHelp(_StartPhase phase) {
+    final content = switch (phase) {
+      _StartPhase.captain =>
+        'Ask each team captain to open their Sporto User app and request the '
+            'captain OTP, or contact the organiser who booked the match. Each '
+            'code expires after 10 minutes and allows five attempts.',
+      _StartPhase.bookingOtp ||
+      _StartPhase.bookingWaiting =>
+        'Ask the booking owner to open their booking in the app and share the '
+            '6-digit Start OTP. Referees cannot generate or read this code.',
+      _StartPhase.extensionStart =>
+        'Extended sessions start without an OTP. The child booking must be '
+            'paid, accepted and inside its Start window with the original '
+            'session completed.',
+      _ => 'Contact the teams or the organiser for help with this match.',
+    };
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: VerifyColors.cardRaised,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: Text(
+          'Having trouble?',
+          style: verifyText(size: 18, weight: FontWeight.w700),
+        ),
+        content: Text(
+          content,
+          style: verifyText(
+            size: 13,
+            weight: FontWeight.w400,
+            color: VerifyColors.muted,
+            height: 1.4,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Got it'),
           ),
         ],
       ),

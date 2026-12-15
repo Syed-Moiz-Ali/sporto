@@ -1,10 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:referee_data/referee_data.dart';
+import 'package:ui_kit/ui_kit.dart';
 
 import '../../../../core/di/dependency_injector.dart';
+import '../widgets/scorecard_redesign_widgets.dart';
 
+/// Completed-match result / scorecard (Figma 43/45 + 87/104/105 visual
+/// language). Data still comes from the same three referee endpoints:
+/// `GET /matches/{id}/result`, `/scorecard` and `/score/events`.
 class MatchResultScreen extends StatefulWidget {
+  /// Test-only overrides; production leaves them null so every value is
+  /// loaded from [DependencyInjector.instance.refereeRemoteDataSource].
+  static Future<RefereeMatchResultResponse?> Function(int matchId)?
+      debugResultOverride;
+  static Future<RefereeScorecardResponse?> Function(int matchId)?
+      debugScorecardOverride;
+  static Future<RefereeScoreEventsPage?> Function(int matchId)?
+      debugEventsOverride;
+
   final String? matchId;
 
   const MatchResultScreen({super.key, this.matchId});
@@ -34,17 +48,26 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
     RefereeScorecardResponse? scorecard;
     RefereeScoreEventsPage? events;
     try {
-      result = await _remote.getMatchResult(id);
+      final override = MatchResultScreen.debugResultOverride;
+      result = override != null
+          ? await override(id)
+          : await _remote.getMatchResult(id);
     } catch (_) {}
     try {
-      scorecard = await _remote.getMatchScorecard(id);
+      final override = MatchResultScreen.debugScorecardOverride;
+      scorecard = override != null
+          ? await override(id)
+          : await _remote.getMatchScorecard(id);
     } catch (_) {}
     try {
-      events = await _remote.listMatchScoreEvents(
-        id,
-        perPage: 100,
-        order: 'desc',
-      );
+      final override = MatchResultScreen.debugEventsOverride;
+      events = override != null
+          ? await override(id)
+          : await _remote.listMatchScoreEvents(
+              id,
+              perPage: 100,
+              order: 'desc',
+            );
     } catch (_) {}
     return _ResultPayload(
       result: result,
@@ -54,44 +77,95 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
   }
 
   void _retry() {
-    setState(() => _future = _load());
+    final next = _load();
+    setState(() {
+      _future = next;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    final scale = context.sportoScale;
     return Scaffold(
       backgroundColor: const Color(0xFF090C10),
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
-            _Header(onBack: () => context.pop()),
-            Expanded(
-              child: FutureBuilder<_ResultPayload>(
-                future: _future,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Center(
-                      child: CircularProgressIndicator(
-                        color: Color(0xFF2BB673),
+        child: FutureBuilder<_ResultPayload>(
+          future: _future,
+          builder: (context, snapshot) {
+            final payload = snapshot.data;
+            final header = ScorecardRedesignHeader(
+              scale: scale,
+              title: _headerTitle(payload),
+              onBack: () {
+                if (context.canPop()) {
+                  context.pop();
+                }
+              },
+            );
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Column(
+                children: [
+                  header,
+                  Expanded(child: ScorecardRedesignSkeleton(scale: scale)),
+                ],
+              );
+            }
+            if (snapshot.hasError ||
+                payload == null ||
+                (payload.result == null &&
+                    payload.scorecard == null &&
+                    (payload.events == null ||
+                        payload.events!.items.isEmpty))) {
+              return Column(
+                children: [
+                  header,
+                  Expanded(
+                    child: ListView(
+                      padding: EdgeInsets.fromLTRB(
+                        20 * scale,
+                        20 * scale,
+                        20 * scale,
+                        40 * scale,
                       ),
-                    );
-                  }
-                  if (snapshot.hasError || !snapshot.hasData) {
-                    return _ErrorView(
-                      message: snapshot.error?.toString() ??
-                          'Unable to load the match result.',
-                      onRetry: _retry,
-                    );
-                  }
-                  return _ResultBody(payload: snapshot.data!);
-                },
-              ),
-            ),
-          ],
+                      children: [
+                        ScorecardRedesignErrorCard(
+                          scale: scale,
+                          message: snapshot.error?.toString() ??
+                              'Unable to load the match result.',
+                          onRetry: _retry,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            }
+            return Column(
+              children: [
+                header,
+                Expanded(child: _ResultBody(payload: payload, scale: scale)),
+              ],
+            );
+          },
         ),
       ),
     );
+  }
+
+  String _headerTitle(_ResultPayload? payload) {
+    final scorecard = payload?.scorecard;
+    final raw = scorecard?.raw ?? const <String, dynamic>{};
+    for (final key in const [
+      'tournament_name',
+      'tournament',
+      'match_name',
+      'title'
+    ]) {
+      final value = raw[key];
+      if (value is String && value.trim().isNotEmpty) return value.trim();
+    }
+    return 'Match Result';
   }
 }
 
@@ -103,109 +177,340 @@ class _ResultPayload {
   final RefereeScoreEventsPage? events;
 }
 
-class _Header extends StatelessWidget {
-  final VoidCallback onBack;
-
-  const _Header({required this.onBack});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      child: Row(
-        children: [
-          IconButton(
-            onPressed: onBack,
-            icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
-            color: Colors.white,
-          ),
-          const SizedBox(width: 4),
-          const Expanded(
-            child: Text(
-              'Match Result',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _ResultBody extends StatelessWidget {
   final _ResultPayload payload;
+  final double scale;
 
-  const _ResultBody({required this.payload});
+  const _ResultBody({required this.payload, required this.scale});
 
   @override
   Widget build(BuildContext context) {
     final result = payload.result;
     final scorecard = payload.scorecard;
+    final events = payload.events;
+    final raw = scorecard?.raw ?? const <String, dynamic>{};
+
+    final sport = _firstText([raw['sport_name'], raw['sport']]);
+    final code = _firstText([
+      scorecard?.matchCode,
+      result?.matchCode,
+    ]);
+    final sourceRaw = _firstText([raw['booking_source']])?.toLowerCase();
+    final source = sourceRaw == 'partner'
+        ? 'by Partner'
+        : sourceRaw == 'direct' || sourceRaw == 'user'
+            ? 'Direct'
+            : null;
+    final status = _statusLabel(scorecard, result);
+
+    final teams = scorecard == null
+        ? const <RefereeScorecardTeam>[]
+        : scorecardTeams(scorecard, null);
+    final left = teams.isNotEmpty ? teams[0] : null;
+    final right = teams.length > 1 ? teams[1] : null;
+
+    final winner = _winnerName(scorecard, result);
+    final winnerSubtitle = _winnerSubtitle(scorecard, result, winner);
+    final superRows = <ScorecardRedesignSuperOverRow>[];
+    if (scorecard != null && left != null && right != null) {
+      final leftSuper = scorecardSuperOverScore(scorecard, left.id);
+      final rightSuper = scorecardSuperOverScore(scorecard, right.id);
+      if (leftSuper != null || rightSuper != null) {
+        superRows.add(
+          ScorecardRedesignSuperOverRow(
+            leftScore: leftSuper ?? '\u2014',
+            rightScore: rightSuper ?? '\u2014',
+          ),
+        );
+      }
+    }
+
+    final player = _playerOfMatch(scorecard, result);
+    final playerRuns = player == null || scorecard == null
+        ? null
+        : _playerRuns(scorecard, player);
+    final playerWickets = player == null || scorecard == null
+        ? null
+        : _playerWickets(scorecard, player);
+
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+      padding: EdgeInsets.fromLTRB(
+        20 * scale,
+        4 * scale,
+        20 * scale,
+        40 * scale,
+      ),
       children: [
-        _WinnerCard(result: result),
-        if (scorecard != null) ...[
-          const SizedBox(height: 14),
-          _AvailabilityBanner(availability: scorecard.dataAvailability),
-          const SizedBox(height: 14),
-          _TeamTotalsCard(scorecard: scorecard),
-          if (scorecard.playerOfMatch != null) ...[
-            const SizedBox(height: 14),
-            _InfoCard(
-              title: 'Player of the Match',
-              value: scorecard.playerOfMatch!,
+        if (sport != null || code != null || source != null || status != null)
+          Padding(
+            padding: EdgeInsets.only(bottom: 20 * scale),
+            child: ScorecardRedesignMetaPills(
+              scale: scale,
+              sport: sport ?? '',
+              code: code ?? '',
+              source: source ?? '',
+              status: status ?? '',
             ),
+          ),
+        if (scorecard != null && left != null && right != null) ...[
+          ScorecardRedesignMatchSummaryCard(
+            scale: scale,
+            leftTeam: left.name,
+            leftScore: scorecardTeamScore(scorecard, left.id, null),
+            rightTeam: right.name,
+            rightScore: scorecardTeamScore(scorecard, right.id, null),
+            superOvers: superRows,
+            winnerName: winner,
+            winnerSubtitle: winnerSubtitle,
+            showWinner: winner != null && winner.trim().isNotEmpty,
+          ),
+          SizedBox(height: 20 * scale),
+        ] else if (winner != null && winner.trim().isNotEmpty) ...[
+          ScorecardRedesignWinnerPill(
+            scale: scale,
+            winner: winner,
+            subtitle: winnerSubtitle ?? winner,
+          ),
+          SizedBox(height: 20 * scale),
+        ],
+        if (result != null && result.isPending) ...[
+          _StatusNotice(
+            scale: scale,
+            message: result.message?.trim().isNotEmpty == true
+                ? result.message!.trim()
+                : 'Result pending.',
+          ),
+          SizedBox(height: 20 * scale),
+        ],
+        if (scorecard != null) ...[
+          if (scorecard.dataAvailability.isComplete ||
+              (scorecard.dataAvailability.message?.trim().isNotEmpty ??
+                  false)) ...[
+            _AvailabilityNotice(
+              scale: scale,
+              availability: scorecard.dataAvailability,
+            ),
+            SizedBox(height: 20 * scale),
           ],
           for (final innings in scorecard.innings) ...[
-            const SizedBox(height: 14),
-            _InningsCard(innings: innings),
+            _InningsSection(scale: scale, innings: innings),
+            SizedBox(height: 20 * scale),
           ],
           for (final innings in scorecard.superOvers) ...[
-            const SizedBox(height: 14),
-            _InningsCard(innings: innings, superOver: true),
+            _InningsSection(
+              scale: scale,
+              innings: innings,
+              superOver: true,
+            ),
+            SizedBox(height: 20 * scale),
+          ],
+          if (player != null && player.isNotEmpty) ...[
+            ScorecardRedesignPlayerOfMatchCard(
+              scale: scale,
+              name: player,
+              runs: playerRuns,
+              wickets: playerWickets,
+            ),
+            SizedBox(height: 20 * scale),
           ],
         ],
-        if (payload.events != null && payload.events!.items.isNotEmpty) ...[
-          const SizedBox(height: 14),
-          _EventsCard(events: payload.events!),
-        ],
+        if (events != null && events.items.isNotEmpty)
+          _EventsCard(scale: scale, events: events),
+      ],
+    );
+  }
+
+  String? _firstText(Iterable<Object?> values) {
+    for (final value in values) {
+      final text = value?.toString().trim();
+      if (text != null && text.isNotEmpty) return text;
+    }
+    return null;
+  }
+
+  String? _statusLabel(
+    RefereeScorecardResponse? scorecard,
+    RefereeMatchResultResponse? result,
+  ) {
+    final status = scorecard?.match.status ?? result?.matchStatus;
+    if (status == 3) return 'Completed';
+    if (status == 2) return 'Ongoing';
+    if (result?.isPending == true) return 'Pending';
+    if (status != null) return 'Status $status';
+    return null;
+  }
+
+  String? _winnerName(
+    RefereeScorecardResponse? scorecard,
+    RefereeMatchResultResponse? result,
+  ) {
+    final direct = result?.winnerTeamName?.trim();
+    if (direct != null && direct.isNotEmpty) return direct;
+    if (scorecard != null) {
+      return scorecardWinnerName(scorecard, result: result);
+    }
+    return null;
+  }
+
+  String? _winnerSubtitle(
+    RefereeScorecardResponse? scorecard,
+    RefereeMatchResultResponse? result,
+    String? winner,
+  ) {
+    if (winner == null || winner.trim().isEmpty) return null;
+    if (scorecard != null) {
+      final computed =
+          scorecardWinnerSubtitle(scorecard, result: result, winner: winner);
+      if (computed != null && computed.trim().isNotEmpty) return computed;
+    }
+    final margin = result?.margin?.trim();
+    if (margin != null && margin.isNotEmpty) {
+      if (margin.toLowerCase().contains('won by')) return '$winner $margin';
+      return '$winner won by $margin';
+    }
+    final message = result?.message?.trim();
+    if (message != null && message.isNotEmpty) return message;
+    return null;
+  }
+
+  String? _playerOfMatch(
+    RefereeScorecardResponse? scorecard,
+    RefereeMatchResultResponse? result,
+  ) {
+    final pom = scorecard?.playerOfMatch?.trim();
+    if (pom != null && pom.isNotEmpty) return pom;
+    final fromResult = result?.playerOfMatch?.name?.trim();
+    if (fromResult != null && fromResult.isNotEmpty) return fromResult;
+    return null;
+  }
+
+  int? _playerRuns(RefereeScorecardResponse scorecard, String name) {
+    final target = name.trim().toLowerCase();
+    for (final innings in scorecard.innings) {
+      for (final bat in innings.batting) {
+        if (bat.name.trim().toLowerCase() == target) return bat.runs;
+      }
+    }
+    return null;
+  }
+
+  int? _playerWickets(RefereeScorecardResponse scorecard, String name) {
+    final target = name.trim().toLowerCase();
+    for (final innings in scorecard.innings) {
+      for (final bowl in innings.bowling) {
+        if (bowl.name.trim().toLowerCase() == target) return bowl.wickets;
+      }
+    }
+    return null;
+  }
+}
+
+class _InningsSection extends StatelessWidget {
+  final double scale;
+  final RefereeScorecardInnings innings;
+  final bool superOver;
+
+  const _InningsSection({
+    required this.scale,
+    required this.innings,
+    this.superOver = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final title = superOver
+        ? 'Super Over ${innings.inningsNumber}'
+        : 'Innings ${innings.inningsNumber}';
+    final battingTeam = innings.battingTeamName?.trim() ?? '';
+    final heading = battingTeam.isEmpty ? title : '$title \u00b7 $battingTeam';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ScorecardRedesignSectionLabel(scale: scale, text: heading),
+        SizedBox(height: 8 * scale),
+        ScorecardRedesignInningsHeader(
+          scale: scale,
+          scoreLine: '${innings.totals.scoreText} '
+              '(${scorecardOversShort(innings.totals)} overs)',
+        ),
+        SizedBox(height: 8 * scale),
+        ScorecardRedesignSectionLabel(scale: scale, text: 'Batting'),
+        SizedBox(height: 8 * scale),
+        ScorecardRedesignBattingTable(scale: scale, innings: innings),
+        SizedBox(height: 20 * scale),
+        ScorecardRedesignSectionLabel(scale: scale, text: 'Bowling'),
+        SizedBox(height: 8 * scale),
+        if (innings.bowling.isNotEmpty)
+          ScorecardRedesignBowlingTable(scale: scale, innings: innings)
+        else
+          ScorecardRedesignEmptyCard(
+            scale: scale,
+            message: 'Bowling figures are not available for this innings.',
+          ),
       ],
     );
   }
 }
 
 class _EventsCard extends StatelessWidget {
+  final double scale;
   final RefereeScoreEventsPage events;
 
-  const _EventsCard({required this.events});
+  const _EventsCard({required this.scale, required this.events});
 
   @override
   Widget build(BuildContext context) {
-    return _Panel(
-      title: 'Ball-by-Ball',
-      trailing: '${events.total}',
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(14 * scale),
+      decoration: BoxDecoration(
+        color: const Color(0x991B2335),
+        borderRadius: BorderRadius.circular(16 * scale),
+        border: Border.all(color: const Color(0x4D7BD0FA), width: 0.5),
+      ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Ball-by-Ball',
+                  style: TextStyle(
+                    color: const Color(0xFFFFFFFF),
+                    fontSize: 14 * scale,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              Text(
+                '${events.total}',
+                style: TextStyle(
+                  color: const Color(0xFF2BB673),
+                  fontSize: 14 * scale,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 10 * scale),
           for (final event in events.items.take(30))
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
+              padding: EdgeInsets.symmetric(vertical: 5 * scale),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
-                    width: 52,
+                    width: 48 * scale,
                     child: Text(
                       event.inningsNumber == null
-                          ? '—'
+                          ? '\u2014'
                           : '${event.inningsNumber}.${event.overNumber ?? 0}'
                               '.${event.ballNumber ?? 0}',
-                      style: const TextStyle(
-                        color: Color(0xFFA0A0A0),
-                        fontSize: 10,
+                      style: TextStyle(
+                        color: const Color(0xFF8A8A8A),
+                        fontSize: 11 * scale,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
@@ -214,34 +519,39 @@ class _EventsCard extends StatelessWidget {
                       _eventLabel(event),
                       style: TextStyle(
                         color: event.isReversed
-                            ? const Color(0xFFA0A0A0)
-                            : Colors.white,
-                        fontSize: 11,
+                            ? const Color(0xFF8A8A8A)
+                            : const Color(0xFFFFFFFF),
+                        fontSize: 12 * scale,
+                        fontWeight: FontWeight.w500,
                         decoration: event.isReversed
                             ? TextDecoration.lineThrough
                             : null,
                       ),
                     ),
                   ),
+                  SizedBox(width: 8 * scale),
                   Text(
                     event.isReversed ? 'reversed' : _eventValue(event),
                     style: TextStyle(
                       color: event.isReversed
-                          ? const Color(0xFFA0A0A0)
+                          ? const Color(0xFF8A8A8A)
                           : const Color(0xFF2BB673),
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 12 * scale,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
               ),
             ),
           if (events.items.length > 30)
-            const Padding(
-              padding: EdgeInsets.only(top: 6),
+            Padding(
+              padding: EdgeInsets.only(top: 8 * scale),
               child: Text(
                 'Showing the latest 30 events',
-                style: TextStyle(color: Color(0xFFA0A0A0), fontSize: 10),
+                style: TextStyle(
+                  color: const Color(0xFF8A8A8A),
+                  fontSize: 11 * scale,
+                ),
               ),
             ),
         ],
@@ -253,7 +563,7 @@ class _EventsCard extends StatelessWidget {
     final type = event.eventType ?? '';
     final wicketType = event.eventData['wicket_type']?.toString();
     if (event.isWicket && wicketType != null && wicketType.isNotEmpty) {
-      return 'WICKET · $wicketType';
+      return 'WICKET \u00b7 $wicketType';
     }
     return type.replaceAll('_', ' ');
   }
@@ -265,71 +575,27 @@ class _EventsCard extends StatelessWidget {
   }
 }
 
-class _WinnerCard extends StatelessWidget {
-  final RefereeMatchResultResponse? result;
-
-  const _WinnerCard({required this.result});
-
-  @override
-  Widget build(BuildContext context) {
-    final winner = result?.winnerTeamName;
-    final message = result?.message;
-    final pending = result == null || result!.isPending;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: const Color(0xFF121A14),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0x802BB673)),
-      ),
-      child: Column(
-        children: [
-          Icon(
-            pending ? Icons.hourglass_top_rounded : Icons.emoji_events_rounded,
-            color: const Color(0xFF2BB673),
-            size: 34,
-          ),
-          const SizedBox(height: 10),
-          Text(
-            pending ? 'Result pending' : (winner ?? 'Match ended'),
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          if (message != null && message.trim().isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Color(0xFFA0A0A0),
-                fontSize: 13,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _AvailabilityBanner extends StatelessWidget {
+class _AvailabilityNotice extends StatelessWidget {
+  final double scale;
   final RefereeScorecardAvailability availability;
 
-  const _AvailabilityBanner({required this.availability});
+  const _AvailabilityNotice({required this.scale, required this.availability});
 
   @override
   Widget build(BuildContext context) {
     final complete = availability.isComplete;
+    final color = complete ? const Color(0xFF2BB673) : const Color(0xFFF4B41A);
+    final message = availability.message?.trim();
+    final text = message != null && message.isNotEmpty
+        ? message
+        : complete
+            ? 'Scorecard verified from the ball-by-ball ledger.'
+            : 'Player statistics are not available for this match.';
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(12 * scale),
       decoration: BoxDecoration(
         color: complete ? const Color(0x142BB673) : const Color(0x14F4B41A),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(14 * scale),
         border: Border.all(
           color: complete ? const Color(0x802BB673) : const Color(0x80F4B41A),
         ),
@@ -339,19 +605,17 @@ class _AvailabilityBanner extends StatelessWidget {
         children: [
           Icon(
             complete ? Icons.verified_rounded : Icons.info_outline_rounded,
-            color: complete ? const Color(0xFF2BB673) : const Color(0xFFF4B41A),
-            size: 18,
+            color: color,
+            size: 18 * scale,
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8 * scale),
           Expanded(
             child: Text(
-              availability.message ??
-                  (complete
-                      ? 'Scorecard verified from the ball-by-ball ledger.'
-                      : 'Player statistics are not available for this match.'),
-              style: const TextStyle(
-                color: Color(0xFFA0A0A0),
-                fontSize: 12,
+              text,
+              style: TextStyle(
+                color: const Color(0xFFA0A0A0),
+                fontSize: 12 * scale,
+                fontWeight: FontWeight.w500,
                 height: 1.35,
               ),
             ),
@@ -362,298 +626,42 @@ class _AvailabilityBanner extends StatelessWidget {
   }
 }
 
-class _TeamTotalsCard extends StatelessWidget {
-  final RefereeScorecardResponse scorecard;
+class _StatusNotice extends StatelessWidget {
+  final double scale;
+  final String message;
 
-  const _TeamTotalsCard({required this.scorecard});
-
-  @override
-  Widget build(BuildContext context) {
-    final names = {
-      for (final team in scorecard.match.teams) '${team.id}': team.name,
-    };
-    return _Panel(
-      title: 'Score Summary',
-      child: Column(
-        children: [
-          for (final entry in scorecard.teamTotals.entries)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      names[entry.key] ?? 'Team ${entry.key}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    entry.value.scoreText,
-                    style: const TextStyle(
-                      color: Color(0xFF2BB673),
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Text(
-                    '${entry.value.overs ?? '0.0'} ov',
-                    style: const TextStyle(
-                      color: Color(0xFFA0A0A0),
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _InningsCard extends StatelessWidget {
-  final RefereeScorecardInnings innings;
-  final bool superOver;
-
-  const _InningsCard({required this.innings, this.superOver = false});
-
-  @override
-  Widget build(BuildContext context) {
-    final title = superOver
-        ? 'Super Over ${innings.inningsNumber}'
-        : 'Innings ${innings.inningsNumber}';
-    return _Panel(
-      title: '$title · ${innings.battingTeamName ?? ''}',
-      trailing: innings.totals.scoreText,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (innings.batting.isNotEmpty) ...[
-            const _SectionLabel('Batting'),
-            for (final bat in innings.batting)
-              _StatRow(
-                name: bat.name,
-                value: '${bat.runs} (${bat.ballsFaced})',
-                detail: bat.dismissal ?? bat.status ?? '',
-              ),
-          ],
-          if (innings.bowling.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            const _SectionLabel('Bowling'),
-            for (final bowl in innings.bowling)
-              _StatRow(
-                name: bowl.name,
-                value: '${bowl.wickets}/${bowl.runsConceded}',
-                detail: '${bowl.overs ?? '0.0'} ov',
-              ),
-          ],
-          if (innings.fallOfWickets.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            const _SectionLabel('Fall of Wickets'),
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: [
-                for (final fow in innings.fallOfWickets)
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: const Color(0x1AFFFFFF),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      '${fow.score ?? ''}/${fow.wicketNumber}',
-                      style: const TextStyle(
-                        color: Color(0xFFA0A0A0),
-                        fontSize: 11,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _Panel extends StatelessWidget {
-  final String title;
-  final String? trailing;
-  final Widget child;
-
-  const _Panel({required this.title, this.trailing, required this.child});
+  const _StatusNotice({required this.scale, required this.message});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      padding: EdgeInsets.all(14 * scale),
       decoration: BoxDecoration(
-        color: const Color(0xFF12161C),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0x1AFFFFFF)),
+        color: const Color(0x14F4B41A),
+        borderRadius: BorderRadius.circular(14 * scale),
+        border: Border.all(color: const Color(0x80F4B41A)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              if (trailing != null)
-                Text(
-                  trailing!,
-                  style: const TextStyle(
-                    color: Color(0xFF2BB673),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          child,
-        ],
-      ),
-    );
-  }
-}
-
-class _SectionLabel extends StatelessWidget {
-  final String text;
-
-  const _SectionLabel(this.text);
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Text(
-        text.toUpperCase(),
-        style: const TextStyle(
-          color: Color(0xFF7AD3FF),
-          fontSize: 10,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.6,
-        ),
-      ),
-    );
-  }
-}
-
-class _StatRow extends StatelessWidget {
-  final String name;
-  final String value;
-  final String detail;
-
-  const _StatRow({
-    required this.name,
-    required this.value,
-    required this.detail,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         children: [
+          Icon(
+            Icons.hourglass_top_rounded,
+            color: const Color(0xFFF4B41A),
+            size: 18 * scale,
+          ),
+          SizedBox(width: 8 * scale),
           Expanded(
             child: Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: Colors.white, fontSize: 12),
-            ),
-          ),
-          if (detail.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(right: 10),
-              child: Text(
-                detail,
-                style: const TextStyle(
-                  color: Color(0xFFA0A0A0),
-                  fontSize: 10,
-                ),
+              message,
+              style: TextStyle(
+                color: const Color(0xFFF3EEE2),
+                fontSize: 13 * scale,
+                fontWeight: FontWeight.w500,
+                height: 1.35,
               ),
-            ),
-          Text(
-            value,
-            style: const TextStyle(
-              color: Color(0xFF2BB673),
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _InfoCard extends StatelessWidget {
-  final String title;
-  final String value;
-
-  const _InfoCard({required this.title, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return _Panel(
-      title: title,
-      child: Text(
-        value,
-        style: const TextStyle(
-          color: Color(0xFF2BB673),
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
-}
-
-class _ErrorView extends StatelessWidget {
-  final String message;
-  final VoidCallback onRetry;
-
-  const _ErrorView({required this.message, required this.onRetry});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.error_outline, color: Color(0xFFFE464B)),
-            const SizedBox(height: 10),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Color(0xFFA0A0A0), fontSize: 12),
-            ),
-            const SizedBox(height: 14),
-            FilledButton(onPressed: onRetry, child: const Text('Retry')),
-          ],
-        ),
       ),
     );
   }

@@ -1,0 +1,2927 @@
+{
+  "schema": "dev-export-coverage",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:38:54.522Z",
+  "summary": {
+    "CONSTRAINT_LAYOUT": 292,
+    "MULTIPLE_FILLS": 38,
+    "HIDDEN_LAYER_INCLUDED": 2,
+    "FIXED_TEXT_BOX": 49,
+    "MISSING_FONT": 1,
+    "HEURISTIC_COMPONENTS": 1
+  },
+  "globalWarnings": [
+    {
+      "code": "MIXED_FONT_WEIGHT",
+      "family": "Quicksand",
+      "message": "Font Quicksand has mixed weights across text runs. Resolve weights from styledSegments when rendering."
+    },
+    {
+      "code": "HEURISTIC_COMPONENTS",
+      "message": "150 repeated structures were detected heuristically. Review their props and variants in central-ui.json."
+    }
+  ],
+  "screens": [
+    {
+      "index": 1,
+      "screen": "New Referee Booking",
+      "name": "New Referee Booking",
+      "folder": "screens/01_New-Referee-Booking",
+      "json": "screens/01_New-Referee-Booking/New-Referee-Booking.json",
+      "warningCount": 0,
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "index": 2,
+      "screen": "Line 19",
+      "name": "Line 19",
+      "folder": "screens/02_Line-19",
+      "json": "screens/02_Line-19/Line-19.json",
+      "warningCount": 0,
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "index": 3,
+      "screen": "Home",
+      "name": "Home",
+      "folder": "screens/03_Home",
+      "json": "screens/03_Home/Home.json",
+      "warningCount": 39,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23124;1:757",
+          "path": "Home / Frame 1261154190 / Frame 1261154422 / Frame 2 / danger / vuesax/bold/danger / danger / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23124;1:758",
+          "path": "Home / Frame 1261154190 / Frame 1261154422 / Frame 2 / danger / vuesax/bold/danger / danger / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:23130",
+          "path": "Home / Frame 1261154190 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23142;1:37058",
+          "path": "Home / Frame 1261154190 / Section / Frame 1261154697 / Frame 1261154696 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23142;1:37059",
+          "path": "Home / Frame 1261154190 / Section / Frame 1261154697 / Frame 1261154696 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23142;1:37060",
+          "path": "Home / Frame 1261154190 / Section / Frame 1261154697 / Frame 1261154696 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:23149",
+          "path": "Home / Frame 1261154190 / Frame 1261154188 / Section",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "HIDDEN_LAYER_INCLUDED",
+          "nodeId": "4532:23182",
+          "path": "Home / Frame 1261154190 / Frame 1261154188 / Section / Frame 1261154581 / Frame 1261154550 / Container / Frame 1000006156 / Frame 1261154318 / Dark Gray Wingback C",
+          "message": "Hidden layer is included. Keep it hidden in the frontend unless it is needed."
+        },
+        {
+          "code": "HIDDEN_LAYER_INCLUDED",
+          "nodeId": "4532:23187",
+          "path": "Home / Frame 1261154190 / Frame 1261154188 / Section / Frame 1261154581 / Frame 1261154550 / Container / Frame 1000006156 / Frame 1261154319 / Dark Gray Wingback C",
+          "message": "Hidden layer is included. Keep it hidden in the frontend unless it is needed."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23247",
+          "path": "Home / Frame 1261154190 / Frame 1261154190 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23248",
+          "path": "Home / Frame 1261154190 / Frame 1261154190 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23249",
+          "path": "Home / Frame 1261154190 / Frame 1261154190 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23250",
+          "path": "Home / Frame 1261154190 / Frame 1261154190 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23255",
+          "path": "Home / Frame 1261154190 / Frame 1261154190 / Frame 1261154290 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23256",
+          "path": "Home / Frame 1261154190 / Frame 1261154190 / Frame 1261154290 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23257",
+          "path": "Home / Frame 1261154190 / Frame 1261154190 / Frame 1261154290 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23258",
+          "path": "Home / Frame 1261154190 / Frame 1261154190 / Frame 1261154290 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23263",
+          "path": "Home / Frame 1261154190 / Frame 1261154190 / Frame 1261154291 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23264",
+          "path": "Home / Frame 1261154190 / Frame 1261154190 / Frame 1261154291 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23265",
+          "path": "Home / Frame 1261154190 / Frame 1261154190 / Frame 1261154291 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23266",
+          "path": "Home / Frame 1261154190 / Frame 1261154190 / Frame 1261154291 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23487",
+          "path": "Home / Frame 1000003334 / Frame 1000003336 / Frame 1000003338 / bell / Group / Path",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23488",
+          "path": "Home / Frame 1000003334 / Frame 1000003336 / Frame 1000003338 / bell / Group / Path",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23494;1841:1539",
+          "path": "Home / Navbar / Home / Home / Group 1000006147 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23494;1841:1540",
+          "path": "Home / Navbar / Home / Home / Group 1000006147 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23495;1841:1630",
+          "path": "Home / Navbar / Tournaments / Tournaments / Group / Vector (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23495;1841:1631",
+          "path": "Home / Navbar / Tournaments / Tournaments / Group / Vector (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23495;1841:1633",
+          "path": "Home / Navbar / Tournaments / Tournaments / Group / Vector (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23495;1841:1634",
+          "path": "Home / Navbar / Tournaments / Tournaments / Group / Vector (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23495;1841:1635",
+          "path": "Home / Navbar / Tournaments / Tournaments / Group / Vector (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23496;1841:1586",
+          "path": "Home / Navbar / Live Matches / Live Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23496;1841:1587",
+          "path": "Home / Navbar / Live Matches / Live Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23496;1841:1588",
+          "path": "Home / Navbar / Live Matches / Live Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23496;1841:1591",
+          "path": "Home / Navbar / Live Matches / Live Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23496;1841:1592",
+          "path": "Home / Navbar / Live Matches / Live Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23496;1841:1594",
+          "path": "Home / Navbar / Live Matches / Live Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23496;1841:1595",
+          "path": "Home / Navbar / Live Matches / Live Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23496;1841:1596",
+          "path": "Home / Navbar / Live Matches / Live Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23498;1841:1651",
+          "path": "Home / Navbar / Profile / Profile / Group 1000006151 / Selected Profile / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/04_Referees",
+      "json": "screens/04_Referees/Referees.json",
+      "warningCount": 12,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:22001",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22014",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22015",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22016",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:22028",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22041",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22042",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22043",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:22063",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22083",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006157 / per match",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:22086",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22106",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006157 / per match",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/05_Referees",
+      "json": "screens/05_Referees/Referees.json",
+      "warningCount": 8,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22151",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Subtract / Fill-1",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22152",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Subtract / Subtract",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22153",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Fill-1",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22154",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Union",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22170",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Subtract / Fill-1",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22171",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Subtract / Subtract",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22172",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Fill-1",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22173",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Union",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/06_Referees",
+      "json": "screens/06_Referees/Referees.json",
+      "warningCount": 6,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22345",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22346",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22347",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22348",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22349",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22350",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/07_Referees",
+      "json": "screens/07_Referees/Referees.json",
+      "warningCount": 7,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22526",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22527",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22528",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22529",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22530",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22531",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22550",
+          "path": "Referees / Frame 1261154190 / Frame 1261154774 / Frame 1261154765 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/08_Referees",
+      "json": "screens/08_Referees/Referees.json",
+      "warningCount": 8,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22759",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22760",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22761",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22762",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22763",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22764",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22784",
+          "path": "Referees / Frame 1261154190 / Frame 1261154774 / Frame 1261154765 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22785",
+          "path": "Referees / Frame 1261154190 / Frame 1261154774 / Frame 1261154765 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/09_Referees",
+      "json": "screens/09_Referees/Referees.json",
+      "warningCount": 9,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22984",
+          "path": "Referees / Frame 1261154190 / DocCard / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22985",
+          "path": "Referees / Frame 1261154190 / DocCard / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:22992;1:1197",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154778 / Frame 1261154772 / Frame 1261154779 / share / vuesax/linear/flash / flash / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:22992;1:1198",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154778 / Frame 1261154772 / Frame 1261154779 / share / vuesax/linear/flash / flash / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23014;1:38474",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154779 / Frame 1261154772 / Frame 1261154779 / profile-2user / vuesax/linear/profile-2user / profile-2user / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23014;1:38475",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154779 / Frame 1261154772 / Frame 1261154779 / profile-2user / vuesax/linear/profile-2user / profile-2user / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23014;1:38476",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154779 / Frame 1261154772 / Frame 1261154779 / profile-2user / vuesax/linear/profile-2user / profile-2user / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23014;1:38477",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154779 / Frame 1261154772 / Frame 1261154779 / profile-2user / vuesax/linear/profile-2user / profile-2user / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23014;1:38478",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154779 / Frame 1261154772 / Frame 1261154779 / profile-2user / vuesax/linear/profile-2user / profile-2user / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "screen": "Your Sponsorship",
+      "name": "Your Sponsorship",
+      "folder": "screens/10_Your-Sponsorship",
+      "json": "screens/10_Your-Sponsorship/Your-Sponsorship.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24527",
+          "path": "Your Sponsorship / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24528",
+          "path": "Your Sponsorship / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "screen": "Confirm Booking",
+      "name": "Confirm Booking",
+      "folder": "screens/11_Confirm-Booking",
+      "json": "screens/11_Confirm-Booking/Confirm-Booking.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:25090",
+          "path": "Confirm Booking / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:25091",
+          "path": "Confirm Booking / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "screen": "Payment",
+      "name": "Payment",
+      "folder": "screens/12_Payment",
+      "json": "screens/12_Payment/Payment.json",
+      "warningCount": 19,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:25471",
+          "path": "Payment / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:25472",
+          "path": "Payment / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25489",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25490",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25491",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25492",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25497",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25498",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25499",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25500",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25506",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / Group 1000000955 / Stroke 3",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25509;3:5143",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25509;3:5144",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25509;3:5145",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25509;3:5146",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25512;3:5143",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25512;3:5144",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25512;3:5145",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25512;3:5146",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "screen": "Cricket Match",
+      "name": "Cricket Match",
+      "folder": "screens/13_Cricket-Match",
+      "json": "screens/13_Cricket-Match/Cricket-Match.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:24257",
+          "path": "Cricket Match / Frame 1000003334 / Frame 1000003335 / Group 1000003334 / Group 3 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:24285",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "screen": "Referees Bookings",
+      "name": "Referees Bookings",
+      "folder": "screens/14_Referees-Bookings",
+      "json": "screens/14_Referees-Bookings/Referees-Bookings.json",
+      "warningCount": 0,
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "index": 15,
+      "screen": "Quick Booking",
+      "name": "Quick Booking",
+      "folder": "screens/15_Quick-Booking",
+      "json": "screens/15_Quick-Booking/Quick-Booking.json",
+      "warningCount": 0,
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "index": 16,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/16_Referees",
+      "json": "screens/16_Referees/Referees.json",
+      "warningCount": 8,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22247",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Subtract / Fill-1",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22248",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Subtract / Subtract",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22249",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Fill-1",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22250",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154291 / Frame 1171275310 / SVG / Soccer / 11 / Union",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22266",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Subtract / Fill-1",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22267",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Subtract / Subtract",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22268",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Fill-1",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22269",
+          "path": "Referees / Frame 1261154190 / Frame 1171275289 / Frame 1261154293 / Frame 1171275310 / SVG / Soccer / 11 / Union",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/17_Referees",
+      "json": "screens/17_Referees/Referees.json",
+      "warningCount": 6,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22405",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22406",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22407",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22408",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22409",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22410",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/18_Referees",
+      "json": "screens/18_Referees/Referees.json",
+      "warningCount": 7,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22604",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22605",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22606",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22607",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22608",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22609",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22628",
+          "path": "Referees / Frame 1261154190 / Frame 1261154774 / Frame 1261154765 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/19_Referees",
+      "json": "screens/19_Referees/Referees.json",
+      "warningCount": 8,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22836",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22837",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22838",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22839",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22840",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22841",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22861",
+          "path": "Referees / Frame 1261154190 / Frame 1261154774 / Frame 1261154765 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22862",
+          "path": "Referees / Frame 1261154190 / Frame 1261154774 / Frame 1261154765 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/20_Referees",
+      "json": "screens/20_Referees/Referees.json",
+      "warningCount": 9,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:23072",
+          "path": "Referees / Frame 1261154190 / DocCard / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:23073",
+          "path": "Referees / Frame 1261154190 / DocCard / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23080;1:1197",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154778 / Frame 1261154772 / Frame 1261154779 / share / vuesax/linear/flash / flash / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23080;1:1198",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154778 / Frame 1261154772 / Frame 1261154779 / share / vuesax/linear/flash / flash / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23102;1:38474",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154779 / Frame 1261154772 / Frame 1261154779 / profile-2user / vuesax/linear/profile-2user / profile-2user / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23102;1:38475",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154779 / Frame 1261154772 / Frame 1261154779 / profile-2user / vuesax/linear/profile-2user / profile-2user / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23102;1:38476",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154779 / Frame 1261154772 / Frame 1261154779 / profile-2user / vuesax/linear/profile-2user / profile-2user / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23102;1:38477",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154779 / Frame 1261154772 / Frame 1261154779 / profile-2user / vuesax/linear/profile-2user / profile-2user / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23102;1:38478",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154779 / Frame 1261154772 / Frame 1261154779 / profile-2user / vuesax/linear/profile-2user / profile-2user / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "screen": "Your Sponsorship",
+      "name": "Your Sponsorship",
+      "folder": "screens/21_Your-Sponsorship",
+      "json": "screens/21_Your-Sponsorship/Your-Sponsorship.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24695",
+          "path": "Your Sponsorship / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24696",
+          "path": "Your Sponsorship / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "screen": "Your Sponsorship",
+      "name": "Your Sponsorship",
+      "folder": "screens/22_Your-Sponsorship",
+      "json": "screens/22_Your-Sponsorship/Your-Sponsorship.json",
+      "warningCount": 6,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24779",
+          "path": "Your Sponsorship / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24780",
+          "path": "Your Sponsorship / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:24804",
+          "path": "Your Sponsorship / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24824",
+          "path": "Your Sponsorship / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006157 / per match",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:24829",
+          "path": "Your Sponsorship / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24849",
+          "path": "Your Sponsorship / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006157 / per match",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "screen": "Confirm Booking",
+      "name": "Confirm Booking",
+      "folder": "screens/23_Confirm-Booking",
+      "json": "screens/23_Confirm-Booking/Confirm-Booking.json",
+      "warningCount": 6,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:24968",
+          "path": "Confirm Booking / Frame 1261154190 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:24982",
+          "path": "Confirm Booking / Frame 1261154190 / STAT CHIPS / Background+Border",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:24987",
+          "path": "Confirm Booking / Frame 1261154190 / STAT CHIPS / Background+Border",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:24990",
+          "path": "Confirm Booking / Frame 1261154190 / STAT CHIPS / Background+Border",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:25046",
+          "path": "Confirm Booking / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:25047",
+          "path": "Confirm Booking / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "screen": "Confirm Booking",
+      "name": "Confirm Booking",
+      "folder": "screens/24_Confirm-Booking",
+      "json": "screens/24_Confirm-Booking/Confirm-Booking.json",
+      "warningCount": 0,
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "index": 25,
+      "screen": "Payment",
+      "name": "Payment",
+      "folder": "screens/25_Payment",
+      "json": "screens/25_Payment/Payment.json",
+      "warningCount": 18,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25169",
+          "path": "Payment / Frame 1261154190 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25194",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25195",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25196",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25197",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25202",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25203",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25204",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25205",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25211",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / Group 1000000955 / Stroke 3",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25214;3:5143",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25214;3:5144",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25214;3:5145",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25214;3:5146",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25217;3:5143",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25217;3:5144",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25217;3:5145",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25217;3:5146",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "screen": "Cricket Match",
+      "name": "Cricket Match",
+      "folder": "screens/26_Cricket-Match",
+      "json": "screens/26_Cricket-Match/Cricket-Match.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:24346",
+          "path": "Cricket Match / Frame 1000003334 / Frame 1000003335 / Group 1000003334 / Group 3 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:24374",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "screen": "Choose Your Referee Booking",
+      "name": "Choose Your Referee Booking",
+      "folder": "screens/27_Choose-Your-Referee-Booking",
+      "json": "screens/27_Choose-Your-Referee-Booking/Choose-Your-Referee-Booking.json",
+      "warningCount": 0,
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "index": 28,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/28_Referees",
+      "json": "screens/28_Referees/Referees.json",
+      "warningCount": 6,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22465",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22466",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22467",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22468",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22469",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22470",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/29_Referees",
+      "json": "screens/29_Referees/Referees.json",
+      "warningCount": 7,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22682",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22683",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22684",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22685",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22686",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22687",
+          "path": "Referees / Frame 1261154190 / Frame 1261154775 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22706",
+          "path": "Referees / Frame 1261154190 / Frame 1261154774 / Frame 1261154765 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/30_Referees",
+      "json": "screens/30_Referees/Referees.json",
+      "warningCount": 8,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22913",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22914",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22915",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22916",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22917",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:22918",
+          "path": "Referees / Frame 1261154190 / Frame 1261154376 / Frame 1261154275 / DocCard / gps / gps / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22938",
+          "path": "Referees / Frame 1261154190 / Frame 1261154774 / Frame 1261154765 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:22939",
+          "path": "Referees / Frame 1261154190 / Frame 1261154774 / Frame 1261154765 / Frame 1261154764 / Frame 1261154765 / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "screen": "Your Sponsorship",
+      "name": "Your Sponsorship",
+      "folder": "screens/31_Your-Sponsorship",
+      "json": "screens/31_Your-Sponsorship/Your-Sponsorship.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24611",
+          "path": "Your Sponsorship / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24612",
+          "path": "Your Sponsorship / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "screen": "Confirm Booking",
+      "name": "Confirm Booking",
+      "folder": "screens/32_Confirm-Booking",
+      "json": "screens/32_Confirm-Booking/Confirm-Booking.json",
+      "warningCount": 6,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25349",
+          "path": "Confirm Booking / Frame 1261154190 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25363",
+          "path": "Confirm Booking / Frame 1261154190 / STAT CHIPS / Background+Border",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25368",
+          "path": "Confirm Booking / Frame 1261154190 / STAT CHIPS / Background+Border",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25371",
+          "path": "Confirm Booking / Frame 1261154190 / STAT CHIPS / Background+Border",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:25427",
+          "path": "Confirm Booking / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / KPHB Indoor Stadium",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:25428",
+          "path": "Confirm Booking / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154776 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "screen": "Confirm Booking",
+      "name": "Confirm Booking",
+      "folder": "screens/33_Confirm-Booking",
+      "json": "screens/33_Confirm-Booking/Confirm-Booking.json",
+      "warningCount": 1,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25254",
+          "path": "Confirm Booking / Frame 1261154190 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "screen": "Payment",
+      "name": "Payment",
+      "folder": "screens/34_Payment",
+      "json": "screens/34_Payment/Payment.json",
+      "warningCount": 18,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25550",
+          "path": "Payment / Frame 1261154190 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25575",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25576",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25577",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25578",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25583",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25584",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25585",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25586",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25592",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / Group 1000000955 / Stroke 3",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25595;3:5143",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25595;3:5144",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25595;3:5145",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25595;3:5146",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25598;3:5143",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25598;3:5144",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25598;3:5145",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25598;3:5146",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "screen": "Cricket Match",
+      "name": "Cricket Match",
+      "folder": "screens/35_Cricket-Match",
+      "json": "screens/35_Cricket-Match/Cricket-Match.json",
+      "warningCount": 2,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:24441",
+          "path": "Cricket Match / Frame 1000003334 / Frame 1000003335 / Group 1000003334 / Group 3 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:24469",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "screen": "Rebooking Referee",
+      "name": "Rebooking Referee",
+      "folder": "screens/36_Rebooking-Referee",
+      "json": "screens/36_Rebooking-Referee/Rebooking-Referee.json",
+      "warningCount": 0,
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "index": 37,
+      "screen": "Group 1000007056",
+      "name": "Group 1000007056",
+      "folder": "screens/37_Group-1000007056",
+      "json": "screens/37_Group-1000007056/Group-1000007056.json",
+      "warningCount": 0,
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "index": 38,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/38_Referees",
+      "json": "screens/38_Referees/Referees.json",
+      "warningCount": 12,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25681",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25691;1:504",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25691;1:505",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25691;1:506",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25703",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25716",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25717",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25718",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25738",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:25758",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006157 / per match",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25761",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:25781",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006157 / per match",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "screen": "Booking Details - Upcoming",
+      "name": "Booking Details - Upcoming",
+      "folder": "screens/39_Booking-Details-Upcoming",
+      "json": "screens/39_Booking-Details-Upcoming/Booking-Details-Upcoming.json",
+      "warningCount": 9,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:9858;1:504",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:9858;1:505",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:9858;1:506",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4565:9861",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4565:9896",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154764 / DocCard / Frame 1261154765 / Frame 1261154758 / Kondapur, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:9921;1:37094",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:9921;1:37095",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:9921;1:37096",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:9921;1:37097",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "screen": "Booking Details - Upcoming",
+      "name": "Booking Details - Upcoming",
+      "folder": "screens/40_Booking-Details-Upcoming",
+      "json": "screens/40_Booking-Details-Upcoming/Booking-Details-Upcoming.json",
+      "warningCount": 9,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:9961;1:504",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:9961;1:505",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:9961;1:506",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4565:9964",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4565:10005",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154764 / DocCard / Frame 1261154765 / Frame 1261154758 / Kondapur, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:10031;1:37094",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:10031;1:37095",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:10031;1:37096",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4565:10031;1:37097",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "screen": "Booking Details - Upcoming",
+      "name": "Booking Details - Upcoming",
+      "folder": "screens/41_Booking-Details-Upcoming",
+      "json": "screens/41_Booking-Details-Upcoming/Booking-Details-Upcoming.json",
+      "warningCount": 9,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23534;1:504",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23534;1:505",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23534;1:506",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:23537",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:23572",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154764 / DocCard / Frame 1261154765 / Frame 1261154758 / Kondapur, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23598;1:37094",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23598;1:37095",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23598;1:37096",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23598;1:37097",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "screen": "Booking Details - Ongoing",
+      "name": "Booking Details - Ongoing",
+      "folder": "screens/42_Booking-Details-Ongoing",
+      "json": "screens/42_Booking-Details-Ongoing/Booking-Details-Ongoing.json",
+      "warningCount": 9,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23758",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23759",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23760",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:23763",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:23803",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154764 / DocCard / Frame 1261154765 / Frame 1261154758 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23826;1:37094",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23826;1:37095",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23826;1:37096",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23826;1:37097",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "screen": "Booking Details - Completed",
+      "name": "Booking Details - Completed",
+      "folder": "screens/43_Booking-Details-Completed",
+      "json": "screens/43_Booking-Details-Completed/Booking-Details-Completed.json",
+      "warningCount": 4,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:24000",
+          "path": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:24002",
+          "path": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:24005",
+          "path": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24042",
+          "path": "Booking Details - Completed / Frame 1261154190 / Frame 1261154751 / DocCard / Upto 3.5% Cashback",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "screen": "Group 1000007054",
+      "name": "Group 1000007054",
+      "folder": "screens/44_Group-1000007054",
+      "json": "screens/44_Group-1000007054/Group-1000007054.json",
+      "warningCount": 0,
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "index": 45,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/45_Referees",
+      "json": "screens/45_Referees/Referees.json",
+      "warningCount": 8,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25832",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25845",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25846",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:25847",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25867",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:25887",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006157 / per match",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25890",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:25910",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006157 / per match",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "screen": "Booking Details - Ongoing",
+      "name": "Booking Details - Ongoing",
+      "folder": "screens/46_Booking-Details-Ongoing",
+      "json": "screens/46_Booking-Details-Ongoing/Booking-Details-Ongoing.json",
+      "warningCount": 9,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23879",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23880",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23881",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:23884",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:23924",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154764 / DocCard / Frame 1261154765 / Frame 1261154758 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23947;1:37094",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23947;1:37095",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23947;1:37096",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23947;1:37097",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "screen": "Booking Details - Completed",
+      "name": "Booking Details - Completed",
+      "folder": "screens/47_Booking-Details-Completed",
+      "json": "screens/47_Booking-Details-Completed/Booking-Details-Completed.json",
+      "warningCount": 4,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:24193",
+          "path": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:24195",
+          "path": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:24198",
+          "path": "Booking Details - Completed / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24235",
+          "path": "Booking Details - Completed / Frame 1261154190 / Frame 1261154751 / DocCard / Upto 3.5% Cashback",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "screen": "Booking Details - Upcoming",
+      "name": "Booking Details - Upcoming",
+      "folder": "screens/48_Booking-Details-Upcoming",
+      "json": "screens/48_Booking-Details-Upcoming/Booking-Details-Upcoming.json",
+      "warningCount": 13,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26384;1:504",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26384;1:505",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26384;1:506",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:26387",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:26422",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154764 / DocCard / Frame 1261154765 / Frame 1261154758 / Kondapur, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26448;1:37094",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26448;1:37095",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26448;1:37096",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26448;1:37097",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26452;1:37094",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26452;1:37095",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26452;1:37096",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26452;1:37097",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "screen": "Ongoing",
+      "name": "Ongoing",
+      "folder": "screens/49_Ongoing",
+      "json": "screens/49_Ongoing/Ongoing.json",
+      "warningCount": 0,
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "index": 50,
+      "screen": "Booking Details - Upcoming",
+      "name": "Booking Details - Upcoming",
+      "folder": "screens/50_Booking-Details-Upcoming",
+      "json": "screens/50_Booking-Details-Upcoming/Booking-Details-Upcoming.json",
+      "warningCount": 6,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23654;1:504",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154914 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23654;1:505",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154914 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:23654;1:506",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154914 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:23657",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154914 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23680",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154912 / STAT CHIPS / Background+Border",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:23683",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154912 / STAT CHIPS / Background+Border",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "screen": "Payment",
+      "name": "Payment",
+      "folder": "screens/51_Payment",
+      "json": "screens/51_Payment/Payment.json",
+      "warningCount": 21,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26152;1:504",
+          "path": "Payment / Frame 1261154190 / Frame 1261154919 / DocCard / Frame 1261154918 / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26152;1:505",
+          "path": "Payment / Frame 1261154190 / Frame 1261154919 / DocCard / Frame 1261154918 / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26152;1:506",
+          "path": "Payment / Frame 1261154190 / Frame 1261154919 / DocCard / Frame 1261154918 / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:26155",
+          "path": "Payment / Frame 1261154190 / Frame 1261154919 / DocCard / Frame 1261154918 / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:26188",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:26189",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:26190",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:26191",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:26196",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:26197",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:26198",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:26199",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:26205",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / Group 1000000955 / Stroke 3",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26208;3:5143",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26208;3:5144",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26208;3:5145",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26208;3:5146",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26211;3:5143",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26211;3:5144",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26211;3:5145",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26211;3:5146",
+          "path": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "screen": "Cricket Match",
+      "name": "Cricket Match",
+      "folder": "screens/52_Cricket-Match",
+      "json": "screens/52_Cricket-Match/Cricket-Match.json",
+      "warningCount": 1,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "4532:26054",
+          "path": "Cricket Match / Frame 1000003334 / Frame 1000003335 / Group 1000003334 / Group 3 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "screen": "Booking Details - Upcoming",
+      "name": "Booking Details - Upcoming",
+      "folder": "screens/53_Booking-Details-Upcoming",
+      "json": "screens/53_Booking-Details-Upcoming/Booking-Details-Upcoming.json",
+      "warningCount": 13,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26279;1:504",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26279;1:505",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26279;1:506",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 1261154584 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:26282",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:26317",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154764 / DocCard / Frame 1261154765 / Frame 1261154758 / Kondapur, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26343;1:37094",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26343;1:37095",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26343;1:37096",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26343;1:37097",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26347;1:37094",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26347;1:37095",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26347;1:37096",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:26347;1:37097",
+          "path": "Booking Details - Upcoming / Frame 1261154190 / Frame 1261154765 / Bars / Nav Bars: Large / review / timer / vuesax/linear/timer / timer / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "screen": "Extend Booking",
+      "name": "Extend Booking",
+      "folder": "screens/54_Extend-Booking",
+      "json": "screens/54_Extend-Booking/Extend-Booking.json",
+      "warningCount": 0,
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "index": 55,
+      "screen": "Referees",
+      "name": "Referees",
+      "folder": "screens/55_Referees",
+      "json": "screens/55_Referees/Referees.json",
+      "warningCount": 8,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25961",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25971;1:504",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25971;1:505",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:25971;1:506",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:25991",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:26011",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006157 / per match",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:26014",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:26034",
+          "path": "Referees / Frame 1261154190 / Frame 1261154716 / Frame 1261154756 / DocCard / Frame 1261154258 / Frame 1000006157 / per match",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "screen": "Booking Details - Ongoing",
+      "name": "Booking Details - Ongoing",
+      "folder": "screens/56_Booking-Details-Ongoing",
+      "json": "screens/56_Booking-Details-Ongoing/Booking-Details-Ongoing.json",
+      "warningCount": 10,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:24080;1:504",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 30 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:24080;1:505",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 30 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:24080;1:506",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / DocCard / Frame 1261154763 / Frame 30 / tick-circle / vuesax/linear/tick-circle / tick-circle / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "4532:24083",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / DocCard / Frame 1261154759 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "FIXED_TEXT_BOX",
+          "nodeId": "4532:24130",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154764 / DocCard / Frame 1261154765 / Frame 1261154758 / Kompally, Hyderabad",
+          "message": "Text box is fixed. Verify overflow and wrapping behavior."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:24153;1:22690",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / repeat / vuesax/linear/repeat / repeat / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:24153;1:22691",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / repeat / vuesax/linear/repeat / repeat / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:24153;1:22692",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / repeat / vuesax/linear/repeat / repeat / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:24153;1:22693",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / repeat / vuesax/linear/repeat / repeat / Group / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I4532:24153;1:22694",
+          "path": "Booking Details - Ongoing / Frame 1261154190 / Frame 1261154751 / Bars / Nav Bars: Large / review / repeat / vuesax/linear/repeat / repeat / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "screen": "Group 1000007055",
+      "name": "Group 1000007055",
+      "folder": "screens/57_Group-1000007055",
+      "json": "screens/57_Group-1000007055/Group-1000007055.json",
+      "warningCount": 0,
+      "truncated": false,
+      "warnings": []
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+// Figma Incoming Requests Details (08) + state variants (14/16/17/107/109).
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:referee_data/referee_data.dart';
@@ -6,17 +7,27 @@ import 'package:ui_kit/ui_kit.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/di/dependency_injector.dart';
 import '../../../../core/match_request/match_request_refresh.dart';
-import '../widgets/referee_request_widgets.dart';
+import '../widgets/requests/decline_request_sheet.dart';
+import '../widgets/requests/request_flow_helpers.dart';
+import '../widgets/requests/request_state_views.dart';
+import '../widgets/requests/request_tokens.dart';
+import '../widgets/requests/requests_regions.dart';
 
-/// Figma `05_Incoming_Requests_Details` — request detail page.
 class RequestDetailsScreen extends StatefulWidget {
   final RefereeMatchRequestResponse? request;
   final String? requestId;
+  final Future<void> Function(
+    RefereeMatchRequestResponse request,
+    String reason,
+  )? declineRequest;
+  final VoidCallback? onStartExtendedSession;
 
   const RequestDetailsScreen({
     super.key,
     this.request,
     this.requestId,
+    this.declineRequest,
+    this.onStartExtendedSession,
   });
 
   @override
@@ -51,6 +62,12 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen> {
     return null;
   }
 
+  void _retry() {
+    setState(() {
+      _future = _load();
+    });
+  }
+
   Future<void> _accept(RefereeMatchRequestResponse request) async {
     await context.push(
       '${AppRouter.acceptBookingRoute}?requestId=${request.assignmentId ?? request.id}',
@@ -59,30 +76,65 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen> {
   }
 
   Future<void> _decline(RefereeMatchRequestResponse request) async {
+    final result = await showDeclineRequestSheet(context, request: request);
+    if (result == null || !mounted) return;
     setState(() => _declining = true);
     try {
       final id = request.assignmentId ?? request.id;
-      if (request.isBooking) {
-        await _remote.rejectBookingRequest(
-          id,
-          reason: 'Unavailable for this request',
-        );
+      final callback = widget.declineRequest;
+      if (callback != null) {
+        await callback(request, result.reason);
+      } else if (request.isBooking) {
+        await _remote.rejectBookingRequest(id, reason: result.reason);
       } else {
-        await _remote.rejectMatchRequest(id);
+        await _remote.rejectMatchRequest(id, reason: result.reason);
       }
       MatchRequestRefresh.bump();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Request declined.')),
       );
-      context.pop();
-    } catch (error) {
+      if (context.canPop()) context.pop();
+    } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Unable to decline request: $error')),
+        const SnackBar(
+          content: Text('Unable to decline request. Please try again.'),
+        ),
       );
     } finally {
       if (mounted) setState(() => _declining = false);
+    }
+  }
+
+  Future<void> _startExtended(RefereeMatchRequestResponse request) async {
+    final callback = widget.onStartExtendedSession;
+    if (callback != null) {
+      callback();
+      return;
+    }
+    final raw = request.raw;
+    final bookingId = raw['booking_id'] ?? request.id;
+    final matchId = request.bookingMatchId;
+    await context.push(
+      '${AppRouter.bookingSessionRoute}?bookingId=$bookingId'
+      '${matchId == null || matchId.isEmpty ? '' : '&matchId=$matchId'}',
+    );
+  }
+
+  String _titleFor(RefereeMatchRequestResponse? request) {
+    if (request == null) return 'Request Details';
+    final info = RequestFlowInfo.from(request);
+    switch (info.state) {
+      case RequestFlowState.pending:
+        return 'Request Details';
+      case RequestFlowState.extensionPending:
+      case RequestFlowState.expired:
+      case RequestFlowState.declined:
+      case RequestFlowState.cancelled:
+        return 'Booking Details';
+      case RequestFlowState.extensionAccepted:
+        return 'Match Details';
     }
   }
 
@@ -90,718 +142,552 @@ class _RequestDetailsScreenState extends State<RequestDetailsScreen> {
   Widget build(BuildContext context) {
     final scale = context.sportoScale;
     return Scaffold(
-      backgroundColor: const Color(0xFF090C10),
+      backgroundColor: RequestTokens.background,
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
-            _DetailsHeader(scale: scale),
-            Expanded(
-              child: FutureBuilder<RefereeMatchRequestResponse?>(
-                future: _future,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Center(
-                      child: CircularProgressIndicator(
-                        color: Color(0xFFF4B41A),
-                      ),
-                    );
-                  }
-                  final request = snapshot.data;
-                  if (request == null) {
-                    return Center(
-                      child: Text(
-                        'Request not found',
-                        style: TextStyle(
-                          fontSize: 14 * scale,
-                          color: const Color(0xFFA0A0A0),
-                        ),
-                      ),
-                    );
-                  }
-                  return _DetailsBody(
-                    scale: scale,
-                    request: request,
-                    declining: _declining,
-                    onAccept: () => _accept(request),
-                    onDecline: () => _decline(request),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _DetailsHeader extends StatelessWidget {
-  final double scale;
-
-  const _DetailsHeader({required this.scale});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 44 * scale,
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20 * scale),
-        child: Row(
-          children: [
-            GestureDetector(
-              onTap: () => context.pop(),
-              child: Container(
-                width: 36 * scale,
-                height: 36 * scale,
-                decoration: BoxDecoration(
-                  color: const Color(0x1AFFFFFF),
-                  borderRadius: BorderRadius.circular(10 * scale),
+        child: FutureBuilder<RefereeMatchRequestResponse?>(
+          future: _future,
+          builder: (context, snapshot) {
+            final request = snapshot.data;
+            return Column(
+              children: [
+                RequestHeader(
+                  scale: scale,
+                  title: _titleFor(request),
+                  onBack: () => context.pop(),
                 ),
-                child: Center(
-                  child: SportoSvgIcon(
-                    SportoRefereeBookingIcons.back,
-                    width: 6 * scale,
-                    height: 12 * scale,
+                Expanded(
+                  child: Builder(
+                    builder: (context) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return RequestDetailsSkeleton(scale: scale);
+                      }
+                      if (snapshot.hasError) {
+                        return RequestMissingState(
+                          scale: scale,
+                          title: "Couldn't load request",
+                          message: 'Check your connection and try again.',
+                          onRetry: widget.requestId != null ? _retry : null,
+                        );
+                      }
+                      if (request == null) {
+                        return RequestMissingState(
+                          scale: scale,
+                          title: 'Request not found',
+                          message: 'This request is no longer available.',
+                        );
+                      }
+                      return _RequestDetailsBody(
+                        scale: scale,
+                        request: request,
+                        declining: _declining,
+                        onAccept: () => _accept(request),
+                        onDecline: () => _decline(request),
+                        onStartExtended: () => _startExtended(request),
+                      );
+                    },
                   ),
                 ),
-              ),
-            ),
-            SizedBox(width: 10 * scale),
-            Text(
-              'Request Details',
-              style: TextStyle(
-                fontSize: 16 * scale,
-                fontWeight: FontWeight.w700,
-                color: const Color(0xFFFFFFFF),
-              ),
-            ),
-          ],
+              ],
+            );
+          },
         ),
       ),
     );
   }
 }
 
-class _DetailsBody extends StatelessWidget {
+class _RequestDetailsBody extends StatelessWidget {
   final double scale;
   final RefereeMatchRequestResponse request;
   final bool declining;
   final VoidCallback onAccept;
   final VoidCallback onDecline;
+  final VoidCallback onStartExtended;
 
-  const _DetailsBody({
+  const _RequestDetailsBody({
     required this.scale,
     required this.request,
     required this.declining,
     required this.onAccept,
     required this.onDecline,
+    required this.onStartExtended,
   });
-
-  static const _pinkGradient = LinearGradient(
-    colors: [Color(0x1AFF58DD), Color(0x1ADC65AC)],
-  );
-  static const _blueGradient = LinearGradient(
-    colors: [Color(0xFF7AD3FF), Color(0xFF4FBAF0)],
-  );
-  static const _pinkTextGradient = LinearGradient(
-    colors: [Color(0xFFFF58DD), Color(0xFFDC65AC)],
-  );
-  static const _goldGradient = LinearGradient(
-    colors: [Color(0xFFFFD572), Color(0xFFFEBD38)],
-  );
-  static const _orangeGradient = LinearGradient(
-    colors: [Color(0xFFFF9364), Color(0xFFF25F33)],
-  );
 
   @override
   Widget build(BuildContext context) {
-    final sourceLabel = requestSourceLabel(request);
-    final isPartner = sourceLabel == 'by Partner';
-    final clock = requestClockText(request);
-    final distance = requestDistanceText(request);
-    final fee = requestFeeText(request);
+    final info = RequestFlowInfo.from(request);
+    switch (info.state) {
+      case RequestFlowState.pending:
+        return _PendingDetailsBody(
+          scale: scale,
+          request: request,
+          info: info,
+          declining: declining,
+          onAccept: onAccept,
+          onDecline: onDecline,
+        );
+      case RequestFlowState.extensionPending:
+        return _ExtensionPendingBody(
+          scale: scale,
+          request: request,
+          info: info,
+          declining: declining,
+          onAccept: onAccept,
+          onDecline: onDecline,
+        );
+      case RequestFlowState.extensionAccepted:
+        return _ExtensionAcceptedBody(
+          scale: scale,
+          request: request,
+          info: info,
+          onStartExtended: onStartExtended,
+        );
+      case RequestFlowState.expired:
+      case RequestFlowState.declined:
+      case RequestFlowState.cancelled:
+        return _TerminalDetailsBody(
+          scale: scale,
+          request: request,
+          info: info,
+        );
+    }
+  }
+}
+
+class _PendingDetailsBody extends StatelessWidget {
+  final double scale;
+  final RefereeMatchRequestResponse request;
+  final RequestFlowInfo info;
+  final bool declining;
+  final VoidCallback onAccept;
+  final VoidCallback onDecline;
+
+  const _PendingDetailsBody({
+    required this.scale,
+    required this.request,
+    required this.info,
+    required this.declining,
+    required this.onAccept,
+    required this.onDecline,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final showActions = info.showAccept || info.showDecline;
     return SingleChildScrollView(
+      key: const ValueKey('request_details_scroll'),
       physics: const BouncingScrollPhysics(),
       padding: EdgeInsets.fromLTRB(
         20 * scale,
-        6 * scale,
+        10 * scale,
         20 * scale,
         40 * scale,
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Sport / code / by / time
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: 14 * scale,
-              vertical: 12 * scale,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16 * scale),
-              gradient: LinearGradient(
-                colors: isPartner
-                    ? const [Color(0x1AFF58DD), Color(0x1ADC65AC)]
-                    : const [Color(0x1A7AD3FF), Color(0x1A4FBAF0)],
-              ),
-            ),
-            child: Row(
-              children: [
-                Flexible(
-                  child: Text(
-                    requestSport(request),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14 * scale,
-                      fontWeight: FontWeight.w600,
-                      color: const Color(0xFF2BB673),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 6 * scale),
-                  child: Container(
-                    width: 2 * scale,
-                    height: 2 * scale,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Color(0xFFA0A0A0),
-                    ),
-                  ),
-                ),
-                Flexible(
-                  child: Text(
-                    requestCode(request),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14 * scale,
-                      fontWeight: FontWeight.w500,
-                      color: const Color(0xFF666666),
-                    ),
-                  ),
-                ),
-                const Spacer(),
-                if (sourceLabel.isNotEmpty)
-                  Flexible(
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 4 * scale,
-                        vertical: 4 * scale,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10 * scale),
-                        gradient: LinearGradient(
-                          colors: isPartner
-                              ? const [Color(0x1AFF58DD), Color(0x1ADC65AC)]
-                              : const [Color(0x1A7AD3FF), Color(0x1A4FBAF0)],
-                        ),
-                      ),
-                      child: RefereeGradientText(
-                        sourceLabel,
-                        gradient: isPartner ? _pinkTextGradient : _blueGradient,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12 * scale,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                  ),
-                if (clock.isNotEmpty) ...[
-                  SizedBox(width: 10 * scale),
-                  RefereeGradientText(
-                    clock,
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
-                    ),
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 20 * scale,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          SizedBox(height: 18 * scale),
-
-          // Booked by
-          if (requestCustomerName(request).isNotEmpty)
-            Container(
-              padding: EdgeInsets.all(14 * scale),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16 * scale),
-                gradient: _pinkGradient,
-              ),
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10 * scale),
-                    child: SportoAssetIcon(
-                      SportoRefereeBookingIcons.avatarReferee,
-                      size: 40 * scale,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  SizedBox(width: 10 * scale),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                'Booked by',
-                                style: TextStyle(
-                                  fontSize: 12 * scale,
-                                  fontWeight: FontWeight.w500,
-                                  color: const Color(0xFF666666),
-                                ),
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 6 * scale,
-                                vertical: 2 * scale,
-                              ),
-                              decoration: BoxDecoration(
-                                color: const Color(0x1A2BB673),
-                                borderRadius: BorderRadius.circular(10 * scale),
-                              ),
-                              child: Text(
-                                requestStatusText(request),
-                                style: TextStyle(
-                                  fontSize: 12 * scale,
-                                  fontWeight: FontWeight.w500,
-                                  color: const Color(0xFF2BB673),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 2 * scale),
-                        RefereeGradientText(
-                          requestCustomerName(request),
-                          gradient: _pinkTextGradient,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 16 * scale,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          SizedBox(height: 20 * scale),
-
-          // Tournament / venue / location
-          Container(
-            padding: EdgeInsets.all(14 * scale),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16 * scale),
-              color: const Color(0x801C2026),
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color(0x0A00D816),
-                  Color(0x144FBAF0),
-                  Color(0x0AFEBD38),
-                ],
-                stops: [0.0, 0.54, 1.0],
-              ),
-              border: Border.all(color: const Color(0x1AFEBD38), width: 0.5),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  request.displayTournament,
-                  style: TextStyle(
-                    fontSize: 14 * scale,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFFFFFFFF),
-                  ),
-                ),
-                SizedBox(height: 10 * scale),
-                Container(height: 0.5 * scale, color: const Color(0x33FFFFFF)),
-                SizedBox(height: 10 * scale),
-                Text(
-                  requestVenueTitle(request),
-                  style: TextStyle(
-                    fontSize: 13 * scale,
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFFFFFFFF),
-                  ),
-                ),
-                SizedBox(height: 4 * scale),
-                Row(
-                  children: [
-                    SportoSvgIcon(
-                      SportoRefereeBookingIcons.pinGreenSmall,
-                      size: 16 * scale,
-                    ),
-                    SizedBox(width: 4 * scale),
-                    Expanded(
-                      child: Text(
-                        requestLocationText(request),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12 * scale,
-                          fontWeight: FontWeight.w500,
-                          color: const Color(0xFFA0A0A0),
-                          height: 1.3,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 6 * scale),
-                    if (distance != null)
-                      _DetailDistancePill(
-                        scale: scale,
-                        label: distance,
-                      ),
-                  ],
-                ),
-              ],
-            ),
+          RequestSportHeader(
+            scale: scale,
+            sport: requestSportLabel(request),
+            code: requestCodeLabel(request),
+            sourceLabel: requestSourceLabelStrict(request),
+            clock: requestClockLabel(request),
           ),
           SizedBox(height: 20 * scale),
-
-          // Booking details
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: 14 * scale,
-              vertical: 10 * scale,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16 * scale),
-              gradient: const LinearGradient(
-                colors: [Color(0x0FFFD572), Color(0x0FFEBD38)],
-              ),
-              border: Border.all(color: const Color(0x80FFD572), width: 0.8),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Booking Details',
-                  style: TextStyle(
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFFA0A0A0),
-                  ),
-                ),
-                SizedBox(height: 10 * scale),
-                Row(
-                  children: [
-                    _detailColumn(
-                      value: requestDateText(request),
-                      label: 'Date',
-                    ),
-                    _detailColumn(
-                      value: requestStartTimeText(request),
-                      label: 'Start Time',
-                    ),
-                    _detailColumn(
-                      value: requestDurationText(request).isEmpty
-                          ? '—'
-                          : requestDurationText(request),
-                      label: 'Duration',
-                    ),
-                  ],
-                ),
-              ],
-            ),
+          RequestBookedByCard(
+            scale: scale,
+            customerName: requestCustomerLabel(request),
+            statusText: info.statusLabel,
           ),
-          SizedBox(height: 16 * scale),
-
-          // Status + earnings
-          Container(
-            padding: EdgeInsets.all(14 * scale),
-            decoration: BoxDecoration(
-              color: const Color(0x661C2026),
-              borderRadius: BorderRadius.circular(16 * scale),
+          SizedBox(height: 20 * scale),
+          if (requestTournamentLabel(request).isNotEmpty ||
+              requestVenueLabel(request).isNotEmpty ||
+              requestLocationLabel(request).isNotEmpty)
+            RequestVenueLocationCard(
+              scale: scale,
+              tournament: requestTournamentLabel(request),
+              venue: requestVenueLabel(request),
+              location: requestLocationLabel(request),
+              distanceLabel: requestDistanceLabel(request),
             ),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'Booking Status',
-                        style: TextStyle(
-                          fontSize: 12 * scale,
-                          fontWeight: FontWeight.w500,
-                          color: const Color(0xFFA0A0A0),
-                        ),
-                      ),
-                    ),
-                    Text(
-                      requestStatusText(request),
-                      style: TextStyle(
-                        fontSize: 12 * scale,
-                        fontWeight: FontWeight.w500,
-                        color: const Color(0xFF2BB673),
-                      ),
-                    ),
-                  ],
-                ),
-                if (fee != null) ...[
-                  SizedBox(height: 8 * scale),
-                  Container(
-                      height: 0.5 * scale, color: const Color(0x33FFFFFF)),
-                  SizedBox(height: 8 * scale),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          'Expected Earnings',
-                          style: TextStyle(
-                            fontSize: 14 * scale,
-                            fontWeight: FontWeight.w500,
-                            color: const Color(0xFFFFFFFF),
-                          ),
-                        ),
-                      ),
-                      RefereeGradientText(
-                        fee,
-                        gradient: _orangeGradient,
-                        style: TextStyle(
-                          fontSize: 14 * scale,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ],
-            ),
+          if (requestTournamentLabel(request).isNotEmpty ||
+              requestVenueLabel(request).isNotEmpty ||
+              requestLocationLabel(request).isNotEmpty)
+            SizedBox(height: 20 * scale),
+          RequestBookingDetailsCard(
+            scale: scale,
+            date: requestDateLabel(request),
+            startTime: requestStartTimeLabel(request),
+            duration: requestDurationLabel(request),
+          ),
+          SizedBox(height: 20 * scale),
+          RequestStatusEarningsCard(
+            scale: scale,
+            status: info.statusLabel,
+            earnings: requestFeeLabel(request),
           ),
           SizedBox(height: 10 * scale),
-
-          _InfoCard(
-            scale: scale,
-            title: 'Referee Responsibilities',
-            body:
-                'Conduct the booked referee service at the venue. Start and finish the session with OTPs provided by the user.',
-          ),
+          RequestResponsibilitiesCard(scale: scale),
           SizedBox(height: 10 * scale),
-          _InfoCard(
-            scale: scale,
-            centered: true,
-            body:
-                'Payment is released to your SPOTO Wallet within 24 hours of partner confirmation. Cancellations inside 4 hours of match time may affect your referee rating.',
-          ),
-          SizedBox(height: 20 * scale),
-
-          SizedBox(
-            width: double.infinity,
-            height: 44 * scale,
-            child: _SolidButton(
+          RequestPaymentNoteCard(scale: scale),
+          if (showActions) ...[
+            SizedBox(height: 20 * scale),
+            RequestActionButtons(
               scale: scale,
-              label: 'Accept',
-              background: const Color(0xFFF4B41A),
-              textColor: const Color(0xFF0E0C08),
-              fontWeight: FontWeight.w700,
-              onTap: onAccept,
+              primaryLabel: info.showAccept ? 'Accept' : null,
+              onPrimary: info.showAccept ? onAccept : null,
+              primaryKey: const ValueKey('request_details_accept'),
+              secondaryLabel: info.showDecline ? 'Decline' : null,
+              onSecondary: info.showDecline ? onDecline : null,
+              secondaryKey: const ValueKey('request_details_decline'),
+              busy: declining,
             ),
-          ),
-          SizedBox(height: 16 * scale),
-          SizedBox(
-            width: double.infinity,
-            height: 44 * scale,
-            child: _SolidButton(
-              scale: scale,
-              label: 'Decline',
-              background: const Color(0x1AFFFFFF),
-              textColor: const Color(0xFFA0A0A0),
-              fontWeight: FontWeight.w500,
-              onTap: declining ? null : onDecline,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _detailColumn({required String value, required String label}) {
-    return Expanded(
-      child: Column(
-        children: [
-          RefereeGradientText(
-            value,
-            gradient: _goldGradient,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 14 * scale,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          SizedBox(height: 4 * scale),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11 * scale,
-              fontWeight: FontWeight.w500,
-              color: const Color(0xFFA0A0A0),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DetailDistancePill extends StatelessWidget {
-  final double scale;
-  final String label;
-
-  const _DetailDistancePill({required this.scale, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 31 * scale,
-      padding: EdgeInsets.fromLTRB(6 * scale, 4 * scale, 6 * scale, 4 * scale),
-      decoration: BoxDecoration(
-        color: const Color(0x1AF4B41A),
-        borderRadius: BorderRadius.circular(10 * scale),
-        border: Border.all(color: const Color(0x33F4B41A)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SportoSvgIcon(
-            SportoRefereeBookingIcons.pinGreenSmall,
-            size: 16 * scale,
-          ),
-          SizedBox(width: 1 * scale),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12 * scale,
-              fontWeight: FontWeight.w500,
-              color: const Color(0xFFFFFFFF),
-            ),
-          ),
-          SizedBox(width: 2 * scale),
-          SportoSvgIcon(
-            SportoHomeRedesignIcons.navigation,
-            size: 17 * scale,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _InfoCard extends StatelessWidget {
-  final double scale;
-  final String? title;
-  final String body;
-  final bool centered;
-
-  const _InfoCard({
-    required this.scale,
-    this.title,
-    required this.body,
-    this.centered = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(14 * scale),
-      decoration: BoxDecoration(
-        color: const Color(0x661C2026),
-        borderRadius: BorderRadius.circular(16 * scale),
-      ),
-      child: Column(
-        crossAxisAlignment:
-            centered ? CrossAxisAlignment.center : CrossAxisAlignment.start,
-        children: [
-          if (title != null) ...[
-            Text(
-              title!,
-              style: TextStyle(
-                fontSize: 12 * scale,
-                fontWeight: FontWeight.w500,
-                color: const Color(0xFFA0A0A0),
-              ),
-            ),
-            SizedBox(height: 6 * scale),
           ],
-          Text(
-            body,
-            textAlign: centered ? TextAlign.center : TextAlign.left,
-            style: TextStyle(
-              fontSize: (centered ? 11 : 13) * scale,
-              fontWeight: FontWeight.w500,
-              color:
-                  centered ? const Color(0xFFA0A0A0) : const Color(0xFFFFFFFF),
-              height: 1.35,
-            ),
-          ),
         ],
       ),
     );
   }
 }
 
-class _SolidButton extends StatelessWidget {
+class _ExtensionPendingBody extends StatelessWidget {
   final double scale;
-  final String label;
-  final Color background;
-  final Color textColor;
-  final FontWeight fontWeight;
-  final VoidCallback? onTap;
+  final RefereeMatchRequestResponse request;
+  final RequestFlowInfo info;
+  final bool declining;
+  final VoidCallback onAccept;
+  final VoidCallback onDecline;
 
-  const _SolidButton({
+  const _ExtensionPendingBody({
     required this.scale,
-    required this.label,
-    required this.background,
-    required this.textColor,
-    required this.fontWeight,
-    required this.onTap,
+    required this.request,
+    required this.info,
+    required this.declining,
+    required this.onAccept,
+    required this.onDecline,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(16 * scale),
+    final durationValue = formatExtensionMinutesLabel(info.extensionMinutes);
+    final currentSession = formatCurrentSessionLabel(
+      info.currentSessionMinutes,
+    );
+    final totalSession = formatTotalSessionLabel(info.totalSessionMinutes);
+    final showActions = info.showAccept || info.showDecline;
+    return SingleChildScrollView(
+      key: const ValueKey('request_details_scroll'),
+      physics: const BouncingScrollPhysics(),
+      padding: EdgeInsets.fromLTRB(
+        20 * scale,
+        10 * scale,
+        20 * scale,
+        40 * scale,
       ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(16 * scale),
-          child: Center(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 16 * scale,
-                fontWeight: fontWeight,
-                color: textColor,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          RequestSportHeader(
+            scale: scale,
+            sport: requestSportLabel(request),
+            code: requestCodeLabel(request),
+            sourceLabel: requestSourceLabelStrict(request),
+            clock: requestClockLabel(request),
+          ),
+          SizedBox(height: 16 * scale),
+          RequestBookedByCard(
+            scale: scale,
+            customerName: requestCustomerLabel(request),
+          ),
+          SizedBox(height: 16 * scale),
+          RequestExtensionDurationCard(
+            scale: scale,
+            durationValue: durationValue,
+            currentSession: currentSession,
+            totalSession: totalSession,
+          ),
+          SizedBox(height: 16 * scale),
+          RequestLocationCard(
+            scale: scale,
+            title: 'Booking Location',
+            venue: requestVenueLabel(request),
+            location: requestLocationLabel(request),
+            distanceLabel: requestDistanceLabel(request),
+          ),
+          SizedBox(height: 16 * scale),
+          RequestBookingDetailsCard(
+            scale: scale,
+            date: requestDateLabel(request),
+            startTime: requestStartTimeLabel(request),
+            duration: requestDurationLabel(request),
+          ),
+          SizedBox(height: 16 * scale),
+          RequestStatusEarningsCard(
+            scale: scale,
+            status: info.statusLabel,
+            earnings: requestFeeLabel(request),
+          ),
+          SizedBox(height: 10 * scale),
+          RequestResponsibilitiesCard(scale: scale),
+          SizedBox(height: 10 * scale),
+          RequestPaymentNoteCard(scale: scale),
+          if (showActions) ...[
+            SizedBox(height: 16 * scale),
+            RequestActionButtons(
+              scale: scale,
+              primaryLabel: info.showAccept ? 'Accept Extended Session' : null,
+              onPrimary: info.showAccept ? onAccept : null,
+              primaryKey: const ValueKey('request_details_accept_extension'),
+              secondaryLabel: info.showDecline ? 'Decline' : null,
+              onSecondary: info.showDecline ? onDecline : null,
+              secondaryKey: const ValueKey('request_details_decline'),
+              busy: declining,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ExtensionAcceptedBody extends StatelessWidget {
+  final double scale;
+  final RefereeMatchRequestResponse request;
+  final RequestFlowInfo info;
+  final VoidCallback onStartExtended;
+
+  const _ExtensionAcceptedBody({
+    required this.scale,
+    required this.request,
+    required this.info,
+    required this.onStartExtended,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final durationValue = formatExtensionMinutesLabel(info.extensionMinutes);
+    final currentSession = formatCurrentSessionLabel(
+      info.currentSessionMinutes,
+    );
+    final totalSession = formatTotalSessionLabel(info.totalSessionMinutes);
+    final endTime = info.extensionEndTime;
+    final message = endTime == null
+        ? "You've successfully accepted the extension request."
+        : "You've successfully accepted the extension request. "
+            'Your session is now scheduled until $endTime.';
+    final deadlineLabel = formatDeadlineLabel(info.extensionStartDeadlineAt);
+    final status =
+        info.statusLabel == 'Request Received' ? 'Upcoming' : info.statusLabel;
+    final isUpcoming = status.toLowerCase() == 'upcoming';
+    return SingleChildScrollView(
+      key: const ValueKey('request_details_scroll'),
+      physics: const BouncingScrollPhysics(),
+      padding: EdgeInsets.fromLTRB(
+        20 * scale,
+        10 * scale,
+        20 * scale,
+        40 * scale,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          RequestSportHeader(
+            scale: scale,
+            sport: requestSportLabel(request),
+            code: requestCodeLabel(request),
+            sourceLabel: requestSourceLabelStrict(request),
+            clock: '',
+            statusLabel: status,
+            statusColorA:
+                isUpcoming ? RequestTokens.orange : RequestTokens.blue,
+            statusColorB:
+                isUpcoming ? RequestTokens.orangeDeep : RequestTokens.blueDeep,
+            minHeight: 47,
+          ),
+          SizedBox(height: 16 * scale),
+          RequestBookedByCard(
+            scale: scale,
+            customerName: requestCustomerLabel(request),
+          ),
+          SizedBox(height: 16 * scale),
+          RequestExtensionAcceptedCard(scale: scale, message: message),
+          SizedBox(height: 8 * scale),
+          RequestExtensionDurationCard(
+            scale: scale,
+            accepted: true,
+            durationValue: durationValue,
+            currentSession: currentSession,
+            totalSession: totalSession,
+          ),
+          SizedBox(height: 16 * scale),
+          RequestLocationCard(
+            scale: scale,
+            title: 'Booking Location',
+            venue: requestVenueLabel(request),
+            location: requestLocationLabel(request),
+            distanceLabel: requestDistanceLabel(request),
+          ),
+          SizedBox(height: 16 * scale),
+          RequestBookingDetailsCard(
+            scale: scale,
+            date: requestDateLabel(request),
+            startTime: requestStartTimeLabel(request),
+            duration: requestDurationLabel(request),
+          ),
+          if (deadlineLabel != null) ...[
+            SizedBox(height: 12 * scale),
+            Text(
+              'Start window closes at $deadlineLabel',
+              textAlign: TextAlign.center,
+              style: requestText(
+                scale: scale,
+                size: 12,
+                color: RequestTokens.textMuted,
+              ),
+            ),
+          ],
+          if (info.showStartExtended) ...[
+            SizedBox(height: 8 * scale),
+            RequestActionButtons(
+              scale: scale,
+              primaryLabel: 'Start Extended Session',
+              primaryStyle: RequestPrimaryButtonStyle.orangeGradient,
+              onPrimary: onStartExtended,
+              primaryKey: const ValueKey('request_details_start_extended'),
+              secondaryLabel: null,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _TerminalDetailsBody extends StatelessWidget {
+  final double scale;
+  final RefereeMatchRequestResponse request;
+  final RequestFlowInfo info;
+
+  const _TerminalDetailsBody({
+    required this.scale,
+    required this.request,
+    required this.info,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isExpired = info.state == RequestFlowState.expired;
+    final isDeclined = info.state == RequestFlowState.declined;
+    final statusPill = isExpired
+        ? 'Expired'
+        : isDeclined
+            ? 'Declined'
+            : 'Cancelled';
+    final heroTitle = isExpired
+        ? 'Booking Expired'
+        : isDeclined
+            ? 'Decline Booking'
+            : 'Booking Cancelled';
+    final messageLabel = isExpired
+        ? 'Request Expired'
+        : isDeclined
+            ? 'Declined Reason by Referee'
+            : 'Request Cancelled';
+    final message = isExpired
+        ? "This request expired because it wasn't accepted within the response time."
+        : isDeclined
+            ? (info.declineReason ?? '')
+            : 'This request was cancelled.';
+    final note = isExpired
+        ? '*The acceptance window for this booking has ended. You can no '
+            'longer accept this request.'
+        : isDeclined
+            ? null
+            : '*This request has been cancelled. You can no longer accept '
+                'this request.';
+    final summary = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        RequestSportHeader(
+          scale: scale,
+          sport: requestSportLabel(request),
+          code: requestCodeLabel(request),
+          sourceLabel: requestSourceLabelStrict(request),
+          clock: '',
+          statusLabel: statusPill,
+          statusColorA: RequestTokens.redLight,
+          statusColorB: RequestTokens.red,
+          minHeight: 43,
+        ),
+        SizedBox(height: 16 * scale),
+        RequestTerminalHeroCard(scale: scale, title: heroTitle),
+        if (message.isNotEmpty) ...[
+          SizedBox(height: 16 * scale),
+          RequestTerminalMessageCard(
+            scale: scale,
+            label: messageLabel,
+            message: message,
+          ),
+        ],
+        SizedBox(height: 16 * scale),
+        RequestTerminalSummaryCard(
+          scale: scale,
+          tournament: requestTournamentLabel(request),
+          venue: requestVenueLabel(request),
+          date: requestDateLabel(request),
+          timeRange: requestTimeRangeLabel(request),
+          fee: requestFeeLabel(request),
+        ),
+        SizedBox(height: 10 * scale),
+        RequestLocationCard(
+          scale: scale,
+          terminalStyle: true,
+          venue: requestVenueLabel(request),
+          location: requestLocationLabel(request),
+        ),
+      ],
+    );
+    if (note == null) {
+      return SingleChildScrollView(
+        key: const ValueKey('request_details_scroll'),
+        physics: const BouncingScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(
+          20 * scale,
+          10 * scale,
+          20 * scale,
+          40 * scale,
+        ),
+        child: summary,
+      );
+    }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          key: const ValueKey('request_details_scroll'),
+          physics: const BouncingScrollPhysics(),
+          padding: EdgeInsets.fromLTRB(
+            20 * scale,
+            10 * scale,
+            20 * scale,
+            10 * scale,
+          ),
+          child: ConstrainedBox(
+            constraints:
+                BoxConstraints(minHeight: constraints.maxHeight - 20 * scale),
+            child: IntrinsicHeight(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  summary,
+                  const Spacer(),
+                  SizedBox(height: 24 * scale),
+                  RequestTerminalNoteCard(scale: scale, message: note),
+                ],
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

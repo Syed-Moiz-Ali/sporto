@@ -284,12 +284,24 @@ class ApiBookingRepository implements BookingRepository {
 
   @override
   Future<void> payBooking(String bookingId, Payment method) async {
+    // Live backend: mock payment/initiate routes return 404, while
+    // pay-wallet works against the partner payer wallet. Use pay-wallet for
+    // the wallet method; external mock initiate is kept for when the
+    // documented routes are deployed server-side.
+    if (method.id == 'wallet') {
+      await remote.payPartnerBookingWallet(
+        bookingId,
+        idempotencyKey:
+            'partner-pay-$bookingId-${DateTime.now().millisecondsSinceEpoch}',
+      );
+      return;
+    }
     final initiate = await remote.initiatePartnerBookingPayment(
       bookingId,
       PartnerBookingPaymentInitiateRequest(
         idempotencyKey:
             'partner-pay-$bookingId-${DateTime.now().millisecondsSinceEpoch}',
-        paymentMethod: method.id == 'wallet' ? 'MOCK_WALLET' : 'MOCK_EXTERNAL',
+        paymentMethod: 'MOCK_EXTERNAL',
       ),
     );
     final payment = initiate.payment;

@@ -1,0 +1,168 @@
+{
+  "schema": "dev-export-multiscreen-package",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:52:33.981Z",
+  "source": {
+    "editorType": "figma",
+    "fileName": "🏏 SPOTO (Copy)",
+    "page": {
+      "id": "359:508",
+      "name": "Partner App"
+    }
+  },
+  "ordering": "Screens are ordered top-to-bottom, then left-to-right by their position on the Figma page.",
+  "nestedSelectionBehavior": "If both a selected screen and one of its descendants are selected, only the outermost selected node is packaged.",
+  "screenCount": 1,
+  "failedScreenCount": 0,
+  "failedScreens": [],
+  "totals": {
+    "serializedNodes": 284,
+    "assets": 88,
+    "individualSvg": 61,
+    "composedSvg": 27,
+    "raster": 0,
+    "pngAssetPreviews": 88,
+    "assetBytes": 164443,
+    "previewBytes": 748860,
+    "sharedAssets": 0,
+    "sharedAssetBytes": 0,
+    "centralComponents": 9,
+    "centralTokens": {
+      "colors": 22,
+      "typography": 26,
+      "spacing": 12,
+      "radii": 9,
+      "shadows": 15,
+      "gradients": 11,
+      "namedStyles": 13,
+      "variables": 43
+    }
+  },
+  "sharedAssets": {
+    "assetCount": 0,
+    "note": "No identical asset files were found across two or more screens."
+  },
+  "centralUi": {
+    "manifest": "central-ui/central-ui.json",
+    "readme": "central-ui/README.md",
+    "architecture": "centralized-ui",
+    "componentCount": 9,
+    "figmaComponents": 9,
+    "repeatedComponents": 0,
+    "tokenCounts": {
+      "colors": 22,
+      "typography": 26,
+      "spacing": 12,
+      "radii": 9,
+      "shadows": 15,
+      "gradients": 11,
+      "namedStyles": 13,
+      "variables": 43
+    }
+  },
+  "nodeIndex": "node-index.json",
+  "designTokens": {
+    "json": "tokens/tokens.json",
+    "css": "tokens/tokens.css",
+    "tailwind": "tokens/tailwind.config.js",
+    "counts": {
+      "colors": 22,
+      "typography": 26,
+      "spacing": 12,
+      "radii": 9,
+      "shadows": 15,
+      "gradients": 11,
+      "namedStyles": 13,
+      "variables": 43
+    }
+  },
+  "componentIndex": "component-index.json",
+  "assetPathMap": "asset-path-map.json",
+  "navigationMap": "navigation-map.json",
+  "screenGroups": "screen-groups.json",
+  "screenVariants": {
+    "manifest": "screen-variants.json",
+    "logicalScreenCount": 1,
+    "variantScreenCount": 1
+  },
+  "verification": {
+    "enabled": false
+  },
+  "output": {
+    "mode": "design",
+    "target": null,
+    "codeFolder": null
+  },
+  "codeGeneration": {
+    "enabled": false
+  },
+  "fonts": {
+    "manifest": "fonts.json",
+    "familyCount": 2,
+    "warningCount": 2
+  },
+  "coverage": {
+    "manifest": "coverage.json",
+    "warningCount": 51,
+    "summary": {
+      "CONSTRAINT_LAYOUT": 44,
+      "MULTIPLE_FILLS": 3,
+      "FIXED_TEXT_BOX": 2,
+      "MISSING_FONT": 2
+    }
+  },
+  "aiPrompt": "AI_AGENT_PROMPT.md",
+  "aiScreensFolder": "ai/",
+  "recommendedReadOrder": [
+    "package-manifest.json",
+    "central-ui/central-ui.json",
+    "FRONTEND_IMPLEMENTATION_GUIDE.md",
+    "AI_AGENT_PROMPT.md",
+    "fonts.json",
+    "coverage.json",
+    "node-index.json",
+    "tokens/tokens.json",
+    "tokens/tokens.css",
+    "tokens/tailwind.config.js",
+    "component-index.json",
+    "screen-groups.json",
+    "screen-variants.json",
+    "verify/README.md",
+    "verify/expected/manifest.json",
+    "code/<target>/README.md",
+    "screens/<screen>/<screen>.json -> developerSummary",
+    "screens/<screen>/<screen>.json -> assetIndex",
+    "screens/<screen>/<screen>.json -> centralUi",
+    "screens/<screen>/<screen>.json -> nodes",
+    "screens/<screen>/<screen>@2x.png",
+    "screens/<screen>/assets/ASSET_CATALOG.html",
+    "shared/assets/manifest.json",
+    "shared/SHARED_ASSETS.md",
+    "ai/<screen>.md"
+  ],
+  "screens": [
+    {
+      "index": 1,
+      "nodeId": "3719:12150",
+      "name": "Home",
+      "nodeType": "FRAME",
+      "width": 390,
+      "height": 1046,
+      "folder": "screens/01_Home",
+      "json": "screens/01_Home/Home.json",
+      "preview": "screens/01_Home/Home@2x.png",
+      "preview1x": "screens/01_Home/Home@1x.png",
+      "assetsFolder": "screens/01_Home/assets",
+      "assetsManifest": "screens/01_Home/assets/manifest.json",
+      "serializedNodeCount": 284,
+      "assetCount": 88,
+      "individualSvgCount": 61,
+      "composedSvgCount": 27,
+      "rasterCount": 0,
+      "pngAssetPreviewCount": 88,
+      "assetCatalog": "screens/01_Home/assets/ASSET_CATALOG.html",
+      "assetBytes": 164443,
+      "previewBytes": 748860
+    }
+  ]
+}

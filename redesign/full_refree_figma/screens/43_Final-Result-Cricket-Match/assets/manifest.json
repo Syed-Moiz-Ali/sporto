@@ -1,0 +1,637 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:03:30.186Z",
+  "screen": {
+    "id": "3087:10053",
+    "name": "Final Result - Cricket Match"
+  },
+  "assets": [
+    {
+      "ref": "svg-3087_10059",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "72ed81c08d17",
+      "originalName": "Ellipse 1",
+      "originalFileName": "Ellipse 1.svg",
+      "fileName": "assets/svg/ellipse_1-72ed81c08d17.svg",
+      "pngFileName": "assets/png/ellipse_1-72ed81c08d17@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_1-72ed81c08d17.svg",
+        "png": "assets/png/ellipse_1-72ed81c08d17@2x.png"
+      },
+      "nodeId": "3087:10059",
+      "nodeName": "Ellipse 1",
+      "nodeType": "ELLIPSE",
+      "width": 2,
+      "height": 2,
+      "byteLength": 159,
+      "pngByteLength": 191
+    },
+    {
+      "ref": "svg-3087_10072",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "ec4793bec2fe",
+      "originalName": "Ellipse 46",
+      "originalFileName": "Ellipse 46.svg",
+      "fileName": "assets/svg/ellipse_46-ec4793bec2fe.svg",
+      "pngFileName": "assets/png/ellipse_46-ec4793bec2fe@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/ellipse_46-ec4793bec2fe.svg",
+        "png": "assets/png/ellipse_46-ec4793bec2fe@2x.png"
+      },
+      "nodeId": "3087:10072",
+      "nodeName": "Ellipse 46",
+      "nodeType": "ELLIPSE",
+      "width": 11.999354362487793,
+      "height": 12,
+      "byteLength": 1139,
+      "pngByteLength": 4477
+    },
+    {
+      "ref": "svg-3087_10078",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "a502e71972c1",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-a502e71972c1.svg",
+      "pngFileName": "assets/png/vector-a502e71972c1@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-a502e71972c1.svg",
+        "png": "assets/png/vector-a502e71972c1@2x.png"
+      },
+      "nodeId": "3087:10078",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 9.882352828979492,
+      "height": 11.199999809265137,
+      "byteLength": 1711,
+      "pngByteLength": 741
+    },
+    {
+      "ref": "svg-3087_10080",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "assetId": "5b0fe3926c3c",
+      "originalName": "Line 7",
+      "originalFileName": "Line 7.svg",
+      "fileName": "assets/svg/line_7-5b0fe3926c3c.svg",
+      "pngFileName": "assets/png/line_7-5b0fe3926c3c@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_7-5b0fe3926c3c.svg",
+        "png": "assets/png/line_7-5b0fe3926c3c@2x.png"
+      },
+      "nodeId": "3087:10080",
+      "nodeName": "Line 7",
+      "nodeType": "LINE",
+      "width": 322,
+      "height": 0,
+      "byteLength": 1534,
+      "pngByteLength": 535
+    },
+    {
+      "ref": "svg-3087_10095",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "c32105ef8c50",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-c32105ef8c50.svg",
+      "pngFileName": "assets/png/vector-c32105ef8c50@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-c32105ef8c50.svg",
+        "png": "assets/png/vector-c32105ef8c50@2x.png"
+      },
+      "nodeId": "3087:10095",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 0,
+      "height": 4,
+      "byteLength": 465,
+      "pngByteLength": 215
+    },
+    {
+      "ref": "svg-3087_10096",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "ff67c74abeba",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-ff67c74abeba.svg",
+      "pngFileName": "assets/png/vector-ff67c74abeba@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-ff67c74abeba.svg",
+        "png": "assets/png/vector-ff67c74abeba@2x.png"
+      },
+      "nodeId": "3087:10096",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 4,
+      "height": 7,
+      "byteLength": 504,
+      "pngByteLength": 473
+    },
+    {
+      "ref": "svg-3087_10097",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "f69a69bdfacf",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-f69a69bdfacf.svg",
+      "pngFileName": "assets/png/vector-f69a69bdfacf@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-f69a69bdfacf.svg",
+        "png": "assets/png/vector-f69a69bdfacf@2x.png"
+      },
+      "nodeId": "3087:10097",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 4,
+      "height": 7,
+      "byteLength": 504,
+      "pngByteLength": 480
+    },
+    {
+      "ref": "svg-3087_10098",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "f8dfefe1a9a3",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-f8dfefe1a9a3.svg",
+      "pngFileName": "assets/png/vector-f8dfefe1a9a3@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-f8dfefe1a9a3.svg",
+        "png": "assets/png/vector-f8dfefe1a9a3@2x.png"
+      },
+      "nodeId": "3087:10098",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 12,
+      "height": 13,
+      "byteLength": 786,
+      "pngByteLength": 968
+    },
+    {
+      "ref": "svg-3087_10099",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "58ab70f963d3",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-58ab70f963d3.svg",
+      "pngFileName": "assets/png/vector-58ab70f963d3@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-58ab70f963d3.svg",
+        "png": "assets/png/vector-58ab70f963d3@2x.png"
+      },
+      "nodeId": "3087:10099",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 9,
+      "height": 3,
+      "byteLength": 719,
+      "pngByteLength": 428
+    },
+    {
+      "ref": "composed-3087_10094",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "961cee0fd402",
+      "originalName": "Group",
+      "originalFileName": "Group.svg",
+      "fileName": "assets/composed/svg/group-961cee0fd402.svg",
+      "pngFileName": "assets/composed/png/group-961cee0fd402@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/group-961cee0fd402.svg",
+        "png": "assets/composed/png/group-961cee0fd402@2x.png"
+      },
+      "nodeId": "3087:10094",
+      "nodeName": "Group",
+      "nodeType": "GROUP",
+      "width": 20,
+      "height": 20,
+      "byteLength": 2580,
+      "childVectorRefs": [
+        "svg-3087_10095",
+        "svg-3087_10096",
+        "svg-3087_10097",
+        "svg-3087_10098",
+        "svg-3087_10099"
+      ],
+      "compositionStats": {
+        "total": 5,
+        "vectors": 5,
+        "shapes": 5,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 1835
+    },
+    {
+      "ref": "composed-3087_10093",
+      "kind": "composed-svg",
+      "semanticRole": "icon",
+      "assetId": "8282118ae531",
+      "originalName": "All Icons",
+      "originalFileName": "All Icons.svg",
+      "fileName": "assets/composed/svg/all_icons-8282118ae531.svg",
+      "pngFileName": "assets/composed/png/all_icons-8282118ae531@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/all_icons-8282118ae531.svg",
+        "png": "assets/composed/png/all_icons-8282118ae531@2x.png"
+      },
+      "nodeId": "3087:10093",
+      "nodeName": "All Icons",
+      "nodeType": "FRAME",
+      "width": 40,
+      "height": 40,
+      "byteLength": 3206,
+      "childVectorRefs": [
+        "svg-3087_10095",
+        "svg-3087_10096",
+        "svg-3087_10097",
+        "svg-3087_10098",
+        "svg-3087_10099"
+      ],
+      "compositionStats": {
+        "total": 6,
+        "vectors": 5,
+        "shapes": 5,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 9030
+    },
+    {
+      "ref": "svg-3087_10130",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "00272eddcf89",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-00272eddcf89.svg",
+      "pngFileName": "assets/png/vector-00272eddcf89@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-00272eddcf89.svg",
+        "png": "assets/png/vector-00272eddcf89@2x.png"
+      },
+      "nodeId": "3087:10130",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 994,
+      "pngByteLength": 694
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-72ed81c08d17",
+      "file": "shared/assets/svg/Ellipse-1-72ed81c0.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Ellipse-1-72ed81c0.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 159,
+      "usedAt": [
+        {
+          "nodeId": "3087:10059",
+          "nodeName": "Ellipse 1",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / DocCard / Frame 1171275256 / Container / Ellipse 1",
+          "usage": "vector",
+          "x": 53,
+          "y": 8,
+          "width": 2,
+          "height": 2
+        }
+      ]
+    },
+    {
+      "id": "shared-37e576776dc0",
+      "file": "shared/assets/png/Ellipse-1-37e57677.png",
+      "relativeFromScreen": "../../shared/assets/png/Ellipse-1-37e57677.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 191,
+      "usedAt": [
+        {
+          "nodeId": "3087:10059",
+          "nodeName": "Ellipse 1",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / DocCard / Frame 1171275256 / Container / Ellipse 1",
+          "usage": "vector",
+          "x": 53,
+          "y": 8,
+          "width": 2,
+          "height": 2
+        }
+      ]
+    },
+    {
+      "id": "shared-a502e71972c1",
+      "file": "shared/assets/svg/Vector-a502e719.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-a502e719.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 1711,
+      "usedAt": [
+        {
+          "nodeId": "3087:10078",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154296 / Frame 1261154297 / Frame 1261154292 / Vector",
+          "usage": "vector",
+          "x": 3.0589842796325684,
+          "y": 2.4000000953674316,
+          "width": 9.882352828979492,
+          "height": 11.199999809265137
+        }
+      ]
+    },
+    {
+      "id": "shared-6c6c36770813",
+      "file": "shared/assets/png/Vector-6c6c3677.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-6c6c3677.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 741,
+      "usedAt": [
+        {
+          "nodeId": "3087:10078",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154296 / Frame 1261154297 / Frame 1261154292 / Vector",
+          "usage": "vector",
+          "x": 3.0589842796325684,
+          "y": 2.4000000953674316,
+          "width": 9.882352828979492,
+          "height": 11.199999809265137
+        }
+      ]
+    },
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "3087:10130",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Final Result - Cricket Match / Frame 1000003334 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-985141d6441b",
+      "file": "shared/assets/png/Ellipse-46-985141d6.png",
+      "relativeFromScreen": "../../shared/assets/png/Ellipse-46-985141d6.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 4477,
+      "usedAt": [
+        {
+          "nodeId": "3087:10072",
+          "nodeName": "Ellipse 46",
+          "nodeType": "ELLIPSE",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154267 / Frame 1261154362 / Frame 4 / Ellipse 46",
+          "usage": "vector",
+          "x": 5,
+          "y": 3.5,
+          "width": 11.999354362487793,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-5b0fe3926c3c",
+      "file": "shared/assets/svg/Line-7-5b0fe392.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Line-7-5b0fe392.svg",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "mime": "image/svg+xml",
+      "byteLength": 1534,
+      "usedAt": [
+        {
+          "nodeId": "3087:10080",
+          "nodeName": "Line 7",
+          "nodeType": "LINE",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Line 7",
+          "usage": "vector",
+          "x": 14,
+          "y": 92.00003051757812,
+          "width": 322,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-9585d97063fd",
+      "file": "shared/assets/png/Line-7-9585d970.png",
+      "relativeFromScreen": "../../shared/assets/png/Line-7-9585d970.png",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "mime": "image/png",
+      "byteLength": 535,
+      "usedAt": [
+        {
+          "nodeId": "3087:10080",
+          "nodeName": "Line 7",
+          "nodeType": "LINE",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Line 7",
+          "usage": "vector",
+          "x": 14,
+          "y": 92.00003051757812,
+          "width": 322,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-4db80058a8fb",
+      "file": "shared/assets/png/Vector-4db80058.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-4db80058.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 215,
+      "usedAt": [
+        {
+          "nodeId": "3087:10095",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / All Icons / Group / Vector",
+          "usage": "vector",
+          "x": 20,
+          "y": 23,
+          "width": 0,
+          "height": 4
+        }
+      ]
+    },
+    {
+      "id": "shared-113446cf365e",
+      "file": "shared/assets/png/Vector-113446cf.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-113446cf.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 473,
+      "usedAt": [
+        {
+          "nodeId": "3087:10096",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / All Icons / Group / Vector",
+          "usage": "vector",
+          "x": 10,
+          "y": 12.5,
+          "width": 4,
+          "height": 7
+        }
+      ]
+    },
+    {
+      "id": "shared-4f0b8a1b75ac",
+      "file": "shared/assets/png/Vector-4f0b8a1b.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-4f0b8a1b.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 480,
+      "usedAt": [
+        {
+          "nodeId": "3087:10097",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / All Icons / Group / Vector",
+          "usage": "vector",
+          "x": 26,
+          "y": 12.5,
+          "width": 4,
+          "height": 7
+        }
+      ]
+    },
+    {
+      "id": "shared-be7d1b0c45ee",
+      "file": "shared/assets/png/Vector-be7d1b0c.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-be7d1b0c.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 968,
+      "usedAt": [
+        {
+          "nodeId": "3087:10098",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / All Icons / Group / Vector",
+          "usage": "vector",
+          "x": 14,
+          "y": 10,
+          "width": 12,
+          "height": 13
+        }
+      ]
+    },
+    {
+      "id": "shared-dfbcb075edc2",
+      "file": "shared/assets/png/Vector-dfbcb075.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-dfbcb075.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 428,
+      "usedAt": [
+        {
+          "nodeId": "3087:10099",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / All Icons / Group / Vector",
+          "usage": "vector",
+          "x": 15.5,
+          "y": 27,
+          "width": 9,
+          "height": 3
+        }
+      ]
+    },
+    {
+      "id": "shared-334f3556113d",
+      "file": "shared/assets/png/Group-334f3556.png",
+      "relativeFromScreen": "../../shared/assets/png/Group-334f3556.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 1835,
+      "usedAt": [
+        {
+          "nodeId": "3087:10094",
+          "nodeName": "Group",
+          "nodeType": "GROUP",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / All Icons / Group",
+          "usage": "composed-graphic",
+          "x": 10,
+          "y": 10,
+          "width": 20,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "id": "shared-ccad58c35992",
+      "file": "shared/assets/png/All-Icons-ccad58c3.png",
+      "relativeFromScreen": "../../shared/assets/png/All-Icons-ccad58c3.png",
+      "kind": "composed-svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 9030,
+      "usedAt": [
+        {
+          "nodeId": "3087:10093",
+          "nodeName": "All Icons",
+          "nodeType": "FRAME",
+          "layerPath": "Final Result - Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / All Icons",
+          "usage": "composed-graphic",
+          "x": 11,
+          "y": 11,
+          "width": 40,
+          "height": 40
+        }
+      ]
+    }
+  ]
+}

@@ -3,22 +3,46 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:core/core.dart';
 import 'package:referee_data/referee_data.dart';
+import 'package:ui_kit/ui_kit.dart';
+
 import '../../../../app/router/app_router.dart';
 import '../../../../core/di/dependency_injector.dart';
 import '../../../../core/session/referee_session_cleanup.dart';
-import 'package:ui_kit/ui_kit.dart';
+import '../../../wallet/presentation/wallet_formatters.dart';
+import '../widgets/profile/profile_widgets.dart';
 
+/// Figma 91/95 - Referee profile hub.
+///
+/// Uses the existing live `getProfile()` wiring and real profile/statistics
+/// fields only. Destinations that already have an [AppRouter] route keep the
+/// existing `context.push` behavior; My Achievements and My Sports open their
+/// new screens (routes `/my-achievements` and `/my-sports` are reported for
+/// the router owner to add) or invoke optional callbacks.
 class RefereeProfileScreen extends StatefulWidget {
-  const RefereeProfileScreen({super.key, this.loadProfile});
+  const RefereeProfileScreen({
+    super.key,
+    this.loadProfile,
+    this.onOpenAchievements,
+    this.onOpenSports,
+    this.onOpenBookingHistory,
+  });
 
   /// Test/preview override so widget tests never touch the live network.
   final Future<RefereeProfileResponse> Function()? loadProfile;
+
+  /// Optional navigation hooks for destinations without dedicated routes yet.
+  final VoidCallback? onOpenAchievements;
+  final VoidCallback? onOpenSports;
+  final VoidCallback? onOpenBookingHistory;
 
   @override
   State<RefereeProfileScreen> createState() => _RefereeProfileScreenState();
 }
 
 class _RefereeProfileScreenState extends State<RefereeProfileScreen> {
+  static const _canvas = Color(0xFF090C10);
+  static const _headerSurface = Color(0xFF0A0E12);
+
   late Future<RefereeProfileResponse> _profile;
 
   @override
@@ -34,666 +58,980 @@ class _RefereeProfileScreenState extends State<RefereeProfileScreen> {
   }
 
   void _reload() {
-    setState(() => _profile = _loadProfile());
+    final next = _loadProfile();
+    setState(() {
+      _profile = next;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final scale = context.sportoScale;
-    return FutureBuilder<RefereeProfileResponse>(
-      future: _profile,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return Container(
-            color: const Color(0xFF090C10),
-            child: const Center(
-              child: CircularProgressIndicator(color: Color(0xFFED7B00)),
-            ),
-          );
-        }
-        if (snapshot.hasError || !snapshot.hasData) {
-          return Container(
-            color: const Color(0xFF090C10),
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Text(
-                      'Unable to load profile.',
-                      style: TextStyle(color: Colors.white, fontSize: 16),
-                    ),
-                    const SizedBox(height: 18),
-                    ElevatedButton(
-                      onPressed: _reload,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFED7B00),
-                        foregroundColor: Colors.white,
-                      ),
-                      child: const Text('Retry'),
-                    ),
-                  ],
-                ),
+    return ColoredBox(
+      color: _canvas,
+      child: FutureBuilder<RefereeProfileResponse>(
+        future: _profile,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting ||
+              snapshot.connectionState == ConnectionState.none) {
+            return _ProfileSkeleton(scale: scale);
+          }
+          if (snapshot.hasError || !snapshot.hasData) {
+            return SafeArea(
+              bottom: false,
+              child: ProfileStatePanel(
+                icon: Icons.person_off_outlined,
+                title: 'Unable to load profile.',
+                message: 'Check your connection and try again.',
+                actionLabel: 'Retry',
+                onAction: _reload,
+                cardStyle: false,
               ),
-            ),
-          );
-        }
-        final profile = snapshot.data!;
-        final name = profile.name.trim().isEmpty ? 'Referee' : profile.name;
-        final phone =
-            (profile.mobile ?? '').trim().isEmpty ? '—' : profile.mobile!;
-        final sport = profile.sports.isNotEmpty ? profile.sports.first : '—';
-        final matches = profile.totalMatches?.toString() ?? '—';
-        final rating = profile.rating?.toStringAsFixed(1) ?? '—';
-        final disputes = profile.disputesCount?.toString() ?? '—';
+            );
+          }
+          final profile = snapshot.data!;
+          return _buildProfile(context, profile, scale);
+        },
+      ),
+    );
+  }
 
-        return Container(
-          decoration: const BoxDecoration(
-            color: Color(0xFF090C10),
-          ),
-          child: SafeArea(
-            bottom: false,
-            child: SingleChildScrollView(
-              physics: const ClampingScrollPhysics(),
+  Widget _buildProfile(
+    BuildContext context,
+    RefereeProfileResponse profile,
+    double scale,
+  ) {
+    final tokens = context.sporto;
+    final name = profile.name.trim().isEmpty ? 'Referee' : profile.name.trim();
+    final phone = profile.mobile?.trim();
+    final email = profile.email?.trim();
+    final secondary = (phone != null && phone.isNotEmpty)
+        ? phone
+        : ((email != null && email.isNotEmpty) ? email : null);
+    final sport = profile.sports.isNotEmpty ? profile.sports.first : null;
+    final matches = profile.totalMatches?.toString() ?? '—';
+    final rating =
+        profile.rating != null ? profile.rating!.toStringAsFixed(1) : '—';
+    final disputes = profile.disputesCount?.toString() ?? '—';
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+
+    final highlightedItems = <_ProfileMenuItem>[
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_Statistic'),
+        icon: Icons.insights_rounded,
+        label: 'Statistic',
+        emphasized: true,
+        onTap: () => _showUnavailable('Statistics are not available yet.'),
+      ),
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_Wallet & Transactions'),
+        icon: Icons.account_balance_wallet_rounded,
+        label: 'Wallet & Transactions',
+        emphasized: true,
+        onTap: () => context.push(AppRouter.walletRoute),
+      ),
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_My Achievements'),
+        icon: Icons.military_tech_rounded,
+        label: 'My Achievements',
+        emphasized: true,
+        onTap: () => _openAchievements(context),
+      ),
+    ];
+
+    final secondaryItems = <_ProfileMenuItem>[
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_My Pricing'),
+        icon: Icons.sell_rounded,
+        label: 'My Pricing',
+        onTap: () => context.push(AppRouter.myPricingPath),
+      ),
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_My Tournaments'),
+        icon: Icons.emoji_events_outlined,
+        label: 'My Tournaments',
+        onTap: () => context.push(AppRouter.tournamentsHistoryRoute),
+      ),
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_My Sports'),
+        icon: Icons.sports_rounded,
+        label: 'My Sports',
+        onTap: () => _openSports(context),
+      ),
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_Manage Availability'),
+        icon: Icons.calendar_month_rounded,
+        label: 'Manage Availability',
+        onTap: () => context.push(AppRouter.availabilityPath),
+      ),
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_Booking History'),
+        icon: Icons.receipt_long_rounded,
+        label: 'Booking History',
+        onTap: () => _openBookingHistory(context),
+      ),
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_Bank Account'),
+        icon: Icons.account_balance_rounded,
+        label: 'Bank Account',
+        onTap: () => context.push(AppRouter.bankAccountsRoute),
+      ),
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_Notification Settings'),
+        icon: Icons.notifications_rounded,
+        label: 'Notification Settings',
+        onTap: () => context.push(AppRouter.notificationSettingsRoute),
+      ),
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_Settings'),
+        icon: Icons.settings_rounded,
+        label: 'Settings',
+        onTap: () => _showUnavailable('Settings are not available yet.'),
+      ),
+    ];
+
+    final infoItems = <_ProfileMenuItem>[
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_About Sporto'),
+        icon: Icons.info_outline_rounded,
+        label: 'About Sporto',
+        onTap: () => _showUnavailable('About Sporto is not available yet.'),
+      ),
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_Terms & Condition'),
+        icon: Icons.description_outlined,
+        label: 'Terms & Condition',
+        onTap: () =>
+            _showUnavailable('Terms & Condition are not available yet.'),
+      ),
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_Privacy Policy'),
+        icon: Icons.privacy_tip_outlined,
+        label: 'Privacy Policy',
+        onTap: () => _showUnavailable('Privacy Policy is not available yet.'),
+      ),
+      _ProfileMenuItem(
+        key: const ValueKey('profile_menu_Help Center'),
+        icon: Icons.help_outline_rounded,
+        label: 'Help Center',
+        onTap: () => _showUnavailable('Help Center is not available yet.'),
+      ),
+    ];
+
+    return SafeArea(
+      bottom: false,
+      child: SingleChildScrollView(
+        physics: const ClampingScrollPhysics(),
+        padding: EdgeInsets.only(bottom: 96 * scale + bottomInset),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: double.infinity,
+              color: _headerSurface,
               padding: EdgeInsets.fromLTRB(
                 20 * scale,
                 10 * scale,
                 20 * scale,
-                96 * scale,
+                12 * scale,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // ============================================
-                  // PROFILE CARD (Frame 1000006730, r20, 350×78)
-                  // ============================================
-                  _buildProfileCard(
-                    scale: scale,
+                  _ProfileHeaderRow(
                     name: name,
-                    phone: phone,
-                  ),
-
-                  SizedBox(height: 20 * scale),
-
-                  // ============================================
-                  // CERTIFICATION BADGE (Frame 1171275288, r16, 350×38)
-                  // ============================================
-                  _buildCertBadge(scale: scale, sport: sport),
-
-                  SizedBox(height: 20 * scale),
-
-                  // ============================================
-                  // STATS ROW (Frame 1244830902): Matches, Rating, Disputes
-                  // ============================================
-                  _buildStatsRow(
+                    secondary: secondary,
+                    sport: sport,
+                    experienceYears: profile.experienceYears,
+                    walletBalance: profile.wallet?.balance,
+                    currency: profile.wallet?.currency,
+                    onWalletTap: () => context.push(AppRouter.walletRoute),
                     scale: scale,
-                    matches: matches,
-                    rating: rating,
-                    disputes: disputes,
                   ),
-
-                  SizedBox(height: 20 * scale),
-
-                  // ============================================
-                  // MENU CARD 1 (Frame 1261154217, r16, #1b2335)
-                  // Statistic, My Tournaments, Wallet Transaction, Bank Account
-                  // ============================================
-                  _buildMenuCard(
-                    scale: scale,
-                    items: [
-                      _MenuItem(
-                        icon: Icons.schedule_rounded,
-                        label: 'Weekly Availability',
-                        onTap: () => context.push(AppRouter.availabilityPath),
+                  SizedBox(height: 12 * scale),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _ProfileStatTile(
+                          value: matches,
+                          label: 'Matches',
+                          scale: scale,
+                        ),
                       ),
-                      _MenuItem(
-                        icon: Icons.sell_outlined,
-                        label: 'My Pricing',
-                        onTap: () => context.push(AppRouter.myPricingPath),
+                      SizedBox(width: 10 * scale),
+                      Expanded(
+                        child: _ProfileStatTile(
+                          value: rating,
+                          label: 'Rating',
+                          scale: scale,
+                        ),
                       ),
-                      const _MenuItem(
-                          icon: Icons.bar_chart_rounded, label: 'Statistic'),
-                      _MenuItem(
-                        icon: Icons.emoji_events_outlined,
-                        label: 'My Tournaments',
-                        onTap: () =>
-                            context.push(AppRouter.tournamentsHistoryRoute),
-                      ),
-                      _MenuItem(
-                        icon: Icons.history_rounded,
-                        label: 'Match History',
-                        onTap: () => context.push(AppRouter.matchHistoryPath),
-                      ),
-                      _MenuItem(
-                        icon: Icons.account_balance_wallet_outlined,
-                        label: 'Wallet Transaction',
-                        onTap: () => context.push(AppRouter.walletRoute),
-                      ),
-                      _MenuItem(
-                        icon: Icons.account_balance_outlined,
-                        label: 'Bank Account',
-                        onTap: () => context.push(AppRouter.bankAccountsRoute),
+                      SizedBox(width: 10 * scale),
+                      Expanded(
+                        child: _ProfileStatTile(
+                          value: disputes,
+                          label: 'Disputes',
+                          scale: scale,
+                        ),
                       ),
                     ],
-                    opacity: 1.0,
-                    labelColor: Colors.white,
                   ),
-
-                  SizedBox(height: 20 * scale),
-
-                  // ============================================
-                  // MENU CARD 2 (Frame 1261154218, r16, #1b2335)
-                  // Add Customer Support
-                  // ============================================
-                  _buildMenuCard(
-                    scale: scale,
-                    items: const [
-                      _MenuItem(
-                          icon: Icons.headset_mic_outlined,
-                          label: 'Add Customer Support'),
-                    ],
-                    opacity: 1.0,
-                    labelColor: Colors.white,
-                  ),
-
-                  SizedBox(height: 20 * scale),
-
-                  // ============================================
-                  // MENU CARD 3 (Frame 1171275243, r16, 60% #1b2335)
-                  // About Us, Terms & Condition, Privacy Policy, Customer Service
-                  // Labels gray #a0a0a0 per Figma
-                  // ============================================
-                  _buildMenuCard(
-                    scale: scale,
-                    items: const [
-                      _MenuItem(
-                          icon: Icons.info_outline_rounded, label: 'About Us'),
-                      _MenuItem(
-                          icon: Icons.description_outlined,
-                          label: 'Terms & Condition'),
-                      _MenuItem(
-                          icon: Icons.privacy_tip_outlined,
-                          label: 'Privacy Policy'),
-                      _MenuItem(
-                          icon: Icons.support_agent_rounded,
-                          label: 'Customer Service'),
-                    ],
-                    opacity: 0.6,
-                    labelColor: const Color(0xFFA0A0A0),
-                  ),
-
-                  SizedBox(height: 20 * scale),
-
-                  // ============================================
-                  // LOGOUT BUTTON (Frame 17, r16, 160×60)
-                  // ============================================
-                  _buildLogoutButton(scale: scale),
-
-                  SizedBox(height: 20 * scale),
                 ],
               ),
+            ),
+            SizedBox(height: 16 * scale),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20 * scale),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var i = 0; i < highlightedItems.length; i++) ...[
+                    _ProfileMenuRow(
+                      item: highlightedItems[i],
+                      scale: scale,
+                    ),
+                    if (i != highlightedItems.length - 1)
+                      SizedBox(height: 10 * scale),
+                  ],
+                  SizedBox(height: 10 * scale),
+                  for (var i = 0; i < secondaryItems.length; i++) ...[
+                    _ProfileMenuRow(
+                      item: secondaryItems[i],
+                      scale: scale,
+                    ),
+                    if (i != secondaryItems.length - 1)
+                      SizedBox(height: 10 * scale),
+                  ],
+                  SizedBox(height: 20 * scale),
+                  Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.symmetric(vertical: 10 * scale),
+                    decoration: BoxDecoration(
+                      color: tokens.card,
+                      borderRadius: BorderRadius.circular(16 * scale),
+                    ),
+                    child: Column(
+                      children: [
+                        for (final item in infoItems)
+                          _ProfileMenuRow(
+                            item: item,
+                            scale: scale,
+                            subdued: true,
+                          ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 20 * scale),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _ProfileBottomAction(
+                          key: const ValueKey('profile_action_Support Center'),
+                          icon: Icons.support_agent_rounded,
+                          label: 'Support Center',
+                          scale: scale,
+                          onTap: () => _showUnavailable(
+                            'Support center is not available yet.',
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 16 * scale),
+                      Expanded(
+                        child: _ProfileBottomAction(
+                          key: const ValueKey('profile_action_Logout'),
+                          icon: Icons.logout_rounded,
+                          label: 'Logout',
+                          scale: scale,
+                          onTap: () => _showLogoutDialog(context),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openAchievements(BuildContext context) {
+    final callback = widget.onOpenAchievements;
+    if (callback != null) {
+      callback();
+      return;
+    }
+    context.push(AppRouter.myAchievementsPath);
+  }
+
+  void _openSports(BuildContext context) {
+    final callback = widget.onOpenSports;
+    if (callback != null) {
+      callback();
+      return;
+    }
+    context.push(AppRouter.mySportsPath);
+  }
+
+  void _openBookingHistory(BuildContext context) {
+    final callback = widget.onOpenBookingHistory;
+    if (callback != null) {
+      callback();
+      return;
+    }
+    context.push(AppRouter.bookingHistoryPath);
+  }
+
+  void _showUnavailable(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          backgroundColor: context.sporto.cardElevated,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+  }
+
+  void _showLogoutDialog(BuildContext context) {
+    final scale = context.sportoScale;
+    final tokens = context.sporto;
+    showDialog<void>(
+      context: context,
+      barrierColor: const Color(0xCC090C10),
+      builder: (dialogContext) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: EdgeInsets.symmetric(horizontal: 24 * scale),
+          child: Container(
+            padding: EdgeInsets.all(20 * scale),
+            decoration: BoxDecoration(
+              color: tokens.cardElevated,
+              borderRadius: BorderRadius.circular(20 * scale),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.08),
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Logout',
+                  style: TextStyle(
+                    fontSize: 18 * scale,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                    height: 1.2,
+                  ),
+                ),
+                SizedBox(height: 8 * scale),
+                Text(
+                  'Are you sure you want to logout?',
+                  style: TextStyle(
+                    fontSize: 13 * scale,
+                    fontWeight: FontWeight.w500,
+                    color: tokens.muted,
+                    height: 1.4,
+                  ),
+                ),
+                SizedBox(height: 20 * scale),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _DialogAction(
+                        label: 'Cancel',
+                        background: Colors.white.withValues(alpha: 0.06),
+                        textColor: tokens.muted,
+                        scale: scale,
+                        onTap: () => Navigator.of(dialogContext).pop(),
+                      ),
+                    ),
+                    SizedBox(width: 12 * scale),
+                    Expanded(
+                      child: _DialogAction(
+                        label: 'Logout',
+                        background: tokens.red,
+                        textColor: Colors.white,
+                        scale: scale,
+                        onTap: () {
+                          Navigator.of(dialogContext).pop();
+                          clearRefereeUserState();
+                          context.read<AuthBloc>().add(LogoutRequestedEvent());
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
         );
       },
     );
   }
+}
 
-  // ==========================================================
-  // PROFILE CARD
-  // ==========================================================
+class _ProfileHeaderRow extends StatelessWidget {
+  final String name;
+  final String? secondary;
+  final String? sport;
+  final int? experienceYears;
+  final double? walletBalance;
+  final String? currency;
+  final VoidCallback onWalletTap;
+  final double scale;
 
-  Widget _buildProfileCard({
-    required double scale,
-    required String name,
-    required String phone,
-  }) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: 16 * scale,
-        vertical: 14 * scale,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20 * scale),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            const Color(0xFFFF9364).withOpacity(0.20),
-            const Color(0xFFF25F33).withOpacity(0.10),
-          ],
-        ),
-        border: Border.all(
-          color: const Color(0xFFF53E02).withOpacity(0.20),
-          width: 1,
-        ),
-      ),
-      child: Row(
-        children: [
-          // Avatar: orange gradient ring, initials inside
-          Container(
-            width: 50 * scale,
-            height: 50 * scale,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFFDF3F00), Color(0xFFF65800)],
-              ),
-            ),
+  const _ProfileHeaderRow({
+    required this.name,
+    required this.secondary,
+    required this.sport,
+    required this.experienceYears,
+    required this.walletBalance,
+    required this.currency,
+    required this.onWalletTap,
+    required this.scale,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.sporto;
+    final walletLabel = walletBalance == null
+        ? null
+        : formatCompactCurrencyAmount(
+            walletBalance,
+            currency: currency,
+          );
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          label: '$name avatar',
+          image: true,
+          child: Container(
+            width: 52 * scale,
+            height: 52 * scale,
             padding: EdgeInsets.all(2 * scale),
-            child: Container(
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: Color(0xFF1B2335),
-              ),
-              child: Center(
-                child: Text(
-                  _initials(name),
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16 * scale,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ),
-          ),
-
-          SizedBox(width: 12 * scale),
-
-          // Name + Phone
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16 * scale,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                SizedBox(height: 4 * scale),
-                Text(
-                  phone,
-                  style: TextStyle(
-                    color: const Color(0xFFA0A0A0),
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ==========================================================
-  // CERTIFICATION BADGE (Frame 1171275288)
-  // ==========================================================
-
-  Widget _buildCertBadge({required double scale, required String sport}) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: 16 * scale,
-        vertical: 10 * scale,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16 * scale),
-        color: const Color(0xFF99FFA3).withOpacity(0.08),
-        border: Border.all(
-          color: const Color(0xFF84F890).withOpacity(0.40),
-          width: 1,
-        ),
-      ),
-      child: Row(
-        children: [
-          // Green checkmark circle
-          Container(
-            width: 16 * scale,
-            height: 16 * scale,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: const Color(0xFF68EE76),
-                width: 1,
+                color: tokens.gold,
+                width: 1.5,
               ),
             ),
-            child: Center(
-              child: Icon(
-                Icons.check,
-                size: 10 * scale,
-                color: const Color(0xFF68EE76),
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: tokens.card,
               ),
-            ),
-          ),
-
-          SizedBox(width: 6 * scale),
-
-          // "Certified Referee" in green gradient text
-          Flexible(
-            child: ShaderMask(
-              shaderCallback: (bounds) => const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFF99FFA3), Color(0xFF68EE76)],
-              ).createShader(bounds),
+              alignment: Alignment.center,
               child: Text(
-                'Certified Referee',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                _initials(name),
                 style: TextStyle(
+                  fontSize: 16 * scale,
+                  fontWeight: FontWeight.w700,
                   color: Colors.white,
-                  fontSize: 14 * scale,
-                  fontWeight: FontWeight.w500,
+                  height: 1.0,
                 ),
               ),
             ),
           ),
-
-          SizedBox(width: 6 * scale),
-
-          // Dot separator
-          Container(
-            width: 2 * scale,
-            height: 2 * scale,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: Color(0xFFA0A0A0),
-            ),
+        ),
+        SizedBox(width: 12 * scale),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                name,
+                softWrap: true,
+                style: TextStyle(
+                  fontSize: 15 * scale,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                  height: 1.25,
+                ),
+              ),
+              if (secondary != null) ...[
+                SizedBox(height: 2 * scale),
+                Text(
+                  secondary!,
+                  style: TextStyle(
+                    fontSize: 10 * scale,
+                    fontWeight: FontWeight.w600,
+                    color: tokens.textTertiary,
+                    height: 1.3,
+                  ),
+                ),
+              ],
+              if (sport != null || experienceYears != null) ...[
+                SizedBox(height: 2 * scale),
+                Wrap(
+                  spacing: 6 * scale,
+                  runSpacing: 2 * scale,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    if (sport != null) ...[
+                      Icon(
+                        Icons.verified_rounded,
+                        size: 14 * scale,
+                        color: tokens.accentGreen,
+                      ),
+                      Text(
+                        sport!,
+                        style: TextStyle(
+                          fontSize: 12 * scale,
+                          fontWeight: FontWeight.w500,
+                          color: tokens.accentGreen,
+                          height: 1.25,
+                        ),
+                      ),
+                    ],
+                    if (sport != null && experienceYears != null)
+                      Text(
+                        '·',
+                        style: TextStyle(
+                          fontSize: 12 * scale,
+                          color: tokens.muted,
+                          height: 1.25,
+                        ),
+                      ),
+                    if (experienceYears != null)
+                      Text(
+                        '$experienceYears yrs',
+                        style: TextStyle(
+                          fontSize: 12 * scale,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white,
+                          height: 1.25,
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ],
           ),
-
-          SizedBox(width: 6 * scale),
-
-          // Sport label in white
-          Flexible(
-            child: Text(
-              sport,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 14 * scale,
-                fontWeight: FontWeight.w500,
+        ),
+        if (walletLabel != null) ...[
+          SizedBox(width: 8 * scale),
+          Semantics(
+            button: true,
+            label: 'Wallet balance $walletLabel',
+            child: SizedBox(
+              height: 44 * scale,
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  key: const ValueKey('profile_wallet_pill'),
+                  onTap: onWalletTap,
+                  borderRadius: BorderRadius.circular(8 * scale),
+                  child: Center(
+                    child: Container(
+                      height: 26 * scale,
+                      padding: EdgeInsets.symmetric(horizontal: 8 * scale),
+                      decoration: BoxDecoration(
+                        color: const Color(0x1AE1263F),
+                        borderRadius: BorderRadius.circular(8 * scale),
+                        border: Border.all(
+                          color: const Color(0x14F3EEE2),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.currency_rupee_rounded,
+                            size: 12 * scale,
+                            color: tokens.gold,
+                          ),
+                          SizedBox(width: 2 * scale),
+                          SportoGradientText(
+                            walletLabel,
+                            gradient: tokens.gradientGold,
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontSize: 12 * scale,
+                              fontWeight: FontWeight.w600,
+                              height: 1.2,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  // ==========================================================
-  // STATS ROW (Frame 1244830902)
-  // ==========================================================
-
-  Widget _buildStatsRow({
-    required double scale,
-    required String matches,
-    required String rating,
-    required String disputes,
-  }) {
-    return Row(
-      children: [
-        _buildStatCard(scale: scale, value: matches, label: 'Matches'),
-        SizedBox(width: 16 * scale),
-        _buildStatCard(scale: scale, value: rating, label: 'Rating'),
-        SizedBox(width: 16 * scale),
-        _buildStatCard(scale: scale, value: disputes, label: 'Disputes'),
       ],
     );
   }
+}
 
-  Widget _buildStatCard({
-    required double scale,
-    required String value,
-    required String label,
-  }) {
-    return Expanded(
+class _ProfileStatTile extends StatelessWidget {
+  final String value;
+  final String label;
+  final double scale;
+
+  const _ProfileStatTile({
+    required this.value,
+    required this.label,
+    required this.scale,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.sporto;
+    return Semantics(
+      container: true,
+      label: '$label: $value',
       child: Container(
-        height: 65 * scale,
+        height: 57 * scale,
+        padding: EdgeInsets.symmetric(horizontal: 8 * scale),
         decoration: BoxDecoration(
-          color: const Color(0xFF1B2335),
+          color: tokens.gold.withValues(alpha: 0.10),
           borderRadius: BorderRadius.circular(16 * scale),
           border: Border.all(
-            color: const Color(0xFF7BD0FA).withOpacity(0.30),
-            width: 1,
+            color: tokens.gold.withValues(alpha: 0.30),
           ),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            ShaderMask(
-              shaderCallback: (bounds) => const LinearGradient(
-                colors: [Color(0xFFED7B00), Color(0xFFCF9E24)],
-              ).createShader(bounds),
+            FittedBox(
+              fit: BoxFit.scaleDown,
               child: Text(
                 value,
+                maxLines: 1,
                 style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20 * scale,
+                  fontSize: 16 * scale,
                   fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                  height: 1.1,
                 ),
               ),
             ),
-            SizedBox(height: 2 * scale),
+            SizedBox(height: 3 * scale),
             Text(
               label,
+              maxLines: 1,
               style: TextStyle(
-                color: const Color(0xFFA0A0A0),
-                fontSize: 14 * scale,
+                fontSize: 12 * scale,
                 fontWeight: FontWeight.w500,
+                color: tokens.muted,
+                height: 1.2,
               ),
             ),
           ],
         ),
       ),
     );
-  }
-
-  // ==========================================================
-  // MENU CARD (shared for all 3 card groups)
-  // ==========================================================
-
-  Widget _buildMenuCard({
-    required double scale,
-    required List<_MenuItem> items,
-    required double opacity,
-    required Color labelColor,
-  }) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: 20 * scale,
-        vertical: 20 * scale,
-      ),
-      decoration: BoxDecoration(
-        color: const Color(0xFF1B2335).withOpacity(opacity),
-        borderRadius: BorderRadius.circular(16 * scale),
-        border: opacity >= 1.0
-            ? Border.all(
-                color: const Color(0xFF7BD0FA).withOpacity(0.30),
-                width: 1,
-              )
-            : null,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (int i = 0; i < items.length; i++) ...[
-            _buildMenuItem(
-                scale: scale, item: items[i], labelColor: labelColor),
-            if (i < items.length - 1) SizedBox(height: 20 * scale),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMenuItem({
-    required double scale,
-    required _MenuItem item,
-    required Color labelColor,
-  }) {
-    return InkWell(
-      onTap: item.onTap,
-      borderRadius: BorderRadius.circular(10 * scale),
-      child: Container(
-        constraints: BoxConstraints(minHeight: 44 * scale),
-        padding: EdgeInsets.symmetric(vertical: 2 * scale),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 24 * scale,
-              height: 24 * scale,
-              child: Icon(
-                item.icon,
-                color: labelColor,
-                size: 18 * scale,
-              ),
-            ),
-            SizedBox(width: 14 * scale),
-            Expanded(
-              child: Text(
-                item.label,
-                style: TextStyle(
-                  color: labelColor,
-                  fontSize: 14 * scale,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-            if (item.onTap != null)
-              Icon(
-                Icons.chevron_right_rounded,
-                color: labelColor.withValues(alpha: 0.7),
-                size: 18 * scale,
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // ==========================================================
-  // LOGOUT BUTTON (Frame 17, r16, 160×60)
-  // ==========================================================
-
-  Widget _buildLogoutButton({required double scale}) {
-    return GestureDetector(
-      onTap: () => _showLogoutDialog(context),
-      child: Container(
-        width: 160 * scale,
-        height: 60 * scale,
-        decoration: BoxDecoration(
-          color: const Color(0xFF1B2335).withOpacity(0.6),
-          borderRadius: BorderRadius.circular(16 * scale),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // Logout icon with orange-red gradient
-            ShaderMask(
-              shaderCallback: (bounds) => const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFFFF9364), Color(0xFFF25F33)],
-              ).createShader(bounds),
-              child: Icon(
-                Icons.logout_rounded,
-                color: Colors.white,
-                size: 24 * scale,
-              ),
-            ),
-            SizedBox(width: 10 * scale),
-            Text(
-              'Logout',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 14 * scale,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // ==========================================================
-  // LOGOUT DIALOG
-  // ==========================================================
-
-  void _showLogoutDialog(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          backgroundColor: const Color(0xFF1B2335),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
-          title: const Text(
-            'Logout',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
-          ),
-          content: const Text(
-            'Are you sure you want to logout?',
-            style: TextStyle(color: Color(0xFFA0A0A0)),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text(
-                'Cancel',
-                style: TextStyle(color: Color(0xFFA0A0A0)),
-              ),
-            ),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFFED7B00),
-              ),
-              onPressed: () {
-                Navigator.of(dialogContext).pop();
-                clearRefereeUserState();
-                context.read<AuthBloc>().add(LogoutRequestedEvent());
-              },
-              child: const Text('Logout'),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  String _initials(String name) {
-    final parts = name.trim().split(' ');
-    if (parts.length >= 2) {
-      return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
-    }
-    return name.isNotEmpty ? name[0].toUpperCase() : '?';
   }
 }
 
-// ==========================================================
-// DATA CLASS
-// ==========================================================
-
-class _MenuItem {
+class _ProfileMenuItem {
+  final Key? key;
   final IconData icon;
   final String label;
   final VoidCallback? onTap;
-  const _MenuItem({
+  final bool emphasized;
+
+  const _ProfileMenuItem({
+    this.key,
     required this.icon,
     required this.label,
     this.onTap,
+    this.emphasized = false,
   });
+}
+
+class _ProfileMenuRow extends StatelessWidget {
+  final _ProfileMenuItem item;
+  final double scale;
+  final bool subdued;
+
+  const _ProfileMenuRow({
+    required this.item,
+    required this.scale,
+    this.subdued = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.sporto;
+    final height = item.emphasized ? 58.0 : 46.0;
+    final labelStyle = TextStyle(
+      fontSize: 14 * scale,
+      fontWeight: item.emphasized ? FontWeight.w600 : FontWeight.w500,
+      color: subdued
+          ? tokens.muted
+          : (item.emphasized ? Colors.white : tokens.muted),
+      height: 1.25,
+    );
+
+    return Semantics(
+      button: item.onTap != null,
+      label: item.label,
+      child: Material(
+        key: item.key,
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: item.onTap,
+          borderRadius: BorderRadius.circular(16 * scale),
+          child: Container(
+            constraints: BoxConstraints(minHeight: height * scale),
+            padding: EdgeInsets.symmetric(
+              horizontal: 12 * scale,
+              vertical: subdued ? 0 : 8 * scale,
+            ),
+            decoration: BoxDecoration(
+              color: tokens.card,
+              borderRadius: BorderRadius.circular(16 * scale),
+              border: subdued
+                  ? null
+                  : Border.all(color: Colors.white.withValues(alpha: 0.03)),
+            ),
+            child: Row(
+              children: [
+                if (subdued)
+                  Icon(
+                    item.icon,
+                    size: 20 * scale,
+                    color: tokens.muted,
+                  )
+                else
+                  Container(
+                    width: 34 * scale,
+                    height: 34 * scale,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.06),
+                      borderRadius: BorderRadius.circular(10 * scale),
+                    ),
+                    alignment: Alignment.center,
+                    child: Icon(
+                      item.icon,
+                      size: 19 * scale,
+                      color: Colors.white,
+                    ),
+                  ),
+                SizedBox(width: subdued ? 10 * scale : 14 * scale),
+                Expanded(
+                  child: Text(
+                    item.label,
+                    maxLines: 1,
+                    style: labelStyle,
+                  ),
+                ),
+                if (!subdued)
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    size: 18 * scale,
+                    color: Colors.white.withValues(alpha: 0.7),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ProfileBottomAction extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final double scale;
+  final VoidCallback onTap;
+
+  const _ProfileBottomAction({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.scale,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.sporto;
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16 * scale),
+          child: Container(
+            height: 52 * scale,
+            constraints: BoxConstraints(minHeight: 44 * scale),
+            decoration: BoxDecoration(
+              color: tokens.panel,
+              borderRadius: BorderRadius.circular(16 * scale),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, size: 20 * scale, color: Colors.white),
+                SizedBox(width: 8 * scale),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 14 * scale,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
+                      height: 1.2,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DialogAction extends StatelessWidget {
+  final String label;
+  final Color background;
+  final Color textColor;
+  final double scale;
+  final VoidCallback onTap;
+
+  const _DialogAction({
+    required this.label,
+    required this.background,
+    required this.textColor,
+    required this.scale,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12 * scale),
+          child: Container(
+            height: 44 * scale,
+            decoration: BoxDecoration(
+              color: background,
+              borderRadius: BorderRadius.circular(12 * scale),
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 14 * scale,
+                fontWeight: FontWeight.w700,
+                color: textColor,
+                height: 1.2,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ProfileSkeleton extends StatelessWidget {
+  final double scale;
+
+  const _ProfileSkeleton({required this.scale});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      bottom: false,
+      child: Semantics(
+        label: 'Loading profile',
+        child: SingleChildScrollView(
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.all(20 * scale),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  SkeletonCircle(size: 52 * scale),
+                  SizedBox(width: 12 * scale),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SkeletonLine(width: 150 * scale, height: 16),
+                        SizedBox(height: 8 * scale),
+                        SkeletonLine(width: 110 * scale, height: 12),
+                        SizedBox(height: 8 * scale),
+                        SkeletonLine(width: 130 * scale, height: 12),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 18 * scale),
+              Row(
+                children: [
+                  Expanded(
+                    child: SportoSkeletonCard(
+                      height: 57 * scale,
+                      borderRadius: 16 * scale,
+                    ),
+                  ),
+                  SizedBox(width: 10 * scale),
+                  Expanded(
+                    child: SportoSkeletonCard(
+                      height: 57 * scale,
+                      borderRadius: 16 * scale,
+                    ),
+                  ),
+                  SizedBox(width: 10 * scale),
+                  Expanded(
+                    child: SportoSkeletonCard(
+                      height: 57 * scale,
+                      borderRadius: 16 * scale,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 20 * scale),
+              for (var i = 0; i < 6; i++) ...[
+                SportoSkeletonCard(
+                  height: (i < 3 ? 58 : 46) * scale,
+                  borderRadius: 16 * scale,
+                ),
+                SizedBox(height: 10 * scale),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+String _initials(String name) {
+  final parts = name
+      .trim()
+      .split(RegExp(r'\s+'))
+      .where((part) => part.isNotEmpty)
+      .toList(growable: false);
+  if (parts.length >= 2) {
+    return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+  }
+  return parts.isNotEmpty ? parts[0][0].toUpperCase() : '?';
 }

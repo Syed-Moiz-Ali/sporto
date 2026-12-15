@@ -15,7 +15,9 @@ abstract final class ManageAvailabilityPalette {
   static const canvas = Color(0xFF090C10);
   static const header = Color(0xFF0A0E12);
   static const card = Color(0xFF1C2026);
-  static const field = Color(0xFF17191E);
+  static const cardTranslucent = Color(0x991C2026);
+  static const chipIdle = Color(0x661C2026);
+  static const field = Color(0xFF1C2026);
   static const muted = Color(0xFFA0A0A0);
   static const subtle = Color(0xFF666666);
   static const darkText = Color(0xFF0E0C08);
@@ -376,7 +378,7 @@ class AvailabilityToggle extends StatelessWidget {
                 duration: const Duration(milliseconds: 160),
                 curve: Curves.easeOut,
                 width: 40 * scale,
-                height: 22 * scale,
+                height: 20 * scale,
                 padding: EdgeInsets.all(2 * scale),
                 decoration: BoxDecoration(
                   color: value
@@ -390,8 +392,8 @@ class AvailabilityToggle extends StatelessWidget {
                   alignment:
                       value ? Alignment.centerRight : Alignment.centerLeft,
                   child: Container(
-                    width: 18 * scale,
-                    height: 18 * scale,
+                    width: 16 * scale,
+                    height: 16 * scale,
                     decoration: const BoxDecoration(
                       color: Colors.white,
                       shape: BoxShape.circle,
@@ -469,9 +471,6 @@ class DailyAvailabilityRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scale = context.sportoScale;
-    final accent = isEnabled
-        ? ManageAvailabilityPalette.green
-        : ManageAvailabilityPalette.red;
     return Semantics(
       key: ValueKey<String>('availability_day_$dayCode'),
       container: true,
@@ -483,17 +482,11 @@ class DailyAvailabilityRow extends StatelessWidget {
       onTap: enabled ? () => onToggle(!isEnabled) : null,
       onLongPress: enabled ? onLongPress : null,
       child: Container(
+        height: 59 * scale,
         decoration: BoxDecoration(
-          color: ManageAvailabilityPalette.card,
+          color: ManageAvailabilityPalette.cardTranslucent,
           borderRadius: BorderRadius.circular(14 * scale),
-          border: Border.all(color: accent.withValues(alpha: .2)),
-          boxShadow: [
-            BoxShadow(
-              color: accent.withValues(alpha: .08),
-              blurRadius: 10,
-              offset: const Offset(0, 2),
-            ),
-          ],
+          border: Border.all(color: const Color(0x332BB673)),
         ),
         child: Material(
           color: Colors.transparent,
@@ -502,7 +495,6 @@ class DailyAvailabilityRow extends StatelessWidget {
             onTap: enabled ? () => onToggle(!isEnabled) : null,
             onLongPress: enabled ? onLongPress : null,
             child: Container(
-              height: 59 * scale,
               padding: EdgeInsets.symmetric(horizontal: 12 * scale),
               child: Row(
                 children: [
@@ -520,7 +512,7 @@ class DailyAvailabilityRow extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                             color: isEnabled
                                 ? Colors.white
-                                : ManageAvailabilityPalette.muted,
+                                : ManageAvailabilityPalette.subtle,
                             height: 1.1,
                           ),
                         ),
@@ -666,9 +658,9 @@ class _HourlyDayChip extends StatelessWidget {
                 width: double.infinity,
                 padding: EdgeInsets.symmetric(horizontal: 4 * scale),
                 decoration: BoxDecoration(
-                  color: selected ? null : ManageAvailabilityPalette.card,
-                  gradient:
-                      selected ? ManageAvailabilityPalette.goldGradient : null,
+                  color: selected
+                      ? ManageAvailabilityPalette.gold
+                      : ManageAvailabilityPalette.chipIdle,
                   borderRadius: BorderRadius.circular(12 * scale),
                 ),
                 child: Center(
@@ -745,10 +737,13 @@ class AvailabilitySectionHeader extends StatelessWidget {
           onTap: onAddSlot,
           gradient: ManageAvailabilityPalette.skyGradient,
           textColor: ManageAvailabilityPalette.darkText,
-          height: 34,
+          height: 27,
           fontSize: 12,
           radius: 10,
           fontWeight: FontWeight.w700,
+          iconSize: 12,
+          horizontalPadding: 8,
+          iconGap: 4,
         ),
       ],
     );
@@ -771,6 +766,9 @@ class AvailabilityGradientButton extends StatelessWidget {
     this.semanticLabel,
     this.expand = false,
     this.fontWeight = FontWeight.w600,
+    this.iconSize = 14,
+    this.horizontalPadding = 10,
+    this.iconGap = 5,
   });
 
   final String label;
@@ -785,6 +783,9 @@ class AvailabilityGradientButton extends StatelessWidget {
   final String? semanticLabel;
   final bool expand;
   final FontWeight fontWeight;
+  final double iconSize;
+  final double horizontalPadding;
+  final double iconGap;
 
   @override
   Widget build(BuildContext context) {
@@ -805,7 +806,9 @@ class AvailabilityGradientButton extends StatelessWidget {
               borderRadius: BorderRadius.circular(radius * scale),
             ),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10 * scale),
+              padding: EdgeInsets.symmetric(
+                horizontal: horizontalPadding * scale,
+              ),
               child: Row(
                 mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -813,10 +816,10 @@ class AvailabilityGradientButton extends StatelessWidget {
                   if (icon != null) ...[
                     Icon(
                       icon,
-                      size: 14 * scale,
+                      size: iconSize * scale,
                       color: textColor,
                     ),
-                    SizedBox(width: 5 * scale),
+                    SizedBox(width: iconGap * scale),
                   ],
                   Flexible(
                     child: Text(
@@ -879,7 +882,7 @@ class AvailabilitySlotCard extends StatelessWidget {
     final fullDay = dayLabel ?? manageAvailabilityDayLabel(slot.day);
     final range = manageAvailabilitySlotRange(slot);
     final timeColor =
-        slot.isEnabled ? Colors.white : ManageAvailabilityPalette.muted;
+        slot.isEnabled ? Colors.white : ManageAvailabilityPalette.subtle;
     return Semantics(
       key: ValueKey<String>('availability_slot_${slot.id}'),
       container: true,
@@ -893,7 +896,7 @@ class AvailabilitySlotCard extends StatelessWidget {
       child: Container(
         height: 59 * scale,
         decoration: BoxDecoration(
-          color: ManageAvailabilityPalette.card,
+          color: ManageAvailabilityPalette.cardTranslucent,
           borderRadius: BorderRadius.circular(14 * scale),
           border: Border.all(color: const Color(0x332BB673)),
         ),
@@ -919,7 +922,7 @@ class AvailabilitySlotCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 12 * scale,
                             fontWeight: FontWeight.w500,
-                            color: ManageAvailabilityPalette.muted,
+                            color: ManageAvailabilityPalette.subtle,
                             height: 1.1,
                           ),
                         ),
@@ -975,7 +978,7 @@ class EmptySlotsCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(20 * scale),
       decoration: BoxDecoration(
-        color: ManageAvailabilityPalette.card,
+        color: ManageAvailabilityPalette.cardTranslucent,
         borderRadius: BorderRadius.circular(14 * scale),
         border: Border.all(color: const Color(0x337AD3FF)),
       ),
@@ -1137,9 +1140,9 @@ class _AddSlotSheetState extends State<AddSlotSheet> {
               child: SingleChildScrollView(
                 padding: EdgeInsets.fromLTRB(
                   20 * scale,
-                  22 * scale,
+                  14 * scale,
                   20 * scale,
-                  24 * scale,
+                  20 * scale,
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -1148,12 +1151,18 @@ class _AddSlotSheetState extends State<AddSlotSheet> {
                     Row(
                       children: [
                         Expanded(
-                          child: Text(
-                            _initial == null ? 'Add Slot' : 'Edit Slot',
-                            style: TextStyle(
-                              fontSize: 18 * scale,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                          child: ShaderMask(
+                            blendMode: BlendMode.srcIn,
+                            shaderCallback: (bounds) =>
+                                ManageAvailabilityPalette.skyGradient
+                                    .createShader(bounds),
+                            child: Text(
+                              _initial == null ? 'Add Slot' : 'Edit Slot',
+                              style: TextStyle(
+                                fontSize: 20 * scale,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
@@ -1173,7 +1182,7 @@ class _AddSlotSheetState extends State<AddSlotSheet> {
                                   width: 32 * scale,
                                   height: 32 * scale,
                                   decoration: BoxDecoration(
-                                    color: ManageAvailabilityPalette.hairline,
+                                    color: const Color(0x1AFFFFFF),
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                   child: Icon(
@@ -1188,7 +1197,7 @@ class _AddSlotSheetState extends State<AddSlotSheet> {
                         ),
                       ],
                     ),
-                    SizedBox(height: 20 * scale),
+                    SizedBox(height: 14 * scale),
                     _FieldLabel(label: 'Select Day', scale: scale),
                     SizedBox(height: 8 * scale),
                     _DayField(
@@ -1239,18 +1248,24 @@ class _AddSlotSheetState extends State<AddSlotSheet> {
                         ),
                       ),
                     ],
-                    SizedBox(height: 24 * scale),
-                    AvailabilityGradientButton(
-                      semanticsKey: const ValueKey<String>('add_slot_submit'),
-                      label: 'Submit',
-                      onTap: _busy ? null : _submit,
-                      gradient: ManageAvailabilityPalette.skyGradient,
-                      textColor: Colors.white,
-                      height: 48,
-                      fontSize: 16,
-                      radius: 16,
-                      fontWeight: FontWeight.w700,
-                      expand: true,
+                    SizedBox(height: 30 * scale),
+                    Center(
+                      child: SizedBox(
+                        width: 214 * scale,
+                        child: AvailabilityGradientButton(
+                          semanticsKey:
+                              const ValueKey<String>('add_slot_submit'),
+                          label: 'Submit',
+                          onTap: _busy ? null : _submit,
+                          gradient: ManageAvailabilityPalette.skyGradient,
+                          textColor: Colors.white,
+                          height: 48,
+                          fontSize: 16,
+                          radius: 16,
+                          fontWeight: FontWeight.w700,
+                          expand: true,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -1420,7 +1435,7 @@ class _FieldLabel extends StatelessWidget {
     return Text(
       label,
       style: TextStyle(
-        fontSize: 12 * scale,
+        fontSize: 14 * scale,
         fontWeight: FontWeight.w500,
         color: ManageAvailabilityPalette.muted,
       ),
@@ -1448,15 +1463,15 @@ class _DayField extends StatelessWidget {
       onTap: onTap,
       child: Material(
         color: ManageAvailabilityPalette.field,
-        borderRadius: BorderRadius.circular(12 * scale),
+        borderRadius: BorderRadius.circular(14 * scale),
         child: InkWell(
-          borderRadius: BorderRadius.circular(12 * scale),
+          borderRadius: BorderRadius.circular(14 * scale),
           onTap: onTap,
           child: Container(
             height: 48 * scale,
-            padding: EdgeInsets.symmetric(horizontal: 14 * scale),
+            padding: EdgeInsets.symmetric(horizontal: 16 * scale),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12 * scale),
+              borderRadius: BorderRadius.circular(14 * scale),
               border: Border.all(color: ManageAvailabilityPalette.fieldBorder),
             ),
             child: Row(
@@ -1467,7 +1482,7 @@ class _DayField extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 14 * scale,
+                      fontSize: 16 * scale,
                       fontWeight: FontWeight.w500,
                       color: Colors.white,
                     ),
@@ -1521,15 +1536,15 @@ class _TimeField extends StatelessWidget {
           onTap: enabled ? onTap : null,
           child: Material(
             color: ManageAvailabilityPalette.field,
-            borderRadius: BorderRadius.circular(12 * scale),
+            borderRadius: BorderRadius.circular(14 * scale),
             child: InkWell(
-              borderRadius: BorderRadius.circular(12 * scale),
+              borderRadius: BorderRadius.circular(14 * scale),
               onTap: enabled ? onTap : null,
               child: Container(
                 height: 48 * scale,
-                padding: EdgeInsets.symmetric(horizontal: 14 * scale),
+                padding: EdgeInsets.symmetric(horizontal: 16 * scale),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12 * scale),
+                  borderRadius: BorderRadius.circular(14 * scale),
                   border:
                       Border.all(color: ManageAvailabilityPalette.fieldBorder),
                 ),
@@ -1543,7 +1558,7 @@ class _TimeField extends StatelessWidget {
                     fontWeight:
                         value == null ? FontWeight.w400 : FontWeight.w500,
                     color: value == null
-                        ? ManageAvailabilityPalette.muted
+                        ? ManageAvailabilityPalette.subtle
                         : Colors.white,
                   ),
                 ),

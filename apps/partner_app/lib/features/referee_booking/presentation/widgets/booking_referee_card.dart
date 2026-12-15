@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-/// Referee list card (Figma `DocCard` 350x94): avatar, name, level, matches,
-/// availability badge, trailing rating/price column and an optional distance.
+/// Referee list card (Figma 01 `DocCard` 350x73): photo avatar, name,
+/// level row, rating row, availability + price column.
+///
+/// Source of truth: pad 10, gap 6, r16, SOLID `#17191E` fill, green
+/// hairline. Name 15/600 white; sport 12/600 `#2BB673`; `8 yrs` /
+/// `3 Level` mixed white + muted 12/500; gold star + `4.8` /
+/// `34 matches` 12/500 muted; `Available` 10/500 `#2BB673` with 4px dot;
+/// price 14/600 white; `per match` 10/500 muted.
 class BookingRefereeCard extends StatelessWidget {
   final String name;
   final String sport;
@@ -33,11 +39,10 @@ class BookingRefereeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.sporto;
     final layout = context.sportoLayout;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
     final card = SportoGlassSurface(
       radius: layout.radius16,
-      blur: layout.glassBlur,
       color: tokens.card,
+      borderGradient: SportoGlassBorders.green,
       padding: const EdgeInsets.all(10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,7 +60,7 @@ class BookingRefereeCard extends StatelessWidget {
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: const SportoAssetIcon(
-                  SportoRefereeBookingIcons.avatarReferee,
+                  SportoRefereeBookingIcons.avatarRefereePhoto,
                   size: 50,
                   fit: BoxFit.cover,
                 ),
@@ -73,58 +78,99 @@ class BookingRefereeCard extends StatelessWidget {
                       style: SportoTextStyles.text(
                         size: SportoTextStyles.size15,
                         weight: SportoTextStyles.semiBold,
-                        color: onSurface,
+                        color: Colors.white,
+                        letterSpacing: 0,
                       ),
                     ),
-                    SizedBox(height: layout.space2),
+                    const SizedBox(height: 2),
                     Row(
                       children: [
                         Text(
                           sport,
                           style: SportoTextStyles.text(
                             size: SportoTextStyles.size12,
-                            weight: SportoTextStyles.medium,
+                            weight: SportoTextStyles.semiBold,
                             color: tokens.accentGreen,
+                            letterSpacing: 0,
                           ),
                         ),
-                        const _Dot(),
-                        Text(
-                          experience,
-                          style: SportoTextStyles.text(
-                            size: SportoTextStyles.size12,
-                            weight: SportoTextStyles.medium,
-                            color: tokens.muted,
+                        const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5),
+                          child: SportoSvgIcon(
+                            SportoRefereeBookingIcons.dotSeparator,
+                            size: 3,
                           ),
                         ),
-                        const _Dot(),
-                        Text(
-                          level,
-                          style: SportoTextStyles.text(
-                            size: SportoTextStyles.size12,
-                            weight: SportoTextStyles.medium,
-                            color: tokens.muted,
+                        Flexible(
+                          child: _LeadMixed(
+                            text: experience,
+                            style: SportoTextStyles.text(
+                              size: SportoTextStyles.size12,
+                              weight: SportoTextStyles.medium,
+                              letterSpacing: 0,
+                            ),
+                            muted: tokens.muted,
+                          ),
+                        ),
+                        const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5),
+                          child: SportoSvgIcon(
+                            SportoRefereeBookingIcons.dotSeparator,
+                            size: 3,
+                          ),
+                        ),
+                        Flexible(
+                          child: _LeadMixed(
+                            text: level,
+                            style: SportoTextStyles.text(
+                              size: SportoTextStyles.size12,
+                              weight: SportoTextStyles.medium,
+                              letterSpacing: 0,
+                            ),
+                            muted: tokens.muted,
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(height: layout.space4),
+                    const SizedBox(height: 2),
                     Row(
                       children: [
-                        Text(
-                          rating,
-                          style: SportoTextStyles.text(
-                            size: SportoTextStyles.size12,
-                            weight: SportoTextStyles.medium,
-                            color: tokens.muted,
+                        const SportoSvgIcon(
+                          SportoRefereeBookingIcons.starGold,
+                          width: 12,
+                          height: 11,
+                        ),
+                        const SizedBox(width: 2),
+                        Flexible(
+                          child: Text(
+                            rating,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: SportoTextStyles.text(
+                              size: SportoTextStyles.size12,
+                              weight: SportoTextStyles.medium,
+                              color: tokens.muted,
+                              letterSpacing: 0,
+                            ),
                           ),
                         ),
-                        const _Dot(),
-                        Text(
-                          matches,
-                          style: SportoTextStyles.text(
-                            size: SportoTextStyles.size12,
-                            weight: SportoTextStyles.medium,
-                            color: tokens.muted,
+                        const SizedBox(width: 6),
+                        const SportoSvgIcon(
+                          SportoRefereeBookingIcons.dotSeparatorSmall,
+                          size: 2,
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            matches,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: SportoTextStyles.text(
+                              size: SportoTextStyles.size12,
+                              weight: SportoTextStyles.medium,
+                              color: tokens.muted,
+                              letterSpacing: 0,
+                            ),
                           ),
                         ),
                       ],
@@ -139,22 +185,24 @@ class BookingRefereeCard extends StatelessWidget {
                 children: [
                   if (available)
                     Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         Container(
                           width: 4,
                           height: 4,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: tokens.statusGreen,
+                            color: tokens.accentGreen,
                           ),
                         ),
                         SizedBox(width: layout.space4),
                         Text(
                           'Available',
                           style: SportoTextStyles.text(
-                            size: SportoTextStyles.size12,
+                            size: SportoTextStyles.size10,
                             weight: SportoTextStyles.medium,
-                            color: tokens.statusGreen,
+                            color: tokens.accentGreen,
+                            letterSpacing: 0,
                           ),
                         ),
                       ],
@@ -162,17 +210,19 @@ class BookingRefereeCard extends StatelessWidget {
                   Text(
                     price,
                     style: SportoTextStyles.text(
-                      size: SportoTextStyles.size16,
+                      size: SportoTextStyles.size14,
                       weight: SportoTextStyles.semiBold,
-                      color: onSurface,
+                      color: Colors.white,
+                      letterSpacing: 0,
                     ),
                   ),
                   Text(
                     'per match',
                     style: SportoTextStyles.text(
-                      size: SportoTextStyles.size12,
+                      size: SportoTextStyles.size10,
                       weight: SportoTextStyles.medium,
                       color: tokens.muted,
+                      letterSpacing: 0,
                     ),
                   ),
                 ],
@@ -183,8 +233,11 @@ class BookingRefereeCard extends StatelessWidget {
             SizedBox(height: layout.space10),
             Row(
               children: [
-                SportoSvgIcon(SportoRefereeBookingIcons.pinGoldSmall,
-                    width: 12, height: 11),
+                const SportoSvgIcon(
+                  SportoRefereeBookingIcons.pinGoldSmall,
+                  width: 12,
+                  height: 11,
+                ),
                 SizedBox(width: layout.space4),
                 Text(
                   distance!,
@@ -192,6 +245,7 @@ class BookingRefereeCard extends StatelessWidget {
                     size: SportoTextStyles.size12,
                     weight: SportoTextStyles.medium,
                     color: tokens.muted,
+                    letterSpacing: 0,
                   ),
                 ),
               ],
@@ -209,12 +263,45 @@ class BookingRefereeCard extends StatelessWidget {
   }
 }
 
-class _Dot extends StatelessWidget {
-  const _Dot();
+/// Renders `8 yrs` / `3 Level` as Figma does: first token white, the rest
+/// muted (`styledSegments` in the 01 export).
+class _LeadMixed extends StatelessWidget {
+  final String text;
+  final TextStyle style;
+  final Color muted;
+
+  const _LeadMixed({
+    required this.text,
+    required this.style,
+    required this.muted,
+  });
 
   @override
-  Widget build(BuildContext context) => const Padding(
-        padding: EdgeInsets.symmetric(horizontal: 5),
-        child: SportoSvgIcon(SportoRefereeBookingIcons.dotSeparator, size: 3),
+  Widget build(BuildContext context) {
+    final space = text.indexOf(' ');
+    if (space <= 0) {
+      return Text(
+        text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: style.copyWith(color: Colors.white),
       );
+    }
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: text.substring(0, space),
+            style: style.copyWith(color: Colors.white),
+          ),
+          TextSpan(
+            text: text.substring(space),
+            style: style.copyWith(color: muted),
+          ),
+        ],
+      ),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
+  }
 }

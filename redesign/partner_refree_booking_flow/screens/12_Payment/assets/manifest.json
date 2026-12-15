@@ -1,0 +1,1870 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:40:48.102Z",
+  "screen": {
+    "id": "4532:25461",
+    "name": "Payment"
+  },
+  "assets": [
+    {
+      "ref": "svg-4532_25465",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "4a1670614357",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-4a1670614357.svg",
+      "pngFileName": "assets/png/vector-4a1670614357@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-4a1670614357.svg",
+        "png": "assets/png/vector-4a1670614357@2x.png"
+      },
+      "nodeId": "4532:25465",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 17.03297996520996,
+      "height": 15.600000381469727,
+      "byteLength": 1202,
+      "pngByteLength": 492
+    },
+    {
+      "ref": "svg-4532_25469",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "0a58b312985f",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-0a58b312985f.svg",
+      "pngFileName": "assets/png/vector-0a58b312985f@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-0a58b312985f.svg",
+        "png": "assets/png/vector-0a58b312985f@2x.png"
+      },
+      "nodeId": "4532:25469",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 10.919116973876953,
+      "height": 12.375,
+      "byteLength": 1680,
+      "pngByteLength": 1029
+    },
+    {
+      "ref": "svg-4532_25477",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "assetId": "fa87dd124b4a",
+      "originalName": "Line 7",
+      "originalFileName": "Line 7.svg",
+      "fileName": "assets/svg/line_7-fa87dd124b4a.svg",
+      "pngFileName": "assets/png/line_7-fa87dd124b4a@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_7-fa87dd124b4a.svg",
+        "png": "assets/png/line_7-fa87dd124b4a@2x.png"
+      },
+      "nodeId": "4532:25477",
+      "nodeName": "Line 7",
+      "nodeType": "LINE",
+      "width": 330,
+      "height": 0,
+      "byteLength": 244,
+      "pngByteLength": 191
+    },
+    {
+      "ref": "svg-4532_25489",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "27e194e34610",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-27e194e34610.svg",
+      "pngFileName": "assets/png/vector-27e194e34610@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-27e194e34610.svg",
+        "png": "assets/png/vector-27e194e34610@2x.png"
+      },
+      "nodeId": "4532:25489",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 20,
+      "height": 0,
+      "byteLength": 256,
+      "pngByteLength": 189
+    },
+    {
+      "ref": "svg-4532_25490",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "c8b35b1a6781",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-c8b35b1a6781.svg",
+      "pngFileName": "assets/png/vector-c8b35b1a6781@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-c8b35b1a6781.svg",
+        "png": "assets/png/vector-c8b35b1a6781@2x.png"
+      },
+      "nodeId": "4532:25490",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 2,
+      "height": 0,
+      "byteLength": 254,
+      "pngByteLength": 187
+    },
+    {
+      "ref": "svg-4532_25491",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "5a34a2ac2f74",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-5a34a2ac2f74.svg",
+      "pngFileName": "assets/png/vector-5a34a2ac2f74@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-5a34a2ac2f74.svg",
+        "png": "assets/png/vector-5a34a2ac2f74@2x.png"
+      },
+      "nodeId": "4532:25491",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 4,
+      "height": 0,
+      "byteLength": 254,
+      "pngByteLength": 186
+    },
+    {
+      "ref": "svg-4532_25492",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "a0370f4bb89a",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-a0370f4bb89a.svg",
+      "pngFileName": "assets/png/vector-a0370f4bb89a@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-a0370f4bb89a.svg",
+        "png": "assets/png/vector-a0370f4bb89a@2x.png"
+      },
+      "nodeId": "4532:25492",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 20,
+      "height": 16.990083694458008,
+      "byteLength": 457,
+      "pngByteLength": 471
+    },
+    {
+      "ref": "composed-4532_25488",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "54154fa8e06e",
+      "originalName": "card",
+      "originalFileName": "card.svg",
+      "fileName": "assets/composed/svg/card-54154fa8e06e.svg",
+      "pngFileName": "assets/composed/png/card-54154fa8e06e@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/card-54154fa8e06e.svg",
+        "png": "assets/composed/png/card-54154fa8e06e@2x.png"
+      },
+      "nodeId": "4532:25488",
+      "nodeName": "card",
+      "nodeType": "GROUP",
+      "width": 20,
+      "height": 16.990083694458008,
+      "byteLength": 942,
+      "childVectorRefs": [
+        "svg-4532_25489",
+        "svg-4532_25490",
+        "svg-4532_25491",
+        "svg-4532_25492"
+      ],
+      "compositionStats": {
+        "total": 4,
+        "vectors": 4,
+        "shapes": 4,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 545
+    },
+    {
+      "ref": "composed-4532_25487",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "558304c1569a",
+      "originalName": "vuesax/linear/card",
+      "originalFileName": "vuesax/linear/card.svg",
+      "fileName": "assets/composed/svg/vuesax_linear_card-558304c1569a.svg",
+      "pngFileName": "assets/composed/png/vuesax_linear_card-558304c1569a@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/vuesax_linear_card-558304c1569a.svg",
+        "png": "assets/composed/png/vuesax_linear_card-558304c1569a@2x.png"
+      },
+      "nodeId": "4532:25487",
+      "nodeName": "vuesax/linear/card",
+      "nodeType": "FRAME",
+      "width": 24,
+      "height": 24,
+      "byteLength": 882,
+      "childVectorRefs": [
+        "svg-4532_25489",
+        "svg-4532_25490",
+        "svg-4532_25491",
+        "svg-4532_25492"
+      ],
+      "compositionStats": {
+        "total": 5,
+        "vectors": 4,
+        "shapes": 4,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 629
+    },
+    {
+      "ref": "svg-4532_25497",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "cf68bb91c452",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-cf68bb91c452.svg",
+      "pngFileName": "assets/png/vector-cf68bb91c452@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-cf68bb91c452.svg",
+        "png": "assets/png/vector-cf68bb91c452@2x.png"
+      },
+      "nodeId": "4532:25497",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 0,
+      "byteLength": 231,
+      "pngByteLength": 187
+    },
+    {
+      "ref": "svg-4532_25498",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "761cab0701b2",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-761cab0701b2.svg",
+      "pngFileName": "assets/png/vector-761cab0701b2@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-761cab0701b2.svg",
+        "png": "assets/png/vector-761cab0701b2@2x.png"
+      },
+      "nodeId": "4532:25498",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 13,
+      "height": 8.30999755859375,
+      "byteLength": 342,
+      "pngByteLength": 330
+    },
+    {
+      "ref": "svg-4532_25499",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "1497c4e46bf2",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-1497c4e46bf2.svg",
+      "pngFileName": "assets/png/vector-1497c4e46bf2@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-1497c4e46bf2.svg",
+        "png": "assets/png/vector-1497c4e46bf2@2x.png"
+      },
+      "nodeId": "4532:25499",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 18,
+      "height": 15,
+      "byteLength": 620,
+      "pngByteLength": 572
+    },
+    {
+      "ref": "svg-4532_25500",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "e418154f4af9",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-e418154f4af9.svg",
+      "pngFileName": "assets/png/vector-e418154f4af9@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-e418154f4af9.svg",
+        "png": "assets/png/vector-e418154f4af9@2x.png"
+      },
+      "nodeId": "4532:25500",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 5.129119396209717,
+      "height": 4.10003662109375,
+      "byteLength": 490,
+      "pngByteLength": 292
+    },
+    {
+      "ref": "composed-4532_25496",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "03f44b7f35dc",
+      "originalName": "Group 1000006711",
+      "originalFileName": "Group 1000006711.svg",
+      "fileName": "assets/composed/svg/group_1000006711-03f44b7f35dc.svg",
+      "pngFileName": "assets/composed/png/group_1000006711-03f44b7f35dc@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/group_1000006711-03f44b7f35dc.svg",
+        "png": "assets/composed/png/group_1000006711-03f44b7f35dc@2x.png"
+      },
+      "nodeId": "4532:25496",
+      "nodeName": "Group 1000006711",
+      "nodeType": "GROUP",
+      "width": 20.000213623046875,
+      "height": 18.3095703125,
+      "byteLength": 1414,
+      "childVectorRefs": [
+        "svg-4532_25497",
+        "svg-4532_25498",
+        "svg-4532_25499",
+        "svg-4532_25500"
+      ],
+      "compositionStats": {
+        "total": 4,
+        "vectors": 4,
+        "shapes": 4,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 767
+    },
+    {
+      "ref": "composed-4532_25495",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "defac0aaca36",
+      "originalName": "vuesax/linear/wallet-3",
+      "originalFileName": "vuesax/linear/wallet-3.svg",
+      "fileName": "assets/composed/svg/vuesax_linear_wallet_3-defac0aaca36.svg",
+      "pngFileName": "assets/composed/png/vuesax_linear_wallet_3-defac0aaca36@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/vuesax_linear_wallet_3-defac0aaca36.svg",
+        "png": "assets/composed/png/vuesax_linear_wallet_3-defac0aaca36@2x.png"
+      },
+      "nodeId": "4532:25495",
+      "nodeName": "vuesax/linear/wallet-3",
+      "nodeType": "FRAME",
+      "width": 24,
+      "height": 24,
+      "byteLength": 1307,
+      "childVectorRefs": [
+        "svg-4532_25497",
+        "svg-4532_25498",
+        "svg-4532_25499",
+        "svg-4532_25500"
+      ],
+      "compositionStats": {
+        "total": 5,
+        "vectors": 4,
+        "shapes": 4,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 849
+    },
+    {
+      "ref": "svg-4532_25506",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "9257f657c5b9",
+      "originalName": "Stroke 3",
+      "originalFileName": "Stroke 3.svg",
+      "fileName": "assets/svg/stroke_3-9257f657c5b9.svg",
+      "pngFileName": "assets/png/stroke_3-9257f657c5b9@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/stroke_3-9257f657c5b9.svg",
+        "png": "assets/png/stroke_3-9257f657c5b9@2x.png"
+      },
+      "nodeId": "4532:25506",
+      "nodeName": "Stroke 3",
+      "nodeType": "VECTOR",
+      "width": 8,
+      "height": 5.818181991577148,
+      "byteLength": 248,
+      "pngByteLength": 295
+    },
+    {
+      "ref": "svg-I4532_25509_3_5143",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "26879bf9574a",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-26879bf9574a.svg",
+      "pngFileName": "assets/png/vector-26879bf9574a@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-26879bf9574a.svg",
+        "png": "assets/png/vector-26879bf9574a@2x.png"
+      },
+      "nodeId": "I4532:25509;3:5143",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 8,
+      "height": 0,
+      "byteLength": 224,
+      "pngByteLength": 173
+    },
+    {
+      "ref": "svg-I4532_25509_3_5144",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "9e2a15359b39",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-9e2a15359b39.svg",
+      "pngFileName": "assets/png/vector-9e2a15359b39@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-9e2a15359b39.svg",
+        "png": "assets/png/vector-9e2a15359b39@2x.png"
+      },
+      "nodeId": "I4532:25509;3:5144",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 0,
+      "height": 8,
+      "byteLength": 224,
+      "pngByteLength": 177
+    },
+    {
+      "ref": "svg-I4532_25509_3_5145",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "f0472b580221",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-f0472b580221.svg",
+      "pngFileName": "assets/png/vector-f0472b580221@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-f0472b580221.svg",
+        "png": "assets/png/vector-f0472b580221@2x.png"
+      },
+      "nodeId": "I4532:25509;3:5145",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 20,
+      "height": 20,
+      "byteLength": 377,
+      "pngByteLength": 728
+    },
+    {
+      "ref": "composed-I4532_25509_3_5142",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "7b5835cb1a96",
+      "originalName": "add-square",
+      "originalFileName": "add-square.svg",
+      "fileName": "assets/composed/svg/add_square-7b5835cb1a96.svg",
+      "pngFileName": "assets/composed/png/add_square-7b5835cb1a96@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/add_square-7b5835cb1a96.svg",
+        "png": "assets/composed/png/add_square-7b5835cb1a96@2x.png"
+      },
+      "nodeId": "I4532:25509;3:5142",
+      "nodeName": "add-square",
+      "nodeType": "GROUP",
+      "width": 24,
+      "height": 24,
+      "byteLength": 548,
+      "childVectorRefs": [
+        "svg-I4532_25509_3_5143",
+        "svg-I4532_25509_3_5144",
+        "svg-I4532_25509_3_5145"
+      ],
+      "compositionStats": {
+        "total": 4,
+        "vectors": 4,
+        "shapes": 4,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 894
+    },
+    {
+      "ref": "composed-I4532_25509_3_5141",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "4cf27c106417",
+      "originalName": "vuesax/linear/add-square",
+      "originalFileName": "vuesax/linear/add-square.svg",
+      "fileName": "assets/composed/svg/vuesax_linear_add_square-4cf27c106417.svg",
+      "pngFileName": "assets/composed/png/vuesax_linear_add_square-4cf27c106417@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/vuesax_linear_add_square-4cf27c106417.svg",
+        "png": "assets/composed/png/vuesax_linear_add_square-4cf27c106417@2x.png"
+      },
+      "nodeId": "I4532:25509;3:5141",
+      "nodeName": "vuesax/linear/add-square",
+      "nodeType": "GROUP",
+      "width": 24,
+      "height": 24,
+      "byteLength": 587,
+      "childVectorRefs": [
+        "svg-I4532_25509_3_5143",
+        "svg-I4532_25509_3_5144",
+        "svg-I4532_25509_3_5145"
+      ],
+      "compositionStats": {
+        "total": 5,
+        "vectors": 4,
+        "shapes": 4,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 894
+    },
+    {
+      "ref": "svg-I4532_25512_3_5143",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "26879bf9574a",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-26879bf9574a.svg",
+      "pngFileName": "assets/png/vector-26879bf9574a@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-26879bf9574a.svg",
+        "png": "assets/png/vector-26879bf9574a@2x.png"
+      },
+      "nodeId": "I4532:25512;3:5143",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 8,
+      "height": 0,
+      "byteLength": 224,
+      "pngByteLength": 173
+    },
+    {
+      "ref": "svg-I4532_25512_3_5144",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "9e2a15359b39",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-9e2a15359b39.svg",
+      "pngFileName": "assets/png/vector-9e2a15359b39@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-9e2a15359b39.svg",
+        "png": "assets/png/vector-9e2a15359b39@2x.png"
+      },
+      "nodeId": "I4532:25512;3:5144",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 0,
+      "height": 8,
+      "byteLength": 224,
+      "pngByteLength": 177
+    },
+    {
+      "ref": "svg-I4532_25512_3_5145",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "f0472b580221",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-f0472b580221.svg",
+      "pngFileName": "assets/png/vector-f0472b580221@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-f0472b580221.svg",
+        "png": "assets/png/vector-f0472b580221@2x.png"
+      },
+      "nodeId": "I4532:25512;3:5145",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 20,
+      "height": 20,
+      "byteLength": 377,
+      "pngByteLength": 728
+    },
+    {
+      "ref": "composed-I4532_25512_3_5142",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "7b5835cb1a96",
+      "originalName": "add-square",
+      "originalFileName": "add-square.svg",
+      "fileName": "assets/composed/svg/add_square-7b5835cb1a96.svg",
+      "pngFileName": "assets/composed/png/add_square-7b5835cb1a96@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/add_square-7b5835cb1a96.svg",
+        "png": "assets/composed/png/add_square-7b5835cb1a96@2x.png"
+      },
+      "nodeId": "I4532:25512;3:5142",
+      "nodeName": "add-square",
+      "nodeType": "GROUP",
+      "width": 24,
+      "height": 24,
+      "byteLength": 548,
+      "childVectorRefs": [
+        "svg-I4532_25512_3_5143",
+        "svg-I4532_25512_3_5144",
+        "svg-I4532_25512_3_5145"
+      ],
+      "compositionStats": {
+        "total": 4,
+        "vectors": 4,
+        "shapes": 4,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 894
+    },
+    {
+      "ref": "composed-I4532_25512_3_5141",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "4cf27c106417",
+      "originalName": "vuesax/linear/add-square",
+      "originalFileName": "vuesax/linear/add-square.svg",
+      "fileName": "assets/composed/svg/vuesax_linear_add_square-4cf27c106417.svg",
+      "pngFileName": "assets/composed/png/vuesax_linear_add_square-4cf27c106417@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/vuesax_linear_add_square-4cf27c106417.svg",
+        "png": "assets/composed/png/vuesax_linear_add_square-4cf27c106417@2x.png"
+      },
+      "nodeId": "I4532:25512;3:5141",
+      "nodeName": "vuesax/linear/add-square",
+      "nodeType": "GROUP",
+      "width": 24,
+      "height": 24,
+      "byteLength": 587,
+      "childVectorRefs": [
+        "svg-I4532_25512_3_5143",
+        "svg-I4532_25512_3_5144",
+        "svg-I4532_25512_3_5145"
+      ],
+      "compositionStats": {
+        "total": 5,
+        "vectors": 4,
+        "shapes": 4,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 894
+    },
+    {
+      "ref": "svg-4532_25542",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "6d71cdf64752",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-6d71cdf64752.svg",
+      "pngFileName": "assets/png/vector-6d71cdf64752@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-6d71cdf64752.svg",
+        "png": "assets/png/vector-6d71cdf64752@2x.png"
+      },
+      "nodeId": "4532:25542",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 994,
+      "pngByteLength": 694
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-4a1670614357",
+      "file": "shared/assets/svg/Vector-4a167061.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-4a167061.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 1202,
+      "usedAt": [
+        {
+          "nodeId": "4532:25465",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / SIGNATURE: MATCH TICKET / SIGNATURE: MATCH TICKET / Vector",
+          "usage": "vector",
+          "x": 0,
+          "y": 0,
+          "width": 17.03297996520996,
+          "height": 15.600000381469727
+        }
+      ]
+    },
+    {
+      "id": "shared-d7b245fed290",
+      "file": "shared/assets/png/Vector-d7b245fe.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-d7b245fe.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 492,
+      "usedAt": [
+        {
+          "nodeId": "4532:25465",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / SIGNATURE: MATCH TICKET / SIGNATURE: MATCH TICKET / Vector",
+          "usage": "vector",
+          "x": 0,
+          "y": 0,
+          "width": 17.03297996520996,
+          "height": 15.600000381469727
+        }
+      ]
+    },
+    {
+      "id": "shared-fa87dd124b4a",
+      "file": "shared/assets/svg/Line-7-fa87dd12.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Line-7-fa87dd12.svg",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "mime": "image/svg+xml",
+      "byteLength": 244,
+      "usedAt": [
+        {
+          "nodeId": "4532:25477",
+          "nodeName": "Line 7",
+          "nodeType": "LINE",
+          "layerPath": "Payment / Frame 1261154190 / DocCard / Line 7",
+          "usage": "vector",
+          "x": 10,
+          "y": 44.000030517578125,
+          "width": 330,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-7870098216db",
+      "file": "shared/assets/png/Line-7-78700982.png",
+      "relativeFromScreen": "../../shared/assets/png/Line-7-78700982.png",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "mime": "image/png",
+      "byteLength": 191,
+      "usedAt": [
+        {
+          "nodeId": "4532:25477",
+          "nodeName": "Line 7",
+          "nodeType": "LINE",
+          "layerPath": "Payment / Frame 1261154190 / DocCard / Line 7",
+          "usage": "vector",
+          "x": 10,
+          "y": 44.000030517578125,
+          "width": 330,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "4532:25542",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1000003334 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-0a58b312985f",
+      "file": "shared/assets/svg/Vector-0a58b312.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-0a58b312.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 1680,
+      "usedAt": [
+        {
+          "nodeId": "4532:25469",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154293 / Vector",
+          "usage": "vector",
+          "x": 3.5404415130615234,
+          "y": 2.8125,
+          "width": 10.919116973876953,
+          "height": 12.375
+        }
+      ]
+    },
+    {
+      "id": "shared-2c452fdaff0a",
+      "file": "shared/assets/png/Vector-2c452fda.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-2c452fda.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 1029,
+      "usedAt": [
+        {
+          "nodeId": "4532:25469",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154758 / Frame 1261154293 / Vector",
+          "usage": "vector",
+          "x": 3.5404415130615234,
+          "y": 2.8125,
+          "width": 10.919116973876953,
+          "height": 12.375
+        }
+      ]
+    },
+    {
+      "id": "shared-27e194e34610",
+      "file": "shared/assets/svg/Vector-27e194e3.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-27e194e3.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 256,
+      "usedAt": [
+        {
+          "nodeId": "4532:25489",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 8.504958152770996,
+          "width": 20,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-3b58cb9d7bb8",
+      "file": "shared/assets/png/Vector-3b58cb9d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-3b58cb9d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 189,
+      "usedAt": [
+        {
+          "nodeId": "4532:25489",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 8.504958152770996,
+          "width": 20,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-c8b35b1a6781",
+      "file": "shared/assets/svg/Vector-c8b35b1a.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-c8b35b1a.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 254,
+      "usedAt": [
+        {
+          "nodeId": "4532:25490",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "usage": "vector",
+          "x": 6,
+          "y": 16.504959106445312,
+          "width": 2,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-460c357a865d",
+      "file": "shared/assets/png/Vector-460c357a.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-460c357a.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 187,
+      "usedAt": [
+        {
+          "nodeId": "4532:25490",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "usage": "vector",
+          "x": 6,
+          "y": 16.504959106445312,
+          "width": 2,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-5a34a2ac2f74",
+      "file": "shared/assets/svg/Vector-5a34a2ac.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-5a34a2ac.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 254,
+      "usedAt": [
+        {
+          "nodeId": "4532:25491",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "usage": "vector",
+          "x": 10.5,
+          "y": 16.504959106445312,
+          "width": 4,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-8778de05008e",
+      "file": "shared/assets/png/Vector-8778de05.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-8778de05.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 186,
+      "usedAt": [
+        {
+          "nodeId": "4532:25491",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "usage": "vector",
+          "x": 10.5,
+          "y": 16.504959106445312,
+          "width": 4,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-a0370f4bb89a",
+      "file": "shared/assets/svg/Vector-a0370f4b.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-a0370f4b.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 457,
+      "usedAt": [
+        {
+          "nodeId": "4532:25492",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 3.504958152770996,
+          "width": 20,
+          "height": 16.990083694458008
+        }
+      ]
+    },
+    {
+      "id": "shared-8fb41e251813",
+      "file": "shared/assets/png/Vector-8fb41e25.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-8fb41e25.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 471,
+      "usedAt": [
+        {
+          "nodeId": "4532:25492",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 3.504958152770996,
+          "width": 20,
+          "height": 16.990083694458008
+        }
+      ]
+    },
+    {
+      "id": "shared-54154fa8e06e",
+      "file": "shared/assets/composed/card-54154fa8.svg",
+      "relativeFromScreen": "../../shared/assets/composed/card-54154fa8.svg",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/svg+xml",
+      "byteLength": 942,
+      "usedAt": [
+        {
+          "nodeId": "4532:25488",
+          "nodeName": "card",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card",
+          "usage": "composed-graphic",
+          "x": 2,
+          "y": 3.50494384765625,
+          "width": 20,
+          "height": 16.990083694458008
+        }
+      ]
+    },
+    {
+      "id": "shared-54bcefd16a04",
+      "file": "shared/assets/png/card-54bcefd1.png",
+      "relativeFromScreen": "../../shared/assets/png/card-54bcefd1.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 545,
+      "usedAt": [
+        {
+          "nodeId": "4532:25488",
+          "nodeName": "card",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 31 / vuesax/linear/card / card",
+          "usage": "composed-graphic",
+          "x": 2,
+          "y": 3.50494384765625,
+          "width": 20,
+          "height": 16.990083694458008
+        }
+      ]
+    },
+    {
+      "id": "shared-cf68bb91c452",
+      "file": "shared/assets/svg/Vector-cf68bb91.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-cf68bb91.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 231,
+      "usedAt": [
+        {
+          "nodeId": "4532:25497",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "usage": "vector",
+          "x": 7,
+          "y": 11.1500244140625,
+          "width": 6,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-d4c52e0f896a",
+      "file": "shared/assets/png/Vector-d4c52e0f.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-d4c52e0f.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 187,
+      "usedAt": [
+        {
+          "nodeId": "4532:25497",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "usage": "vector",
+          "x": 7,
+          "y": 11.1500244140625,
+          "width": 6,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-761cab0701b2",
+      "file": "shared/assets/svg/Vector-761cab07.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-761cab07.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 342,
+      "usedAt": [
+        {
+          "nodeId": "4532:25498",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 2.84002685546875,
+          "width": 13,
+          "height": 8.30999755859375
+        }
+      ]
+    },
+    {
+      "id": "shared-38588d33a9e7",
+      "file": "shared/assets/png/Vector-38588d33.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-38588d33.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 330,
+      "usedAt": [
+        {
+          "nodeId": "4532:25498",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 2.84002685546875,
+          "width": 13,
+          "height": 8.30999755859375
+        }
+      ]
+    },
+    {
+      "id": "shared-1497c4e46bf2",
+      "file": "shared/assets/svg/Vector-1497c4e4.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-1497c4e4.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 620,
+      "usedAt": [
+        {
+          "nodeId": "4532:25499",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 6.1500244140625,
+          "width": 18,
+          "height": 15
+        }
+      ]
+    },
+    {
+      "id": "shared-d62bbe50d36b",
+      "file": "shared/assets/png/Vector-d62bbe50.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-d62bbe50.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 572,
+      "usedAt": [
+        {
+          "nodeId": "4532:25499",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 6.1500244140625,
+          "width": 18,
+          "height": 15
+        }
+      ]
+    },
+    {
+      "id": "shared-e418154f4af9",
+      "file": "shared/assets/svg/Vector-e418154f.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-e418154f.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 490,
+      "usedAt": [
+        {
+          "nodeId": "4532:25500",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "usage": "vector",
+          "x": 16.87109375,
+          "y": 11.5999755859375,
+          "width": 5.129119396209717,
+          "height": 4.10003662109375
+        }
+      ]
+    },
+    {
+      "id": "shared-17027f48eba7",
+      "file": "shared/assets/png/Vector-17027f48.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-17027f48.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 292,
+      "usedAt": [
+        {
+          "nodeId": "4532:25500",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3 / Group 1000006711 / Vector",
+          "usage": "vector",
+          "x": 16.87109375,
+          "y": 11.5999755859375,
+          "width": 5.129119396209717,
+          "height": 4.10003662109375
+        }
+      ]
+    },
+    {
+      "id": "shared-f0b41dc82ab0",
+      "file": "shared/assets/png/vuesax-linear-wallet-3-f0b41dc8.png",
+      "relativeFromScreen": "../../shared/assets/png/vuesax-linear-wallet-3-f0b41dc8.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 849,
+      "usedAt": [
+        {
+          "nodeId": "4532:25495",
+          "nodeName": "vuesax/linear/wallet-3",
+          "nodeType": "FRAME",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / Frame 1261154278 / Frame 29 / vuesax/linear/wallet-3",
+          "usage": "composed-graphic",
+          "x": 45.5,
+          "y": 13,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "id": "shared-9257f657c5b9",
+      "file": "shared/assets/svg/Stroke-3-9257f657.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Stroke-3-9257f657.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 248,
+      "usedAt": [
+        {
+          "nodeId": "4532:25506",
+          "nodeName": "Stroke 3",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / Group 1000000955 / Stroke 3",
+          "usage": "vector",
+          "x": 321,
+          "y": 22.5,
+          "width": 8,
+          "height": 5.818181991577148
+        }
+      ]
+    },
+    {
+      "id": "shared-a8e4d03fa6dd",
+      "file": "shared/assets/png/Stroke-3-a8e4d03f.png",
+      "relativeFromScreen": "../../shared/assets/png/Stroke-3-a8e4d03f.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 295,
+      "usedAt": [
+        {
+          "nodeId": "4532:25506",
+          "nodeName": "Stroke 3",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / Group 1000000955 / Stroke 3",
+          "usage": "vector",
+          "x": 321,
+          "y": 22.5,
+          "width": 8,
+          "height": 5.818181991577148
+        }
+      ]
+    },
+    {
+      "id": "shared-26879bf9574a",
+      "file": "shared/assets/svg/Vector-26879bf9.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-26879bf9.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 224,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25509;3:5143",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 8,
+          "y": 12,
+          "width": 8,
+          "height": 0
+        },
+        {
+          "nodeId": "I4532:25512;3:5143",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 8,
+          "y": 12,
+          "width": 8,
+          "height": 0
+        },
+        {
+          "nodeId": "I4532:25509;3:5143",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 8,
+          "y": 12,
+          "width": 8,
+          "height": 0
+        },
+        {
+          "nodeId": "I4532:25512;3:5143",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 8,
+          "y": 12,
+          "width": 8,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-1ca8e39c7b39",
+      "file": "shared/assets/png/Vector-1ca8e39c.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-1ca8e39c.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 173,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25509;3:5143",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 8,
+          "y": 12,
+          "width": 8,
+          "height": 0
+        },
+        {
+          "nodeId": "I4532:25512;3:5143",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 8,
+          "y": 12,
+          "width": 8,
+          "height": 0
+        },
+        {
+          "nodeId": "I4532:25509;3:5143",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 8,
+          "y": 12,
+          "width": 8,
+          "height": 0
+        },
+        {
+          "nodeId": "I4532:25512;3:5143",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 8,
+          "y": 12,
+          "width": 8,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-9e2a15359b39",
+      "file": "shared/assets/svg/Vector-9e2a1535.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-9e2a1535.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 224,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25509;3:5144",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 12,
+          "y": 8,
+          "width": 0,
+          "height": 8
+        },
+        {
+          "nodeId": "I4532:25512;3:5144",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 12,
+          "y": 8,
+          "width": 0,
+          "height": 8
+        },
+        {
+          "nodeId": "I4532:25509;3:5144",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 12,
+          "y": 8,
+          "width": 0,
+          "height": 8
+        },
+        {
+          "nodeId": "I4532:25512;3:5144",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 12,
+          "y": 8,
+          "width": 0,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "id": "shared-802121e2cf2d",
+      "file": "shared/assets/png/Vector-802121e2.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-802121e2.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 177,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25509;3:5144",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 12,
+          "y": 8,
+          "width": 0,
+          "height": 8
+        },
+        {
+          "nodeId": "I4532:25512;3:5144",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 12,
+          "y": 8,
+          "width": 0,
+          "height": 8
+        },
+        {
+          "nodeId": "I4532:25509;3:5144",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 12,
+          "y": 8,
+          "width": 0,
+          "height": 8
+        },
+        {
+          "nodeId": "I4532:25512;3:5144",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 12,
+          "y": 8,
+          "width": 0,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "id": "shared-f0472b580221",
+      "file": "shared/assets/svg/Vector-f0472b58.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-f0472b58.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 377,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25509;3:5145",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 2,
+          "width": 20,
+          "height": 20
+        },
+        {
+          "nodeId": "I4532:25512;3:5145",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 2,
+          "width": 20,
+          "height": 20
+        },
+        {
+          "nodeId": "I4532:25509;3:5145",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 2,
+          "width": 20,
+          "height": 20
+        },
+        {
+          "nodeId": "I4532:25512;3:5145",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 2,
+          "width": 20,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "id": "shared-cb34341cb20a",
+      "file": "shared/assets/png/Vector-cb34341c.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-cb34341c.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 728,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25509;3:5145",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 2,
+          "width": 20,
+          "height": 20
+        },
+        {
+          "nodeId": "I4532:25512;3:5145",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 2,
+          "width": 20,
+          "height": 20
+        },
+        {
+          "nodeId": "I4532:25509;3:5145",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 2,
+          "width": 20,
+          "height": 20
+        },
+        {
+          "nodeId": "I4532:25512;3:5145",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square / Vector",
+          "usage": "vector",
+          "x": 2,
+          "y": 2,
+          "width": 20,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "id": "shared-7b5835cb1a96",
+      "file": "shared/assets/composed/add-square-7b5835cb.svg",
+      "relativeFromScreen": "../../shared/assets/composed/add-square-7b5835cb.svg",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/svg+xml",
+      "byteLength": 548,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25509;3:5142",
+          "nodeName": "add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25512;3:5142",
+          "nodeName": "add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25509;3:5142",
+          "nodeName": "add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25512;3:5142",
+          "nodeName": "add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "id": "shared-6a655c2191ca",
+      "file": "shared/assets/png/add-square-6a655c21.png",
+      "relativeFromScreen": "../../shared/assets/png/add-square-6a655c21.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 894,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25509;3:5142",
+          "nodeName": "add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25512;3:5142",
+          "nodeName": "add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25509;3:5141",
+          "nodeName": "vuesax/linear/add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25512;3:5141",
+          "nodeName": "vuesax/linear/add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25509;3:5142",
+          "nodeName": "add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25512;3:5142",
+          "nodeName": "add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square / add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25509;3:5141",
+          "nodeName": "vuesax/linear/add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25512;3:5141",
+          "nodeName": "vuesax/linear/add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "id": "shared-4cf27c106417",
+      "file": "shared/assets/composed/vuesax-linear-add-square-4cf27c10.svg",
+      "relativeFromScreen": "../../shared/assets/composed/vuesax-linear-add-square-4cf27c10.svg",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/svg+xml",
+      "byteLength": 587,
+      "usedAt": [
+        {
+          "nodeId": "I4532:25509;3:5141",
+          "nodeName": "vuesax/linear/add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25512;3:5141",
+          "nodeName": "vuesax/linear/add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25509;3:5141",
+          "nodeName": "vuesax/linear/add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "nodeId": "I4532:25512;3:5141",
+          "nodeName": "vuesax/linear/add-square",
+          "nodeType": "GROUP",
+          "layerPath": "Payment / Frame 1261154190 / Frame 1261154269 / Frame 1261154279 / DocCard / vuesax/linear/add-square / vuesax/linear/add-square",
+          "usage": "composed-graphic",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    }
+  ]
+}

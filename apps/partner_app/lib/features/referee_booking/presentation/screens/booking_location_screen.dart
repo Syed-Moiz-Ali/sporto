@@ -28,40 +28,42 @@ class BookingLocationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.sporto;
     return MediaQuery.withNoTextScaling(
-      child: Scaffold(
-        backgroundColor: tokens.canvas,
-        appBar: SportoBookingAppBar(
-          title: 'Game Location',
-          subtitle: 'Book A Referee',
-          onBack: () => context.canPop() ? context.pop() : context.go('/'),
-        ),
-        body: SafeArea(
-          top: false,
-          child: BlocBuilder<BookingBloc, BookingState>(
-            builder: (context, state) {
-              switch (state.locationStep) {
-                case LocationStep.search:
-                  return const _SearchState();
-                case LocationStep.detected:
-                  return _DetectedState(
-                    location: state.selectedLocation ?? _detected,
-                  );
-                case LocationStep.venue:
-                  return _VenueState(
-                    location:
-                        state.confirmedLocation ?? state.selectedLocation ?? _venue,
-                  );
-                case LocationStep.bookingType:
-                  return _BookingTypeState(
-                    sport: state.selectedSport?.name ?? 'Cricket',
-                    location: state.confirmedLocation ?? state.selectedLocation ?? _venue,
-                  );
-              }
-            },
-          ),
-        ),
+      child: BlocBuilder<BookingBloc, BookingState>(
+        builder: (context, state) {
+          return Scaffold(
+            backgroundColor: tokens.canvas,
+            appBar: SportoBookingAppBar(
+              // Figma 06 titles this state "Game Location"; 07-09 use
+              // "Book A Referee" (subtitle stays "Book A Referee").
+              title: state.locationStep == LocationStep.search
+                  ? 'Game Location'
+                  : 'Book A Referee',
+              subtitle: 'Book A Referee',
+              onBack: () => context.canPop() ? context.pop() : context.go('/'),
+            ),
+            body: SafeArea(top: false, child: _stateBody(context, state)),
+          );
+        },
       ),
     );
+  }
+
+  Widget _stateBody(BuildContext context, BookingState state) {
+    switch (state.locationStep) {
+      case LocationStep.search:
+        return const _SearchState();
+      case LocationStep.detected:
+        return _DetectedState(location: state.selectedLocation ?? _detected);
+      case LocationStep.venue:
+        return _VenueState(
+          location: state.confirmedLocation ?? state.selectedLocation ?? _venue,
+        );
+      case LocationStep.bookingType:
+        return _BookingTypeState(
+          sport: state.selectedSport?.name ?? 'Cricket',
+          location: state.confirmedLocation ?? state.selectedLocation ?? _venue,
+        );
+    }
   }
 }
 
@@ -164,17 +166,11 @@ class _VenueState extends StatelessWidget {
           area: location.area,
         ),
         SizedBox(height: gap.space20),
-        Center(
-          child: SizedBox(
-            width: 270,
-            child: _Button(
-              label: 'Confirm & Continue',
-              gradient: context.sporto.primaryGradient,
-              onTap: () => context
-                  .read<BookingBloc>()
-                  .add(const BookingSelectBookingType()),
-            ),
-          ),
+        _Button(
+          label: 'Confirm & Continue',
+          gradient: context.sporto.primaryGradient,
+          onTap: () =>
+              context.read<BookingBloc>().add(const BookingSelectBookingType()),
         ),
       ],
     );
@@ -210,7 +206,8 @@ class _BookingTypeState extends StatelessWidget {
         ),
         SizedBox(height: gap.space20),
         _BookingModeCard(
-          icon: const SportoSvgIcon(SportoRefereeBookingIcons.flashGreen, size: 20),
+          icon: const SportoSvgIcon(SportoRefereeBookingIcons.flashGreen,
+              size: 20),
           title: 'Find Me a Referee',
           description:
               "Send your request to available referees nearby. SPOTO automatically finds a suitable match \u2014 you don't pick a specific referee.",
@@ -226,14 +223,16 @@ class _BookingTypeState extends StatelessWidget {
           buttonLabel: 'Quick Book',
           bulletIcon: SportoRefereeBookingIcons.checkGreen,
           onTap: () {
-            context.read<BookingBloc>().add(const BookingChooseMode(BookingMode.quick));
+            context
+                .read<BookingBloc>()
+                .add(const BookingChooseMode(BookingMode.quick));
             context.go('/book-referee/schedule');
           },
         ),
         SizedBox(height: gap.space20),
         _BookingModeCard(
-          icon:
-              const SportoSvgIcon(SportoRefereeBookingIcons.profileTwoUser, size: 20),
+          icon: const SportoSvgIcon(SportoRefereeBookingIcons.profileTwoUser,
+              size: 20),
           title: 'Choose Your Referee',
           description:
               'Browse referee profiles and pick the one you want. Compare rating, experience, distance and price.',
@@ -251,7 +250,9 @@ class _BookingTypeState extends StatelessWidget {
           buttonLabel: 'Browse Referees',
           bulletIcon: SportoRefereeBookingIcons.checkBlue,
           onTap: () {
-            context.read<BookingBloc>().add(const BookingChooseMode(BookingMode.choose));
+            context
+                .read<BookingBloc>()
+                .add(const BookingChooseMode(BookingMode.choose));
             context.go('/book-referee/referee');
           },
         ),
@@ -325,18 +326,22 @@ class _PromptAndFields extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        SportoGradientText(
-          'Where is your game?',
-          gradient: tokens.gradientBlue,
-          style: SportoTextStyles.text(
-            size: SportoTextStyles.size14,
-            weight: SportoTextStyles.semiBold,
-            color: Colors.white,
+        // Figma 06: heading + supporting line are centred (20,164 350 wide).
+        Center(
+          child: SportoGradientText(
+            'Where is your game?',
+            gradient: tokens.gradientBlue,
+            style: SportoTextStyles.text(
+              size: SportoTextStyles.size14,
+              weight: SportoTextStyles.semiBold,
+              color: Colors.white,
+            ),
           ),
         ),
         SizedBox(height: gap.space10),
         Text(
           "The referee needs to know exactly where they're expected to report.",
+          textAlign: TextAlign.center,
           style: SportoTextStyles.text(
             size: SportoTextStyles.size14,
             weight: SportoTextStyles.regular,
@@ -349,9 +354,8 @@ class _PromptAndFields extends StatelessWidget {
           leading: const SportoSvgIcon(SportoRefereeBookingIcons.gps, size: 24),
           text: 'Use My Current Location',
           textColor: Theme.of(context).colorScheme.onSurface,
-          onTap: () => context
-              .read<BookingBloc>()
-              .add(const BookingSelectLocation(BookingLocationScreen._detected)),
+          onTap: () => context.read<BookingBloc>().add(
+              const BookingSelectLocation(BookingLocationScreen._detected)),
         ),
         SizedBox(height: gap.space20),
         Text(
@@ -364,15 +368,172 @@ class _PromptAndFields extends StatelessWidget {
         ),
         SizedBox(height: gap.space8),
         _Field(
-          text: 'Search venue, area or address',
+          text: 'Select Current Location',
           textColor: tokens.muted,
           trailing: SportoSvgIcon(
             SportoRefereeBookingIcons.search,
             width: 19.5,
             height: 20,
           ),
+          onTap: () => _openVenueSearch(context),
         ),
       ],
+    );
+  }
+}
+
+/// Opens the venue picker backed by `BookingRepository.searchLocations`
+/// (existing repository data only; no invented venues in the UI layer).
+void _openVenueSearch(BuildContext context) {
+  final bloc = context.read<BookingBloc>();
+  showModalBottomSheet<void>(
+    context: context,
+    builder: (sheetContext) => BlocProvider<BookingBloc>.value(
+      value: bloc,
+      child: const _VenueSearchSheet(),
+    ),
+  );
+}
+
+class _VenueSearchSheet extends StatefulWidget {
+  const _VenueSearchSheet();
+
+  @override
+  State<_VenueSearchSheet> createState() => _VenueSearchSheetState();
+}
+
+class _VenueSearchSheetState extends State<_VenueSearchSheet> {
+  final _query = TextEditingController();
+  late Future<List<Location>> _results;
+
+  @override
+  void initState() {
+    super.initState();
+    _results = context.read<BookingBloc>().repository.searchLocations('');
+  }
+
+  @override
+  void dispose() {
+    _query.dispose();
+    super.dispose();
+  }
+
+  void _search(String value) {
+    setState(() {
+      _results = context.read<BookingBloc>().repository.searchLocations(value);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.sporto;
+    final gap = context.sportoLayout;
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(20, gap.space20, 20, gap.space20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Select Current Location',
+              style: SportoTextStyles.text(
+                size: SportoTextStyles.size16,
+                weight: SportoTextStyles.bold,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+            SizedBox(height: gap.space10),
+            TextField(
+              controller: _query,
+              onChanged: _search,
+              decoration: const InputDecoration(
+                hintText: 'Search venue, area or address',
+              ),
+            ),
+            SizedBox(height: gap.space10),
+            Flexible(
+              child: FutureBuilder<List<Location>>(
+                future: _results,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                      child: SkeletonLine(width: 350, height: 48, radius: 14),
+                    );
+                  }
+                  final items = snapshot.data ?? const <Location>[];
+                  if (items.isEmpty) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      child: Text(
+                        'No venues match your search.',
+                        style: SportoTextStyles.text(
+                          size: SportoTextStyles.size14,
+                          weight: SportoTextStyles.medium,
+                          color: tokens.muted,
+                        ),
+                      ),
+                    );
+                  }
+                  return ListView.separated(
+                    shrinkWrap: true,
+                    itemCount: items.length,
+                    separatorBuilder: (_, _) => SizedBox(height: gap.space10),
+                    itemBuilder: (context, i) {
+                      final loc = items[i];
+                      return Semantics(
+                        button: true,
+                        label: '${loc.venue}, ${loc.area}',
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {
+                            context
+                                .read<BookingBloc>()
+                                .add(BookingSelectLocation(loc));
+                            Navigator.of(context).pop();
+                          },
+                          child: Container(
+                            constraints: const BoxConstraints(minHeight: 48),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 10,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  loc.venue,
+                                  style: SportoTextStyles.text(
+                                    size: SportoTextStyles.size14,
+                                    weight: SportoTextStyles.medium,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onSurface,
+                                  ),
+                                ),
+                                Text(
+                                  loc.area,
+                                  style: SportoTextStyles.text(
+                                    size: SportoTextStyles.size12,
+                                    weight: SportoTextStyles.regular,
+                                    color: tokens.muted,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -396,37 +557,41 @@ class _Field extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.sporto;
     final layout = context.sportoLayout;
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: SportoGlassSurface(
-        height: 48,
-        radius: layout.radius14,
-        blur: layout.glassBlur,
-        color: tokens.cardElevated,
-        borderGradient: SportoGlassBorders.white,
-        padding: EdgeInsets.symmetric(
-            horizontal: layout.space16, vertical: layout.space6),
-        child: Row(
-          children: [
-            if (leading != null) ...[
-              leading!,
-              SizedBox(width: layout.space10),
-            ],
-            Expanded(
-              child: Text(
-                text,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: SportoTextStyles.text(
-                  size: SportoTextStyles.size14,
-                  weight: SportoTextStyles.medium,
-                  color: textColor,
+    return Semantics(
+      button: true,
+      label: text,
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: SportoGlassSurface(
+          height: 48,
+          radius: layout.radius14,
+          blur: layout.glassBlur,
+          color: tokens.cardElevated,
+          borderGradient: SportoGlassBorders.white,
+          padding: EdgeInsets.symmetric(
+              horizontal: layout.space16, vertical: layout.space6),
+          child: Row(
+            children: [
+              if (leading != null) ...[
+                leading!,
+                SizedBox(width: layout.space10),
+              ],
+              Expanded(
+                child: Text(
+                  text,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: SportoTextStyles.text(
+                    size: SportoTextStyles.size14,
+                    weight: SportoTextStyles.medium,
+                    color: textColor,
+                  ),
                 ),
               ),
-            ),
-            if (trailing != null) trailing!,
-          ],
+              if (trailing != null) trailing!,
+            ],
+          ),
         ),
       ),
     );
@@ -474,9 +639,10 @@ class _GameLocationSection extends StatelessWidget {
               Text(
                 label,
                 style: SportoTextStyles.text(
-                  size: SportoTextStyles.size15,
+                  size: SportoTextStyles.size12,
                   weight: SportoTextStyles.medium,
                   color: tokens.muted,
+                  letterSpacing: 0,
                 ),
               ),
               SizedBox(height: layout.space4),
@@ -495,19 +661,25 @@ class _GameLocationSection extends StatelessWidget {
                           Text(
                             venue!,
                             style: SportoTextStyles.text(
-                              size: SportoTextStyles.size18,
+                              size: SportoTextStyles.size14,
                               weight: SportoTextStyles.medium,
                               color: Theme.of(context).colorScheme.onSurface,
+                              letterSpacing: 0,
                             ),
                           ),
                         Text(
                           area,
                           style: SportoTextStyles.text(
                             size: venue != null
-                                ? SportoTextStyles.size18
-                                : SportoTextStyles.size18,
-                            weight: SportoTextStyles.medium,
-                            color: venue != null ? tokens.muted : Theme.of(context).colorScheme.onSurface,
+                                ? SportoTextStyles.size12
+                                : SportoTextStyles.size14,
+                            weight: venue != null
+                                ? SportoTextStyles.regular
+                                : SportoTextStyles.medium,
+                            color: venue != null
+                                ? tokens.muted
+                                : Theme.of(context).colorScheme.onSurface,
+                            letterSpacing: 0,
                           ),
                         ),
                       ],
@@ -522,9 +694,10 @@ class _GameLocationSection extends StatelessWidget {
         Text(
           'This is where your referee will be required to report.',
           style: SportoTextStyles.text(
-            size: SportoTextStyles.size15,
-            weight: SportoTextStyles.medium,
+            size: SportoTextStyles.size12,
+            weight: SportoTextStyles.regular,
             color: tokens.muted,
+            letterSpacing: 0,
           ),
         ),
       ],
@@ -542,8 +715,9 @@ class _VenueHeaderCard extends StatelessWidget {
     final tokens = context.sporto;
     final layout = context.sportoLayout;
     final pink = LinearGradient(
-      colors:
-          tokens.gradientPink.colors.map((c) => c.withValues(alpha: 0.2)).toList(),
+      colors: tokens.gradientPink.colors
+          .map((c) => c.withValues(alpha: 0.2))
+          .toList(),
     );
     return SportoGlassSurface(
       radius: layout.radius20,
@@ -703,7 +877,7 @@ class _BookingModeCard extends StatelessWidget {
           Center(
             child: SizedBox(
               width: 270,
-              height: 42,
+              height: 48,
               child: _Button(
                 label: buttonLabel,
                 color: buttonColor,
@@ -781,6 +955,3 @@ LinearGradient _alphaGradient(Gradient g, double alpha) {
 
 /// Flat single-colour fill expressed as a gradient (Figma solid card fills).
 LinearGradient _flatGradient(Color c) => LinearGradient(colors: [c, c]);
-
-
-

@@ -6,6 +6,7 @@ import 'package:ui_kit/ui_kit.dart';
 import '../../../../core/di/dependency_injector.dart';
 import '../../../../core/match_action/match_action_resolver.dart';
 import '../widgets/match_live_score.dart';
+import '../widgets/scoring_redesign_widgets.dart';
 
 /// Referee match history — real completed matches from
 /// `GET /v1/referee/matches`, with working This Week / This Month / All
@@ -175,222 +176,296 @@ class _RefereeMatchHistoryScreenState extends State<RefereeMatchHistoryScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     return SportoScreenShell(
-      body: SafeArea(
-        child: Column(children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 23),
-            child: Row(children: [
-              Material(
-                  color: const Color(0xFF252C3B),
-                  borderRadius: BorderRadius.circular(10),
-                  child: InkWell(
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        color: const Color(0xFF090C10),
+        child: SafeArea(
+          child: Column(children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 19),
+              child: Row(children: [
+                Semantics(
+                  button: true,
+                  label: 'Back',
+                  excludeSemantics: true,
+                  child: SizedBox(
+                    width: 44,
+                    height: 44,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
                       onTap: () => context.pop(),
-                      borderRadius: BorderRadius.circular(10),
-                      child: const SizedBox(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Container(
                           width: 36,
                           height: 36,
-                          child: Icon(Icons.arrow_back_ios_new_rounded,
-                              size: 18)))),
-              const SizedBox(width: 11),
-              Text('Match History',
-                  style: theme.textTheme.titleLarge
-                      ?.copyWith(fontSize: 18, fontWeight: FontWeight.w600)),
-            ]),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Container(
-              height: 42,
-              padding: const EdgeInsets.all(5),
-              decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                      colors: [Color(0xFF23202C), Color(0xFF1C2427)]),
-                  borderRadius: BorderRadius.circular(15)),
-              child: Row(
-                children: List.generate(3, (index) {
-                  final active = selected == index;
-                  return Expanded(
-                      child: GestureDetector(
-                    onTap: () => setState(() => selected = index),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 160),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                          gradient: active
-                              ? const LinearGradient(colors: [
-                                  Color(0xFFFF8500),
-                                  Color(0xFFD9A81B)
-                                ])
-                              : null,
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Text(
-                        const ['This Week', 'This Month', 'All Matches'][index],
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                            color: active ? Colors.white : cs.onSurfaceVariant,
-                            fontWeight:
-                                active ? FontWeight.w600 : FontWeight.w500),
-                      ),
-                    ),
-                  ));
-                }),
-              ),
-            ),
-          ),
-          if (selected == 2)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: InkWell(
-                      onTap: _pickSort,
-                      borderRadius: BorderRadius.circular(8),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4),
-                        child: Text(
-                          'Sort By: ${_sort.label}',
-                          style: const TextStyle(
-                            color: Color(0xFFA0A0A0),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF252C3B),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Icon(
+                            Icons.arrow_back_ios_new_rounded,
+                            color: Colors.white,
+                            size: 18,
                           ),
                         ),
                       ),
                     ),
                   ),
-                  InkWell(
-                    onTap: () async {
-                      final snapshot = await _future;
-                      if (mounted) await _pickTournament(snapshot);
-                    },
-                    borderRadius: BorderRadius.circular(8),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 4,
-                        vertical: 4,
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.tune_rounded,
-                            size: 16,
-                            color: Colors.white,
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            _tournamentFilter == null ? 'Filter' : 'Filtered',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
+                ),
+                const SizedBox(width: 3),
+                Text('Match History',
+                    style: theme.textTheme.titleLarge
+                        ?.copyWith(fontSize: 18, fontWeight: FontWeight.w600)),
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Container(
+                height: 52,
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                        colors: [Color(0xFF23202C), Color(0xFF1C2427)]),
+                    borderRadius: BorderRadius.circular(15)),
+                child: Row(
+                  children: List.generate(3, (index) {
+                    final active = selected == index;
+                    return Expanded(
+                      child: Semantics(
+                        button: true,
+                        selected: active,
+                        label: const [
+                          'This Week',
+                          'This Month',
+                          'All Matches'
+                        ][index],
+                        excludeSemantics: true,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => setState(() => selected = index),
+                          child: AnimatedContainer(
+                            duration: reduceMotion
+                                ? Duration.zero
+                                : const Duration(milliseconds: 160),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                gradient: active
+                                    ? const LinearGradient(colors: [
+                                        Color(0xFFFF8500),
+                                        Color(0xFFD9A81B)
+                                      ])
+                                    : null,
+                                borderRadius: BorderRadius.circular(11)),
+                            child: Text(
+                              const [
+                                'This Week',
+                                'This Month',
+                                'All Matches'
+                              ][index],
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: active
+                                      ? Colors.white
+                                      : cs.onSurfaceVariant,
+                                  fontWeight: active
+                                      ? FontWeight.w600
+                                      : FontWeight.w500),
                             ),
                           ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ),
-                ],
+                    );
+                  }),
+                ),
               ),
             ),
-          Expanded(
-            child: FutureBuilder<List<RefereeMatchResponse>>(
-              future: _future,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(20, 21, 20, 30),
-                    itemCount: 3,
-                    separatorBuilder: (_, __) => const SizedBox(height: 10),
-                    itemBuilder: (_, __) => const _HistoryCardShimmer(),
-                  );
-                }
-                if (snapshot.hasError) {
-                  return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.error_outline,
-                              color: Color(0xFFFE464B)),
-                          const SizedBox(height: 12),
-                          const Text(
-                            'Unable to load match history.',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            '${snapshot.error}',
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: Color(0xFFAAAAAA)),
-                          ),
-                          const SizedBox(height: 18),
-                          ElevatedButton(
-                            onPressed: _reload,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFED7B00),
-                              foregroundColor: Colors.white,
+            if (selected == 2)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        button: true,
+                        label: 'Sort By: ${_sort.label}',
+                        excludeSemantics: true,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: _pickSort,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 44),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: ConstrainedBox(
+                                constraints:
+                                    const BoxConstraints(minHeight: 44),
+                                child: Center(
+                                  widthFactor: 1,
+                                  child: Text(
+                                    'Sort By: ${_sort.label}',
+                                    style: const TextStyle(
+                                      color: Color(0xFFA0A0A0),
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
-                            child: const Text('Retry'),
                           ),
-                        ],
+                        ),
                       ),
                     ),
-                  );
-                }
-                final visible = _filtered(snapshot.data ?? const []);
-                if (visible.isEmpty) {
-                  return const Center(
-                    child: Padding(
-                      padding: EdgeInsets.all(24),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.emoji_events_outlined,
-                              color: Color(0xFFAAAAAA), size: 40),
-                          SizedBox(height: 12),
-                          Text(
-                            'No matches here yet.',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600),
+                    Semantics(
+                      button: true,
+                      label: _tournamentFilter == null ? 'Filter' : 'Filtered',
+                      excludeSemantics: true,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () async {
+                          final snapshot = await _future;
+                          if (mounted) await _pickTournament(snapshot);
+                        },
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            minHeight: 44,
+                            minWidth: 44,
                           ),
-                          SizedBox(height: 6),
-                          Text(
-                            'Completed matches will appear here.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(color: Color(0xFFAAAAAA)),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.tune_rounded,
+                                  size: 16,
+                                  color: Colors.white,
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  _tournamentFilter == null
+                                      ? 'Filter'
+                                      : 'Filtered',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ],
+                        ),
                       ),
                     ),
+                  ],
+                ),
+              ),
+            Expanded(
+              child: FutureBuilder<List<RefereeMatchResponse>>(
+                future: _future,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(20, 21, 20, 30),
+                      itemCount: 3,
+                      separatorBuilder: (_, __) => const SizedBox(height: 10),
+                      itemBuilder: (_, __) =>
+                          _HistoryCardShimmer(reduceMotion: reduceMotion),
+                    );
+                  }
+                  if (snapshot.hasError) {
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.error_outline,
+                                color: Color(0xFFFE464B)),
+                            const SizedBox(height: 12),
+                            const Text(
+                              'Unable to load match history.',
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              '${snapshot.error}',
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: Color(0xFFAAAAAA)),
+                            ),
+                            const SizedBox(height: 18),
+                            ScoringRedesignPrimaryButton(
+                              scale: 1,
+                              label: 'Retry',
+                              width: 160,
+                              onTap: _reload,
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }
+                  final visible = _filtered(snapshot.data ?? const []);
+                  if (visible.isEmpty) {
+                    return const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(24),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.emoji_events_outlined,
+                                color: Color(0xFFAAAAAA), size: 40),
+                            SizedBox(height: 12),
+                            Text(
+                              'No matches here yet.',
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600),
+                            ),
+                            SizedBox(height: 6),
+                            Text(
+                              'Completed matches will appear here.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: Color(0xFFAAAAAA)),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }
+                  return RefreshIndicator(
+                    onRefresh: () async => _reload(),
+                    child: ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(20, 21, 20, 30),
+                      itemCount: visible.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 10),
+                      itemBuilder: (_, i) =>
+                          _RealHistoryCard(match: visible[i]),
+                    ),
                   );
-                }
-                return RefreshIndicator(
-                  onRefresh: () async => _reload(),
-                  child: ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(20, 21, 20, 30),
-                    itemCount: visible.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 10),
-                    itemBuilder: (_, i) => _RealHistoryCard(match: visible[i]),
-                  ),
-                );
-              },
+                },
+              ),
             ),
-          ),
-        ]),
+          ]),
+        ),
       ),
     );
   }
 }
 
 class _HistoryCardShimmer extends StatefulWidget {
-  const _HistoryCardShimmer();
+  final bool reduceMotion;
+
+  const _HistoryCardShimmer({this.reduceMotion = false});
 
   @override
   State<_HistoryCardShimmer> createState() => _HistoryCardShimmerState();
@@ -406,7 +481,12 @@ class _HistoryCardShimmerState extends State<_HistoryCardShimmer>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1400),
-    )..repeat();
+    );
+    if (!widget.reduceMotion) {
+      _controller.repeat();
+    } else {
+      _controller.value = 0.5;
+    }
   }
 
   @override

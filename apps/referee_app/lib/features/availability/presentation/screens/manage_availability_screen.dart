@@ -37,7 +37,7 @@ class _ManageAvailabilityScreenState extends State<ManageAvailabilityScreen> {
               ManageAvailabilityPalette.header,
               ManageAvailabilityPalette.canvas,
             ],
-            stops: [0, .22],
+            stops: [0, .166],
           ),
         ),
         child: SafeArea(
@@ -179,7 +179,7 @@ class _ManageAvailabilityScreenState extends State<ManageAvailabilityScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      barrierColor: Colors.black.withValues(alpha: .45),
+      barrierColor: const Color(0xCC090C10),
       builder: (_) => AddSlotSheet(
         weekdays: weekdays,
         initialDay: initialDay ?? _resolveSelectedDay(loaded),
@@ -385,7 +385,7 @@ class ManageAvailabilityView extends StatelessWidget {
       ),
       padding: EdgeInsets.fromLTRB(
         20 * scale,
-        10 * scale,
+        mode == ManageAvailabilityMode.daily ? 10 * scale : 0,
         20 * scale,
         32 * scale,
       ),
@@ -432,11 +432,10 @@ class ManageAvailabilityView extends StatelessWidget {
         enabled: enabled,
         onSelected: onDaySelected,
       ),
-      SizedBox(height: 16 * scale),
+      SizedBox(height: 4 * scale),
       AvailabilitySectionHeader(
         onAddSlot: enabled ? onAddSlot : null,
       ),
-      SizedBox(height: 10 * scale),
       if (slots.isEmpty)
         EmptySlotsCard(
           dayLabel: dayLabel,

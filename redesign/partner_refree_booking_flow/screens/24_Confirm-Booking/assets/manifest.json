@@ -1,0 +1,288 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:41:07.337Z",
+  "screen": {
+    "id": "4532:24881",
+    "name": "Confirm Booking"
+  },
+  "assets": [
+    {
+      "ref": "svg-4532_24885",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "4a1670614357",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-4a1670614357.svg",
+      "pngFileName": "assets/png/vector-4a1670614357@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-4a1670614357.svg",
+        "png": "assets/png/vector-4a1670614357@2x.png"
+      },
+      "nodeId": "4532:24885",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 17.03297996520996,
+      "height": 15.600000381469727,
+      "byteLength": 1202,
+      "pngByteLength": 492
+    },
+    {
+      "ref": "svg-4532_24902",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "cc42f1ebdb2c",
+      "originalName": "Line 9",
+      "originalFileName": "Line 9.svg",
+      "fileName": "assets/svg/line_9-cc42f1ebdb2c.svg",
+      "pngFileName": "assets/png/line_9-cc42f1ebdb2c@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_9-cc42f1ebdb2c.svg",
+        "png": "assets/png/line_9-cc42f1ebdb2c@2x.png"
+      },
+      "nodeId": "4532:24902",
+      "nodeName": "Line 9",
+      "nodeType": "VECTOR",
+      "width": 0,
+      "height": 38,
+      "byteLength": 557,
+      "pngByteLength": 197
+    },
+    {
+      "ref": "svg-4532_24906",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "42845617e872",
+      "originalName": "Line 8",
+      "originalFileName": "Line 8.svg",
+      "fileName": "assets/svg/line_8-42845617e872.svg",
+      "pngFileName": "assets/png/line_8-42845617e872@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_8-42845617e872.svg",
+        "png": "assets/png/line_8-42845617e872@2x.png"
+      },
+      "nodeId": "4532:24906",
+      "nodeName": "Line 8",
+      "nodeType": "VECTOR",
+      "width": 0,
+      "height": 38,
+      "byteLength": 557,
+      "pngByteLength": 197
+    },
+    {
+      "ref": "svg-4532_24915",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "72cd5e86f074",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-72cd5e86f074.svg",
+      "pngFileName": "assets/png/vector-72cd5e86f074@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-72cd5e86f074.svg",
+        "png": "assets/png/vector-72cd5e86f074@2x.png"
+      },
+      "nodeId": "4532:24915",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 6,
+      "byteLength": 1205,
+      "pngByteLength": 1475
+    },
+    {
+      "ref": "svg-4532_24928",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "assetId": "f5884dbf0507",
+      "originalName": "Line 8",
+      "originalFileName": "Line 8.svg",
+      "fileName": "assets/svg/line_8-f5884dbf0507.svg",
+      "pngFileName": "assets/png/line_8-f5884dbf0507@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_8-f5884dbf0507.svg",
+        "png": "assets/png/line_8-f5884dbf0507@2x.png"
+      },
+      "nodeId": "4532:24928",
+      "nodeName": "Line 8",
+      "nodeType": "LINE",
+      "width": 330,
+      "height": 0,
+      "byteLength": 587,
+      "pngByteLength": 355
+    },
+    {
+      "ref": "svg-4532_24961",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "15a499dc463a",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-15a499dc463a.svg",
+      "pngFileName": "assets/png/vector-15a499dc463a@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-15a499dc463a.svg",
+        "png": "assets/png/vector-15a499dc463a@2x.png"
+      },
+      "nodeId": "4532:24961",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 994,
+      "pngByteLength": 694
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-4a1670614357",
+      "file": "shared/assets/svg/Vector-4a167061.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Vector-4a167061.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 1202,
+      "usedAt": [
+        {
+          "nodeId": "4532:24885",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Confirm Booking / Frame 1261154190 / Section / SIGNATURE: MATCH TICKET / Vector",
+          "usage": "vector",
+          "x": 0,
+          "y": 0,
+          "width": 17.03297996520996,
+          "height": 15.600000381469727
+        }
+      ]
+    },
+    {
+      "id": "shared-d7b245fed290",
+      "file": "shared/assets/png/Vector-d7b245fe.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-d7b245fe.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 492,
+      "usedAt": [
+        {
+          "nodeId": "4532:24885",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Confirm Booking / Frame 1261154190 / Section / SIGNATURE: MATCH TICKET / Vector",
+          "usage": "vector",
+          "x": 0,
+          "y": 0,
+          "width": 17.03297996520996,
+          "height": 15.600000381469727
+        }
+      ]
+    },
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "4532:24961",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Confirm Booking / Frame 1000003334 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-8d0e6f97361d",
+      "file": "shared/assets/png/Line-9-8d0e6f97.png",
+      "relativeFromScreen": "../../shared/assets/png/Line-9-8d0e6f97.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 197,
+      "usedAt": [
+        {
+          "nodeId": "4532:24902",
+          "nodeName": "Line 9",
+          "nodeType": "VECTOR",
+          "layerPath": "Confirm Booking / Frame 1261154190 / Section / Frame 1261154781 / Frame 1261154663 / Line 9",
+          "usage": "vector",
+          "x": 107,
+          "y": 10,
+          "width": 0,
+          "height": 38
+        },
+        {
+          "nodeId": "4532:24906",
+          "nodeName": "Line 8",
+          "nodeType": "VECTOR",
+          "layerPath": "Confirm Booking / Frame 1261154190 / Section / Frame 1261154781 / Frame 1261154663 / Line 8",
+          "usage": "vector",
+          "x": 214,
+          "y": 10,
+          "width": 0,
+          "height": 38
+        }
+      ]
+    },
+    {
+      "id": "shared-96399cc62c87",
+      "file": "shared/assets/png/Vector-96399cc6.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-96399cc6.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 1475,
+      "usedAt": [
+        {
+          "nodeId": "4532:24915",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Confirm Booking / Frame 1261154190 / DocCard / Frame 1261154752 / Vector",
+          "usage": "vector",
+          "x": 0,
+          "y": 0,
+          "width": 6,
+          "height": 6
+        }
+      ]
+    },
+    {
+      "id": "shared-1a6fd33cc1af",
+      "file": "shared/assets/png/Line-8-1a6fd33c.png",
+      "relativeFromScreen": "../../shared/assets/png/Line-8-1a6fd33c.png",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "mime": "image/png",
+      "byteLength": 355,
+      "usedAt": [
+        {
+          "nodeId": "4532:24928",
+          "nodeName": "Line 8",
+          "nodeType": "LINE",
+          "layerPath": "Confirm Booking / Frame 1261154190 / Frame 1261154750 / DocCard / Line 8",
+          "usage": "vector",
+          "x": 10,
+          "y": 64.00003051757812,
+          "width": 330,
+          "height": 0
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import 'notification_icons.dart';
 /// Values mirror `redesign/notifications_settings/tokens/tokens.json`.
 abstract final class NotificationPalette {
   static const Color canvas = Color(0xFF090C10);
-  static const Color card = Color(0xFF1C2026);
+  static const Color card = Color(0xFF17191E);
   static const Color white = Color(0xFFFFFFFF);
   static const Color muted = Color(0xFFA0A0A0);
   static const Color divider = Color(0x1AFFFFFF);
@@ -42,9 +42,9 @@ class NotificationPageHeader extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(bottom: 6 * scale),
       child: Container(
-        height: 44 * scale,
+        height: 44 * scale < 44 ? 44 : 44 * scale,
         padding: EdgeInsets.symmetric(horizontal: 20 * scale),
-        decoration: const BoxDecoration(
+        foregroundDecoration: const BoxDecoration(
           border: Border(
             bottom: BorderSide(color: NotificationPalette.divider),
           ),
@@ -90,8 +90,8 @@ class _BackButton extends StatelessWidget {
       excludeSemantics: true,
       onTap: onTap,
       child: SizedBox(
-        width: 44 * scale,
-        height: 44 * scale,
+        width: 44,
+        height: 44,
         child: Material(
           color: Colors.transparent,
           child: InkWell(
@@ -146,7 +146,7 @@ class NotificationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: NotificationPalette.card,
-      borderRadius: BorderRadius.circular(14 * scale),
+      borderRadius: BorderRadius.circular(10 * scale),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,

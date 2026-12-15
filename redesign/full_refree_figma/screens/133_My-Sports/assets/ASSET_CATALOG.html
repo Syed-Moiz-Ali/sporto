@@ -1,0 +1,397 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Sports — Asset Catalog</title>
+<style>
+:root{
+font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+color-scheme:light dark;
+--bg:#f8fafc;--surface:#ffffff;--surface-2:#f1f5f9;--text:#111827;--muted:#64748b;
+--border:#e2e8f0;--accent:#6366f1;--accent-soft:#eef2ff;--accent-text:#4338ca;
+background:var(--bg);color:var(--text)
+}
+@media (prefers-color-scheme:dark){
+:root{--bg:#0b1020;--surface:#111827;--surface-2:#172033;--text:#f8fafc;--muted:#a8b1c2;--border:#263248;--accent:#818cf8;--accent-soft:#20264a;--accent-text:#c7d2fe}
+}
+*{box-sizing:border-box}
+body{margin:0}
+header{position:sticky;top:0;z-index:5;padding:26px 32px 20px;background:var(--bg);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:24px;letter-spacing:-.03em;margin:5px 0 6px}
+header p{margin:0;color:var(--muted);font-size:13px}
+main{padding:24px 32px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.asset-card{overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px rgba(16,24,40,.05)}
+.thumb{height:170px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);border-bottom:1px solid var(--border);padding:26px}
+.thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.thumb.empty{color:var(--muted);font-size:12px}
+.asset-body{padding:15px 16px 17px}
+.asset-top{display:flex;align-items:center;gap:7px}
+.index,.role{font-size:10px;font-weight:700;border-radius:999px;padding:4px 7px}
+.index{background:var(--surface-2);color:var(--muted)}
+.role{background:var(--accent-soft);color:var(--accent-text);text-transform:uppercase;letter-spacing:.05em}
+h3{font-size:13px;margin:10px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.asset-body p{font-size:11px;color:var(--muted);margin:0 0 13px}
+.links{display:flex;gap:7px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:11px;font-weight:650;padding:7px 9px;border:1px solid var(--border);border-radius:9px;color:var(--text);background:var(--surface)}
+.links a:hover{border-color:var(--accent);color:var(--accent-text);background:var(--accent-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Dev Export · Asset Catalog</div>
+  <h1>My Sports</h1>
+  <p>29 exported assets · SVG + PNG inspection views where available</p>
+</header>
+<main>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-95b4483d53db@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">01</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 27.000001907348633×27.000001907348633</p>
+          <div class="links"><a href="svg/vector-95b4483d53db.svg" target="_blank">Open SVG</a><a href="png/vector-95b4483d53db@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-96d70ea1b425@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">02</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 9×9</p>
+          <div class="links"><a href="svg/vector-96d70ea1b425.svg" target="_blank">Open SVG</a><a href="png/vector-96d70ea1b425@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/group_1000007027-514657b9dac0@2x.png" alt="Group 1000007027"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">03</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Group 1000007027</h3>
+          <p>composed-svg · 27.00048828125×27.000001907348633</p>
+          <div class="links"><a href="composed/svg/group_1000007027-514657b9dac0.svg" target="_blank">Open SVG</a><a href="composed/png/group_1000007027-514657b9dac0@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/frame_1261154413-7729da7f26c5@2x.png" alt="Frame 1261154413"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">04</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Frame 1261154413</h3>
+          <p>composed-svg · 30×30</p>
+          <div class="links"><a href="composed/svg/frame_1261154413-7729da7f26c5.svg" target="_blank">Open SVG</a><a href="composed/png/frame_1261154413-7729da7f26c5@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/frame_1261154465-d01f594fa9ee@2x.png" alt="Frame 1261154465"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">05</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Frame 1261154465</h3>
+          <p>composed-svg · 50×50</p>
+          <div class="links"><a href="composed/svg/frame_1261154465-d01f594fa9ee.svg" target="_blank">Open SVG</a><a href="composed/png/frame_1261154465-d01f594fa9ee@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-a000f1674778@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">06</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 3.5999999046325684×7.199999809265137</p>
+          <div class="links"><a href="svg/vector-a000f1674778.svg" target="_blank">Open SVG</a><a href="png/vector-a000f1674778@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-95b4483d53db@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">07</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 27.000001907348633×27.000001907348633</p>
+          <div class="links"><a href="svg/vector-95b4483d53db.svg" target="_blank">Open SVG</a><a href="png/vector-95b4483d53db@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-d0513df57c58@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">08</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 9×9</p>
+          <div class="links"><a href="svg/vector-d0513df57c58.svg" target="_blank">Open SVG</a><a href="png/vector-d0513df57c58@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/group_1000007027-375f659fa91d@2x.png" alt="Group 1000007027"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">09</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Group 1000007027</h3>
+          <p>composed-svg · 27.00048828125×27.000001907348633</p>
+          <div class="links"><a href="composed/svg/group_1000007027-375f659fa91d.svg" target="_blank">Open SVG</a><a href="composed/png/group_1000007027-375f659fa91d@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/frame_1261154413-385a02357071@2x.png" alt="Frame 1261154413"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">10</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Frame 1261154413</h3>
+          <p>composed-svg · 30×30</p>
+          <div class="links"><a href="composed/svg/frame_1261154413-385a02357071.svg" target="_blank">Open SVG</a><a href="composed/png/frame_1261154413-385a02357071@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/frame_1261154465-fd806a7d5859@2x.png" alt="Frame 1261154465"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">11</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Frame 1261154465</h3>
+          <p>composed-svg · 50×50</p>
+          <div class="links"><a href="composed/svg/frame_1261154465-fd806a7d5859.svg" target="_blank">Open SVG</a><a href="composed/png/frame_1261154465-fd806a7d5859@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-bceb8711c565@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">12</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 3.5999999046325684×7.199999809265137</p>
+          <div class="links"><a href="svg/vector-bceb8711c565.svg" target="_blank">Open SVG</a><a href="png/vector-bceb8711c565@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-95b4483d53db@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">13</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 27.000001907348633×27.000001907348633</p>
+          <div class="links"><a href="svg/vector-95b4483d53db.svg" target="_blank">Open SVG</a><a href="png/vector-95b4483d53db@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-c617d61db623@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">14</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 9×9</p>
+          <div class="links"><a href="svg/vector-c617d61db623.svg" target="_blank">Open SVG</a><a href="png/vector-c617d61db623@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/group_1000007027-74a66903a7bb@2x.png" alt="Group 1000007027"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">15</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Group 1000007027</h3>
+          <p>composed-svg · 27.00048828125×27.000001907348633</p>
+          <div class="links"><a href="composed/svg/group_1000007027-74a66903a7bb.svg" target="_blank">Open SVG</a><a href="composed/png/group_1000007027-74a66903a7bb@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/frame_1261154413-e5a481f9c12f@2x.png" alt="Frame 1261154413"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">16</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Frame 1261154413</h3>
+          <p>composed-svg · 30×30</p>
+          <div class="links"><a href="composed/svg/frame_1261154413-e5a481f9c12f.svg" target="_blank">Open SVG</a><a href="composed/png/frame_1261154413-e5a481f9c12f@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/frame_1261154465-5b063c64d661@2x.png" alt="Frame 1261154465"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">17</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Frame 1261154465</h3>
+          <p>composed-svg · 50×50</p>
+          <div class="links"><a href="composed/svg/frame_1261154465-5b063c64d661.svg" target="_blank">Open SVG</a><a href="composed/png/frame_1261154465-5b063c64d661@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-95b4483d53db@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">18</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 27.000001907348633×27.000001907348633</p>
+          <div class="links"><a href="svg/vector-95b4483d53db.svg" target="_blank">Open SVG</a><a href="png/vector-95b4483d53db@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-fb1df2fdd20e@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">19</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 9×9</p>
+          <div class="links"><a href="svg/vector-fb1df2fdd20e.svg" target="_blank">Open SVG</a><a href="png/vector-fb1df2fdd20e@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/group_1000007027-5a8b1297f384@2x.png" alt="Group 1000007027"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">20</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Group 1000007027</h3>
+          <p>composed-svg · 27.00048828125×27.000001907348633</p>
+          <div class="links"><a href="composed/svg/group_1000007027-5a8b1297f384.svg" target="_blank">Open SVG</a><a href="composed/png/group_1000007027-5a8b1297f384@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/frame_1261154413-0f2ae129df84@2x.png" alt="Frame 1261154413"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">21</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Frame 1261154413</h3>
+          <p>composed-svg · 30×30</p>
+          <div class="links"><a href="composed/svg/frame_1261154413-0f2ae129df84.svg" target="_blank">Open SVG</a><a href="composed/png/frame_1261154413-0f2ae129df84@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/frame_1261154465-d56ae9c65d79@2x.png" alt="Frame 1261154465"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">22</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Frame 1261154465</h3>
+          <p>composed-svg · 50×50</p>
+          <div class="links"><a href="composed/svg/frame_1261154465-d56ae9c65d79.svg" target="_blank">Open SVG</a><a href="composed/png/frame_1261154465-d56ae9c65d79@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-95b4483d53db@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">23</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 27.000001907348633×27.000001907348633</p>
+          <div class="links"><a href="svg/vector-95b4483d53db.svg" target="_blank">Open SVG</a><a href="png/vector-95b4483d53db@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-d09ea55c0dfe@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">24</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 9×9</p>
+          <div class="links"><a href="svg/vector-d09ea55c0dfe.svg" target="_blank">Open SVG</a><a href="png/vector-d09ea55c0dfe@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/group_1000007027-b68c88e1070f@2x.png" alt="Group 1000007027"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">25</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Group 1000007027</h3>
+          <p>composed-svg · 27.00048828125×27.000001907348633</p>
+          <div class="links"><a href="composed/svg/group_1000007027-b68c88e1070f.svg" target="_blank">Open SVG</a><a href="composed/png/group_1000007027-b68c88e1070f@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/frame_1261154413-0ea4be0d77f5@2x.png" alt="Frame 1261154413"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">26</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Frame 1261154413</h3>
+          <p>composed-svg · 30×30</p>
+          <div class="links"><a href="composed/svg/frame_1261154413-0ea4be0d77f5.svg" target="_blank">Open SVG</a><a href="composed/png/frame_1261154413-0ea4be0d77f5@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="composed/png/frame_1261154465-56797e22fbad@2x.png" alt="Frame 1261154465"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">27</span>
+            <span class="role">graphic</span>
+          </div>
+          <h3>Frame 1261154465</h3>
+          <p>composed-svg · 50×50</p>
+          <div class="links"><a href="composed/svg/frame_1261154465-56797e22fbad.svg" target="_blank">Open SVG</a><a href="composed/png/frame_1261154465-56797e22fbad@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-9aa9d1690de2@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">28</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 6×12</p>
+          <div class="links"><a href="svg/vector-9aa9d1690de2.svg" target="_blank">Open SVG</a><a href="png/vector-9aa9d1690de2@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card">
+        <div class="thumb"><img src="png/vector-259e5c489eb6@2x.png" alt="Vector"></div>
+        <div class="asset-body">
+          <div class="asset-top">
+            <span class="index">29</span>
+            <span class="role">icon</span>
+          </div>
+          <h3>Vector</h3>
+          <p>svg · 8×8</p>
+          <div class="links"><a href="svg/vector-259e5c489eb6.svg" target="_blank">Open SVG</a><a href="png/vector-259e5c489eb6@2x.png" target="_blank">Open PNG</a></div>
+        </div>
+      </article></main>
+</body>
+</html>

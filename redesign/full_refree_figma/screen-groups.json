@@ -1,0 +1,1856 @@
+{
+  "schema": "dev-export-screen-groups",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:02:10.557Z",
+  "note": "Groups are inferred from frame dimensions and screen names. Use them to plan breakpoints and variants.",
+  "suggestedBreakpoints": [
+    240,
+    365,
+    390,
+    501,
+    649,
+    668,
+    750,
+    771,
+    798,
+    816,
+    912,
+    916,
+    993,
+    1044,
+    1079,
+    1148,
+    1171,
+    1253,
+    1344,
+    1406,
+    1486,
+    1508,
+    1604,
+    1751,
+    2053,
+    2469
+  ],
+  "dimensions": [
+    {
+      "key": "240x195",
+      "width": 240,
+      "height": 195,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 71,
+          "name": "Flip Coin",
+          "folder": "screens/71_Flip-Coin",
+          "json": "screens/71_Flip-Coin/Flip-Coin.json"
+        }
+      ]
+    },
+    {
+      "key": "365x320",
+      "width": 365,
+      "height": 320,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 84,
+          "name": "Enter toss Result",
+          "folder": "screens/84_Enter-toss-Result",
+          "json": "screens/84_Enter-toss-Result/Enter-toss-Result.json"
+        }
+      ]
+    },
+    {
+      "key": "390x844",
+      "width": 390,
+      "height": 844,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home",
+          "folder": "screens/01_Home",
+          "json": "screens/01_Home/Home.json"
+        },
+        {
+          "index": 6,
+          "name": "Home - Schedule",
+          "folder": "screens/06_Home-Schedule",
+          "json": "screens/06_Home-Schedule/Home-Schedule.json"
+        },
+        {
+          "index": 7,
+          "name": "Incoming Requests",
+          "folder": "screens/07_Incoming-Requests",
+          "json": "screens/07_Incoming-Requests/Incoming-Requests.json"
+        },
+        {
+          "index": 9,
+          "name": "Incoming Requests Details",
+          "folder": "screens/09_Incoming-Requests-Details",
+          "json": "screens/09_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 10,
+          "name": "BOOKING CONFIRMED",
+          "folder": "screens/10_BOOKING-CONFIRMED",
+          "json": "screens/10_BOOKING-CONFIRMED/BOOKING-CONFIRMED.json"
+        },
+        {
+          "index": 11,
+          "name": "Incoming Requests Details",
+          "folder": "screens/11_Incoming-Requests-Details",
+          "json": "screens/11_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 12,
+          "name": "Incoming Requests Details",
+          "folder": "screens/12_Incoming-Requests-Details",
+          "json": "screens/12_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 13,
+          "name": "Incoming Requests Details",
+          "folder": "screens/13_Incoming-Requests-Details",
+          "json": "screens/13_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 14,
+          "name": "Incoming Requests Details",
+          "folder": "screens/14_Incoming-Requests-Details",
+          "json": "screens/14_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 17,
+          "name": "Incoming Requests Details",
+          "folder": "screens/17_Incoming-Requests-Details",
+          "json": "screens/17_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 18,
+          "name": "Verify Teams - Start Match",
+          "folder": "screens/18_Verify-Teams-Start-Match",
+          "json": "screens/18_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json"
+        },
+        {
+          "index": 20,
+          "name": "Incoming Requests Details",
+          "folder": "screens/20_Incoming-Requests-Details",
+          "json": "screens/20_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 21,
+          "name": "Verify Teams - Start Match",
+          "folder": "screens/21_Verify-Teams-Start-Match",
+          "json": "screens/21_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json"
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule",
+          "folder": "screens/27_Home-Schedule",
+          "json": "screens/27_Home-Schedule/Home-Schedule.json"
+        },
+        {
+          "index": 28,
+          "name": "Verify Teams - Start Match",
+          "folder": "screens/28_Verify-Teams-Start-Match",
+          "json": "screens/28_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json"
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule",
+          "folder": "screens/29_Home-Schedule",
+          "json": "screens/29_Home-Schedule/Home-Schedule.json"
+        },
+        {
+          "index": 30,
+          "name": "Incoming Requests Details",
+          "folder": "screens/30_Incoming-Requests-Details",
+          "json": "screens/30_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 31,
+          "name": "Verify Teams - Start Match",
+          "folder": "screens/31_Verify-Teams-Start-Match",
+          "json": "screens/31_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json"
+        },
+        {
+          "index": 32,
+          "name": "Verify Teams - Start Match",
+          "folder": "screens/32_Verify-Teams-Start-Match",
+          "json": "screens/32_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json"
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule",
+          "folder": "screens/33_Home-Schedule",
+          "json": "screens/33_Home-Schedule/Home-Schedule.json"
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details",
+          "folder": "screens/34_Incoming-Requests-Details",
+          "json": "screens/34_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule",
+          "folder": "screens/39_Home-Schedule",
+          "json": "screens/39_Home-Schedule/Home-Schedule.json"
+        },
+        {
+          "index": 40,
+          "name": "Cricket Score Entry - Cricket Match",
+          "folder": "screens/40_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/40_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json"
+        },
+        {
+          "index": 41,
+          "name": "Cricket Score Entry - Cricket Match",
+          "folder": "screens/41_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/41_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json"
+        },
+        {
+          "index": 42,
+          "name": "Cricket Score Entry - Cricket Match",
+          "folder": "screens/42_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/42_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json"
+        },
+        {
+          "index": 43,
+          "name": "Final Result - Cricket Match",
+          "folder": "screens/43_Final-Result-Cricket-Match",
+          "json": "screens/43_Final-Result-Cricket-Match/Final-Result-Cricket-Match.json"
+        },
+        {
+          "index": 45,
+          "name": "Result Submitted",
+          "folder": "screens/45_Result-Submitted",
+          "json": "screens/45_Result-Submitted/Result-Submitted.json"
+        },
+        {
+          "index": 48,
+          "name": "Home - Matches",
+          "folder": "screens/48_Home-Matches",
+          "json": "screens/48_Home-Matches/Home-Matches.json"
+        },
+        {
+          "index": 49,
+          "name": "Incoming Requests Details",
+          "folder": "screens/49_Incoming-Requests-Details",
+          "json": "screens/49_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 50,
+          "name": "Verify Player - Start Match",
+          "folder": "screens/50_Verify-Player-Start-Match",
+          "json": "screens/50_Verify-Player-Start-Match/Verify-Player-Start-Match.json"
+        },
+        {
+          "index": 51,
+          "name": "Verify Teams - Start Match",
+          "folder": "screens/51_Verify-Teams-Start-Match",
+          "json": "screens/51_Verify-Teams-Start-Match/Verify-Teams-Start-Match.json"
+        },
+        {
+          "index": 53,
+          "name": "Flip Coin - Conduct Toss",
+          "folder": "screens/53_Flip-Coin-Conduct-Toss",
+          "json": "screens/53_Flip-Coin-Conduct-Toss/Flip-Coin-Conduct-Toss.json"
+        },
+        {
+          "index": 54,
+          "name": "Conduct Toss",
+          "folder": "screens/54_Conduct-Toss",
+          "json": "screens/54_Conduct-Toss/Conduct-Toss.json"
+        },
+        {
+          "index": 55,
+          "name": "Conduct Toss",
+          "folder": "screens/55_Conduct-Toss",
+          "json": "screens/55_Conduct-Toss/Conduct-Toss.json"
+        },
+        {
+          "index": 56,
+          "name": "Conduct Toss",
+          "folder": "screens/56_Conduct-Toss",
+          "json": "screens/56_Conduct-Toss/Conduct-Toss.json"
+        },
+        {
+          "index": 57,
+          "name": "Conduct Toss",
+          "folder": "screens/57_Conduct-Toss",
+          "json": "screens/57_Conduct-Toss/Conduct-Toss.json"
+        },
+        {
+          "index": 58,
+          "name": "Conduct Toss",
+          "folder": "screens/58_Conduct-Toss",
+          "json": "screens/58_Conduct-Toss/Conduct-Toss.json"
+        },
+        {
+          "index": 60,
+          "name": "Conduct Toss",
+          "folder": "screens/60_Conduct-Toss",
+          "json": "screens/60_Conduct-Toss/Conduct-Toss.json"
+        },
+        {
+          "index": 61,
+          "name": "Cricket Score Entry - Cricket Match",
+          "folder": "screens/61_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/61_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json"
+        },
+        {
+          "index": 62,
+          "name": "Cricket Score Entry - Cricket Match",
+          "folder": "screens/62_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/62_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json"
+        },
+        {
+          "index": 63,
+          "name": "Cricket Score Entry - Cricket Match",
+          "folder": "screens/63_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/63_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json"
+        },
+        {
+          "index": 64,
+          "name": "Cricket Score Entry - Cricket Match",
+          "folder": "screens/64_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/64_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json"
+        },
+        {
+          "index": 65,
+          "name": "Final Result - Cricket Match",
+          "folder": "screens/65_Final-Result-Cricket-Match",
+          "json": "screens/65_Final-Result-Cricket-Match/Final-Result-Cricket-Match.json"
+        },
+        {
+          "index": 67,
+          "name": "Result Submitted",
+          "folder": "screens/67_Result-Submitted",
+          "json": "screens/67_Result-Submitted/Result-Submitted.json"
+        },
+        {
+          "index": 72,
+          "name": "Enter Result - Conduct Toss",
+          "folder": "screens/72_Enter-Result-Conduct-Toss",
+          "json": "screens/72_Enter-Result-Conduct-Toss/Enter-Result-Conduct-Toss.json"
+        },
+        {
+          "index": 73,
+          "name": "Conduct Toss",
+          "folder": "screens/73_Conduct-Toss",
+          "json": "screens/73_Conduct-Toss/Conduct-Toss.json"
+        },
+        {
+          "index": 74,
+          "name": "Conduct Toss",
+          "folder": "screens/74_Conduct-Toss",
+          "json": "screens/74_Conduct-Toss/Conduct-Toss.json"
+        },
+        {
+          "index": 76,
+          "name": "Conduct Toss",
+          "folder": "screens/76_Conduct-Toss",
+          "json": "screens/76_Conduct-Toss/Conduct-Toss.json"
+        },
+        {
+          "index": 77,
+          "name": "Tied - Cricket Match",
+          "folder": "screens/77_Tied-Cricket-Match",
+          "json": "screens/77_Tied-Cricket-Match/Tied-Cricket-Match.json"
+        },
+        {
+          "index": 78,
+          "name": "Cricket Score Entry - Cricket Match",
+          "folder": "screens/78_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/78_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json"
+        },
+        {
+          "index": 79,
+          "name": "Cricket Score Entry - Cricket Match",
+          "folder": "screens/79_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/79_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json"
+        },
+        {
+          "index": 80,
+          "name": "Cricket Score Entry - Cricket Match",
+          "folder": "screens/80_Cricket-Score-Entry-Cricket-Match",
+          "json": "screens/80_Cricket-Score-Entry-Cricket-Match/Cricket-Score-Entry-Cricket-Match.json"
+        },
+        {
+          "index": 81,
+          "name": "Final Result - Cricket Match",
+          "folder": "screens/81_Final-Result-Cricket-Match",
+          "json": "screens/81_Final-Result-Cricket-Match/Final-Result-Cricket-Match.json"
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches",
+          "folder": "screens/86_Home-Matches",
+          "json": "screens/86_Home-Matches/Home-Matches.json"
+        },
+        {
+          "index": 87,
+          "name": "Cricket Match",
+          "folder": "screens/87_Cricket-Match",
+          "json": "screens/87_Cricket-Match/Cricket-Match.json"
+        },
+        {
+          "index": 92,
+          "name": "Wallet",
+          "folder": "screens/92_Wallet",
+          "json": "screens/92_Wallet/Wallet.json"
+        },
+        {
+          "index": 93,
+          "name": "Wallet",
+          "folder": "screens/93_Wallet",
+          "json": "screens/93_Wallet/Wallet.json"
+        },
+        {
+          "index": 96,
+          "name": "My Tournaments",
+          "folder": "screens/96_My-Tournaments",
+          "json": "screens/96_My-Tournaments/My-Tournaments.json"
+        },
+        {
+          "index": 97,
+          "name": "Transaction Details",
+          "folder": "screens/97_Transaction-Details",
+          "json": "screens/97_Transaction-Details/Transaction-Details.json"
+        },
+        {
+          "index": 98,
+          "name": "My Achievements",
+          "folder": "screens/98_My-Achievements",
+          "json": "screens/98_My-Achievements/My-Achievements.json"
+        },
+        {
+          "index": 100,
+          "name": "Booking History",
+          "folder": "screens/100_Booking-History",
+          "json": "screens/100_Booking-History/Booking-History.json"
+        },
+        {
+          "index": 101,
+          "name": "Booking History",
+          "folder": "screens/101_Booking-History",
+          "json": "screens/101_Booking-History/Booking-History.json"
+        },
+        {
+          "index": 102,
+          "name": "Incoming Requests Details",
+          "folder": "screens/102_Incoming-Requests-Details",
+          "json": "screens/102_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 103,
+          "name": "Booking History",
+          "folder": "screens/103_Booking-History",
+          "json": "screens/103_Booking-History/Booking-History.json"
+        },
+        {
+          "index": 106,
+          "name": "Booking History",
+          "folder": "screens/106_Booking-History",
+          "json": "screens/106_Booking-History/Booking-History.json"
+        },
+        {
+          "index": 107,
+          "name": "Incoming Requests Details",
+          "folder": "screens/107_Incoming-Requests-Details",
+          "json": "screens/107_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 108,
+          "name": "Booking History",
+          "folder": "screens/108_Booking-History",
+          "json": "screens/108_Booking-History/Booking-History.json"
+        },
+        {
+          "index": 109,
+          "name": "Incoming Requests Details",
+          "folder": "screens/109_Incoming-Requests-Details",
+          "json": "screens/109_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        },
+        {
+          "index": 111,
+          "name": "My Pricing",
+          "folder": "screens/111_My-Pricing",
+          "json": "screens/111_My-Pricing/My-Pricing.json"
+        },
+        {
+          "index": 112,
+          "name": "My Pricing",
+          "folder": "screens/112_My-Pricing",
+          "json": "screens/112_My-Pricing/My-Pricing.json"
+        },
+        {
+          "index": 114,
+          "name": "On-boarding Screen",
+          "folder": "screens/114_On-boarding-Screen",
+          "json": "screens/114_On-boarding-Screen/On-boarding-Screen.json"
+        },
+        {
+          "index": 115,
+          "name": "Add Bank Account",
+          "folder": "screens/115_Add-Bank-Account",
+          "json": "screens/115_Add-Bank-Account/Add-Bank-Account.json"
+        },
+        {
+          "index": 116,
+          "name": "Back Account",
+          "folder": "screens/116_Back-Account",
+          "json": "screens/116_Back-Account/Back-Account.json"
+        },
+        {
+          "index": 117,
+          "name": "Bank Account Details",
+          "folder": "screens/117_Bank-Account-Details",
+          "json": "screens/117_Bank-Account-Details/Bank-Account-Details.json"
+        },
+        {
+          "index": 119,
+          "name": "Manage Availability",
+          "folder": "screens/119_Manage-Availability",
+          "json": "screens/119_Manage-Availability/Manage-Availability.json"
+        },
+        {
+          "index": 120,
+          "name": "Manage Availability",
+          "folder": "screens/120_Manage-Availability",
+          "json": "screens/120_Manage-Availability/Manage-Availability.json"
+        },
+        {
+          "index": 121,
+          "name": "Manage Availability",
+          "folder": "screens/121_Manage-Availability",
+          "json": "screens/121_Manage-Availability/Manage-Availability.json"
+        },
+        {
+          "index": 123,
+          "name": "Notification Settings",
+          "folder": "screens/123_Notification-Settings",
+          "json": "screens/123_Notification-Settings/Notification-Settings.json"
+        },
+        {
+          "index": 124,
+          "name": "Match Notifications - Notification Settings",
+          "folder": "screens/124_Match-Notifications-Notification-Settings",
+          "json": "screens/124_Match-Notifications-Notification-Settings/Match-Notifications-Notification-Settings.json"
+        },
+        {
+          "index": 125,
+          "name": "Tournament Updates - Notification Settings",
+          "folder": "screens/125_Tournament-Updates-Notification-Settings",
+          "json": "screens/125_Tournament-Updates-Notification-Settings/Tournament-Updates-Notification-Settings.json"
+        },
+        {
+          "index": 126,
+          "name": "Team & Requests - Notification Settings",
+          "folder": "screens/126_Team-Requests-Notification-Settings",
+          "json": "screens/126_Team-Requests-Notification-Settings/Team-Requests-Notification-Settings.json"
+        },
+        {
+          "index": 127,
+          "name": "Registration & Payments - Notification Settings",
+          "folder": "screens/127_Registration-Payments-Notification-Settings",
+          "json": "screens/127_Registration-Payments-Notification-Settings/Registration-Payments-Notification-Settings.json"
+        },
+        {
+          "index": 128,
+          "name": "Others - Notification Settings",
+          "folder": "screens/128_Others-Notification-Settings",
+          "json": "screens/128_Others-Notification-Settings/Others-Notification-Settings.json"
+        },
+        {
+          "index": 130,
+          "name": "Home",
+          "folder": "screens/130_Home",
+          "json": "screens/130_Home/Home.json"
+        },
+        {
+          "index": 131,
+          "name": "Home",
+          "folder": "screens/131_Home",
+          "json": "screens/131_Home/Home.json"
+        },
+        {
+          "index": 132,
+          "name": "Home",
+          "folder": "screens/132_Home",
+          "json": "screens/132_Home/Home.json"
+        },
+        {
+          "index": 133,
+          "name": "My Sports",
+          "folder": "screens/133_My-Sports",
+          "json": "screens/133_My-Sports/My-Sports.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1176",
+      "width": 390,
+      "height": 1176,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match",
+          "folder": "screens/02_Home-Today-s-Match",
+          "json": "screens/02_Home-Today-s-Match/Home-Today-s-Match.json"
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match",
+          "folder": "screens/03_Home-Today-s-Match",
+          "json": "screens/03_Home-Today-s-Match/Home-Today-s-Match.json"
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match",
+          "folder": "screens/04_Home-Today-s-Match",
+          "json": "screens/04_Home-Today-s-Match/Home-Today-s-Match.json"
+        }
+      ]
+    },
+    {
+      "key": "390x939",
+      "width": 390,
+      "height": 939,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details",
+          "folder": "screens/08_Incoming-Requests-Details",
+          "json": "screens/08_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1169",
+      "width": 390,
+      "height": 1169,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 15,
+          "name": "Home - Schedule",
+          "folder": "screens/15_Home-Schedule",
+          "json": "screens/15_Home-Schedule/Home-Schedule.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1095",
+      "width": 390,
+      "height": 1095,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 16,
+          "name": "Incoming Requests Details",
+          "folder": "screens/16_Incoming-Requests-Details",
+          "json": "screens/16_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1035",
+      "width": 390,
+      "height": 1035,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 19,
+          "name": "Incoming Requests Details",
+          "folder": "screens/19_Incoming-Requests-Details",
+          "json": "screens/19_Incoming-Requests-Details/Incoming-Requests-Details.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1012",
+      "width": 390,
+      "height": 1012,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 35,
+          "name": "Cricket Match",
+          "folder": "screens/35_Cricket-Match",
+          "json": "screens/35_Cricket-Match/Cricket-Match.json"
+        }
+      ]
+    },
+    {
+      "key": "390x867",
+      "width": 390,
+      "height": 867,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 44,
+          "name": "Final Result - Cricket Match",
+          "folder": "screens/44_Final-Result-Cricket-Match",
+          "json": "screens/44_Final-Result-Cricket-Match/Final-Result-Cricket-Match.json"
+        },
+        {
+          "index": 66,
+          "name": "Final Result - Cricket Match",
+          "folder": "screens/66_Final-Result-Cricket-Match",
+          "json": "screens/66_Final-Result-Cricket-Match/Final-Result-Cricket-Match.json"
+        },
+        {
+          "index": 82,
+          "name": "Final Result - Cricket Match",
+          "folder": "screens/82_Final-Result-Cricket-Match",
+          "json": "screens/82_Final-Result-Cricket-Match/Final-Result-Cricket-Match.json"
+        }
+      ]
+    },
+    {
+      "key": "390x942",
+      "width": 390,
+      "height": 942,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 52,
+          "name": "Match Verification - Start Match",
+          "folder": "screens/52_Match-Verification-Start-Match",
+          "json": "screens/52_Match-Verification-Start-Match/Match-Verification-Start-Match.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1056",
+      "width": 390,
+      "height": 1056,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 59,
+          "name": "Conduct Toss",
+          "folder": "screens/59_Conduct-Toss",
+          "json": "screens/59_Conduct-Toss/Conduct-Toss.json"
+        },
+        {
+          "index": 75,
+          "name": "Conduct Toss",
+          "folder": "screens/75_Conduct-Toss",
+          "json": "screens/75_Conduct-Toss/Conduct-Toss.json"
+        }
+      ]
+    },
+    {
+      "key": "390x849",
+      "width": 390,
+      "height": 849,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 83,
+          "name": "Result Submitted",
+          "folder": "screens/83_Result-Submitted",
+          "json": "screens/83_Result-Submitted/Result-Submitted.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1391",
+      "width": 390,
+      "height": 1391,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 88,
+          "name": "Cricket Match",
+          "folder": "screens/88_Cricket-Match",
+          "json": "screens/88_Cricket-Match/Cricket-Match.json"
+        },
+        {
+          "index": 104,
+          "name": "Cricket Match",
+          "folder": "screens/104_Cricket-Match",
+          "json": "screens/104_Cricket-Match/Cricket-Match.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1643",
+      "width": 390,
+      "height": 1643,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 89,
+          "name": "Cricket Match",
+          "folder": "screens/89_Cricket-Match",
+          "json": "screens/89_Cricket-Match/Cricket-Match.json"
+        },
+        {
+          "index": 105,
+          "name": "Cricket Match",
+          "folder": "screens/105_Cricket-Match",
+          "json": "screens/105_Cricket-Match/Cricket-Match.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1310",
+      "width": 390,
+      "height": 1310,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 91,
+          "name": "Profile",
+          "folder": "screens/91_Profile",
+          "json": "screens/91_Profile/Profile.json"
+        }
+      ]
+    },
+    {
+      "key": "501x293",
+      "width": 501,
+      "height": 293,
+      "device": "tablet",
+      "screens": [
+        {
+          "index": 36,
+          "name": "Live Booking",
+          "folder": "screens/36_Live-Booking",
+          "json": "screens/36_Live-Booking/Live-Booking.json"
+        }
+      ]
+    },
+    {
+      "key": "649x390",
+      "width": 649,
+      "height": 390,
+      "device": "tablet",
+      "screens": [
+        {
+          "index": 47,
+          "name": "Live Score",
+          "folder": "screens/47_Live-Score",
+          "json": "screens/47_Live-Score/Live-Score.json"
+        }
+      ]
+    },
+    {
+      "key": "668x84",
+      "width": 668,
+      "height": 84,
+      "device": "tablet",
+      "screens": [
+        {
+          "index": 113,
+          "name": "My Pricing",
+          "folder": "screens/113_My-Pricing",
+          "json": "screens/113_My-Pricing/My-Pricing.json"
+        }
+      ]
+    },
+    {
+      "key": "750x234",
+      "width": 750,
+      "height": 234,
+      "device": "tablet",
+      "screens": [
+        {
+          "index": 122,
+          "name": "Manage Availability",
+          "folder": "screens/122_Manage-Availability",
+          "json": "screens/122_Manage-Availability/Manage-Availability.json"
+        }
+      ]
+    },
+    {
+      "key": "771x390",
+      "width": 771,
+      "height": 390,
+      "device": "tablet",
+      "screens": [
+        {
+          "index": 134,
+          "name": "My Sports",
+          "folder": "screens/134_My-Sports",
+          "json": "screens/134_My-Sports/My-Sports.json"
+        }
+      ]
+    },
+    {
+      "key": "798x436",
+      "width": 798,
+      "height": 436,
+      "device": "tablet",
+      "screens": [
+        {
+          "index": 22,
+          "name": "Partner Extend Booking Updated on 04 Dec",
+          "folder": "screens/22_Partner-Extend-Booking-Updated-on-04-Dec",
+          "json": "screens/22_Partner-Extend-Booking-Updated-on-04-Dec/Partner-Extend-Booking-Updated-on-04-Dec.json"
+        },
+        {
+          "index": 23,
+          "name": "User Extend Booking Updated on 04 Dec",
+          "folder": "screens/23_User-Extend-Booking-Updated-on-04-Dec",
+          "json": "screens/23_User-Extend-Booking-Updated-on-04-Dec/User-Extend-Booking-Updated-on-04-Dec.json"
+        }
+      ]
+    },
+    {
+      "key": "816x234",
+      "width": 816,
+      "height": 234,
+      "device": "tablet",
+      "screens": [
+        {
+          "index": 129,
+          "name": "Notification Setting",
+          "folder": "screens/129_Notification-Setting",
+          "json": "screens/129_Notification-Setting/Notification-Setting.json"
+        }
+      ]
+    },
+    {
+      "key": "912x84",
+      "width": 912,
+      "height": 84,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 118,
+          "name": "Back Account",
+          "folder": "screens/118_Back-Account",
+          "json": "screens/118_Back-Account/Back-Account.json"
+        }
+      ]
+    },
+    {
+      "key": "916x273",
+      "width": 916,
+      "height": 273,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 85,
+          "name": "Tied Cricket Match",
+          "folder": "screens/85_Tied-Cricket-Match",
+          "json": "screens/85_Tied-Cricket-Match/Tied-Cricket-Match.json"
+        }
+      ]
+    },
+    {
+      "key": "993x379",
+      "width": 993,
+      "height": 379,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 24,
+          "name": "Needs Attention Booking Requests",
+          "folder": "screens/24_Needs-Attention-Booking-Requests",
+          "json": "screens/24_Needs-Attention-Booking-Requests/Needs-Attention-Booking-Requests.json"
+        }
+      ]
+    },
+    {
+      "key": "993x216",
+      "width": 993,
+      "height": 216,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 26,
+          "name": "ExtenD Booking Requests",
+          "folder": "screens/26_ExtenD-Booking-Requests",
+          "json": "screens/26_ExtenD-Booking-Requests/ExtenD-Booking-Requests.json"
+        }
+      ]
+    },
+    {
+      "key": "1044x265",
+      "width": 1044,
+      "height": 265,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 70,
+          "name": "Upcoming START MATCH",
+          "folder": "screens/70_Upcoming-START-MATCH",
+          "json": "screens/70_Upcoming-START-MATCH/Upcoming-START-MATCH.json"
+        }
+      ]
+    },
+    {
+      "key": "1079x84",
+      "width": 1079,
+      "height": 84,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 110,
+          "name": "Booking History",
+          "folder": "screens/110_Booking-History",
+          "json": "screens/110_Booking-History/Booking-History.json"
+        }
+      ]
+    },
+    {
+      "key": "1148x280",
+      "width": 1148,
+      "height": 280,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 5,
+          "name": "Home",
+          "folder": "screens/05_Home",
+          "json": "screens/05_Home/Home.json"
+        }
+      ]
+    },
+    {
+      "key": "1171x265",
+      "width": 1171,
+      "height": 265,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 90,
+          "name": "Completed MATCH",
+          "folder": "screens/90_Completed-MATCH",
+          "json": "screens/90_Completed-MATCH/Completed-MATCH.json"
+        }
+      ]
+    },
+    {
+      "key": "1253x293",
+      "width": 1253,
+      "height": 293,
+      "device": "desktop",
+      "screens": [
+        {
+          "index": 37,
+          "name": "Upcoming Booking",
+          "folder": "screens/37_Upcoming-Booking",
+          "json": "screens/37_Upcoming-Booking/Upcoming-Booking.json"
+        }
+      ]
+    },
+    {
+      "key": "1344x390",
+      "width": 1344,
+      "height": 390,
+      "device": "wide",
+      "screens": [
+        {
+          "index": 69,
+          "name": "Cricket Score Entry",
+          "folder": "screens/69_Cricket-Score-Entry",
+          "json": "screens/69_Cricket-Score-Entry/Cricket-Score-Entry.json"
+        }
+      ]
+    },
+    {
+      "key": "1406x293",
+      "width": 1406,
+      "height": 293,
+      "device": "wide",
+      "screens": [
+        {
+          "index": 38,
+          "name": "Completed Booking",
+          "folder": "screens/38_Completed-Booking",
+          "json": "screens/38_Completed-Booking/Completed-Booking.json"
+        }
+      ]
+    },
+    {
+      "key": "1486x390",
+      "width": 1486,
+      "height": 390,
+      "device": "wide",
+      "screens": [
+        {
+          "index": 99,
+          "name": "My Achievements",
+          "folder": "screens/99_My-Achievements",
+          "json": "screens/99_My-Achievements/My-Achievements.json"
+        }
+      ]
+    },
+    {
+      "key": "1508x390",
+      "width": 1508,
+      "height": 390,
+      "device": "wide",
+      "screens": [
+        {
+          "index": 94,
+          "name": "Wallet & Transactions",
+          "folder": "screens/94_Wallet-Transactions",
+          "json": "screens/94_Wallet-Transactions/Wallet-Transactions.json"
+        }
+      ]
+    },
+    {
+      "key": "1604x280",
+      "width": 1604,
+      "height": 280,
+      "device": "wide",
+      "screens": [
+        {
+          "index": 95,
+          "name": "Profile",
+          "folder": "screens/95_Profile",
+          "json": "screens/95_Profile/Profile.json"
+        }
+      ]
+    },
+    {
+      "key": "1751x580",
+      "width": 1751,
+      "height": 580,
+      "device": "wide",
+      "screens": [
+        {
+          "index": 46,
+          "name": "Scoring Live",
+          "folder": "screens/46_Scoring-Live",
+          "json": "screens/46_Scoring-Live/Scoring-Live.json"
+        }
+      ]
+    },
+    {
+      "key": "2053x280",
+      "width": 2053,
+      "height": 280,
+      "device": "wide",
+      "screens": [
+        {
+          "index": 25,
+          "name": "Bookings",
+          "folder": "screens/25_Bookings",
+          "json": "screens/25_Bookings/Bookings.json"
+        }
+      ]
+    },
+    {
+      "key": "2469x530",
+      "width": 2469,
+      "height": 530,
+      "device": "wide",
+      "screens": [
+        {
+          "index": 68,
+          "name": "MATCH Upcoming & Completed",
+          "folder": "screens/68_MATCH-Upcoming-Completed",
+          "json": "screens/68_MATCH-Upcoming-Completed/MATCH-Upcoming-Completed.json"
+        }
+      ]
+    }
+  ],
+  "byName": [
+    {
+      "key": "home",
+      "screens": [
+        {
+          "index": 1,
+          "name": "Home",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 5,
+          "name": "Home",
+          "width": 1148,
+          "height": 280
+        },
+        {
+          "index": 130,
+          "name": "Home",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 131,
+          "name": "Home",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 132,
+          "name": "Home",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "home today's match",
+      "screens": [
+        {
+          "index": 2,
+          "name": "Home - Today's Match",
+          "width": 390,
+          "height": 1176
+        },
+        {
+          "index": 3,
+          "name": "Home - Today's Match",
+          "width": 390,
+          "height": 1176
+        },
+        {
+          "index": 4,
+          "name": "Home - Today's Match",
+          "width": 390,
+          "height": 1176
+        }
+      ]
+    },
+    {
+      "key": "home schedule",
+      "screens": [
+        {
+          "index": 6,
+          "name": "Home - Schedule",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 15,
+          "name": "Home - Schedule",
+          "width": 390,
+          "height": 1169
+        },
+        {
+          "index": 27,
+          "name": "Home - Schedule",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 29,
+          "name": "Home - Schedule",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 33,
+          "name": "Home - Schedule",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 39,
+          "name": "Home - Schedule",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "incoming requests details",
+      "screens": [
+        {
+          "index": 8,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 939
+        },
+        {
+          "index": 9,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 11,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 12,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 13,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 14,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 16,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 1095
+        },
+        {
+          "index": 17,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 19,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 1035
+        },
+        {
+          "index": 20,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 30,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 34,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 49,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 102,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 107,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 109,
+          "name": "Incoming Requests Details",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "verify teams start match",
+      "screens": [
+        {
+          "index": 18,
+          "name": "Verify Teams - Start Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 21,
+          "name": "Verify Teams - Start Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 28,
+          "name": "Verify Teams - Start Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 31,
+          "name": "Verify Teams - Start Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 32,
+          "name": "Verify Teams - Start Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 51,
+          "name": "Verify Teams - Start Match",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "cricket match",
+      "screens": [
+        {
+          "index": 35,
+          "name": "Cricket Match",
+          "width": 390,
+          "height": 1012
+        },
+        {
+          "index": 87,
+          "name": "Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 88,
+          "name": "Cricket Match",
+          "width": 390,
+          "height": 1391
+        },
+        {
+          "index": 89,
+          "name": "Cricket Match",
+          "width": 390,
+          "height": 1643
+        },
+        {
+          "index": 104,
+          "name": "Cricket Match",
+          "width": 390,
+          "height": 1391
+        },
+        {
+          "index": 105,
+          "name": "Cricket Match",
+          "width": 390,
+          "height": 1643
+        }
+      ]
+    },
+    {
+      "key": "cricket score entry cricket match",
+      "screens": [
+        {
+          "index": 40,
+          "name": "Cricket Score Entry - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 41,
+          "name": "Cricket Score Entry - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 42,
+          "name": "Cricket Score Entry - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 61,
+          "name": "Cricket Score Entry - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 62,
+          "name": "Cricket Score Entry - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 63,
+          "name": "Cricket Score Entry - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 64,
+          "name": "Cricket Score Entry - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 78,
+          "name": "Cricket Score Entry - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 79,
+          "name": "Cricket Score Entry - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 80,
+          "name": "Cricket Score Entry - Cricket Match",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "result cricket match",
+      "screens": [
+        {
+          "index": 43,
+          "name": "Final Result - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 44,
+          "name": "Final Result - Cricket Match",
+          "width": 390,
+          "height": 867
+        },
+        {
+          "index": 65,
+          "name": "Final Result - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 66,
+          "name": "Final Result - Cricket Match",
+          "width": 390,
+          "height": 867
+        },
+        {
+          "index": 81,
+          "name": "Final Result - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 82,
+          "name": "Final Result - Cricket Match",
+          "width": 390,
+          "height": 867
+        }
+      ]
+    },
+    {
+      "key": "result submitted",
+      "screens": [
+        {
+          "index": 45,
+          "name": "Result Submitted",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 67,
+          "name": "Result Submitted",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 83,
+          "name": "Result Submitted",
+          "width": 390,
+          "height": 849
+        }
+      ]
+    },
+    {
+      "key": "home matches",
+      "screens": [
+        {
+          "index": 48,
+          "name": "Home - Matches",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 86,
+          "name": "Home - Matches",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "conduct toss",
+      "screens": [
+        {
+          "index": 54,
+          "name": "Conduct Toss",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 55,
+          "name": "Conduct Toss",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 56,
+          "name": "Conduct Toss",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 57,
+          "name": "Conduct Toss",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 58,
+          "name": "Conduct Toss",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 59,
+          "name": "Conduct Toss",
+          "width": 390,
+          "height": 1056
+        },
+        {
+          "index": 60,
+          "name": "Conduct Toss",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 73,
+          "name": "Conduct Toss",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 74,
+          "name": "Conduct Toss",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 75,
+          "name": "Conduct Toss",
+          "width": 390,
+          "height": 1056
+        },
+        {
+          "index": 76,
+          "name": "Conduct Toss",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "tied cricket match",
+      "screens": [
+        {
+          "index": 77,
+          "name": "Tied - Cricket Match",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 85,
+          "name": "Tied Cricket Match",
+          "width": 916,
+          "height": 273
+        }
+      ]
+    },
+    {
+      "key": "profile",
+      "screens": [
+        {
+          "index": 91,
+          "name": "Profile",
+          "width": 390,
+          "height": 1310
+        },
+        {
+          "index": 95,
+          "name": "Profile",
+          "width": 1604,
+          "height": 280
+        }
+      ]
+    },
+    {
+      "key": "wallet",
+      "screens": [
+        {
+          "index": 92,
+          "name": "Wallet",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 93,
+          "name": "Wallet",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "key": "my achievements",
+      "screens": [
+        {
+          "index": 98,
+          "name": "My Achievements",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 99,
+          "name": "My Achievements",
+          "width": 1486,
+          "height": 390
+        }
+      ]
+    },
+    {
+      "key": "booking history",
+      "screens": [
+        {
+          "index": 100,
+          "name": "Booking History",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 101,
+          "name": "Booking History",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 103,
+          "name": "Booking History",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 106,
+          "name": "Booking History",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 108,
+          "name": "Booking History",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 110,
+          "name": "Booking History",
+          "width": 1079,
+          "height": 84
+        }
+      ]
+    },
+    {
+      "key": "my pricing",
+      "screens": [
+        {
+          "index": 111,
+          "name": "My Pricing",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 112,
+          "name": "My Pricing",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 113,
+          "name": "My Pricing",
+          "width": 668,
+          "height": 84
+        }
+      ]
+    },
+    {
+      "key": "back account",
+      "screens": [
+        {
+          "index": 116,
+          "name": "Back Account",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 118,
+          "name": "Back Account",
+          "width": 912,
+          "height": 84
+        }
+      ]
+    },
+    {
+      "key": "manage availability",
+      "screens": [
+        {
+          "index": 119,
+          "name": "Manage Availability",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 120,
+          "name": "Manage Availability",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 121,
+          "name": "Manage Availability",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 122,
+          "name": "Manage Availability",
+          "width": 750,
+          "height": 234
+        }
+      ]
+    },
+    {
+      "key": "my sports",
+      "screens": [
+        {
+          "index": 133,
+          "name": "My Sports",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 134,
+          "name": "My Sports",
+          "width": 771,
+          "height": 390
+        }
+      ]
+    }
+  ]
+}

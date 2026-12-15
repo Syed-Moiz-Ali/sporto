@@ -64,20 +64,12 @@ class _PartnerLiveBookingDetailsState extends State<PartnerLiveBookingDetails> {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      final initiate = await _remote.initiatePartnerBookingPayment(
+      // Live backend: mock payment/initiate returns 404; pay-wallet is the
+      // working payer-wallet path (requires a funded partner wallet).
+      await _remote.payPartnerBookingWallet(
         widget.bookingId,
-        PartnerBookingPaymentInitiateRequest(
-          idempotencyKey:
-              'partner-pay-${widget.bookingId}-${DateTime.now().millisecondsSinceEpoch}',
-        ),
-      );
-      final payment = initiate.payment;
-      await _remote.verifyPartnerBookingPayment(
-        widget.bookingId,
-        PartnerBookingPaymentVerifyRequest(
-          paymentId: payment.gatewayPaymentId ?? '${payment.id ?? ''}',
-          transactionId: payment.gatewayTransactionId ?? '${payment.id ?? ''}',
-        ),
+        idempotencyKey:
+            'partner-pay-${widget.bookingId}-${DateTime.now().millisecondsSinceEpoch}',
       );
       _refresh();
       _snack('Payment verified. Finding a referee…');

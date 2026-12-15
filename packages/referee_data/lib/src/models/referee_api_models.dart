@@ -754,14 +754,11 @@ class RefereeMatchResponse {
   String get displayTournament =>
       _firstText([tournamentName, raw['competition_name']]) ?? 'Tournament';
   String get displayRound => _firstText([roundName, matchNumber]) ?? 'Match';
-  // TODO(backend): temporary Figma placeholders until schedule/venue are
-  // projected on every match row.
+  // No fabricated schedule/venue: empty when the API did not provide one;
+  // callers hide the element or show an honest unavailable state.
   String get displaySchedule =>
-      _firstText([scheduledAt, _joinDateTime(matchDate, startTime)]) ??
-      'Today, 08:00 PM';
-  String get displayVenue =>
-      _firstText([venueName, location]) ??
-      'ABC Sports Arena, Madhapur, Hyderabad';
+      _firstText([scheduledAt, _joinDateTime(matchDate, startTime)]) ?? '';
+  String get displayVenue => _firstText([venueName, location]) ?? '';
   String get displayTeamA => teamA?.name ?? 'Team A';
   String get displayTeamB => teamB?.name ?? 'Team B';
   String get displayStatus =>
@@ -806,6 +803,68 @@ class RefereeMatchResponse {
     return text.isEmpty ? null : text;
   }
 
+  Object? _bookingValue(String key) {
+    for (final map in [
+      raw,
+      _mapValue(raw['booking']),
+      _mapValue(raw['match']),
+      _mapValue(raw['assignment']),
+    ]) {
+      final value = map[key];
+      if (value == null) continue;
+      if (value is String && value.trim().isEmpty) continue;
+      return value;
+    }
+    return null;
+  }
+
+  /// Derived `booking_group` returned by booking list/detail APIs when the
+  /// backend can resolve the original + extension relationship.
+  Map<String, dynamic>? get bookingGroup {
+    for (final map in [
+      raw,
+      _mapValue(raw['booking']),
+      _mapValue(raw['match']),
+      _mapValue(raw['assignment']),
+    ]) {
+      final group = map['booking_group'];
+      if (group is Map && group.isNotEmpty) {
+        return Map<String, dynamic>.from(group);
+      }
+    }
+    return null;
+  }
+
+  int? get bookingGroupId =>
+      _nullableInt(bookingGroup?['booking_group_id'] ?? bookingGroup?['id']);
+
+  int? get originalBookingId =>
+      _nullableInt(_bookingValue('original_booking_id')) ??
+      _nullableInt(bookingGroup?['original_booking_id']);
+
+  int? get extensionOfBookingId =>
+      _nullableInt(_bookingValue('extension_of_booking_id'));
+
+  bool get isExtensionBooking =>
+      _nullableBool(_bookingValue('is_extension')) == true ||
+      extensionOfBookingId != null;
+
+  /// Request-level action flags from `GET /bookings/requests`.
+  /// Null means the backend did not return the flag; never default to allowed.
+  bool? get canAccept => _nullableBool(_bookingValue('can_accept'));
+  bool? get canReject => _nullableBool(_bookingValue('can_reject'));
+  String? get expiresAt => _stringValue(_bookingValue('expires_at'));
+  String? get originalStartReviewReason =>
+      _stringValue(_bookingValue('original_start_review_reason'));
+  String? get paymentStatus => _stringValue(_bookingValue('payment_status'));
+  String? get earningStatus => _stringValue(_bookingValue('earning_status'));
+  double? get actualEarningAmount =>
+      _nullableDouble(_bookingValue('actual_earning_amount'));
+  double? get refereeWalletCreditAmount =>
+      _nullableDouble(_bookingValue('referee_wallet_credit_amount'));
+  int? get earningWalletTransactionId =>
+      _nullableInt(_bookingValue('earning_wallet_transaction_id'));
+
   /// Maps an independent-booking request wrapper
   /// (`assignment + booking + booked_by`) into the match-shaped card model.
   factory RefereeMatchResponse.fromBookingRequestJson(
@@ -813,67 +872,196 @@ class RefereeMatchResponse {
   ) {
     final booking = _mapValue(json['booking']);
     final bookedBy = _mapValue(json['booked_by']);
-    final label = _stringValue(
-      booking['display_status'] ?? booking['booking_status'],
+    final venue = _mapValue(
+      json['venue'] is Map && (json['venue'] as Map).isNotEmpty
+          ? json['venue']
+          : booking['venue'],
     );
+    final tournament = _mapValue(
+      json['tournament'] is Map && (json['tournament'] as Map).isNotEmpty
+          ? json['tournament']
+          : booking['tournament'],
+    );
+    final sport = _mapValue(
+      json['sport'] is Map && (json['sport'] as Map).isNotEmpty
+          ? json['sport']
+          : booking['sport'],
+    );
+    final bookedName = _firstText([
+      bookedBy['display_name'],
+      bookedBy['name'],
+      bookedBy['full_name'],
+      json['booked_by'] is! Map ? json['booked_by'] : null,
+      booking['booked_by'] is! Map ? booking['booked_by'] : null,
+      booking['customer_name'],
+      booking['booked_by_name'],
+    ]);
+    final sportName = _firstText([
+      json['sport_name'],
+      booking['sport_name'],
+      sport['name'],
+      sport['title'],
+    ]);
+    final scheduledStart = _firstText([
+      json['scheduled_start_at'],
+      booking['scheduled_start_at'],
+      json['scheduled_at'],
+      booking['scheduled_at'],
+    ]);
+    final scheduledEnd = _firstText([
+      json['scheduled_end_at'],
+      booking['scheduled_end_at'],
+      json['scheduled_end'],
+      booking['scheduled_end'],
+    ]);
+    final durationMinutesRaw =
+        json['duration_minutes'] ?? booking['duration_minutes'];
+    final durationMinutes = _nullableInt(durationMinutesRaw);
+    final durationHoursRaw = durationMinutes != null
+        ? durationMinutes / 60.0
+        : (booking['duration_hours'] ?? json['duration_hours']);
+    final feeValue = json['fee'] ??
+        json['expected_referee_fee'] ??
+        booking['expected_referee_fee'] ??
+        booking['referee_fee'] ??
+        booking['total_amount'];
+    final bookingIdRaw = json['booking_id'] ??
+        booking['id'] ??
+        booking['booking_id'] ??
+        json['id'];
+    final bookingStatus = _firstText([
+      json['booking_status'],
+      booking['booking_status'],
+      json['display_status'],
+      booking['display_status'],
+    ]);
+    final displayStatus = _firstText([
+      json['display_status'],
+      booking['display_status'],
+      json['booking_status'],
+      booking['booking_status'],
+    ]);
+    final label = displayStatus ?? bookingStatus;
     final lower = (label ?? '').toLowerCase();
     final status = lower.contains('complete')
         ? 3
         : lower.contains('ongoing') || lower.contains('progress')
             ? 2
             : 1;
+    final isExtension = json['is_extension'] ??
+        booking['is_extension'] ??
+        json['extension_of_booking_id'];
+    final originalBookingId =
+        json['original_booking_id'] ?? booking['original_booking_id'];
+    final extensionOfBookingId =
+        json['extension_of_booking_id'] ?? booking['extension_of_booking_id'];
+    final matchId = json['match_id'] ?? booking['match_id'];
+    final canAccept = json['can_accept'] ?? booking['can_accept'];
+    final canReject = json['can_reject'] ?? booking['can_reject'];
+    final expiresAt = json['expires_at'] ?? booking['expires_at'];
+    final timezone = json['timezone'] ?? booking['timezone'];
+    final currency = json['currency'] ?? booking['currency'];
+    final venueName = _firstText([
+      json['venue_name'],
+      booking['venue_name'],
+      venue['venue_name'],
+      venue['name'],
+    ]);
+    final location = _firstText([
+      json['location'],
+      booking['location'],
+      json['city'],
+      booking['city'],
+      venue['location'],
+      venue['address'],
+      venue['venue_address'],
+    ]);
     final raw = <String, dynamic>{
-      ...json,
       ...booking,
+      ...json,
       'request_type': 'REFEREE_BOOKING',
       'booking': booking,
-      'booking_id': booking['id'] ?? json['booking_id'],
-      'booking_status': booking['booking_status'],
-      'booking_source': booking['booking_source'] ?? json['booking_source'],
-      'sport_name': booking['sport_name'],
-      'booked_by': _firstText([
-        bookedBy['display_name'],
-        bookedBy['name'],
-        bookedBy['full_name'],
-        booking['booked_by_user_id'],
-      ]),
+      'booking_id': bookingIdRaw,
+      'booking_status': bookingStatus,
+      'display_status': displayStatus,
+      'booking_source': json['booking_source'] ?? booking['booking_source'],
+      'sport_name': sportName,
+      'booked_by': bookedName,
       'customer_name': _firstText([
         bookedBy['display_name'],
         bookedBy['name'],
         bookedBy['full_name'],
+        json['customer_name'],
+        booking['customer_name'],
       ]),
-      'fee': booking['referee_fee'] ?? booking['total_amount'],
-      'duration_hours': _intValue(booking['duration_minutes']) / 60.0,
+      'fee': feeValue,
+      'duration_minutes': durationMinutesRaw,
+      'duration_hours': durationHoursRaw,
+      'scheduled_start_at': scheduledStart,
+      'scheduled_end_at': scheduledEnd,
+      'match_id': matchId,
+      'is_extension': isExtension,
+      'original_booking_id': originalBookingId,
+      'extension_of_booking_id': extensionOfBookingId,
+      'can_accept': canAccept,
+      'can_reject': canReject,
+      'expires_at': expiresAt,
+      'timezone': timezone,
+      'currency': currency,
+      'payment_status': json['payment_status'] ?? booking['payment_status'],
+      'earning_status': json['earning_status'] ?? booking['earning_status'],
+      'original_start_review_reason': json['original_start_review_reason'] ??
+          booking['original_start_review_reason'],
+      'venue_name': venueName,
+      'city': _firstText([json['city'], booking['city']]),
     };
+    final assignmentStatus =
+        _nullableInt(json['assignment_status'] ?? booking['assignment_status']);
     return RefereeMatchResponse(
-      id: _intValue(
-        booking['id'] ?? booking['booking_id'] ?? json['booking_id'],
+      id: _intValue(bookingIdRaw),
+      assignmentId: _nullableInt(
+        json['assignment_id'] ?? booking['assignment_id'],
       ),
-      assignmentId: _nullableInt(json['assignment_id'] ?? booking['id']),
-      tournamentId: null,
-      tournamentName: null,
-      matchNumber: _stringValue(booking['booking_number']),
+      tournamentId: _nullableInt(
+        json['tournament_id'] ?? booking['tournament_id'] ?? tournament['id'],
+      ),
+      tournamentName: _firstText([
+        json['tournament_name'],
+        booking['tournament_name'],
+        tournament['name'],
+        tournament['title'],
+      ]),
+      matchNumber: _firstText([
+        json['booking_number'],
+        booking['booking_number'],
+        booking['booking_code'],
+      ]),
       roundName: null,
-      scheduledAt: _stringValue(booking['scheduled_start_at']),
-      matchDate: _stringValue(booking['booking_date']),
-      startTime: _stringValue(booking['start_time']),
-      venueName: _stringValue(booking['venue_name']),
-      location: _stringValue(booking['city']),
+      scheduledAt: scheduledStart,
+      matchDate: _firstText([
+        json['booking_date'],
+        booking['booking_date'],
+        json['local_date'],
+        booking['local_date'],
+        scheduledStart?.split('T').first,
+      ]),
+      startTime: _firstText([
+        json['start_time'],
+        booking['start_time'],
+        json['local_start_time'],
+        booking['local_start_time'],
+      ]),
+      venueName: venueName,
+      location: location,
       status: status,
       statusLabel: label,
       role: 'Referee',
-      assignmentStatus: _nullableInt(json['assignment_status']),
+      assignmentStatus: assignmentStatus,
       notes: null,
-      teamA: RefereeMatchTeam(
-        name: _firstText([
-              bookedBy['display_name'],
-              bookedBy['name'],
-              bookedBy['full_name'],
-            ]) ??
-            'Booking',
-      ),
+      teamA: bookedName == null ? null : RefereeMatchTeam(name: bookedName),
       teamB: null,
-      canOfficiate: _nullableInt(json['assignment_status']) == 2,
+      canOfficiate: _nullableBool(canAccept) == true ||
+          assignmentStatus == RefereeAssignmentStatus.accepted,
       blockingCode: null,
       raw: raw,
     );
@@ -1086,6 +1274,16 @@ int? _nullableInt(Object? value) {
   if (value is int) return value;
   if (value is num) return value.toInt();
   return int.tryParse(value.toString());
+}
+
+bool? _nullableBool(Object? value) {
+  if (value == null) return null;
+  if (value is bool) return value;
+  if (value is num) return value != 0;
+  final text = value.toString().trim().toLowerCase();
+  if (text == 'true' || text == '1') return true;
+  if (text == 'false' || text == '0') return false;
+  return null;
 }
 
 String? _firstText(Iterable<Object?> values) {
@@ -2110,6 +2308,30 @@ class RefereeScoreUpdateRequest {
   Map<String, dynamic> toJson() => body;
 }
 
+/// Captain verification state for one canonical side (`A` or `B`).
+class RefereeCaptainReadiness {
+  const RefereeCaptainReadiness({
+    this.teamId,
+    this.verified = false,
+    this.verifiedAt,
+    this.blockingReason,
+  });
+
+  final int? teamId;
+  final bool verified;
+  final String? verifiedAt;
+  final String? blockingReason;
+
+  factory RefereeCaptainReadiness.fromJson(Map<String, dynamic> json) {
+    return RefereeCaptainReadiness(
+      teamId: _nullableInt(json['team_id']),
+      verified: json['verified'] == true,
+      verifiedAt: _stringValue(json['verified_at']),
+      blockingReason: _stringValue(json['blocking_reason']),
+    );
+  }
+}
+
 /// `GET/POST /v1/referee/matches/{id}/session` payload.
 class RefereeMatchSessionResponse {
   const RefereeMatchSessionResponse({
@@ -2135,6 +2357,32 @@ class RefereeMatchSessionResponse {
     this.endOtpIssued = false,
     this.finalSubmissionStatus,
     this.canCorrectScore,
+    this.originalBookingId,
+    this.activeServiceBookingId,
+    this.activeServiceIsExtension = false,
+    this.serviceAuthorized,
+    this.serviceRemainingSeconds,
+    this.blockingCode,
+    this.captainVerificationRequired,
+    this.captainA,
+    this.captainB,
+    this.captainVerificationComplete,
+    this.canStartToss,
+    this.canStartMatch,
+    this.serverTime,
+    this.remainingSeconds,
+    this.canStartSession,
+    this.canStartExtendedSession,
+    this.extensionStartDeadlineAt,
+    this.extensionStartWindowOpen,
+    this.extensionParentServiceCompleted,
+    this.extensionStartWindowExpired,
+    this.extensionStartReviewReason,
+    this.scheduledStartAt,
+    this.scheduledEndAt,
+    this.scheduledEndLocal,
+    this.timezone,
+    this.durationMinutes,
   });
 
   final int matchId;
@@ -2160,13 +2408,60 @@ class RefereeMatchSessionResponse {
   final String? finalSubmissionStatus;
   final bool? canCorrectScore;
 
+  // Service / readiness contract (Dec 2026 delta). Nullable because independent
+  // tournament matches do not return Partner-specific fields; missing fields
+  // mean "not applicable", never "failed".
+  final int? originalBookingId;
+  final int? activeServiceBookingId;
+  final bool activeServiceIsExtension;
+  final bool? serviceAuthorized;
+  final int? serviceRemainingSeconds;
+  final String? blockingCode;
+  final bool? captainVerificationRequired;
+  final RefereeCaptainReadiness? captainA;
+  final RefereeCaptainReadiness? captainB;
+  final bool? captainVerificationComplete;
+  final bool? canStartToss;
+  final bool? canStartMatch;
+  final String? serverTime;
+  final int? remainingSeconds;
+  final bool? canStartSession;
+  final bool? canStartExtendedSession;
+  final String? extensionStartDeadlineAt;
+  final bool? extensionStartWindowOpen;
+  final bool? extensionParentServiceCompleted;
+  final bool? extensionStartWindowExpired;
+  final String? extensionStartReviewReason;
+  final String? scheduledStartAt;
+  final String? scheduledEndAt;
+  final String? scheduledEndLocal;
+  final String? timezone;
+  final int? durationMinutes;
+
   bool get isStarted => sessionStatus == 'STARTED';
   bool get isEnded => sessionStatus == 'ENDED';
   bool get isDelayed => status == 'delayed';
   bool get isVerified => teamsVerified && groundReady;
 
+  RefereeCaptainReadiness? captainForSlot(String slot) {
+    switch (slot.trim().toUpperCase()) {
+      case RefereeCaptainSlots.a:
+        return captainA;
+      case RefereeCaptainSlots.b:
+        return captainB;
+      default:
+        return null;
+    }
+  }
+
+  bool get allCaptainsVerified =>
+      captainA?.verified == true && captainB?.verified == true;
+
   factory RefereeMatchSessionResponse.fromJson(Map<String, dynamic> json) {
     final finalSubmission = _mapValue(json['final_submission']);
+    final captains = _mapValue(json['captains']);
+    final captainA = _mapValue(captains[RefereeCaptainSlots.a]);
+    final captainB = _mapValue(captains[RefereeCaptainSlots.b]);
     return RefereeMatchSessionResponse(
       matchId: _intValue(json['match_id']),
       matchCode: _stringValue(json['match_code']),
@@ -2189,9 +2484,43 @@ class RefereeMatchSessionResponse {
       startOtpIssued: json['start_otp_issued'] == true,
       endOtpIssued: json['end_otp_issued'] == true,
       finalSubmissionStatus: _stringValue(finalSubmission['status']),
-      canCorrectScore: json['can_correct_score'] == null
-          ? null
-          : json['can_correct_score'] == true,
+      canCorrectScore: _nullableBool(json['can_correct_score']),
+      originalBookingId: _nullableInt(json['original_booking_id']),
+      activeServiceBookingId: _nullableInt(json['active_service_booking_id']),
+      activeServiceIsExtension: json['active_service_is_extension'] == true,
+      serviceAuthorized: _nullableBool(json['service_authorized']),
+      serviceRemainingSeconds: _nullableInt(json['service_remaining_seconds']),
+      blockingCode: _stringValue(json['blocking_code']),
+      captainVerificationRequired:
+          _nullableBool(json['captain_verification_required']),
+      captainA:
+          captainA.isEmpty ? null : RefereeCaptainReadiness.fromJson(captainA),
+      captainB:
+          captainB.isEmpty ? null : RefereeCaptainReadiness.fromJson(captainB),
+      captainVerificationComplete:
+          _nullableBool(json['captain_verification_complete']),
+      canStartToss: _nullableBool(json['can_start_toss']),
+      canStartMatch: _nullableBool(json['can_start_match']),
+      serverTime: _stringValue(json['server_time']),
+      remainingSeconds: _nullableInt(json['remaining_seconds']),
+      canStartSession: _nullableBool(json['can_start_session']),
+      canStartExtendedSession:
+          _nullableBool(json['can_start_extended_session']),
+      extensionStartDeadlineAt:
+          _stringValue(json['extension_start_deadline_at']),
+      extensionStartWindowOpen:
+          _nullableBool(json['extension_start_window_open']),
+      extensionParentServiceCompleted:
+          _nullableBool(json['extension_parent_service_completed']),
+      extensionStartWindowExpired:
+          _nullableBool(json['extension_start_window_expired']),
+      extensionStartReviewReason:
+          _stringValue(json['extension_start_review_reason']),
+      scheduledStartAt: _stringValue(json['scheduled_start_at']),
+      scheduledEndAt: _stringValue(json['scheduled_end_at']),
+      scheduledEndLocal: _stringValue(json['scheduled_end_local']),
+      timezone: _stringValue(json['timezone']),
+      durationMinutes: _nullableInt(json['duration_minutes']),
     );
   }
 }
@@ -2216,6 +2545,31 @@ class RefereeBookingSessionResponse {
     this.endedAt,
     this.earningStatus,
     this.earningWalletTransactionId,
+    this.originalBookingId,
+    this.extensionOfBookingId,
+    this.isExtension,
+    this.durationMinutes,
+    this.timezone,
+    this.scheduledStartAt,
+    this.scheduledEndAt,
+    this.scheduledStartLocal,
+    this.scheduledEndLocal,
+    this.serverTime,
+    this.remainingSeconds,
+    this.canStartSession,
+    this.canStartExtendedSession,
+    this.extensionStartDeadlineAt,
+    this.extensionStartWindowOpen,
+    this.extensionParentServiceCompleted,
+    this.extensionStartWindowExpired,
+    this.extensionStartReviewReason,
+    this.canEndSession,
+    this.startAuthorizationMethod,
+    this.originalStartReviewReason,
+    this.actualEarningAmount,
+    this.earningRecordId,
+    this.refereeWalletCreditAmount,
+    this.raw = const {},
   });
 
   final int bookingId;
@@ -2236,13 +2590,45 @@ class RefereeBookingSessionResponse {
   final String? earningStatus;
   final String? earningWalletTransactionId;
 
+  // Linked extension / service readiness fields.
+  final int? originalBookingId;
+  final int? extensionOfBookingId;
+  final bool? isExtension;
+  final int? durationMinutes;
+  final String? timezone;
+  final String? scheduledStartAt;
+  final String? scheduledEndAt;
+  final String? scheduledStartLocal;
+  final String? scheduledEndLocal;
+  final String? serverTime;
+  final int? remainingSeconds;
+  final bool? canStartSession;
+  final bool? canStartExtendedSession;
+  final String? extensionStartDeadlineAt;
+  final bool? extensionStartWindowOpen;
+  final bool? extensionParentServiceCompleted;
+  final bool? extensionStartWindowExpired;
+  final String? extensionStartReviewReason;
+  final bool? canEndSession;
+  final String? startAuthorizationMethod;
+
+  // Financial/review fields exposed by booking detail/session APIs.
+  final String? originalStartReviewReason;
+  final double? actualEarningAmount;
+  final int? earningRecordId;
+  final double? refereeWalletCreditAmount;
+  final Map<String, dynamic> raw;
+
   bool get isStarted => sessionStatus == 'STARTED';
   bool get isEnded => sessionStatus == 'ENDED';
   bool get isCompleted => bookingStatus == 'COMPLETED';
+  bool get isChildExtension =>
+      isExtension == true || extensionOfBookingId != null;
+  int? get rootOriginalBookingId => originalBookingId ?? extensionOfBookingId;
 
   factory RefereeBookingSessionResponse.fromJson(Map<String, dynamic> json) =>
       RefereeBookingSessionResponse(
-        bookingId: _intValue(json['booking_id']),
+        bookingId: _intValue(json['booking_id'] ?? json['id']),
         bookingSource: _stringValue(json['booking_source']),
         bookedByUserId: _nullableInt(json['booked_by_user_id']),
         refereeId: _nullableInt(json['referee_id']),
@@ -2260,6 +2646,40 @@ class RefereeBookingSessionResponse {
         earningStatus: _stringValue(json['earning_status']),
         earningWalletTransactionId:
             _stringValue(json['earning_wallet_transaction_id']),
+        originalBookingId: _nullableInt(json['original_booking_id']),
+        extensionOfBookingId: _nullableInt(json['extension_of_booking_id']),
+        isExtension: _nullableBool(json['is_extension']),
+        durationMinutes: _nullableInt(json['duration_minutes']),
+        timezone: _stringValue(json['timezone']),
+        scheduledStartAt: _stringValue(json['scheduled_start_at']),
+        scheduledEndAt: _stringValue(json['scheduled_end_at']),
+        scheduledStartLocal: _stringValue(json['scheduled_start_local']),
+        scheduledEndLocal: _stringValue(json['scheduled_end_local']),
+        serverTime: _stringValue(json['server_time']),
+        remainingSeconds: _nullableInt(json['remaining_seconds']),
+        canStartSession: _nullableBool(json['can_start_session']),
+        canStartExtendedSession:
+            _nullableBool(json['can_start_extended_session']),
+        extensionStartDeadlineAt:
+            _stringValue(json['extension_start_deadline_at']),
+        extensionStartWindowOpen:
+            _nullableBool(json['extension_start_window_open']),
+        extensionParentServiceCompleted:
+            _nullableBool(json['extension_parent_service_completed']),
+        extensionStartWindowExpired:
+            _nullableBool(json['extension_start_window_expired']),
+        extensionStartReviewReason:
+            _stringValue(json['extension_start_review_reason']),
+        canEndSession: _nullableBool(json['can_end_session']),
+        startAuthorizationMethod:
+            _stringValue(json['start_authorization_method']),
+        originalStartReviewReason:
+            _stringValue(json['original_start_review_reason']),
+        actualEarningAmount: _nullableDouble(json['actual_earning_amount']),
+        earningRecordId: _nullableInt(json['earning_record_id']),
+        refereeWalletCreditAmount:
+            _nullableDouble(json['referee_wallet_credit_amount']),
+        raw: Map<String, dynamic>.from(json),
       );
 }
 

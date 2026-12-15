@@ -1,0 +1,452 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-14T18:04:00.680Z",
+  "screen": {
+    "id": "3027:1252",
+    "name": "Flip Coin - Conduct Toss"
+  },
+  "assets": [
+    {
+      "ref": "svg-3027_1280",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "d42229af19f5",
+      "originalName": "Vector",
+      "originalFileName": "Vector.svg",
+      "fileName": "assets/svg/vector-d42229af19f5.svg",
+      "pngFileName": "assets/png/vector-d42229af19f5@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/vector-d42229af19f5.svg",
+        "png": "assets/png/vector-d42229af19f5@2x.png"
+      },
+      "nodeId": "3027:1280",
+      "nodeName": "Vector",
+      "nodeType": "VECTOR",
+      "width": 6,
+      "height": 12,
+      "byteLength": 990,
+      "pngByteLength": 694
+    },
+    {
+      "ref": "svg-3027_1286",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "9af4ee22ff33",
+      "originalName": "Line 2",
+      "originalFileName": "Line 2.svg",
+      "fileName": "assets/svg/line_2-9af4ee22ff33.svg",
+      "pngFileName": "assets/png/line_2-9af4ee22ff33@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_2-9af4ee22ff33.svg",
+        "png": "assets/png/line_2-9af4ee22ff33@2x.png"
+      },
+      "nodeId": "3027:1286",
+      "nodeName": "Line 2",
+      "nodeType": "VECTOR",
+      "width": 46,
+      "height": 0,
+      "byteLength": 424,
+      "pngByteLength": 844
+    },
+    {
+      "ref": "svg-3027_1287",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "51aae5fde458",
+      "originalName": "Line 3",
+      "originalFileName": "Line 3.svg",
+      "fileName": "assets/svg/line_3-51aae5fde458.svg",
+      "pngFileName": "assets/png/line_3-51aae5fde458@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_3-51aae5fde458.svg",
+        "png": "assets/png/line_3-51aae5fde458@2x.png"
+      },
+      "nodeId": "3027:1287",
+      "nodeName": "Line 3",
+      "nodeType": "VECTOR",
+      "width": 46,
+      "height": 0,
+      "byteLength": 190,
+      "pngByteLength": 273
+    },
+    {
+      "ref": "svg-3027_1288",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "assetId": "51aae5fde458",
+      "originalName": "Line 5",
+      "originalFileName": "Line 5.svg",
+      "fileName": "assets/svg/line_5-51aae5fde458.svg",
+      "pngFileName": "assets/png/line_5-51aae5fde458@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_5-51aae5fde458.svg",
+        "png": "assets/png/line_5-51aae5fde458@2x.png"
+      },
+      "nodeId": "3027:1288",
+      "nodeName": "Line 5",
+      "nodeType": "VECTOR",
+      "width": 46,
+      "height": 0,
+      "byteLength": 190,
+      "pngByteLength": 273
+    },
+    {
+      "ref": "composed-3027_1285",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "assetId": "1b6c590991fa",
+      "originalName": "Frame 1261154355",
+      "originalFileName": "Frame 1261154355.svg",
+      "fileName": "assets/composed/svg/frame_1261154355-1b6c590991fa.svg",
+      "pngFileName": "assets/composed/png/frame_1261154355-1b6c590991fa@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/composed/svg/frame_1261154355-1b6c590991fa.svg",
+        "png": "assets/composed/png/frame_1261154355-1b6c590991fa@2x.png"
+      },
+      "nodeId": "3027:1285",
+      "nodeName": "Frame 1261154355",
+      "nodeType": "FRAME",
+      "width": 350,
+      "height": 12,
+      "byteLength": 647,
+      "childVectorRefs": [
+        "svg-3027_1286",
+        "svg-3027_1287",
+        "svg-3027_1288"
+      ],
+      "compositionStats": {
+        "total": 3,
+        "vectors": 3,
+        "shapes": 3,
+        "text": 0,
+        "images": 0,
+        "otherLeaves": 0
+      },
+      "pngByteLength": 1317
+    },
+    {
+      "ref": "raster-1-799db8c705",
+      "kind": "raster",
+      "semanticRole": "image",
+      "assetId": "799db8c70526",
+      "originalName": "Delhi Warrior 1",
+      "fileName": "assets/images/original/image-1-799db8c705.png",
+      "originalFileName": "assets/images/original/image-1-799db8c705.png",
+      "pngFileName": "assets/images/rendered_png/delhi_warrior_1-799db8c70526@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "original": "assets/images/original/image-1-799db8c705.png",
+        "png": "assets/images/rendered_png/delhi_warrior_1-799db8c70526@2x.png"
+      },
+      "nodeId": "3027:1309",
+      "nodeName": "Delhi Warrior 1",
+      "imageHash": "799db8c70526da3b08b6c4176025eb053546976c",
+      "imageTransform": [
+        [
+          0.9599999785423279,
+          0,
+          0.019999999552965164
+        ],
+        [
+          0,
+          0.9599999785423279,
+          0.019999999552965164
+        ]
+      ],
+      "cropRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "alignment": "custom",
+      "mime": "image/png",
+      "byteLength": 9256026,
+      "pixelSize": {
+        "width": 2048,
+        "height": 2048
+      },
+      "pngByteLength": 84890
+    },
+    {
+      "ref": "raster-2-e55bfd87b3",
+      "kind": "raster",
+      "semanticRole": "image",
+      "assetId": "e55bfd87b364",
+      "originalName": "HYD Highlanders 1",
+      "fileName": "assets/images/original/image-2-e55bfd87b3.png",
+      "originalFileName": "assets/images/original/image-2-e55bfd87b3.png",
+      "pngFileName": "assets/images/rendered_png/hyd_highlanders_1-e55bfd87b364@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "original": "assets/images/original/image-2-e55bfd87b3.png",
+        "png": "assets/images/rendered_png/hyd_highlanders_1-e55bfd87b364@2x.png"
+      },
+      "nodeId": "3027:1312",
+      "nodeName": "HYD Highlanders 1",
+      "imageHash": "e55bfd87b3643d374bd1df9009e671f925d96d0d",
+      "imageTransform": [
+        [
+          0.9599999785423279,
+          0,
+          0.019999999552965164
+        ],
+        [
+          0,
+          0.9599999785423279,
+          0.019999999552965164
+        ]
+      ],
+      "cropRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "alignment": "custom",
+      "mime": "image/png",
+      "byteLength": 9396629,
+      "pixelSize": {
+        "width": 2048,
+        "height": 2048
+      },
+      "pngByteLength": 79177
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "shared-310f004dc86a",
+      "file": "shared/assets/png/Vector-310f004d.png",
+      "relativeFromScreen": "../../shared/assets/png/Vector-310f004d.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 694,
+      "usedAt": [
+        {
+          "nodeId": "3027:1280",
+          "nodeName": "Vector",
+          "nodeType": "VECTOR",
+          "layerPath": "Flip Coin - Conduct Toss / Frame 1261154402 / Frame 1000003336 / Back / Vector",
+          "usage": "vector",
+          "x": 15,
+          "y": 12,
+          "width": 6,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-29b0ad21e4bf",
+      "file": "shared/assets/png/Line-2-29b0ad21.png",
+      "relativeFromScreen": "../../shared/assets/png/Line-2-29b0ad21.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 844,
+      "usedAt": [
+        {
+          "nodeId": "3027:1286",
+          "nodeName": "Line 2",
+          "nodeType": "VECTOR",
+          "layerPath": "Flip Coin - Conduct Toss / Frame 1261154190 / Frame 1261154355 / Line 2",
+          "usage": "vector",
+          "x": 90,
+          "y": 6,
+          "width": 46,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-51aae5fde458",
+      "file": "shared/assets/svg/Line-3-51aae5fd.svg",
+      "relativeFromScreen": "../../shared/assets/svg/Line-3-51aae5fd.svg",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/svg+xml",
+      "byteLength": 190,
+      "usedAt": [
+        {
+          "nodeId": "3027:1287",
+          "nodeName": "Line 3",
+          "nodeType": "VECTOR",
+          "layerPath": "Flip Coin - Conduct Toss / Frame 1261154190 / Frame 1261154355 / Line 3",
+          "usage": "vector",
+          "x": 152,
+          "y": 6,
+          "width": 46,
+          "height": 0
+        },
+        {
+          "nodeId": "3027:1288",
+          "nodeName": "Line 5",
+          "nodeType": "VECTOR",
+          "layerPath": "Flip Coin - Conduct Toss / Frame 1261154190 / Frame 1261154355 / Line 5",
+          "usage": "vector",
+          "x": 214,
+          "y": 6,
+          "width": 46,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-00047f96591c",
+      "file": "shared/assets/png/Line-3-00047f96.png",
+      "relativeFromScreen": "../../shared/assets/png/Line-3-00047f96.png",
+      "kind": "svg",
+      "semanticRole": "icon",
+      "mime": "image/png",
+      "byteLength": 273,
+      "usedAt": [
+        {
+          "nodeId": "3027:1287",
+          "nodeName": "Line 3",
+          "nodeType": "VECTOR",
+          "layerPath": "Flip Coin - Conduct Toss / Frame 1261154190 / Frame 1261154355 / Line 3",
+          "usage": "vector",
+          "x": 152,
+          "y": 6,
+          "width": 46,
+          "height": 0
+        },
+        {
+          "nodeId": "3027:1288",
+          "nodeName": "Line 5",
+          "nodeType": "VECTOR",
+          "layerPath": "Flip Coin - Conduct Toss / Frame 1261154190 / Frame 1261154355 / Line 5",
+          "usage": "vector",
+          "x": 214,
+          "y": 6,
+          "width": 46,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": "shared-53544fdaa196",
+      "file": "shared/assets/png/Frame-1261154355-53544fda.png",
+      "relativeFromScreen": "../../shared/assets/png/Frame-1261154355-53544fda.png",
+      "kind": "composed-svg",
+      "semanticRole": "graphic",
+      "mime": "image/png",
+      "byteLength": 1317,
+      "usedAt": [
+        {
+          "nodeId": "3027:1285",
+          "nodeName": "Frame 1261154355",
+          "nodeType": "FRAME",
+          "layerPath": "Flip Coin - Conduct Toss / Frame 1261154190 / Frame 1261154355",
+          "usage": "composed-graphic",
+          "x": 20,
+          "y": 16,
+          "width": 350,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-351492d9a8ad",
+      "file": "shared/assets/png/Delhi-Warrior-1-351492d9.png",
+      "relativeFromScreen": "../../shared/assets/png/Delhi-Warrior-1-351492d9.png",
+      "kind": "raster",
+      "semanticRole": "image",
+      "mime": "image/png",
+      "byteLength": 9256026,
+      "usedAt": [
+        {
+          "nodeId": "3027:1309",
+          "nodeName": "Delhi Warrior 1",
+          "nodeType": "RECTANGLE",
+          "layerPath": "Flip Coin - Conduct Toss / Frame 1261154190 / Section / Frame 1261154356 / Frame 1261154265 / Delhi Warrior 1",
+          "usage": "image-fill",
+          "x": 32,
+          "y": 20,
+          "width": 90,
+          "height": 90,
+          "fillIndex": 0,
+          "imageHash": "799db8c70526da3b08b6c4176025eb053546976c"
+        }
+      ]
+    },
+    {
+      "id": "shared-8422948ed8e1",
+      "file": "shared/assets/png/Delhi-Warrior-1-8422948e.png",
+      "relativeFromScreen": "../../shared/assets/png/Delhi-Warrior-1-8422948e.png",
+      "kind": "raster",
+      "semanticRole": "image",
+      "mime": "image/png",
+      "byteLength": 84890,
+      "usedAt": [
+        {
+          "nodeId": "3027:1309",
+          "nodeName": "Delhi Warrior 1",
+          "nodeType": "RECTANGLE",
+          "layerPath": "Flip Coin - Conduct Toss / Frame 1261154190 / Section / Frame 1261154356 / Frame 1261154265 / Delhi Warrior 1",
+          "usage": "image-fill",
+          "x": 32,
+          "y": 20,
+          "width": 90,
+          "height": 90,
+          "fillIndex": 0,
+          "imageHash": "799db8c70526da3b08b6c4176025eb053546976c"
+        }
+      ]
+    },
+    {
+      "id": "shared-d3d02d6631d4",
+      "file": "shared/assets/png/HYD-Highlanders-1-d3d02d66.png",
+      "relativeFromScreen": "../../shared/assets/png/HYD-Highlanders-1-d3d02d66.png",
+      "kind": "raster",
+      "semanticRole": "image",
+      "mime": "image/png",
+      "byteLength": 9396629,
+      "usedAt": [
+        {
+          "nodeId": "3027:1312",
+          "nodeName": "HYD Highlanders 1",
+          "nodeType": "RECTANGLE",
+          "layerPath": "Flip Coin - Conduct Toss / Frame 1261154190 / Section / Frame 1261154356 / Frame 1261154336 / HYD Highlanders 1",
+          "usage": "image-fill",
+          "x": 32,
+          "y": 20,
+          "width": 90,
+          "height": 90,
+          "fillIndex": 0,
+          "imageHash": "e55bfd87b3643d374bd1df9009e671f925d96d0d"
+        }
+      ]
+    },
+    {
+      "id": "shared-3ed536f8b5f3",
+      "file": "shared/assets/png/HYD-Highlanders-1-3ed536f8.png",
+      "relativeFromScreen": "../../shared/assets/png/HYD-Highlanders-1-3ed536f8.png",
+      "kind": "raster",
+      "semanticRole": "image",
+      "mime": "image/png",
+      "byteLength": 79177,
+      "usedAt": [
+        {
+          "nodeId": "3027:1312",
+          "nodeName": "HYD Highlanders 1",
+          "nodeType": "RECTANGLE",
+          "layerPath": "Flip Coin - Conduct Toss / Frame 1261154190 / Section / Frame 1261154356 / Frame 1261154336 / HYD Highlanders 1",
+          "usage": "image-fill",
+          "x": 32,
+          "y": 20,
+          "width": 90,
+          "height": 90,
+          "fillIndex": 0,
+          "imageHash": "e55bfd87b3643d374bd1df9009e671f925d96d0d"
+        }
+      ]
+    }
+  ]
+}

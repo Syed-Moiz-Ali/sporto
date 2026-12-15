@@ -1,0 +1,33 @@
+{
+  "schema": "dev-export-assets",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:38:56.520Z",
+  "screen": {
+    "id": "4532:26689",
+    "name": "Line 19"
+  },
+  "assets": [
+    {
+      "ref": "svg-4532_26689",
+      "kind": "svg",
+      "semanticRole": "vector",
+      "assetId": "ac97fdf226ff",
+      "originalName": "Line 19",
+      "originalFileName": "Line 19.svg",
+      "fileName": "assets/svg/line_19-ac97fdf226ff.svg",
+      "pngFileName": "assets/png/line_19-ac97fdf226ff@2x.png",
+      "pngScale": 2,
+      "formats": {
+        "svg": "assets/svg/line_19-ac97fdf226ff.svg",
+        "png": "assets/png/line_19-ac97fdf226ff@2x.png"
+      },
+      "nodeId": "4532:26689",
+      "nodeName": "Line 19",
+      "nodeType": "LINE",
+      "width": 7618,
+      "height": 0,
+      "byteLength": 465,
+      "pngByteLength": 44373
+    }
+  ]
+}

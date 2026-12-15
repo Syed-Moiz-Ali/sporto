@@ -1,0 +1,16 @@
+{
+  "schema": "dev-export-navigation-map",
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-15T06:52:33.981Z",
+  "note": "Named-route stubs for every screen. Interactions are populated only when Figma prototype reactions exist.",
+  "manualRouteMapRequired": true,
+  "screens": [
+    {
+      "index": 1,
+      "name": "Home",
+      "folder": "screens/01_Home",
+      "route": "/home"
+    }
+  ],
+  "interactions": []
+}
