@@ -176,8 +176,10 @@ abstract final class AppRouter {
           GoRoute(
             path: paymentExtensionPath,
             name: 'bookingPaymentExtension',
-            builder: (context, state) =>
-                const PaymentScreen(isExtensionMock: true),
+            builder: (context, state) => PaymentScreen(
+              isExtension: true,
+              bookingId: state.uri.queryParameters['id'],
+            ),
           ),
           GoRoute(
             path: extensionSuccessPath,

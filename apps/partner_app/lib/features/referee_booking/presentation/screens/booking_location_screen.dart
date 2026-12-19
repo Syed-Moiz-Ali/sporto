@@ -13,16 +13,10 @@ import '../../application/booking_models.dart';
 class BookingLocationScreen extends StatelessWidget {
   const BookingLocationScreen({super.key});
 
-  static const Location _detected = Location(
-    id: 'current',
-    venue: 'KPHB Indoor Stadium',
-    area: 'Kompally, Hyderabad',
-  );
-  static const Location _venue = Location(
-    id: 'venue',
-    venue: 'KPHB Indoor Stadium',
-    area: 'Kompally, Hyderabad',
-  );
+  // No fabricated fallback venue: states that need a selected location
+  // render the search/entry state until the user actually picks or
+  // enters one (the backend has no partner venue catalogue — venue is
+  // free text on quote/create).
 
   @override
   Widget build(BuildContext context) {
@@ -49,20 +43,25 @@ class BookingLocationScreen extends StatelessWidget {
   }
 
   Widget _stateBody(BuildContext context, BookingState state) {
+    final location = state.confirmedLocation ?? state.selectedLocation;
     switch (state.locationStep) {
       case LocationStep.search:
         return const _SearchState();
       case LocationStep.detected:
-        return _DetectedState(location: state.selectedLocation ?? _detected);
+        return location == null
+            ? const _SearchState()
+            : _DetectedState(location: location);
       case LocationStep.venue:
-        return _VenueState(
-          location: state.confirmedLocation ?? state.selectedLocation ?? _venue,
-        );
+        return location == null
+            ? const _SearchState()
+            : _VenueState(location: location);
       case LocationStep.bookingType:
-        return _BookingTypeState(
-          sport: state.selectedSport?.name ?? 'Cricket',
-          location: state.confirmedLocation ?? state.selectedLocation ?? _venue,
-        );
+        return location == null
+            ? const _SearchState()
+            : _BookingTypeState(
+                sport: state.selectedSport?.name ?? '',
+                location: location,
+              );
     }
   }
 }
@@ -195,13 +194,15 @@ class _BookingTypeState extends StatelessWidget {
       children: [
         _VenueHeaderCard(sport: sport, location: location),
         SizedBox(height: gap.space20),
-        SportoGradientText(
-          'How would you like to book?',
-          gradient: tokens.gradientBlue,
-          style: SportoTextStyles.text(
-            size: SportoTextStyles.size14,
-            weight: SportoTextStyles.semiBold,
-            color: Colors.white,
+        Center(
+          child: SportoGradientText(
+            'How would you like to book?',
+            gradient: tokens.gradientBlue,
+            style: SportoTextStyles.text(
+              size: SportoTextStyles.size14,
+              weight: SportoTextStyles.semiBold,
+              color: Colors.white,
+            ),
           ),
         ),
         SizedBox(height: gap.space20),
@@ -354,8 +355,10 @@ class _PromptAndFields extends StatelessWidget {
           leading: const SportoSvgIcon(SportoRefereeBookingIcons.gps, size: 24),
           text: 'Use My Current Location',
           textColor: Theme.of(context).colorScheme.onSurface,
-          onTap: () => context.read<BookingBloc>().add(
-              const BookingSelectLocation(BookingLocationScreen._detected)),
+          // No device-geolocation source is wired in this app, so the
+          // GPS field opens the same manual venue entry as search —
+          // the entered venue/area is what gets sent to the backend.
+          onTap: () => _openVenueSearch(context),
         ),
         SizedBox(height: gap.space20),
         Text(
@@ -382,8 +385,8 @@ class _PromptAndFields extends StatelessWidget {
   }
 }
 
-/// Opens the venue picker backed by `BookingRepository.searchLocations`
-/// (existing repository data only; no invented venues in the UI layer).
+/// Opens the manual venue entry sheet (venue is free text on the
+/// booking API; there is no venue catalogue to search).
 void _openVenueSearch(BuildContext context) {
   final bloc = context.read<BookingBloc>();
   showModalBottomSheet<void>(
@@ -402,26 +405,36 @@ class _VenueSearchSheet extends StatefulWidget {
   State<_VenueSearchSheet> createState() => _VenueSearchSheetState();
 }
 
+/// Manual venue entry. The partner booking API takes `venue_name` +
+/// `city` as free text and exposes no venue catalogue (verified: no
+/// `/v1/partner/venues` route), so the user types the venue and area;
+/// the entered values become the selected [Location].
 class _VenueSearchSheetState extends State<_VenueSearchSheet> {
-  final _query = TextEditingController();
-  late Future<List<Location>> _results;
-
-  @override
-  void initState() {
-    super.initState();
-    _results = context.read<BookingBloc>().repository.searchLocations('');
-  }
+  final _venue = TextEditingController();
+  final _area = TextEditingController();
 
   @override
   void dispose() {
-    _query.dispose();
+    _venue.dispose();
+    _area.dispose();
     super.dispose();
   }
 
-  void _search(String value) {
-    setState(() {
-      _results = context.read<BookingBloc>().repository.searchLocations(value);
-    });
+  void _submit() {
+    final venue = _venue.text.trim();
+    final area = _area.text.trim();
+    if (venue.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter the venue name.')),
+      );
+      return;
+    }
+    context.read<BookingBloc>().add(
+          BookingSelectLocation(
+            Location(id: 'manual', venue: venue, area: area),
+          ),
+        );
+    Navigator.of(context).pop();
   }
 
   @override
@@ -430,108 +443,85 @@ class _VenueSearchSheetState extends State<_VenueSearchSheet> {
     final gap = context.sportoLayout;
     return SafeArea(
       child: Padding(
-        padding: EdgeInsets.fromLTRB(20, gap.space20, 20, gap.space20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Select Current Location',
-              style: SportoTextStyles.text(
-                size: SportoTextStyles.size16,
-                weight: SportoTextStyles.bold,
-                color: Theme.of(context).colorScheme.onSurface,
+        padding: EdgeInsets.fromLTRB(
+          20,
+          gap.space20,
+          20,
+          gap.space20 + MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Enter Venue',
+                style: SportoTextStyles.text(
+                  size: SportoTextStyles.size16,
+                  weight: SportoTextStyles.bold,
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
               ),
-            ),
-            SizedBox(height: gap.space10),
-            TextField(
-              controller: _query,
-              onChanged: _search,
-              decoration: const InputDecoration(
-                hintText: 'Search venue, area or address',
+              SizedBox(height: gap.space10),
+              Text(
+                'Tell the referee exactly where to report. This is sent '
+                'with your booking request.',
+                style: SportoTextStyles.text(
+                  size: SportoTextStyles.size12,
+                  weight: SportoTextStyles.regular,
+                  color: tokens.muted,
+                ),
               ),
-            ),
-            SizedBox(height: gap.space10),
-            Flexible(
-              child: FutureBuilder<List<Location>>(
-                future: _results,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 16),
-                      child: SkeletonLine(width: 350, height: 48, radius: 14),
-                    );
-                  }
-                  final items = snapshot.data ?? const <Location>[];
-                  if (items.isEmpty) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Text(
-                        'No venues match your search.',
-                        style: SportoTextStyles.text(
-                          size: SportoTextStyles.size14,
-                          weight: SportoTextStyles.medium,
-                          color: tokens.muted,
+              SizedBox(height: gap.space16),
+              TextField(
+                key: const ValueKey('venue_name_field'),
+                controller: _venue,
+                decoration: const InputDecoration(
+                  hintText: 'Venue name (e.g. Indoor Stadium)',
+                ),
+              ),
+              SizedBox(height: gap.space10),
+              TextField(
+                key: const ValueKey('venue_area_field'),
+                controller: _area,
+                decoration: const InputDecoration(
+                  hintText: 'Area, City (e.g. Kompally, Hyderabad)',
+                ),
+              ),
+              SizedBox(height: gap.space16),
+              Semantics(
+                button: true,
+                label: 'Use this venue',
+                child: SizedBox(
+                  height: 48,
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      key: const ValueKey('venue_submit'),
+                      onTap: _submit,
+                      borderRadius: BorderRadius.circular(gap.radius16),
+                      child: Container(
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          gradient: tokens.gradientBlue,
+                          borderRadius: BorderRadius.circular(gap.radius16),
                         ),
-                      ),
-                    );
-                  }
-                  return ListView.separated(
-                    shrinkWrap: true,
-                    itemCount: items.length,
-                    separatorBuilder: (_, _) => SizedBox(height: gap.space10),
-                    itemBuilder: (context, i) {
-                      final loc = items[i];
-                      return Semantics(
-                        button: true,
-                        label: '${loc.venue}, ${loc.area}',
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () {
-                            context
-                                .read<BookingBloc>()
-                                .add(BookingSelectLocation(loc));
-                            Navigator.of(context).pop();
-                          },
-                          child: Container(
-                            constraints: const BoxConstraints(minHeight: 48),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 10,
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  loc.venue,
-                                  style: SportoTextStyles.text(
-                                    size: SportoTextStyles.size14,
-                                    weight: SportoTextStyles.medium,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurface,
-                                  ),
-                                ),
-                                Text(
-                                  loc.area,
-                                  style: SportoTextStyles.text(
-                                    size: SportoTextStyles.size12,
-                                    weight: SportoTextStyles.regular,
-                                    color: tokens.muted,
-                                  ),
-                                ),
-                              ],
-                            ),
+                        child: Text(
+                          'Use This Venue',
+                          style: SportoTextStyles.text(
+                            size: SportoTextStyles.size14,
+                            weight: SportoTextStyles.semiBold,
+                            color: Colors.white,
+                            letterSpacing: 0,
                           ),
                         ),
-                      );
-                    },
-                  );
-                },
+                      ),
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

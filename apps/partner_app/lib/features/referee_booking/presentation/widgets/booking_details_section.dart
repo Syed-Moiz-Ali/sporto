@@ -36,12 +36,18 @@ class BookingDetailsSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _pair(context, 'Tournament', tournament),
-          SizedBox(height: layout.space10),
-          _pair(context, 'Venue', venue),
-          SizedBox(height: layout.space10),
-          _pair(context, 'Location', location),
-          SizedBox(height: layout.space10),
+          if (tournament.isNotEmpty) ...[
+            _pair(context, 'Tournament', tournament),
+            SizedBox(height: layout.space10),
+          ],
+          if (venue.isNotEmpty) ...[
+            _pair(context, 'Venue', venue),
+            SizedBox(height: layout.space10),
+          ],
+          if (location.isNotEmpty) ...[
+            _pair(context, 'Location', location),
+            SizedBox(height: layout.space10),
+          ],
           SportoGlassSurface(
             radius: layout.radius14,
             gradient: _alpha(tokens.gradientBlue, 0.04),

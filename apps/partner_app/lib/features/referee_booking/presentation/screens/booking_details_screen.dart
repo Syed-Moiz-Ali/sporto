@@ -9,6 +9,7 @@ import '../widgets/booking_details_referee_header.dart';
 import '../widgets/booking_details_schedule_card.dart';
 import '../widgets/booking_details_session_actions.dart';
 import '../widgets/booking_details_ticket_card.dart';
+import '../widgets/details_flow/pf_session_ended_banner.dart';
 import 'partner_live_booking_details.dart';
 
 /// Figma 02/03/04/10/11/14 (upcoming), 05/08/16 (ongoing), 06/09 (completed).
@@ -48,6 +49,13 @@ class BookingDetailsScreen extends StatelessWidget {
                 sport: d.sport,
                 status: status,
               ),
+              if (status == BookingDetailsStatus.completed) ...[
+                SizedBox(height: gap.space20),
+                PFSessionEndedBanner(
+                  startedAtLabel: d.sessionStartedTime,
+                  endedAtLabel: d.sessionEndedTime,
+                ),
+              ],
               SizedBox(height: gap.space20),
               BookingDetailsScheduleCard(
                 refId: d.refId,
@@ -84,6 +92,10 @@ class BookingDetailsScreen extends StatelessWidget {
                 showCancel: status != BookingDetailsStatus.completed,
                 onStartSession: () {},
                 onEndSession: () {},
+                sessionStartedAtLabel: d.actualStart?.replaceFirst(
+                  'Today, ',
+                  '',
+                ),
               ),
             ],
           ),
@@ -101,6 +113,8 @@ class _DetailsData {
   final String bookingValue;
   final String location;
   final String? actualStart;
+  final String? sessionStartedTime;
+  final String? sessionEndedTime;
   final String refereeFee;
   final String platformFee;
   final String totalPaid;
@@ -116,6 +130,8 @@ class _DetailsData {
     required this.platformFee,
     required this.totalPaid,
     this.actualStart,
+    this.sessionStartedTime,
+    this.sessionEndedTime,
   });
 
   factory _DetailsData.of(BookingDetailsStatus status) => switch (status) {
@@ -150,6 +166,8 @@ class _DetailsData {
             bookingValue: '2 Hours',
             location: 'Kompally, Hyderabad',
             actualStart: 'Today, 5:00 PM',
+            sessionStartedTime: '6:00 PM',
+            sessionEndedTime: '8:00 PM',
             refereeFee: '\u20B91350',
             platformFee: '\u20B9135',
             totalPaid: '\u20B91485',

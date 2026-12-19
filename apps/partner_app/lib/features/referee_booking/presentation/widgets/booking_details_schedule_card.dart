@@ -11,21 +11,26 @@ import 'package:ui_kit/ui_kit.dart';
 /// `#A0A0A0`, all centered in 3 equal columns. Ongoing adds a
 /// white-gradient divider + `Actual Start:` 12/500 `#666666` /
 /// value 12/500 `#A0A0A0`, centered.
+///
+/// Live bookings may lack individual fields: null/empty [date],
+/// [startTime] or [bookingValue] omits that column, and a null [refId]
+/// omits the `• ref` suffix. The preview passes every value, so its
+/// rendering is unchanged.
 class BookingDetailsScheduleCard extends StatelessWidget {
-  final String refId;
-  final String date;
-  final String startTime;
+  final String? refId;
+  final String? date;
+  final String? startTime;
   final String bookingLabel;
-  final String bookingValue;
+  final String? bookingValue;
   final String? actualStart;
 
   const BookingDetailsScheduleCard({
     super.key,
-    required this.refId,
-    required this.date,
-    required this.startTime,
-    required this.bookingLabel,
-    required this.bookingValue,
+    this.refId,
+    this.date,
+    this.startTime,
+    this.bookingLabel = 'Booking',
+    this.bookingValue,
     this.actualStart,
   });
 
@@ -64,39 +69,48 @@ class BookingDetailsScheduleCard extends StatelessWidget {
                     letterSpacing: 0,
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 6),
-                  child: SportoSvgIcon(
-                    SportoRefereeBookingIcons.dotSeparator,
-                    size: 3,
-                  ),
-                ),
-                Flexible(
-                  child: Text(
-                    refId,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: SportoTextStyles.text(
-                      size: SportoTextStyles.size12,
-                      weight: SportoTextStyles.medium,
-                      color: tokens.muted,
-                      letterSpacing: 0,
+                if (refId != null && refId!.trim().isNotEmpty) ...[
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 6),
+                    child: SportoSvgIcon(
+                      SportoRefereeBookingIcons.dotSeparator,
+                      size: 3,
                     ),
                   ),
-                ),
+                  Flexible(
+                    child: Text(
+                      refId!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: SportoTextStyles.text(
+                        size: SportoTextStyles.size12,
+                        weight: SportoTextStyles.medium,
+                        color: tokens.muted,
+                        letterSpacing: 0,
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
-          SizedBox(height: layout.space10),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: _col(context, date, 'Date')),
-              Expanded(child: _col(context, startTime, 'Start Time')),
-              Expanded(child: _col(context, bookingValue, bookingLabel)),
-            ],
-          ),
-          if (actualStart != null) ...[
+          if ((date?.trim().isNotEmpty ?? false) ||
+              (startTime?.trim().isNotEmpty ?? false) ||
+              (bookingValue?.trim().isNotEmpty ?? false)) ...[
+            SizedBox(height: layout.space10),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (date?.trim().isNotEmpty ?? false)
+                  Expanded(child: _col(context, date!, 'Date')),
+                if (startTime?.trim().isNotEmpty ?? false)
+                  Expanded(child: _col(context, startTime!, 'Start Time')),
+                if (bookingValue?.trim().isNotEmpty ?? false)
+                  Expanded(child: _col(context, bookingValue!, bookingLabel)),
+              ],
+            ),
+          ],
+          if (actualStart != null && actualStart!.trim().isNotEmpty) ...[
             SizedBox(height: layout.space10),
             Container(
               height: 1,

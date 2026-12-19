@@ -3791,6 +3791,184 @@ class RefereeEarningItem {
   }
 }
 
+/// Shared (sport/platform) rate applied when the referee has no personal
+/// rate for a sport + booking type yet.
+class RefereeSharedBookingRate {
+  const RefereeSharedBookingRate({
+    this.source,
+    this.unitAmount,
+    this.platformFeeBps,
+    this.dailyMinutes,
+  });
+
+  final String? source;
+  final double? unitAmount;
+  final int? platformFeeBps;
+  final int? dailyMinutes;
+
+  factory RefereeSharedBookingRate.fromJson(Map<String, dynamic> json) =>
+      RefereeSharedBookingRate(
+        source: _stringValue(json['source']),
+        unitAmount: _nullableDouble(json['unit_amount']),
+        platformFeeBps: _nullableInt(json['platform_fee_bps']),
+        dailyMinutes: _nullableInt(json['daily_minutes']),
+      );
+}
+
+/// One row of `GET /v1/referee/bookings/rates`: a sport × booking-type
+/// (HOURLY/DAILY) rate. [id] is null until the referee creates a personal
+/// rate; [unitAmount] is null then and the shared rate applies.
+class RefereeBookingRateItem {
+  const RefereeBookingRateItem({
+    this.id,
+    this.sportId,
+    this.sportName,
+    this.bookingType,
+    this.unitAmount,
+    this.currency,
+    this.status,
+    this.sharedRate,
+    this.canCreate = false,
+    this.canUpdate = false,
+  });
+
+  final int? id;
+  final int? sportId;
+  final String? sportName;
+  final String? bookingType;
+  final double? unitAmount;
+  final String? currency;
+
+  /// 1 = active, 2 = inactive (personal rates only; null for shared-only).
+  final int? status;
+  final RefereeSharedBookingRate? sharedRate;
+  final bool canCreate;
+  final bool canUpdate;
+
+  bool get hasPersonalRate => id != null;
+  bool get isActive => status == null || status == 1;
+  double? get effectiveUnitAmount => unitAmount ?? sharedRate?.unitAmount;
+
+  RefereeBookingRateItem copyWith({
+    double? unitAmount,
+    int? status,
+    bool? canCreate,
+    bool? canUpdate,
+  }) {
+    return RefereeBookingRateItem(
+      id: id,
+      sportId: sportId,
+      sportName: sportName,
+      bookingType: bookingType,
+      unitAmount: unitAmount ?? this.unitAmount,
+      currency: currency,
+      status: status ?? this.status,
+      sharedRate: sharedRate,
+      canCreate: canCreate ?? this.canCreate,
+      canUpdate: canUpdate ?? this.canUpdate,
+    );
+  }
+
+  factory RefereeBookingRateItem.fromJson(Map<String, dynamic> json) =>
+      RefereeBookingRateItem(
+        id: _nullableInt(json['id']),
+        sportId: _nullableInt(json['sport_id']),
+        sportName: _stringValue(json['sport_name']),
+        bookingType: _stringValue(json['booking_type']),
+        unitAmount: _nullableDouble(json['unit_amount']),
+        currency: _stringValue(json['currency']),
+        status: _nullableInt(json['status']),
+        sharedRate: json['shared_rate'] is Map
+            ? RefereeSharedBookingRate.fromJson(
+                Map<String, dynamic>.from(json['shared_rate'] as Map),
+              )
+            : null,
+        canCreate: _boolValue(json['can_create']),
+        canUpdate: _boolValue(json['can_update']),
+      );
+}
+
+/// `GET /v1/referee/bookings/rates` response page.
+class RefereeBookingRatesPage {
+  const RefereeBookingRatesPage({
+    this.canManage = false,
+    this.personalRatesApplyTo,
+    this.quickBookingUsesSportRate,
+    this.items = const [],
+  });
+
+  final bool canManage;
+  final String? personalRatesApplyTo;
+  final bool? quickBookingUsesSportRate;
+  final List<RefereeBookingRateItem> items;
+
+  factory RefereeBookingRatesPage.fromJson(Map<String, dynamic> json) =>
+      RefereeBookingRatesPage(
+        canManage: _boolValue(json['can_manage']),
+        personalRatesApplyTo: _stringValue(json['personal_rates_apply_to']),
+        quickBookingUsesSportRate:
+            _nullableBool(json['quick_booking_uses_sport_rate']),
+        items: _listValue(json['items'] ?? json['data'])
+            .whereType<Map>()
+            .map((item) => RefereeBookingRateItem.fromJson(
+                  Map<String, dynamic>.from(item),
+                ))
+            .toList(),
+      );
+}
+
+/// One master switch of `GET /v1/referee/notification-preferences`
+/// (ids: match, tournament, team, payments, others). The API has no
+/// per-sub-preference granularity (unknown ids are rejected with 422).
+class RefereeNotificationCategory {
+  const RefereeNotificationCategory({
+    this.id,
+    this.title,
+    this.description,
+    this.isEnabled = false,
+  });
+
+  final String? id;
+  final String? title;
+  final String? description;
+  final bool isEnabled;
+
+  RefereeNotificationCategory copyWith({bool? isEnabled}) =>
+      RefereeNotificationCategory(
+        id: id,
+        title: title,
+        description: description,
+        isEnabled: isEnabled ?? this.isEnabled,
+      );
+
+  factory RefereeNotificationCategory.fromJson(Map<String, dynamic> json) =>
+      RefereeNotificationCategory(
+        id: _stringValue(json['id']),
+        title: _stringValue(json['title']),
+        description: _stringValue(json['description']),
+        isEnabled: _boolValue(json['is_enabled']),
+      );
+}
+
+/// `GET /v1/referee/notification-preferences` response page.
+class RefereeNotificationPreferencesPage {
+  const RefereeNotificationPreferencesPage({this.categories = const []});
+
+  final List<RefereeNotificationCategory> categories;
+
+  factory RefereeNotificationPreferencesPage.fromJson(
+    Map<String, dynamic> json,
+  ) =>
+      RefereeNotificationPreferencesPage(
+        categories: _listValue(json['categories'])
+            .whereType<Map>()
+            .map((item) => RefereeNotificationCategory.fromJson(
+                  Map<String, dynamic>.from(item),
+                ))
+            .toList(),
+      );
+}
+
 /// `GET /v1/referee/earnings`.
 class RefereeEarningsPage {
   const RefereeEarningsPage({

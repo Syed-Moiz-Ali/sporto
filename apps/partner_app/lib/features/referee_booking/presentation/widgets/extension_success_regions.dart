@@ -1,24 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-/// Figma 13 — extension success regions.
+/// Figma 52 — extension success regions.
 ///
-/// Mock content only (extension has no backend yet). Values match Figma 13
-/// exactly: Suresh Reddy until 10PM, Original 6PM / New 7PM, +3 hours,
-/// Total 5 hours, ₹1320 via UPI, EXT-370236.
-class ExtensionSuccessRegions {
-  const ExtensionSuccessRegions._();
+/// Every value is derived from the real extension child booking (and its
+/// parent) in bloc state; see [ExtensionSuccessScreen]. Nothing here is
+/// hardcoded sample copy: unknown values render as `—` or are omitted.
+class ExtensionSuccessData {
+  final String? refereeName;
+  final String? stayUntilLabel;
+  final String? originalEndLabel;
+  final String? newEndLabel;
+  final String? remainingLabel;
+  final String extensionHoursLabel;
+  final String totalBookedLabel;
+  final String amountPaidLabel;
+  final String paidViaLabel;
+  final String? extensionId;
+  final String? bookingRef;
+  final String sport;
 
-  static const refereeName = 'Suresh Reddy';
-  static const stayUntil = '10:00 PM';
-  static const originalEnd = '6:00 PM';
-  static const newEnd = '7:00 PM';
-  static const extensionHours = '+3 hours';
-  static const totalBooked = '5 hours';
-  static const amountPaid = '\u20B91320';
-  static const paidVia = 'UPI';
-  static const extensionId = 'EXT-370236';
-  static const bookingRef = 'REF-61307662';
+  const ExtensionSuccessData({
+    required this.refereeName,
+    required this.stayUntilLabel,
+    required this.originalEndLabel,
+    required this.newEndLabel,
+    required this.remainingLabel,
+    required this.extensionHoursLabel,
+    required this.totalBookedLabel,
+    required this.amountPaidLabel,
+    required this.paidViaLabel,
+    required this.extensionId,
+    required this.bookingRef,
+    required this.sport,
+  });
 }
 
 /// White-gradient divider (`Line 8` @50%).
@@ -31,7 +46,9 @@ const _dividerGradient = LinearGradient(
 /// r30, SOLID `#1C2026`, green hairline): 120px `#E5F4D9` @12% disc,
 /// 76px green-gradient check, 24/700 white title, 14/500 mixed subtitle.
 class ExtensionAcceptedHero extends StatelessWidget {
-  const ExtensionAcceptedHero({super.key});
+  final ExtensionSuccessData data;
+
+  const ExtensionAcceptedHero({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +110,7 @@ class ExtensionAcceptedHero extends StatelessWidget {
             TextSpan(
               children: [
                 TextSpan(
-                  text: ExtensionSuccessRegions.refereeName,
+                  text: data.refereeName ?? '',
                   style: SportoTextStyles.text(
                     size: SportoTextStyles.size14,
                     weight: SportoTextStyles.medium,
@@ -111,7 +128,7 @@ class ExtensionAcceptedHero extends StatelessWidget {
                   ),
                 ),
                 TextSpan(
-                  text: '${ExtensionSuccessRegions.stayUntil}.',
+                  text: '${data.stayUntilLabel ?? '\u2014'}.',
                   style: SportoTextStyles.text(
                     size: SportoTextStyles.size14,
                     weight: SportoTextStyles.medium,
@@ -135,7 +152,9 @@ class ExtensionAcceptedHero extends StatelessWidget {
 /// divider; end-time columns (labels 11/500 `#666666`, values 14/500
 /// white / green) with the 18x8 muted arrow.
 class ExtensionSessionCard extends StatelessWidget {
-  const ExtensionSessionCard({super.key});
+  final ExtensionSuccessData data;
+
+  const ExtensionSessionCard({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -196,7 +215,7 @@ class ExtensionSessionCard extends StatelessWidget {
                 child: _endCol(
                   context,
                   'Original End Time',
-                  ExtensionSuccessRegions.originalEnd,
+                  data.originalEndLabel ?? '\u2014',
                   Colors.white,
                 ),
               ),
@@ -209,7 +228,7 @@ class ExtensionSessionCard extends StatelessWidget {
                 child: _endCol(
                   context,
                   'New End Time',
-                  ExtensionSuccessRegions.newEnd,
+                  data.newEndLabel ?? '\u2014',
                   tokens.accentGreen,
                   right: true,
                 ),
@@ -258,7 +277,9 @@ class ExtensionSessionCard extends StatelessWidget {
 /// r20, `#2BB673` @5% fill + hairline @50%): `01:00` 36/700 white +
 /// ` hr` 12/500 white, `Remaining` 16/500 blue-gradient.
 class ExtensionRemainingCard extends StatelessWidget {
-  const ExtensionRemainingCard({super.key});
+  final ExtensionSuccessData data;
+
+  const ExtensionRemainingCard({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -279,7 +300,7 @@ class ExtensionRemainingCard extends StatelessWidget {
               TextSpan(
                 children: [
                   TextSpan(
-                    text: '01:00',
+                    text: data.remainingLabel ?? '\u2014',
                     style: SportoTextStyles.text(
                       size: 36,
                       weight: SportoTextStyles.bold,
@@ -323,7 +344,9 @@ class ExtensionRemainingCard extends StatelessWidget {
 /// pad 12, gap 4, r16, SOLID `#17191E`, green hairline) + details card
 /// (`DocCard` 350x177, pad 12, gap 14, r16, SOLID `#12161C`).
 class ExtensionScheduledDetails extends StatelessWidget {
-  const ExtensionScheduledDetails({super.key});
+  final ExtensionSuccessData data;
+
+  const ExtensionScheduledDetails({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -344,7 +367,7 @@ class ExtensionScheduledDetails extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      ExtensionSuccessRegions.bookingRef,
+                      data.bookingRef ?? '\u2014',
                       style: SportoTextStyles.text(
                         size: SportoTextStyles.size10,
                         weight: SportoTextStyles.medium,
@@ -377,7 +400,7 @@ class ExtensionScheduledDetails extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Cricket',
+                  data.sport,
                   style: SportoTextStyles.text(
                     size: SportoTextStyles.size12,
                     weight: SportoTextStyles.semiBold,
@@ -408,20 +431,17 @@ class ExtensionScheduledDetails extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 14),
-              _row(
-                  context, 'Extension', ExtensionSuccessRegions.extensionHours),
+              _row(context, 'Extension', data.extensionHoursLabel),
               const SizedBox(height: 6),
-              _row(context, 'New End Time', ExtensionSuccessRegions.stayUntil),
+              _row(context, 'New End Time', data.stayUntilLabel ?? '\u2014'),
               const SizedBox(height: 6),
-              _row(context, 'Total Booked Time',
-                  ExtensionSuccessRegions.totalBooked),
+              _row(context, 'Total Booked Time', data.totalBookedLabel),
               const SizedBox(height: 6),
-              _row(context, 'Amount Paid', ExtensionSuccessRegions.amountPaid),
+              _row(context, 'Amount Paid', data.amountPaidLabel),
               const SizedBox(height: 6),
-              _row(context, 'Paid Via', ExtensionSuccessRegions.paidVia),
+              _row(context, 'Paid Via', data.paidViaLabel),
               const SizedBox(height: 6),
-              _row(
-                  context, 'Extension ID', ExtensionSuccessRegions.extensionId),
+              _row(context, 'Extension ID', data.extensionId ?? '\u2014'),
             ],
           ),
         ),

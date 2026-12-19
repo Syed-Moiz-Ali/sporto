@@ -173,17 +173,48 @@ Future<void> _pumpLoaded(
   await tester.pump();
 }
 
-void _resetPricing() {
-  for (final slot in PricingStore.slots) {
-    slot.price = 500;
-    slot.enabled = slot.hours != 4;
-  }
+List<RefereeBookingRateItem> _pricingRates() => [
+      const RefereeBookingRateItem(
+        id: 1,
+        sportId: 1,
+        sportName: 'Cricket',
+        bookingType: 'HOURLY',
+        unitAmount: 200,
+        currency: 'INR',
+        status: 1,
+        canUpdate: true,
+      ),
+      const RefereeBookingRateItem(
+        sportId: 1,
+        sportName: 'Cricket',
+        bookingType: 'DAILY',
+        currency: 'INR',
+        sharedRate: RefereeSharedBookingRate(
+          source: 'SPORT',
+          unitAmount: 1400,
+        ),
+        canCreate: true,
+      ),
+      const RefereeBookingRateItem(
+        id: 2,
+        sportId: 2,
+        sportName: 'Football',
+        bookingType: 'HOURLY',
+        unitAmount: 300,
+        currency: 'INR',
+        status: 2,
+        canUpdate: true,
+      ),
+    ];
+
+Widget _pricingScreen({PricingRateSaver? saver}) {
+  return MyPricingScreen(
+    ratesLoader: () async => _pricingRates(),
+    rateSaver: saver,
+  );
 }
 
 void main() {
-  setUp(_resetPricing);
-  tearDown(_resetPricing);
-
   group('Profile (91/95)', () {
     testWidgets('renders real header, stats, wallet pill and menu rows',
         (tester) async {
@@ -792,48 +823,65 @@ void main() {
     });
   });
 
-  group('My Pricing (111-113)', () {
-    testWidgets('renders existing in-memory slots and toggles', (tester) async {
-      await _pumpLoaded(tester, const MyPricingScreen());
+  group('My Pricing (111-113, rates API)', () {
+    testWidgets('renders API rate rows and toggles save via saver',
+        (tester) async {
+      final saves = <(RefereeBookingRateItem, double?, int?)>[];
+      await _pumpLoaded(
+        tester,
+        _pricingScreen(
+          saver: (item, amount, status) async {
+            saves.add((item, amount, status));
+          },
+        ),
+      );
 
       expect(find.text('My Pricing'), findsOneWidget);
-      for (final slot in PricingStore.slots) {
-        expect(find.text(slot.title), findsOneWidget);
-      }
-      expect(find.text('₹500'), findsNWidgets(5));
+      expect(find.text('Cricket Hourly'), findsOneWidget);
+      expect(find.text('Cricket Daily'), findsOneWidget);
+      expect(find.text('Football Hourly'), findsOneWidget);
+      expect(find.text('₹200'), findsOneWidget);
+      expect(find.text('₹1,400'), findsOneWidget);
+      expect(find.text('₹300'), findsOneWidget);
 
       expect(
         tester.getSize(find.byKey(const ValueKey('pricing_back'))).height,
         greaterThanOrEqualTo(44),
       );
-      for (final slot in PricingStore.slots) {
-        expect(
-          tester
-              .getSize(find.byKey(ValueKey('pricing_toggle_${slot.hours}')))
-              .height,
-          greaterThanOrEqualTo(44),
-          reason: slot.title,
-        );
-      }
+      expect(
+        tester
+            .getSize(find.byKey(const ValueKey('pricing_toggle_1_HOURLY')))
+            .height,
+        greaterThanOrEqualTo(44),
+      );
+      expect(
+          find.byKey(const ValueKey('pricing_toggle_1_DAILY')), findsNothing);
 
-      expect(PricingStore.slots.first.enabled, isTrue);
-      await tester.tap(find.byKey(const ValueKey('pricing_toggle_1')));
+      await tester.tap(find.byKey(const ValueKey('pricing_toggle_1_HOURLY')));
       await tester.pump();
-      expect(PricingStore.slots.first.enabled, isFalse);
-      await tester.tap(find.byKey(const ValueKey('pricing_toggle_1')));
+      expect(saves.single.$3, 2);
+      await tester.tap(find.byKey(const ValueKey('pricing_toggle_1_HOURLY')));
       await tester.pump();
-      expect(PricingStore.slots.first.enabled, isTrue);
+      expect(saves.last.$3, 1);
     });
 
-    testWidgets('edit sheet matches Figma and saves local price',
+    testWidgets('edit sheet matches Figma and saves amount via saver',
         (tester) async {
-      await _pumpLoaded(tester, const MyPricingScreen());
+      final saves = <(RefereeBookingRateItem, double?, int?)>[];
+      await _pumpLoaded(
+        tester,
+        _pricingScreen(
+          saver: (item, amount, status) async {
+            saves.add((item, amount, status));
+          },
+        ),
+      );
 
-      await tester.tap(find.byKey(const ValueKey('pricing_card_1')));
+      await tester.tap(find.byKey(const ValueKey('pricing_card_1_HOURLY')));
       await tester.pumpAndSettle();
 
       expect(find.text('Edit Price'), findsOneWidget);
-      expect(find.text('1 Hour Slot'), findsWidgets);
+      expect(find.text('Cricket Hourly'), findsWidgets);
       expect(find.text('Enter Price'), findsOneWidget);
       expect(find.text('Submit'), findsOneWidget);
       expect(
@@ -851,19 +899,61 @@ void main() {
       );
       await tester.tap(find.byKey(const ValueKey('pricing_submit')));
       await tester.pumpAndSettle();
-      expect(PricingStore.slots.first.price, 750);
+      expect(saves.single.$1.id, 1);
+      expect(saves.single.$2, 750);
       expect(find.text('₹750'), findsOneWidget);
+
+      saves.clear();
+      await tester.tap(find.byKey(const ValueKey('pricing_card_1_DAILY')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('pricing_price_field')),
+        '1500',
+      );
+      await tester.tap(find.byKey(const ValueKey('pricing_submit')));
+      await tester.pumpAndSettle();
+      expect(saves.single.$1.id, isNull);
+      expect(saves.single.$2, 1500);
     });
 
-    testWidgets('edit sheet closes without changing price', (tester) async {
-      await _pumpLoaded(tester, const MyPricingScreen());
-      await tester.tap(find.byKey(const ValueKey('pricing_card_1')));
+    testWidgets('edit sheet closes without saving', (tester) async {
+      final saves = <(RefereeBookingRateItem, double?, int?)>[];
+      await _pumpLoaded(
+        tester,
+        _pricingScreen(
+          saver: (item, amount, status) async {
+            saves.add((item, amount, status));
+          },
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('pricing_card_1_HOURLY')));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const ValueKey('pricing_close')));
       await tester.pumpAndSettle();
       expect(find.text('Edit Price'), findsNothing);
-      expect(PricingStore.slots.first.price, 500);
+      expect(saves, isEmpty);
+      expect(find.text('₹200'), findsOneWidget);
+    });
+
+    testWidgets('shows error and retries through rates loader', (tester) async {
+      var calls = 0;
+      await _pumpLoaded(
+        tester,
+        MyPricingScreen(
+          ratesLoader: () async {
+            calls++;
+            if (calls == 1) throw Exception('offline');
+            return _pricingRates();
+          },
+          rateSaver: (_, __, ___) async {},
+        ),
+      );
+      expect(find.text('Unable to load pricing'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('pricing_retry')));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Cricket Hourly'), findsOneWidget);
     });
   });
 
@@ -896,7 +986,7 @@ void main() {
             ]),
           ),
         ),
-        const MyPricingScreen(),
+        _pricingScreen(),
       ];
 
       for (final size in const [Size(390, 844), Size(360, 800)]) {
@@ -1025,7 +1115,7 @@ void main() {
     });
 
     testWidgets('111 my pricing 390', (tester) async {
-      await pumpGolden(tester, const MyPricingScreen());
+      await pumpGolden(tester, _pricingScreen());
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('goldens/111_my_pricing_390.png'),

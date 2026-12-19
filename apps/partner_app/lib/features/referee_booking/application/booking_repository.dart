@@ -6,14 +6,47 @@ import 'booking_models.dart';
 
 /// Repository contract for the referee-booking flow.
 ///
-/// The mock implementation below returns hardcoded data with a random delay so
-/// loading states can be exercised. A real API implementation can replace it
-/// without changing the bloc or the screens.
+/// [ApiBookingRepository] is the production implementation (partner
+/// booking APIs). [MockBookingRepository] exists for tests/goldens only;
+/// it is never wired in the router.
 abstract class BookingRepository {
   Future<List<Booking>> fetchBookings();
   Future<List<Sport>> fetchSports();
-  Future<List<Location>> searchLocations(String query);
+
+  /// Last-assigned referees (overview "Last Assigned" section).
   Future<List<Referee>> fetchReferees();
+
+  /// Eligible referees for a slot (`GET /referee-bookings/referees`).
+  Future<List<Referee>> discoverReferees({
+    required int sportId,
+    required String bookingType,
+    required String bookingDate,
+    required String startTime,
+    required int durationMinutes,
+    required String venueName,
+    required String city,
+  });
+
+  /// Exact price for a slot (`POST /referee-bookings/quote`).
+  Future<BookingQuote> fetchQuote({
+    required int sportId,
+    required String bookingMethod,
+    required String bookingType,
+    required String bookingDate,
+    required String startTime,
+    required int durationMinutes,
+    required String venueName,
+    required String city,
+    int? refereeId,
+  });
+
+  Future<Booking> getBooking(String bookingId);
+
+  /// Creates the linked extension booking for [bookingId]
+  /// (`POST /referee-bookings/{id}/extend`); the returned booking is in
+  /// PENDING_PAYMENT and must be paid via [payBooking].
+  Future<Booking> extendBooking(String bookingId, int additionalHours);
+
   Future<Booking> confirmBooking(Booking draft);
   Future<void> payBooking(String bookingId, Payment method);
   Future<void> submitReview(String bookingId, Rating rating);
@@ -110,23 +143,83 @@ class MockBookingRepository implements BookingRepository {
   }
 
   @override
-  Future<List<Location>> searchLocations(String query) async {
+  Future<List<Referee>> discoverReferees({
+    required int sportId,
+    required String bookingType,
+    required String bookingDate,
+    required String startTime,
+    required int durationMinutes,
+    required String venueName,
+    required String city,
+  }) =>
+      fetchReferees();
+
+  @override
+  Future<BookingQuote> fetchQuote({
+    required int sportId,
+    required String bookingMethod,
+    required String bookingType,
+    required String bookingDate,
+    required String startTime,
+    required int durationMinutes,
+    required String venueName,
+    required String city,
+    int? refereeId,
+  }) async {
     await _delay();
-    const all = [
-      Location(
-          id: 'l1', venue: 'KPHB Indoor Stadium', area: 'Kompally, Hyderabad'),
-      Location(
-          id: 'l2', venue: 'Kompally Turf Arena', area: 'Kompally, Hyderabad'),
-      Location(
-          id: 'l3', venue: 'Kondapur Sports Park', area: 'Kondapur, Hyderabad'),
-    ];
-    final q = query.trim().toLowerCase();
-    if (q.isEmpty) return all;
-    return all
-        .where((l) =>
-            l.venue.toLowerCase().contains(q) ||
-            l.area.toLowerCase().contains(q))
-        .toList();
+    final fee = 200.0 * durationMinutes / 60;
+    final platform = (fee * 0.001 * 100).round() / 100;
+    return BookingQuote(
+      refereeFee: fee,
+      platformFee: platform,
+      total: fee + platform,
+    );
+  }
+
+  @override
+  Future<Booking> getBooking(String bookingId) async {
+    await _delay();
+    return Booking(
+      id: bookingId,
+      status: BookingStatus.ongoing,
+      refereeName: 'Suresh Reddy',
+      sport: 'Cricket',
+      level: 3,
+      durationLabel: '2 Hours',
+      dateLabel: '15 Dec 2026',
+      timeLabel: '5:00 PM',
+      price: 400.4,
+      venue: 'Kompally Turf Arena',
+      refereeFee: 400,
+      platformFee: 0.4,
+      durationMinutes: 120,
+      scheduledStartAt: '2026-12-15T17:00:00+05:30',
+      scheduledEndAt: '2026-12-15T19:00:00+05:30',
+    );
+  }
+
+  @override
+  Future<Booking> extendBooking(String bookingId, int additionalHours) async {
+    await _delay();
+    final fee = 200.0 * additionalHours;
+    final platform = (fee * 0.001 * 100).round() / 100;
+    return Booking(
+      id: 'EXT-$bookingId',
+      status: BookingStatus.upcoming,
+      refereeName: 'Suresh Reddy',
+      sport: 'Cricket',
+      level: 3,
+      durationLabel: '$additionalHours Hours',
+      dateLabel: '15 Dec 2026',
+      timeLabel: '7:00 PM',
+      price: fee + platform,
+      venue: 'Kompally Turf Arena',
+      refereeFee: fee,
+      platformFee: platform,
+      durationMinutes: additionalHours * 60,
+      scheduledStartAt: '2026-12-15T19:00:00+05:30',
+      scheduledEndAt: '2026-12-15T22:00:00+05:30',
+    );
   }
 
   @override
@@ -214,46 +307,106 @@ class ApiBookingRepository implements BookingRepository {
 
   @override
   Future<List<Sport>> fetchSports() async {
-    try {
-      final sports = await remote.getTournamentSportsData();
-      if (sports.isNotEmpty) {
-        return sports
-            .map((sport) => Sport(id: '${sport.id}', name: sport.name))
-            .toList();
-      }
-    } catch (_) {}
-    return const [
-      Sport(id: '1', name: 'Cricket'),
-      Sport(id: '2', name: 'Football'),
-    ];
+    // Real catalogue from the partner sports endpoint. No fabricated
+    // fallback: errors propagate so the UI can show an honest retry state.
+    final sports = await remote.getTournamentSportsData();
+    return sports
+        .map((sport) => Sport(id: '${sport.id}', name: sport.name))
+        .toList();
   }
 
   @override
-  Future<List<Location>> searchLocations(String query) async {
-    const all = [
-      Location(
-        id: 'l1',
-        venue: 'KPHB Indoor Stadium',
-        area: 'Kompally, Hyderabad',
+  Future<List<Referee>> discoverReferees({
+    required int sportId,
+    required String bookingType,
+    required String bookingDate,
+    required String startTime,
+    required int durationMinutes,
+    required String venueName,
+    required String city,
+  }) async {
+    final page = await remote.discoverAvailableReferees(
+      sportId: sportId,
+      bookingMethod: 'QUICK',
+      bookingType: bookingType,
+      bookingDate: bookingDate,
+      startTime: startTime,
+      durationMinutes: durationMinutes,
+      city: city,
+      venueName: venueName,
+    );
+    return page.items.map((ref) {
+      final sportName = ref.sports
+          .where((s) => s.id == sportId)
+          .map((s) => s.name)
+          .firstOrNull;
+      final fee = double.tryParse(ref.price.refereeFee ?? '') ??
+          (double.tryParse(ref.unitAmount ?? '') ?? 0) * durationMinutes / 60;
+      return Referee(
+        id: '${ref.refereeId}',
+        name: ref.displayName,
+        sport:
+            sportName ?? (ref.sports.isNotEmpty ? ref.sports.first.name : ''),
+        level: 0,
+        rating: ref.ratingAverage ?? 0,
+        matches: ref.matchesHandledCount ?? 0,
+        pricePerMatch: fee,
+        distanceKm: ref.distanceKm,
+        experienceYears: ref.experienceYears,
+        available: ref.available,
+      );
+    }).toList();
+  }
+
+  @override
+  Future<BookingQuote> fetchQuote({
+    required int sportId,
+    required String bookingMethod,
+    required String bookingType,
+    required String bookingDate,
+    required String startTime,
+    required int durationMinutes,
+    required String venueName,
+    required String city,
+    int? refereeId,
+  }) async {
+    final quote = await remote.calculateBookingQuote(
+      PartnerBookingQuoteRequest(
+        sportId: sportId,
+        bookingMethod: bookingMethod,
+        bookingType: bookingType,
+        bookingDate: bookingDate,
+        startTime: startTime,
+        durationMinutes: durationMinutes,
+        venueName: venueName,
+        city: city,
+        refereeId: refereeId,
       ),
-      Location(
-        id: 'l2',
-        venue: 'Kompally Turf Arena',
-        area: 'Kompally, Hyderabad',
-      ),
-      Location(
-        id: 'l3',
-        venue: 'Kondapur Sports Park',
-        area: 'Kondapur, Hyderabad',
-      ),
-    ];
-    final q = query.trim().toLowerCase();
-    if (q.isEmpty) return all;
-    return all
-        .where((l) =>
-            l.venue.toLowerCase().contains(q) ||
-            l.area.toLowerCase().contains(q))
-        .toList();
+    );
+    return BookingQuote(
+      refereeFee: double.tryParse(quote.refereeFee ?? '') ?? 0,
+      platformFee: double.tryParse(quote.platformFee ?? '') ?? 0,
+      total: double.tryParse(quote.totalAmount ?? '') ?? 0,
+      currency: quote.currency ?? 'INR',
+    );
+  }
+
+  @override
+  Future<Booking> getBooking(String bookingId) async {
+    final booking = await remote.getPartnerBooking(bookingId);
+    return _toBooking(booking);
+  }
+
+  @override
+  Future<Booking> extendBooking(
+    String bookingId,
+    int additionalHours,
+  ) async {
+    final booking = await remote.extendPartnerBooking(
+      bookingId,
+      additionalHours: additionalHours,
+    );
+    return _toBooking(booking);
   }
 
   @override
@@ -320,19 +473,30 @@ class ApiBookingRepository implements BookingRepository {
   Booking _toBooking(PartnerBooking booking) {
     final raw = booking.raw;
     final status = _status(booking);
+    final durationMinutes = (raw['duration_minutes'] as num?)?.toInt() ??
+        int.tryParse('${raw['duration_minutes'] ?? ''}');
     return Booking(
       id: '${booking.id}',
       status: status,
       refereeName: raw['referee_name']?.toString() ??
           raw['selected_referee_name']?.toString() ??
           'Awaiting referee',
-      sport: raw['sport_name']?.toString() ?? 'Cricket',
+      sport: raw['sport_name']?.toString() ?? '',
       level: 3,
-      durationLabel: '${raw['duration_minutes'] ?? 120} min',
+      durationLabel: durationMinutes != null
+          ? (durationMinutes % 60 == 0
+              ? '${durationMinutes ~/ 60} Hour${durationMinutes == 60 ? '' : 's'}'
+              : '$durationMinutes min')
+          : '',
       dateLabel: raw['booking_date']?.toString() ?? '',
       timeLabel: raw['start_time']?.toString() ?? '',
       price: double.tryParse(booking.totalAmount ?? '') ?? 0,
-      venue: raw['venue_name']?.toString() ?? 'Venue',
+      venue: raw['venue_name']?.toString() ?? '',
+      refereeFee: double.tryParse('${raw['referee_fee'] ?? ''}'),
+      platformFee: double.tryParse('${raw['platform_fee'] ?? ''}'),
+      durationMinutes: durationMinutes,
+      scheduledStartAt: raw['scheduled_start_at']?.toString(),
+      scheduledEndAt: raw['scheduled_end_at']?.toString(),
     );
   }
 

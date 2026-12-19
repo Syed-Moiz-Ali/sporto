@@ -100,7 +100,23 @@ void main() {
     await settle(tester);
   }
 
-  testWidgets('Quick Book flow: sport -> location -> schedule -> confirm -> payment -> success',
+  /// Enters a venue through the manual entry sheet (both the GPS field
+  /// and the search field open it; there is no venue catalogue API).
+  Future<void> enterVenue(WidgetTester tester) async {
+    await tap(tester, find.text('Use My Current Location'));
+    await tester.enterText(
+      find.byKey(const ValueKey('venue_name_field')),
+      'KPHB Indoor Stadium',
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('venue_area_field')),
+      'Kompally, Hyderabad',
+    );
+    await tap(tester, find.byKey(const ValueKey('venue_submit')));
+  }
+
+  testWidgets(
+      'Quick Book flow: sport -> location -> schedule -> confirm -> payment -> success',
       (tester) async {
     await start(tester);
     expect(find.byType(SelectSportScreen), findsOneWidget);
@@ -109,7 +125,7 @@ void main() {
     await tap(tester, find.text('Cricket'));
     expect(find.byType(BookingLocationScreen), findsOneWidget);
 
-    await tap(tester, find.text('Use My Current Location'));
+    await enterVenue(tester);
     expect(find.text('Kompally, Hyderabad'), findsWidgets);
 
     await tap(tester, find.text('Confirm & Continue'));
@@ -129,7 +145,9 @@ void main() {
     await tap(tester, find.text('Proceed To Booking'));
     expect(find.byType(PaymentScreen), findsOneWidget);
 
-    await tap(tester, find.text('Pay \u20B91385'));
+    // Amount now derives from the created booking state (mock price ₹400),
+    // not a hardcoded ₹1385. See partner_flow_payment_test.dart.
+    await tap(tester, find.textContaining('Pay \u20B9'));
     expect(find.byType(BookingSuccessScreen), findsOneWidget);
     expect(find.text('REFEREE FOUND!'), findsOneWidget);
 
@@ -141,7 +159,7 @@ void main() {
       (tester) async {
     await start(tester);
     await tap(tester, find.text('Cricket'));
-    await tap(tester, find.text('Use My Current Location'));
+    await enterVenue(tester);
     await tap(tester, find.text('Confirm & Continue'));
     await tap(tester, find.text('Confirm & Continue'));
 
@@ -156,20 +174,22 @@ void main() {
     await tap(tester, find.text('Book This Referee'));
     expect(find.byType(BookingSummaryScreen), findsOneWidget);
 
-    await tap(tester, find.text('Confirm & Pay \u20B91440'));
+    await tap(tester, find.text('Confirm & Pay \u20B9200.2'));
     expect(find.byType(PaymentScreen), findsOneWidget);
-    // choose-referee branch → referee summary + ₹1440
-    expect(find.text('Vijay Mohan'), findsWidgets);
+    // Choose-referee branch: the tapped referee is in state
+    // (selectedReferee), so Payment shows their header and the total
+    // from the live quote (mock: 1h fee 200 + 0.2 platform = 200.2).
+    expect(find.text('Suresh Reddy'), findsWidgets);
+    expect(find.text('\u20B9200.2'), findsWidgets);
 
-    await tap(tester, find.text('Pay \u20B91440'));
+    await tap(tester, find.textContaining('Pay \u20B9'));
     expect(find.byType(BookingSuccessScreen), findsOneWidget);
     expect(find.text('BOOKING CONFIRMED!'), findsOneWidget);
 
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Booking list -> details -> rate & review',
-      (tester) async {
+  testWidgets('Booking list -> details -> rate & review', (tester) async {
     await start(tester);
     expect(find.byType(SelectSportScreen), findsOneWidget);
     await tester.pumpWidget(MaterialApp.router(

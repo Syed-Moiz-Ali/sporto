@@ -1,22 +1,22 @@
-import '../../../../application/booking_bloc.dart';
+import '../../../application/booking_bloc.dart';
 
-/// Amounts shown on Confirm / Payment, derived ONLY from bloc state.
+/// Amounts shown on Confirm / Payment, derived ONLY from real API values
+/// in bloc state:
 ///
-/// There is no quote endpoint in [BookingRepository] today, so the only
-/// money values the state actually carries are:
-/// * [BookingState.bookingDetails] `price` — the created booking's total
-///   (API `totalAmount`; mock create returns a fixed price). Authoritative
-///   once the booking exists.
-/// * [BookingState.selectedReferee] `pricePerMatch` — the referee fee basis
-///   on the direct/choose branch before creation.
+/// * [BookingState.quote] — the live quote from
+///   `POST /v1/partner/referee-bookings/quote` (exact fee split).
+/// * [BookingState.bookingDetails] fees — `referee_fee` / `platform_fee`
+///   mapped from the created booking response.
+/// * [BookingState.selectedReferee] `pricePerMatch` — the discover price
+///   for the requested slot (referee fee basis only; platform fee and
+///   total stay unknown until a quote/booking exists).
 ///
-/// Platform fee is 10% in every Figma frame (₹350+₹35, ₹400+₹40, ₹1200+₹120).
-/// When neither source exists the result is `null` and the UI must show an
-/// honest placeholder instead of inventing a number.
+/// Nothing is assumed (the live platform fee is 10 bps, not 10%). Unknown
+/// values are `null` and the UI shows an honest `—`.
 class PfAmounts {
-  final double refereeFee;
-  final double platformFee;
-  final double total;
+  final double? refereeFee;
+  final double? platformFee;
+  final double? total;
 
   const PfAmounts({
     required this.refereeFee,
@@ -24,12 +24,14 @@ class PfAmounts {
     required this.total,
   });
 
-  String get refereeFeeLabel => pfRupees(refereeFee);
-  String get platformFeeLabel => pfRupees(platformFee);
-  String get totalLabel => pfRupees(total);
+  String get refereeFeeLabel =>
+      refereeFee == null ? '\u2014' : pfRupees(refereeFee!);
+  String get platformFeeLabel =>
+      platformFee == null ? '\u2014' : pfRupees(platformFee!);
+  String get totalLabel => total == null ? '\u2014' : pfRupees(total!);
 }
 
-/// `₹385` for whole values, `₹363.64` otherwise (no trailing-zero noise).
+/// `₹385` for whole values, `₹400.40` otherwise (no trailing-zero noise).
 String pfRupees(double value) {
   final rounded = (value * 100).round() / 100;
   if (rounded == rounded.roundToDouble()) {
@@ -43,28 +45,30 @@ String pfRupees(double value) {
   return '\u20B9$text';
 }
 
-double _round2(double value) => (value * 100).round() / 100;
-
 /// State-derived amounts, or `null` when no money value exists yet.
 PfAmounts? pfAmountsFromState(BookingState state) {
-  final bookedTotal = state.bookingDetails?.price;
-  if (bookedTotal != null && bookedTotal > 0) {
-    // booking.price is the TOTAL (API totalAmount). Split out the 10%
-    // platform fee so the rows always sum back to the charged total.
-    final referee = _round2(bookedTotal / 1.1);
+  final quote = state.quote;
+  if (quote != null) {
     return PfAmounts(
-      refereeFee: referee,
-      platformFee: _round2(bookedTotal - referee),
-      total: bookedTotal,
+      refereeFee: quote.refereeFee,
+      platformFee: quote.platformFee,
+      total: quote.total,
+    );
+  }
+  final booked = state.bookingDetails;
+  if (booked != null && booked.price > 0) {
+    return PfAmounts(
+      refereeFee: booked.refereeFee,
+      platformFee: booked.platformFee,
+      total: booked.price,
     );
   }
   final feeBasis = state.selectedReferee?.pricePerMatch;
   if (feeBasis != null && feeBasis > 0) {
-    final platform = _round2(feeBasis * 0.10);
     return PfAmounts(
       refereeFee: feeBasis,
-      platformFee: platform,
-      total: _round2(feeBasis + platform),
+      platformFee: null,
+      total: null,
     );
   }
   return null;

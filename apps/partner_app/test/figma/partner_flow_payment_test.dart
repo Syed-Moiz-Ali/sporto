@@ -31,7 +31,83 @@ class _FakeRepo implements BookingRepository {
       const [Sport(id: '1', name: 'Cricket')];
 
   @override
-  Future<List<Location>> searchLocations(String query) async => const [];
+  Future<List<Referee>> discoverReferees({
+    required int sportId,
+    required String bookingType,
+    required String bookingDate,
+    required String startTime,
+    required int durationMinutes,
+    required String venueName,
+    required String city,
+  }) async =>
+      const [];
+
+  @override
+  Future<BookingQuote> fetchQuote({
+    required int sportId,
+    required String bookingMethod,
+    required String bookingType,
+    required String bookingDate,
+    required String startTime,
+    required int durationMinutes,
+    required String venueName,
+    required String city,
+    int? refereeId,
+  }) async {
+    // Deterministic fake quote: direct branch mirrors the seeded referee
+    // fee (400 + 40), quick mirrors the created-booking total (350 + 35).
+    if (refereeId != null) {
+      return const BookingQuote(refereeFee: 400, platformFee: 40, total: 440);
+    }
+    return const BookingQuote(refereeFee: 350, platformFee: 35, total: 385);
+  }
+
+  @override
+  Future<Booking> getBooking(String bookingId) async {
+    return Booking(
+      id: bookingId,
+      status: BookingStatus.ongoing,
+      refereeName: 'Suresh Reddy',
+      sport: 'Cricket',
+      level: 3,
+      durationLabel: '2 Hours',
+      dateLabel: '2026-08-24',
+      timeLabel: '17:00',
+      price: 400.4,
+      venue: 'Kompally Turf Arena',
+      refereeFee: 400,
+      platformFee: 0.4,
+      durationMinutes: 120,
+      scheduledStartAt: '2026-08-24T17:00:00+05:30',
+      scheduledEndAt: '2026-08-24T19:00:00+05:30',
+    );
+  }
+
+  String? extendedBookingId;
+  int? extendedHours;
+
+  @override
+  Future<Booking> extendBooking(String bookingId, int additionalHours) async {
+    extendedBookingId = bookingId;
+    extendedHours = additionalHours;
+    return const Booking(
+      id: '99',
+      status: BookingStatus.upcoming,
+      refereeName: 'Suresh Reddy',
+      sport: 'Cricket',
+      level: 3,
+      durationLabel: '3 Hours',
+      dateLabel: '2026-08-24',
+      timeLabel: '19:00',
+      price: 600.6,
+      venue: 'Kompally Turf Arena',
+      refereeFee: 600,
+      platformFee: 0.6,
+      durationMinutes: 180,
+      scheduledStartAt: '2026-08-24T19:00:00+05:30',
+      scheduledEndAt: '2026-08-24T22:00:00+05:30',
+    );
+  }
 
   @override
   Future<List<Referee>> fetchReferees() async => const [];
@@ -73,6 +149,11 @@ class _FakeRepo implements BookingRepository {
       timeLabel: startTime,
       price: createdPrice,
       venue: venueName,
+      refereeFee: 400,
+      platformFee: 0.4,
+      durationMinutes: durationMinutes,
+      scheduledStartAt: '2026-08-24T17:00:00+05:30',
+      scheduledEndAt: '2026-08-24T19:00:00+05:30',
     );
   }
 }
@@ -91,6 +172,7 @@ const _suresh = Referee(
 BookingBloc _bloc(_FakeRepo repo) {
   final bloc = BookingBloc(repo);
   bloc
+    ..add(const BookingLoad())
     ..add(const BookingSelectSport(Sport(id: '1', name: 'Cricket')))
     ..add(const BookingSelectLocation(Location(
       id: 'l1',
@@ -124,7 +206,7 @@ GoRouter _router({String initial = '/book-referee/confirm'}) => GoRouter(
             builder: (c, s) => const PaymentScreen()),
         GoRoute(
             path: '/book-referee/payment-extension',
-            builder: (c, s) => const PaymentScreen(isExtensionMock: true)),
+            builder: (c, s) => const PaymentScreen(isExtension: true)),
         GoRoute(
             path: '/book-referee/success',
             builder: (c, s) => const BookingSuccessScreen()),
@@ -195,6 +277,18 @@ Future<void> _pumpPlain(
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 50));
   await tester.pump();
+  // Deterministic goldens: the referee avatar asset must be rasterized
+  // before capture (same precache as _pumpRouter).
+  await tester.runAsync(() async {
+    await precacheImage(
+      const AssetImage(
+        'assets/referee_booking/images/avatar_referee.png',
+        package: 'ui_kit',
+      ),
+      tester.element(find.byType(MaterialApp)),
+    );
+  });
+  await tester.pump();
 }
 
 Future<void> _settle(WidgetTester tester) async {
@@ -205,7 +299,7 @@ Future<void> _settle(WidgetTester tester) async {
 
 void main() {
   group('Confirm Booking (Figma 11 quick / 33 direct)', () {
-    testWidgets('quick: venue, location strip, dashed breakdown before quote',
+    testWidgets('quick: venue, location strip, live quote breakdown',
         (tester) async {
       final repo = _FakeRepo();
       await _pumpRouter(tester, _bloc(repo));
@@ -221,9 +315,10 @@ void main() {
       expect(find.text('Payment'), findsOneWidget);
       expect(find.text('Referee Fee'), findsOneWidget);
       expect(find.text('Platform Fee'), findsOneWidget);
-      // No quote exists before creation: honest dashes, no invented ₹350.
-      expect(find.text('\u2014'), findsWidgets);
-      expect(find.textContaining('350'), findsNothing);
+      // Live quote (fake) loaded on entry drives the breakdown.
+      expect(find.text('\u20B9350'), findsOneWidget);
+      expect(find.text('\u20B935'), findsOneWidget);
+      expect(find.text('\u20B9385'), findsOneWidget);
       expect(find.text('Proceed To Booking'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -372,42 +467,54 @@ void main() {
   group('Extension payment + success (Figma 51/52)', () {
     testWidgets('extension payment shows breakdown then navigates to success',
         (tester) async {
-      await _pumpRouter(tester, _bloc(_FakeRepo()),
+      final repo = _FakeRepo();
+      final bloc = _bloc(repo);
+      await _seedBooking(tester, bloc);
+      await _pumpRouter(tester, bloc,
           initial: '/book-referee/payment-extension');
 
       expect(find.text('Pay For Extension'), findsOneWidget);
       expect(find.text('Extension Time'), findsOneWidget);
       expect(find.text('Referee Fee x 3'), findsOneWidget);
-      expect(find.text('Platform Fee 10%'), findsOneWidget);
-      expect(find.text('\u20B91320'), findsWidgets);
+      expect(find.text('Platform Fee'), findsOneWidget);
+      // Parent rate 400/2h -> x3h = 600 (+0.6 platform) = 600.6.
+      expect(find.text('\u20B9600.6'), findsWidgets);
       expect(find.text('Credit Card'), findsOneWidget);
       expect(find.text('G Pay'), findsOneWidget);
       expect(find.text('Add UPI'), findsOneWidget);
       expect(find.text('Add New Wallet'), findsOneWidget);
-      expect(find.text('Pay \u20B91320'), findsOneWidget);
+      expect(find.text('Pay \u20B9600.6'), findsOneWidget);
 
-      await tester.ensureVisible(find.text('Pay \u20B91320'));
-      await tester.tap(find.text('Pay \u20B91320'));
-      await tester.pump(const Duration(milliseconds: 700));
+      await tester.ensureVisible(find.text('Pay \u20B9600.6'));
+      await tester.tap(find.text('Pay \u20B9600.6'));
       await _settle(tester);
 
+      expect(repo.extendedHours, 3);
+      expect(repo.extendedBookingId, 'REF-61307662');
+      expect(repo.paidBookingId, '99');
       expect(find.byType(ExtensionSuccessScreen), findsOneWidget);
       expect(find.text('YOUR BOOKING HAS BEEN ACCEPTED'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('extension success shows Figma 52 regions', (tester) async {
-      await _pumpPlain(
-          tester, _bloc(_FakeRepo()), const ExtensionSuccessScreen());
+    testWidgets('extension success shows real child booking values',
+        (tester) async {
+      final repo = _FakeRepo();
+      final bloc = _bloc(repo);
+      await _seedBooking(tester, bloc);
+      final child = await repo.extendBooking('REF-61307662', 3);
+      bloc.add(BookingSetExtensionBooking(child, paidVia: 'Wallet'));
+      await _pumpPlain(tester, bloc, const ExtensionSuccessScreen());
 
       expect(find.text('YOUR BOOKING HAS BEEN ACCEPTED'), findsOneWidget);
       await tester.ensureVisible(find.text('Session Extended!'));
       await tester.pumpAndSettle();
       expect(find.text('Session Extended!'), findsOneWidget);
-      await tester.ensureVisible(find.text('EXT-370236'));
+      await tester.ensureVisible(find.text('99'));
       await tester.pumpAndSettle();
-      expect(find.text('EXT-370236'), findsOneWidget);
-      expect(find.textContaining('1320'), findsWidgets);
+      expect(find.text('99'), findsOneWidget);
+      expect(find.textContaining('600.6'), findsWidgets);
+      expect(find.text('Wallet'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });
@@ -442,8 +549,7 @@ void main() {
         (tester) async {
       for (final size in sizes) {
         final bloc = _bloc(_FakeRepo());
-        await _pumpPlain(
-            tester, bloc, const PaymentScreen(isExtensionMock: true),
+        await _pumpPlain(tester, bloc, const PaymentScreen(isExtension: true),
             size: size);
         expect(tester.takeException(), isNull,
             reason: 'extension payment overflow at $size');
@@ -488,8 +594,9 @@ void main() {
     });
 
     testWidgets('pf extension payment', (tester) async {
-      await _pumpPlain(tester, _bloc(_FakeRepo()),
-          const PaymentScreen(isExtensionMock: true));
+      final bloc = _bloc(_FakeRepo()..createdRefereeName = 'Suresh Reddy');
+      await _seedBooking(tester, bloc);
+      await _pumpPlain(tester, bloc, const PaymentScreen(isExtension: true));
       await expectLater(
         find.byType(PaymentScreen),
         matchesGoldenFile('partner_flow_goldens/pf_extension_payment_390.png'),
@@ -497,8 +604,12 @@ void main() {
     });
 
     testWidgets('pf extension success', (tester) async {
-      await _pumpPlain(
-          tester, _bloc(_FakeRepo()), const ExtensionSuccessScreen());
+      final repo = _FakeRepo();
+      final bloc = _bloc(repo);
+      await _seedBooking(tester, bloc);
+      final child = await repo.extendBooking('REF-61307662', 3);
+      bloc.add(BookingSetExtensionBooking(child, paidVia: 'Wallet'));
+      await _pumpPlain(tester, bloc, const ExtensionSuccessScreen());
       await expectLater(
         find.byType(ExtensionSuccessScreen),
         matchesGoldenFile('partner_flow_goldens/pf_extension_success_390.png'),

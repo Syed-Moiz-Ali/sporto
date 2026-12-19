@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:partner_app/features/referee_booking/application/booking_bloc.dart';
+import 'package:partner_app/features/referee_booking/application/booking_models.dart';
 import 'package:partner_app/features/referee_booking/application/booking_repository.dart';
 import 'package:partner_app/features/referee_booking/presentation/screens/booking_details_screen.dart';
 import 'package:partner_app/features/referee_booking/presentation/screens/booking_success_screen.dart';
@@ -28,7 +29,8 @@ void main() {
         debugShowCheckedModeBanner: false,
         theme: SportoTheme.darkTheme,
         home: BlocProvider<BookingBloc>(
-          create: (_) => bloc ?? BookingBloc(MockBookingRepository.instant(seed: 1)),
+          create: (_) =>
+              bloc ?? BookingBloc(MockBookingRepository.instant(seed: 1), clock: () => DateTime(2026, 11, 16)),
           child: screen,
         ),
       ),
@@ -49,12 +51,28 @@ void main() {
         tester.element(find.byType(MaterialApp)),
       );
     });
-    await tester.pump();    await expectLater(find.byType(ChooseRefereeScreen),
+    await tester.pump();
+    await expectLater(find.byType(ChooseRefereeScreen),
         matchesGoldenFile('goldens/choose_referee_390x844.png'));
   });
 
   testWidgets('Referee Profile (E1-14)', (tester) async {
-    await render(tester, const RefereeProfileScreen(), height: 935);
+    // Profile now renders the bloc-selected referee (Figma 23); seed the
+    // same fixture the choose-referee tap would dispatch.
+    final b = BookingBloc(MockBookingRepository.instant(seed: 1), clock: () => DateTime(2026, 11, 16))
+      ..add(const BookingSelectReferee(
+        Referee(
+          id: 'r2',
+          name: 'Vijay Mohan',
+          sport: 'Cricket',
+          level: 3,
+          rating: 4.6,
+          matches: 28,
+          pricePerMatch: 1800,
+          distanceKm: 4.2,
+        ),
+      ));
+    await render(tester, const RefereeProfileScreen(), bloc: b, height: 935);
     await tester.runAsync(() async {
       await precacheImage(
         const AssetImage(
@@ -64,7 +82,8 @@ void main() {
         tester.element(find.byType(MaterialApp)),
       );
     });
-    await tester.pump();    await expectLater(find.byType(RefereeProfileScreen),
+    await tester.pump();
+    await expectLater(find.byType(RefereeProfileScreen),
         matchesGoldenFile('goldens/referee_profile_390x935.png'));
   });
 
@@ -79,12 +98,13 @@ void main() {
         tester.element(find.byType(MaterialApp)),
       );
     });
-    await tester.pump();    await expectLater(find.byType(BookingSummaryScreen),
+    await tester.pump();
+    await expectLater(find.byType(BookingSummaryScreen),
         matchesGoldenFile('goldens/booking_summary_390x935.png'));
   });
 
   testWidgets('Payment - referee (E1-16)', (tester) async {
-    final b = BookingBloc(MockBookingRepository.instant(seed: 1))
+    final b = BookingBloc(MockBookingRepository.instant(seed: 1), clock: () => DateTime(2026, 11, 16))
       ..add(const BookingChooseMode(BookingMode.choose));
     await render(tester, const PaymentScreen(), bloc: b);
     await tester.runAsync(() async {
@@ -96,12 +116,13 @@ void main() {
         tester.element(find.byType(MaterialApp)),
       );
     });
-    await tester.pump();    await expectLater(find.byType(PaymentScreen),
+    await tester.pump();
+    await expectLater(find.byType(PaymentScreen),
         matchesGoldenFile('goldens/payment_referee_390x844.png'));
   });
 
   testWidgets('Success - confirmed (E1-17)', (tester) async {
-    final b = BookingBloc(MockBookingRepository.instant(seed: 1))
+    final b = BookingBloc(MockBookingRepository.instant(seed: 1), clock: () => DateTime(2026, 11, 16))
       ..add(const BookingChooseMode(BookingMode.choose));
     await render(tester, const BookingSuccessScreen(), bloc: b, height: 976);
     await tester.runAsync(() async {
@@ -113,7 +134,8 @@ void main() {
         tester.element(find.byType(MaterialApp)),
       );
     });
-    await tester.pump();    await expectLater(find.byType(BookingSuccessScreen),
+    await tester.pump();
+    await expectLater(find.byType(BookingSuccessScreen),
         matchesGoldenFile('goldens/booking_success_referee_390x976.png'));
   });
 
@@ -128,12 +150,13 @@ void main() {
         tester.element(find.byType(MaterialApp)),
       );
     });
-    await tester.pump();    await expectLater(find.byType(BookingDetailsScreen),
+    await tester.pump();
+    await expectLater(find.byType(BookingDetailsScreen),
         matchesGoldenFile('goldens/booking_details_upcoming_390x935.png'));
   });
 
   testWidgets('Booking Details - Ongoing', (tester) async {
-    final b = BookingBloc(MockBookingRepository.instant(seed: 1))
+    final b = BookingBloc(MockBookingRepository.instant(seed: 1), clock: () => DateTime(2026, 11, 16))
       ..add(const BookingSelectDetailsStatus(BookingDetailsStatus.ongoing));
     await render(tester, const BookingDetailsScreen(), bloc: b, height: 935);
     await tester.runAsync(() async {
@@ -145,12 +168,13 @@ void main() {
         tester.element(find.byType(MaterialApp)),
       );
     });
-    await tester.pump();    await expectLater(find.byType(BookingDetailsScreen),
+    await tester.pump();
+    await expectLater(find.byType(BookingDetailsScreen),
         matchesGoldenFile('goldens/booking_details_ongoing_390x935.png'));
   });
 
   testWidgets('Booking Details - Completed', (tester) async {
-    final b = BookingBloc(MockBookingRepository.instant(seed: 1))
+    final b = BookingBloc(MockBookingRepository.instant(seed: 1), clock: () => DateTime(2026, 11, 16))
       ..add(const BookingSelectDetailsStatus(BookingDetailsStatus.completed));
     await render(tester, const BookingDetailsScreen(), bloc: b, height: 935);
     await tester.runAsync(() async {
@@ -162,7 +186,8 @@ void main() {
         tester.element(find.byType(MaterialApp)),
       );
     });
-    await tester.pump();    await expectLater(find.byType(BookingDetailsScreen),
+    await tester.pump();
+    await expectLater(find.byType(BookingDetailsScreen),
         matchesGoldenFile('goldens/booking_details_completed_390x935.png'));
   });
 
@@ -177,7 +202,8 @@ void main() {
         tester.element(find.byType(MaterialApp)),
       );
     });
-    await tester.pump();    await expectLater(find.byType(RateReviewScreen),
+    await tester.pump();
+    await expectLater(find.byType(RateReviewScreen),
         matchesGoldenFile('goldens/rate_review_390x844.png'));
   });
 }
@@ -199,4 +225,3 @@ Future<void> _loadFonts() async {
     await loader.load();
   }
 }
-

@@ -23,12 +23,13 @@ import '../widgets/payment_flow/pf_referee_header.dart';
 ///   Venue/Location section, same note + breakdown, CTA
 ///   `Confirm & Pay ₹<total>`.
 ///
-/// Amounts come from [pfAmountsFromState] only — created-booking total or
-/// selected-referee fee. There is no quote endpoint in the repository, so
-/// on the quick branch before creation the breakdown shows honest `—`
-/// placeholders; the CTA still creates the booking (which is what produces
-/// the priced booking consumed by Payment). Bloc event, listener
-/// navigation and error snackbar are unchanged from the previous screen.
+/// Amounts come from [pfAmountsFromState]: the live quote requested on
+/// screen entry (`POST /v1/partner/referee-bookings/quote`), then the
+/// created booking's fee split. When the quote cannot load (e.g. no
+/// eligible referee for the slot) the breakdown shows honest `—` rows and
+/// a retry; the CTA still creates the booking (which surfaces the real
+/// backend error). Bloc listener navigation and error snackbar are
+/// unchanged from the previous screen.
 class ConfirmBookingScreen extends StatefulWidget {
   const ConfirmBookingScreen({super.key});
 
@@ -38,6 +39,12 @@ class ConfirmBookingScreen extends StatefulWidget {
 
 class _ConfirmBookingScreenState extends State<ConfirmBookingScreen> {
   bool _requested = false;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<BookingBloc>().add(const BookingLoadQuote());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -78,8 +85,8 @@ class _ConfirmBookingScreenState extends State<ConfirmBookingScreen> {
           final bookingType =
               state.scheduleMode == ScheduleMode.daily ? 'Daily' : 'Hourly';
           final ctaLabel = isDirect
-              ? (amounts != null
-                  ? 'Confirm & Pay ${amounts.totalLabel}'
+              ? (amounts?.total != null
+                  ? 'Confirm & Pay ${amounts!.totalLabel}'
                   : 'Confirm & Pay')
               : 'Proceed To Booking';
 
@@ -99,7 +106,7 @@ class _ConfirmBookingScreenState extends State<ConfirmBookingScreen> {
                       name: referee.name,
                       sport: referee.sport,
                       meta: _refereeMeta(referee),
-                      available: true,
+                      available: referee.available,
                     )
                   else
                     BookingVenueCard(
@@ -137,6 +144,57 @@ class _ConfirmBookingScreenState extends State<ConfirmBookingScreen> {
                     totalLabel: 'Total Paid',
                     totalValue: amounts?.totalLabel ?? '\u2014',
                   ),
+                  if (state.quoteError != null) ...[
+                    SizedBox(height: gap.space10),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'Price could not be loaded for this slot.',
+                            style: SportoTextStyles.text(
+                              size: SportoTextStyles.size12,
+                              weight: SportoTextStyles.regular,
+                              color: tokens.muted,
+                              letterSpacing: 0,
+                            ),
+                          ),
+                        ),
+                        Semantics(
+                          button: true,
+                          label: 'Retry price',
+                          child: SizedBox(
+                            height: 44,
+                            child: Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                onTap: () => context
+                                    .read<BookingBloc>()
+                                    .add(const BookingLoadQuote()),
+                                borderRadius:
+                                    BorderRadius.circular(gap.radius12),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: gap.space10,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      'Retry',
+                                      style: SportoTextStyles.text(
+                                        size: SportoTextStyles.size14,
+                                        weight: SportoTextStyles.semiBold,
+                                        color: tokens.info,
+                                        letterSpacing: 0,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                   SizedBox(height: gap.space20),
                   Center(
                     child: PfGradientCta(
@@ -161,8 +219,10 @@ class _ConfirmBookingScreenState extends State<ConfirmBookingScreen> {
 
   String _refereeMeta(Referee referee) {
     final parts = <String>[
-      referee.sport,
-      '${referee.level} Level',
+      if (referee.sport.isNotEmpty) referee.sport,
+      if (referee.experienceYears != null && referee.experienceYears! > 0)
+        '${referee.experienceYears} yrs',
+      if (referee.level > 0) '${referee.level} Level',
     ];
     return parts.join(' \u2022 ');
   }

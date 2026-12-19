@@ -146,6 +146,27 @@ class BookingRateReview extends BookingEvent {
   List<Object?> get props => [bookingId, rating];
 }
 
+/// Loads the sport catalogue (`fetchSports`) for the Select Sport screen.
+class BookingLoadSports extends BookingEvent {
+  const BookingLoadSports();
+}
+
+/// Loads a live quote for the current selection (Confirm screen).
+class BookingLoadQuote extends BookingEvent {
+  const BookingLoadQuote();
+}
+
+/// Stores the extension child booking created/payed in the extension
+/// payment flow so the success screen can render its real values.
+class BookingSetExtensionBooking extends BookingEvent {
+  final Booking booking;
+  final String? paidVia;
+  const BookingSetExtensionBooking(this.booking, {this.paidVia});
+
+  @override
+  List<Object?> get props => [booking, paidVia];
+}
+
 /// State for the referee-booking flow.
 class BookingState extends Equatable {
   final bool isLoading;
@@ -166,6 +187,23 @@ class BookingState extends Equatable {
   final String selectedDuration;
   final BookingDetailsStatus detailsStatus;
 
+  /// Selectable booking dates (next 7 days from bloc creation).
+  final List<String> availableDates;
+
+  /// Sport catalogue for the Select Sport screen.
+  final List<Sport> sports;
+  final bool sportsLoading;
+  final String? sportsError;
+
+  /// Live quote for the current selection, when loaded.
+  final BookingQuote? quote;
+  final bool quoteLoading;
+  final String? quoteError;
+
+  /// Extension child booking after a successful extension payment.
+  final Booking? extensionBooking;
+  final String? extensionPaidVia;
+
   const BookingState({
     this.isLoading = true,
     this.hasError = false,
@@ -184,6 +222,15 @@ class BookingState extends Equatable {
     this.selectedTime = '3:00 PM',
     this.selectedDuration = '1 Hour',
     this.detailsStatus = BookingDetailsStatus.upcoming,
+    this.availableDates = const [],
+    this.sports = const [],
+    this.sportsLoading = false,
+    this.sportsError,
+    this.quote,
+    this.quoteLoading = false,
+    this.quoteError,
+    this.extensionBooking,
+    this.extensionPaidVia,
   });
 
   BookingState copyWith({
@@ -204,7 +251,19 @@ class BookingState extends Equatable {
     String? selectedTime,
     String? selectedDuration,
     BookingDetailsStatus? detailsStatus,
+    List<String>? availableDates,
+    List<Sport>? sports,
+    bool? sportsLoading,
+    String? sportsError,
+    BookingQuote? quote,
+    bool? quoteLoading,
+    String? quoteError,
+    Booking? extensionBooking,
+    String? extensionPaidVia,
     bool clearError = false,
+    bool clearQuote = false,
+    bool clearSportsError = false,
+    bool clearQuoteError = false,
   }) {
     return BookingState(
       isLoading: isLoading ?? this.isLoading,
@@ -224,6 +283,15 @@ class BookingState extends Equatable {
       selectedTime: selectedTime ?? this.selectedTime,
       selectedDuration: selectedDuration ?? this.selectedDuration,
       detailsStatus: detailsStatus ?? this.detailsStatus,
+      availableDates: availableDates ?? this.availableDates,
+      sports: sports ?? this.sports,
+      sportsLoading: sportsLoading ?? this.sportsLoading,
+      sportsError: clearSportsError ? null : (sportsError ?? this.sportsError),
+      quote: clearQuote ? null : (quote ?? this.quote),
+      quoteLoading: quoteLoading ?? this.quoteLoading,
+      quoteError: clearQuoteError ? null : (quoteError ?? this.quoteError),
+      extensionBooking: extensionBooking ?? this.extensionBooking,
+      extensionPaidVia: extensionPaidVia ?? this.extensionPaidVia,
     );
   }
 
@@ -246,26 +314,68 @@ class BookingState extends Equatable {
         selectedTime,
         selectedDuration,
         detailsStatus,
+        availableDates,
+        sports,
+        sportsLoading,
+        sportsError,
+        quote,
+        quoteLoading,
+        quoteError,
+        extensionBooking,
+        extensionPaidVia,
       ];
 }
 
+/// Booking date options: the next 7 days from [from] (today by default),
+/// formatted like the schedule chips (`16 Nov 2026`).
+List<String> bookingDateOptions([DateTime? from]) {
+  const months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  final start = from ?? DateTime.now();
+  return List.generate(7, (i) {
+    final day = start.add(Duration(days: i));
+    return '${day.day} ${months[day.month - 1]} ${day.year}';
+  });
+}
+
 /// Bloc driving the referee-booking flow. All data comes from
-/// [BookingRepository] (mock by default); no business logic lives in screens.
+/// [BookingRepository]; no business logic lives in screens.
 class BookingBloc extends Bloc<BookingEvent, BookingState> {
   final BookingRepository repository;
 
-  BookingBloc(this.repository) : super(const BookingState()) {
+  BookingBloc(this.repository, {DateTime Function()? clock})
+      : super(_initialState(clock ?? DateTime.now)) {
     on<BookingLoad>(_onLoad);
     on<BookingRetry>(_onLoad);
-    on<BookingSelectSport>(
-        (event, emit) => emit(state.copyWith(selectedSport: event.sport)));
+    on<BookingLoadSports>(_onLoadSports);
+    on<BookingLoadQuote>(_onLoadQuote);
+    on<BookingSetExtensionBooking>((event, emit) => emit(state.copyWith(
+          extensionBooking: event.booking,
+          extensionPaidVia: event.paidVia,
+        )));
+    on<BookingSelectSport>((event, emit) =>
+        emit(state.copyWith(selectedSport: event.sport, clearQuote: true)));
     on<BookingSelectLocation>((event, emit) => emit(state.copyWith(
           selectedLocation: event.location,
           locationStep: LocationStep.detected,
+          clearQuote: true,
         )));
     on<BookingConfirmLocation>((event, emit) => emit(state.copyWith(
           confirmedLocation: state.selectedLocation,
           locationStep: LocationStep.venue,
+          clearQuote: true,
         )));
     on<BookingSelectBookingType>((event, emit) =>
         emit(state.copyWith(locationStep: LocationStep.bookingType)));
@@ -273,18 +383,18 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
         emit(state.copyWith(locationStep: LocationStep.search)));
     on<BookingChooseMode>(
         (event, emit) => emit(state.copyWith(bookingMode: event.mode)));
-    on<BookingSelectScheduleMode>(
-        (event, emit) => emit(state.copyWith(scheduleMode: event.mode)));
-    on<BookingSelectDate>(
-        (event, emit) => emit(state.copyWith(selectedDate: event.date)));
-    on<BookingSelectTime>(
-        (event, emit) => emit(state.copyWith(selectedTime: event.time)));
-    on<BookingSelectDuration>((event, emit) =>
-        emit(state.copyWith(selectedDuration: event.duration)));
+    on<BookingSelectScheduleMode>((event, emit) =>
+        emit(state.copyWith(scheduleMode: event.mode, clearQuote: true)));
+    on<BookingSelectDate>((event, emit) =>
+        emit(state.copyWith(selectedDate: event.date, clearQuote: true)));
+    on<BookingSelectTime>((event, emit) =>
+        emit(state.copyWith(selectedTime: event.time, clearQuote: true)));
+    on<BookingSelectDuration>((event, emit) => emit(
+        state.copyWith(selectedDuration: event.duration, clearQuote: true)));
     on<BookingSelectDetailsStatus>(
         (event, emit) => emit(state.copyWith(detailsStatus: event.status)));
-    on<BookingSelectReferee>(
-        (event, emit) => emit(state.copyWith(selectedReferee: event.referee)));
+    on<BookingSelectReferee>((event, emit) =>
+        emit(state.copyWith(selectedReferee: event.referee, clearQuote: true)));
     on<BookingConfirm>(_onConfirm);
     on<BookingPay>((event, emit) async {
       await repository.payBooking(event.bookingId, event.method);
@@ -295,28 +405,103 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     });
   }
 
+  static BookingState _initialState(DateTime Function() clock) {
+    final dates = bookingDateOptions(clock());
+    return BookingState(
+      availableDates: dates,
+      selectedDate: dates.first,
+    );
+  }
+
+  ({
+    int sportId,
+    String bookingMethod,
+    String bookingType,
+    String bookingDate,
+    String startTime,
+    int durationMinutes,
+    String venueName,
+    String city,
+    int? refereeId
+  }) _bookingParams() {
+    final refereeId = int.tryParse(state.selectedReferee?.id ?? '');
+    return (
+      sportId: int.tryParse(state.selectedSport?.id ?? '1') ?? 1,
+      bookingMethod:
+          state.bookingMode == BookingMode.choose && refereeId != null
+              ? 'DIRECT'
+              : 'QUICK',
+      bookingType:
+          state.scheduleMode == ScheduleMode.daily ? 'DAILY' : 'HOURLY',
+      bookingDate: apiDate(state.selectedDate),
+      startTime: apiTime(state.selectedTime),
+      durationMinutes:
+          durationMinutesFor(state.selectedDuration, state.scheduleMode),
+      venueName:
+          state.confirmedLocation?.venue ?? state.selectedLocation?.venue ?? '',
+      city:
+          cityOf(state.confirmedLocation?.area ?? state.selectedLocation?.area),
+      refereeId: refereeId,
+    );
+  }
+
+  Future<void> _onLoadSports(
+    BookingLoadSports event,
+    Emitter<BookingState> emit,
+  ) async {
+    emit(state.copyWith(sportsLoading: true, clearSportsError: true));
+    try {
+      final sports = await repository.fetchSports();
+      emit(state.copyWith(sportsLoading: false, sports: sports));
+    } catch (error) {
+      emit(state.copyWith(
+        sportsLoading: false,
+        sportsError: error.toString(),
+      ));
+    }
+  }
+
+  Future<void> _onLoadQuote(
+    BookingLoadQuote event,
+    Emitter<BookingState> emit,
+  ) async {
+    emit(state.copyWith(quoteLoading: true, clearQuoteError: true));
+    try {
+      final p = _bookingParams();
+      final quote = await repository.fetchQuote(
+        sportId: p.sportId,
+        bookingMethod: p.bookingMethod,
+        bookingType: p.bookingType,
+        bookingDate: p.bookingDate,
+        startTime: p.startTime,
+        durationMinutes: p.durationMinutes,
+        venueName: p.venueName,
+        city: p.city,
+        refereeId: p.refereeId,
+      );
+      emit(state.copyWith(quoteLoading: false, quote: quote));
+    } catch (error) {
+      emit(state.copyWith(quoteLoading: false, quoteError: '$error'));
+    }
+  }
+
   Future<void> _onConfirm(
     BookingConfirm event,
     Emitter<BookingState> emit,
   ) async {
     emit(state.copyWith(isLoading: true, hasError: false, clearError: true));
     try {
-      final refereeId = int.tryParse(state.selectedReferee?.id ?? '');
+      final p = _bookingParams();
       final booking = await repository.createBooking(
-        sportId: int.tryParse(state.selectedSport?.id ?? '1') ?? 1,
-        bookingMethod:
-            state.bookingMode == BookingMode.choose && refereeId != null
-                ? 'DIRECT'
-                : 'QUICK',
-        bookingType:
-            state.scheduleMode == ScheduleMode.daily ? 'DAILY' : 'HOURLY',
-        bookingDate: _apiDate(state.selectedDate),
-        startTime: _apiTime(state.selectedTime),
-        durationMinutes:
-            _apiDuration(state.selectedDuration, state.scheduleMode),
-        venueName: state.confirmedLocation?.venue ?? 'KPHB Indoor Stadium',
-        city: _city(state.confirmedLocation?.area),
-        refereeId: refereeId,
+        sportId: p.sportId,
+        bookingMethod: p.bookingMethod,
+        bookingType: p.bookingType,
+        bookingDate: p.bookingDate,
+        startTime: p.startTime,
+        durationMinutes: p.durationMinutes,
+        venueName: p.venueName,
+        city: p.city,
+        refereeId: p.refereeId,
       );
       emit(state.copyWith(
         isLoading: false,
@@ -332,7 +517,8 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     }
   }
 
-  static String _apiDate(String value) {
+  /// `16 Nov 2026` -> `2026-11-16` (shared with discovery screens).
+  static String apiDate(String value) {
     const months = {
       'Jan': '01',
       'Feb': '02',
@@ -354,7 +540,8 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     return value.trim();
   }
 
-  static String _apiTime(String value) {
+  /// `3:00 PM` -> `15:00`.
+  static String apiTime(String value) {
     final match = RegExp(r'^(\d{1,2}):(\d{2})\s*(AM|PM)$', caseSensitive: false)
         .firstMatch(value.trim());
     if (match == null) return value.trim();
@@ -366,14 +553,16 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     return '${hour.toString().padLeft(2, '0')}:$minute';
   }
 
-  static int _apiDuration(String value, ScheduleMode mode) {
+  /// Selected duration label -> minutes (daily = 480).
+  static int durationMinutesFor(String value, ScheduleMode mode) {
     if (mode == ScheduleMode.daily) return 480;
     final match = RegExp(r'(\d+)').firstMatch(value);
     final hours = int.tryParse(match?.group(1) ?? '') ?? 1;
     return hours * 60;
   }
 
-  static String _city(String? area) {
+  /// First comma segment of an area string (the API city value).
+  static String cityOf(String? area) {
     final text = area?.trim() ?? '';
     if (text.isEmpty) return 'Hyderabad';
     return text.split(',').first.trim();

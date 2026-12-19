@@ -44,6 +44,16 @@ class SportoApiEndpoints {
       RefereeBookingApiEndpoints._();
   static final PartnerRefereeBookingApiEndpoints partnerRefereeBookings =
       PartnerRefereeBookingApiEndpoints._();
+  static final PartnerWalletApiEndpoints partnerWallet =
+      PartnerWalletApiEndpoints._();
+}
+
+/// `GET /v1/partner/wallet` — payer wallet + per-currency tournament
+/// balances. (No partner earnings/settlements/bank endpoints exist.)
+class PartnerWalletApiEndpoints {
+  PartnerWalletApiEndpoints._();
+
+  String get wallet => '/v1/partner/wallet';
 }
 
 class RefereeApplicationApiEndpoints {
@@ -110,6 +120,7 @@ class RefereeDashboardApiEndpoints {
   String get statistics => '/v1/referee/statistics';
   String get tournaments => '/v1/referee/tournaments';
   String get walletTransactions => '/v1/referee/wallet/transactions';
+  String get notificationPreferences => '/v1/referee/notification-preferences';
 }
 
 class RefereeBankApiEndpoints {
@@ -146,6 +157,8 @@ class RefereeBookingApiEndpoints {
   String reject(Object assignmentId) =>
       '/v1/referee/bookings/requests/$assignmentId/reject';
   String get bookings => '/v1/referee/bookings';
+  String get rates => '/v1/referee/bookings/rates';
+  String rate(Object rateId) => '/v1/referee/bookings/rates/$rateId';
   String booking(Object bookingId) => '/v1/referee/bookings/$bookingId';
   String session(Object bookingId) => '/v1/referee/bookings/$bookingId/session';
   String verifyToss(Object bookingId) =>
@@ -176,6 +189,8 @@ class PartnerRefereeBookingApiEndpoints {
       '/v1/partner/referee-bookings/$bookingId/payment/verify';
   String payWallet(Object bookingId) =>
       '/v1/partner/referee-bookings/$bookingId/pay-wallet';
+  String extend(Object bookingId) =>
+      '/v1/partner/referee-bookings/$bookingId/extend';
   String payments(Object bookingId) =>
       '/v1/partner/referee-bookings/$bookingId/payments';
   String sessionOtp(Object bookingId) =>

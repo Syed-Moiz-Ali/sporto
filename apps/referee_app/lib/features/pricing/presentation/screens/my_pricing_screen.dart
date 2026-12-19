@@ -1,39 +1,41 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:core/core.dart';
 import 'package:go_router/go_router.dart';
+import 'package:referee_data/referee_data.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-/// Local pricing slots until the referee pricing API exists.
-///
-/// The Figma export shows five fixed durations with a per-slot hourly price.
-/// The backend does not expose pricing yet, so this is an in-memory editor;
-/// it resets on app restart. Replace with the API model when available.
-class PricingSlot {
-  PricingSlot({
-    required this.hours,
-    required this.price,
-    required this.enabled,
+import '../../../../core/di/dependency_injector.dart';
+
+/// Saves a pricing change: amount edit ([unitAmount] set) or status toggle
+/// ([status] set: 1 active, 2 inactive). Exactly one is non-null per call.
+typedef PricingRateSaver = Future<void> Function(
+  RefereeBookingRateItem item,
+  double? unitAmount,
+  int? status,
+);
+
+/// My Pricing (Figma 111–113), backed by the live booking-rates API:
+/// `GET/POST /v1/referee/bookings/rates`, `PUT /v1/referee/bookings/rates/{id}`.
+/// Rows are the API's sport × HOURLY/DAILY items; the effective price is the
+/// personal rate when present, otherwise the shared sport rate. Editing a
+/// shared-only row creates the personal rate; toggling requires one.
+class MyPricingScreen extends StatefulWidget {
+  const MyPricingScreen({
+    super.key,
+    this.ratesLoader,
+    this.rateSaver,
+    this.remoteDataSource,
   });
 
-  final int hours;
-  double price;
-  bool enabled;
+  /// Test seam: loads rate rows without network.
+  final Future<List<RefereeBookingRateItem>> Function()? ratesLoader;
 
-  String get title => '$hours Hour Slot';
-}
+  /// Test seam: captures/applies saves without network.
+  final PricingRateSaver? rateSaver;
 
-abstract final class PricingStore {
-  static final List<PricingSlot> slots = [
-    PricingSlot(hours: 1, price: 500, enabled: true),
-    PricingSlot(hours: 4, price: 500, enabled: false),
-    PricingSlot(hours: 8, price: 500, enabled: true),
-    PricingSlot(hours: 10, price: 500, enabled: true),
-    PricingSlot(hours: 12, price: 500, enabled: true),
-  ];
-}
-
-class MyPricingScreen extends StatefulWidget {
-  const MyPricingScreen({super.key});
+  /// Optional datasource override (defaults to the app DI instance).
+  final RefereeRemoteDataSource? remoteDataSource;
 
   @override
   State<MyPricingScreen> createState() => _MyPricingScreenState();
@@ -46,66 +48,205 @@ class _MyPricingScreenState extends State<MyPricingScreen> {
   static const _trackOff = Color(0xFFAAAAAA);
   static const _thumbOff = Color(0xFFE3E5E5);
 
-  Future<void> _editPrice(PricingSlot slot) async {
-    final controller = TextEditingController(
-      text: slot.price.toStringAsFixed(0),
-    );
+  List<RefereeBookingRateItem>? _items;
+  Object? _error;
+  final Set<String> _savingKeys = {};
+
+  RefereeRemoteDataSource get _remote =>
+      widget.remoteDataSource ??
+      DependencyInjector.instance.refereeRemoteDataSource;
+
+  String _keyOf(RefereeBookingRateItem item) =>
+      '${item.sportId}_${item.bookingType}';
+
+  String _titleOf(RefereeBookingRateItem item) {
+    final sport = item.sportName?.trim().isNotEmpty == true
+        ? item.sportName!.trim()
+        : 'Sport';
+    final type = item.bookingType == 'DAILY' ? 'Daily' : 'Hourly';
+    return '$sport $type';
+  }
+
+  String _priceLabel(RefereeBookingRateItem item) {
+    final amount = item.effectiveUnitAmount;
+    if (amount == null) return '—';
+    final whole = amount == amount.roundToDouble();
+    final numeric =
+        whole ? _grouped(amount.toInt()) : amount.toStringAsFixed(2);
+    return '\u20B9$numeric';
+  }
+
+  /// Indian digit grouping (1,400 / 12,34,567) without a formatter package.
+  static String _grouped(int value) {
+    final sign = value < 0 ? '-' : '';
+    final digits = value.abs().toString();
+    if (digits.length <= 3) return '$sign$digits';
+    final tail = digits.substring(digits.length - 3);
+    var head = digits.substring(0, digits.length - 3);
+    final parts = <String>[tail];
+    while (head.length > 2) {
+      parts.insert(0, head.substring(head.length - 2));
+      head = head.substring(0, head.length - 2);
+    }
+    parts.insert(0, head);
+    return '$sign${parts.join(',')}';
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final loader = widget.ratesLoader;
+      final items = loader != null
+          ? await loader()
+          : (await _remote.getBookingRatesData()).items;
+      if (!mounted) return;
+      setState(() {
+        _items = List<RefereeBookingRateItem>.of(items);
+        _error = null;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _error = error);
+    }
+  }
+
+  Future<void> _save(
+    RefereeBookingRateItem item, {
+    double? unitAmount,
+    int? status,
+  }) async {
+    final key = _keyOf(item);
+    if (_savingKeys.contains(key)) return;
+    final index = _items?.indexOf(item) ?? -1;
+    final previous = index >= 0 ? _items![index] : item;
+    setState(() {
+      _savingKeys.add(key);
+      if (index >= 0) {
+        _items![index] = item.copyWith(
+          unitAmount: unitAmount,
+          status: status,
+        );
+      }
+    });
+    try {
+      final saver = widget.rateSaver;
+      if (saver != null) {
+        await saver(item, unitAmount, status);
+      } else if (item.id == null) {
+        await _remote.createBookingRate(
+          sportId: item.sportId!,
+          bookingType: item.bookingType!,
+          unitAmount: unitAmount!,
+        );
+        await _load();
+      } else {
+        await _remote.updateBookingRate(
+          item.id!,
+          unitAmount: unitAmount,
+          status: status,
+        );
+        await _load();
+      }
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        if (index >= 0 && index < (_items?.length ?? 0)) {
+          _items![index] = previous;
+        }
+      });
+      final message = error is SportoApiException
+          ? error.message
+          : 'Unable to save pricing.';
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    } finally {
+      if (mounted) setState(() => _savingKeys.remove(key));
+    }
+  }
+
+  Future<void> _editPrice(RefereeBookingRateItem item) async {
+    final amount = item.effectiveUnitAmount;
+    final initialText = amount == null
+        ? ''
+        : amount == amount.roundToDouble()
+            ? '${amount.toInt()}'
+            : amount.toStringAsFixed(2);
     final saved = await showModalBottomSheet<double>(
       context: context,
       backgroundColor: Colors.transparent,
       barrierColor: const Color(0xCC090C10),
       isScrollControlled: true,
       builder: (context) => _EditPriceSheet(
-        slot: slot,
-        controller: controller,
+        title: _titleOf(item),
+        initialText: initialText,
       ),
     );
-    if (saved != null) {
-      setState(() => slot.price = saved);
-    }
+    if (saved == null || !mounted) return;
+    await _save(item, unitAmount: saved);
   }
 
   @override
   Widget build(BuildContext context) {
     final scale = context.sportoScale;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final items = _items;
+
     return Scaffold(
       backgroundColor: const Color(0xFF090C10),
       body: SafeArea(
         bottom: false,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _PricingHeader(onBack: () => context.pop()),
             SizedBox(height: 10 * scale),
             Expanded(
-              child: PricingStore.slots.isEmpty
-                  ? const _PricingEmptyState()
-                  : ListView.separated(
-                      padding: EdgeInsets.fromLTRB(
-                        20 * scale,
-                        0,
-                        20 * scale,
-                        24 * scale + bottomInset,
-                      ),
-                      itemCount: PricingStore.slots.length,
-                      separatorBuilder: (_, __) => SizedBox(height: 10 * scale),
-                      itemBuilder: (context, index) {
-                        final slot = PricingStore.slots[index];
-                        return _PricingCard(
-                          slot: slot,
-                          green: _green,
-                          disabled: _disabled,
-                          card: _card,
-                          trackOff: _trackOff,
-                          thumbOff: _thumbOff,
-                          scale: scale,
-                          onToggle: (value) =>
-                              setState(() => slot.enabled = value),
-                          onEdit: () => _editPrice(slot),
-                        );
-                      },
-                    ),
+              child: _error != null && items == null
+                  ? _PricingErrorState(onRetry: _load)
+                  : items == null
+                      ? const _PricingLoadingState()
+                      : items.isEmpty
+                          ? const _PricingEmptyState()
+                          : ListView.separated(
+                              padding: EdgeInsets.fromLTRB(
+                                20 * scale,
+                                0,
+                                20 * scale,
+                                24 * scale + bottomInset,
+                              ),
+                              itemCount: items.length,
+                              separatorBuilder: (_, __) =>
+                                  SizedBox(height: 10 * scale),
+                              itemBuilder: (context, index) {
+                                final item = items[index];
+                                final key = _keyOf(item);
+                                return _PricingCard(
+                                  title: _titleOf(item),
+                                  priceLabel: _priceLabel(item),
+                                  enabled: item.isActive,
+                                  showToggle: item.hasPersonalRate,
+                                  busy: _savingKeys.contains(key),
+                                  green: _green,
+                                  disabled: _disabled,
+                                  card: _card,
+                                  trackOff: _trackOff,
+                                  thumbOff: _thumbOff,
+                                  scale: scale,
+                                  cardKey: ValueKey('pricing_card_$key'),
+                                  toggleKey: ValueKey('pricing_toggle_$key'),
+                                  onToggle: (value) => _save(
+                                    item,
+                                    status: value ? 1 : 2,
+                                  ),
+                                  onEdit: () => _editPrice(item),
+                                );
+                              },
+                            ),
             ),
           ],
         ),
@@ -177,6 +318,88 @@ class _PricingHeader extends StatelessWidget {
   }
 }
 
+class _PricingLoadingState extends StatelessWidget {
+  const _PricingLoadingState();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      key: ValueKey('pricing_loading'),
+      child: CircularProgressIndicator(color: Color(0xFF2BB673)),
+    );
+  }
+}
+
+class _PricingErrorState extends StatelessWidget {
+  final VoidCallback onRetry;
+
+  const _PricingErrorState({required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = context.sportoScale;
+    return Center(
+      key: const ValueKey('pricing_error'),
+      child: Padding(
+        padding: EdgeInsets.all(24 * scale),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Unable to load pricing',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16 * scale,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            SizedBox(height: 8 * scale),
+            Text(
+              'Check your connection and try again.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: const Color(0xFFA0A0A0),
+                fontSize: 13 * scale,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            SizedBox(height: 16 * scale),
+            Semantics(
+              button: true,
+              label: 'Retry loading pricing',
+              child: SizedBox(
+                height: 44 * scale,
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    key: const ValueKey('pricing_retry'),
+                    onTap: onRetry,
+                    borderRadius: BorderRadius.circular(14 * scale),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20 * scale),
+                      child: Center(
+                        child: Text(
+                          'Retry',
+                          style: TextStyle(
+                            color: const Color(0xFFF4B41A),
+                            fontSize: 15 * scale,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _PricingEmptyState extends StatelessWidget {
   const _PricingEmptyState();
 
@@ -186,7 +409,7 @@ class _PricingEmptyState extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Text(
-          'No pricing slots available',
+          'No pricing rates available',
           textAlign: TextAlign.center,
           style: TextStyle(
             color: const Color(0xFFA0A0A0),
@@ -202,31 +425,42 @@ class _PricingEmptyState extends StatelessWidget {
 
 class _PricingCard extends StatelessWidget {
   const _PricingCard({
-    required this.slot,
+    required this.title,
+    required this.priceLabel,
+    required this.enabled,
+    required this.showToggle,
+    required this.busy,
     required this.green,
     required this.disabled,
     required this.card,
     required this.trackOff,
     required this.thumbOff,
     required this.scale,
+    required this.cardKey,
+    required this.toggleKey,
     required this.onToggle,
     required this.onEdit,
   });
 
-  final PricingSlot slot;
+  final String title;
+  final String priceLabel;
+  final bool enabled;
+  final bool showToggle;
+  final bool busy;
   final Color green;
   final Color disabled;
   final Color card;
   final Color trackOff;
   final Color thumbOff;
   final double scale;
+  final Key cardKey;
+  final Key toggleKey;
   final ValueChanged<bool> onToggle;
   final VoidCallback onEdit;
 
   @override
   Widget build(BuildContext context) {
-    final titleColor = slot.enabled ? Colors.white : disabled;
-    final price = '\u20B9${slot.price.toStringAsFixed(0)}';
+    final titleColor = enabled ? Colors.white : disabled;
     return Container(
       height: 62 * scale,
       padding:
@@ -243,12 +477,12 @@ class _PricingCard extends StatelessWidget {
           Expanded(
             child: Semantics(
               button: true,
-              label: 'Edit ${slot.title}',
+              label: 'Edit $title',
               child: Material(
                 color: Colors.transparent,
                 child: InkWell(
-                  key: ValueKey('pricing_card_${slot.hours}'),
-                  onTap: onEdit,
+                  key: cardKey,
+                  onTap: busy ? null : onEdit,
                   borderRadius: BorderRadius.circular(10 * scale),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(minHeight: 44 * scale),
@@ -257,7 +491,7 @@ class _PricingCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          slot.title,
+                          title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -268,9 +502,9 @@ class _PricingCard extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: 2 * scale),
-                        if (slot.enabled)
+                        if (enabled)
                           SportoGradientText(
-                            price,
+                            priceLabel,
                             maxLines: 1,
                             gradient: const LinearGradient(
                               colors: [Color(0xFF99FFA3), Color(0xFF68EE76)],
@@ -283,7 +517,7 @@ class _PricingCard extends StatelessWidget {
                           )
                         else
                           Text(
-                            price,
+                            priceLabel,
                             maxLines: 1,
                             style: TextStyle(
                               color: disabled,
@@ -299,16 +533,18 @@ class _PricingCard extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: 8 * scale),
-          _Toggle(
-            key: ValueKey('pricing_toggle_${slot.hours}'),
-            label: '${slot.title} enabled',
-            value: slot.enabled,
-            onChanged: onToggle,
-            trackOff: trackOff,
-            thumbOff: thumbOff,
-            green: green,
-          ),
+          if (showToggle) ...[
+            SizedBox(width: 8 * scale),
+            _Toggle(
+              key: toggleKey,
+              label: '$title enabled',
+              value: enabled,
+              onChanged: busy ? (_) {} : onToggle,
+              trackOff: trackOff,
+              thumbOff: thumbOff,
+              green: green,
+            ),
+          ],
         ],
       ),
     );
@@ -383,17 +619,32 @@ class _Toggle extends StatelessWidget {
   }
 }
 
-class _EditPriceSheet extends StatelessWidget {
+class _EditPriceSheet extends StatefulWidget {
   const _EditPriceSheet({
-    required this.slot,
-    required this.controller,
+    required this.title,
+    required this.initialText,
   });
 
-  final PricingSlot slot;
-  final TextEditingController controller;
+  final String title;
+  final String initialText;
+
+  @override
+  State<_EditPriceSheet> createState() => _EditPriceSheetState();
+}
+
+class _EditPriceSheetState extends State<_EditPriceSheet> {
+  late final TextEditingController _controller =
+      TextEditingController(text: widget.initialText);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final controller = _controller;
     final viewInsets = MediaQuery.viewInsetsOf(context).bottom;
     final bottomSafe = MediaQuery.paddingOf(context).bottom;
     final scale = context.sportoScale;
@@ -470,7 +721,7 @@ class _EditPriceSheet extends StatelessWidget {
                 ),
                 SizedBox(height: 20 * scale),
                 Text(
-                  slot.title,
+                  widget.title,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 22 * scale,

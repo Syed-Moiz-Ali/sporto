@@ -800,4 +800,34 @@ void main() {
     expect(session.isEnded, isTrue);
     expect(session.earningStatus, 'SIMULATED_UNFUNDED');
   });
+
+  test('parses notification preference categories', () {
+    final page = RefereeNotificationPreferencesPage.fromJson({
+      'categories': [
+        {
+          'id': 'match',
+          'title': 'Matches',
+          'description': 'Match invitations and match updates.',
+          'is_enabled': true,
+        },
+        {
+          'id': 'payments',
+          'title': 'Payments',
+          'description': 'Payment and earnings updates.',
+          'is_enabled': false,
+        },
+      ],
+    });
+
+    expect(page.categories, hasLength(2));
+    expect(page.categories.first.id, 'match');
+    expect(page.categories.first.title, 'Matches');
+    expect(page.categories.first.isEnabled, isTrue);
+    expect(page.categories.last.id, 'payments');
+    expect(page.categories.last.isEnabled, isFalse);
+    expect(
+      page.categories.first.copyWith(isEnabled: false).isEnabled,
+      isFalse,
+    );
+  });
 }

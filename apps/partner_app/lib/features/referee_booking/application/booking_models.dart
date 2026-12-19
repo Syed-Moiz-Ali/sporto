@@ -45,8 +45,18 @@ class Referee extends Equatable {
   final int level;
   final double rating;
   final int matches;
+
+  /// Referee fee for the requested slot (discover `price.referee_fee`),
+  /// not a per-match catalogue price.
   final double pricePerMatch;
   final double? distanceKm;
+
+  /// Backend `experience_years` when the endpoint provides it.
+  final int? experienceYears;
+
+  /// Backend `available` flag when provided (defaults to true for
+  /// legacy/mock sources that have no availability concept).
+  final bool available;
 
   const Referee({
     required this.id,
@@ -57,6 +67,8 @@ class Referee extends Equatable {
     required this.matches,
     required this.pricePerMatch,
     this.distanceKm,
+    this.experienceYears,
+    this.available = true,
   });
 
   @override
@@ -69,6 +81,8 @@ class Referee extends Equatable {
         matches,
         pricePerMatch,
         distanceKm,
+        experienceYears,
+        available,
       ];
 }
 
@@ -109,6 +123,17 @@ class Booking extends Equatable {
   final double price;
   final String venue;
 
+  /// Backend fee split (`referee_fee` / `platform_fee`); null when the
+  /// source response did not carry them. Never derived by assumption.
+  final double? refereeFee;
+  final double? platformFee;
+
+  /// Backend `duration_minutes` and scheduled window (ISO strings as
+  /// returned, e.g. `scheduled_start_at`); null when absent.
+  final int? durationMinutes;
+  final String? scheduledStartAt;
+  final String? scheduledEndAt;
+
   const Booking({
     required this.id,
     required this.status,
@@ -119,7 +144,12 @@ class Booking extends Equatable {
     required this.dateLabel,
     required this.timeLabel,
     required this.price,
-    this.venue = 'Kompally Turf Arena',
+    this.venue = '',
+    this.refereeFee,
+    this.platformFee,
+    this.durationMinutes,
+    this.scheduledStartAt,
+    this.scheduledEndAt,
   });
 
   @override
@@ -134,7 +164,31 @@ class Booking extends Equatable {
         timeLabel,
         price,
         venue,
+        refereeFee,
+        platformFee,
+        durationMinutes,
+        scheduledStartAt,
+        scheduledEndAt,
       ];
+}
+
+/// Live quote from `POST /v1/partner/referee-bookings/quote`: the exact
+/// fee split the created booking will carry.
+class BookingQuote extends Equatable {
+  final double refereeFee;
+  final double platformFee;
+  final double total;
+  final String currency;
+
+  const BookingQuote({
+    required this.refereeFee,
+    required this.platformFee,
+    required this.total,
+    this.currency = 'INR',
+  });
+
+  @override
+  List<Object?> get props => [refereeFee, platformFee, total, currency];
 }
 
 /// Generic failure surfaced to the UI error state.

@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ui_kit/ui_kit.dart';
+
+import 'details_flow/pf_end_session_card.dart';
 
 /// Figma 02/05 session action region: Start Session (upcoming),
 /// Extend Booking + End-session card (ongoing), Cancel Booking.
@@ -13,17 +15,19 @@ import 'package:ui_kit/ui_kit.dart';
 ///   14/500 orange-gradient label.
 /// * End card (05) 350 wide, pad 20, gap 14, r20, red-gradient @4% fill +
 ///   hairline @50%: title 16/700 white; subtitle 12/500 `#A0A0A0`;
-///   timer box (pad 40/20, r14, red @4%): `02:00` 20/500 red-gradient
+///   timer box (pad 40/20, r14, red @4%): countdown 20/500 red-gradient
 ///   (`letterSpacing` 1.2) + `Session end in` 12/500 `#666666` (0.72);
 ///   `Yes, End Session` 144x41, pad 16/8, r14, red @6% + hairline @20%,
 ///   14/500 red-gradient label; bottom row `Session Started At`
-///   12/500 `#A0A0A0` + value 12/500 white, centered.
+///   12/500 `#A0A0A0` + value 12/500 white, centered. The timer box is
+///   rendered by [PFEndSessionCard] only from real remaining-seconds data;
+///   the preview passes none, so no fake countdown is shown.
 /// * Cancel 140x38, pad 16/7.5, r14, `#283040` @50% + white hairline @40%,
 ///   label 14/500 `#A0A0A0`, wrapped to a 44px tap target.
 ///
 /// OTP start/finish flow is preserved: Start/End dispatch through the
 /// existing live OTP path via callbacks supplied by the screen. Cancel on
-/// completed bookings is intentionally NOT rendered — Figma 06/09 shows a
+/// completed bookings is intentionally NOT rendered â€” Figma 06/09 shows a
 /// "Cancel Booking" tag even on completed/rate-review screens, which the
 /// designer must confirm. See report flag `COMPLETED_CANCEL_QUERY`.
 class BookingDetailsSessionActions extends StatelessWidget {
@@ -32,6 +36,7 @@ class BookingDetailsSessionActions extends StatelessWidget {
   final bool showCancel;
   final VoidCallback? onStartSession;
   final VoidCallback? onEndSession;
+  final String? sessionStartedAtLabel;
 
   const BookingDetailsSessionActions({
     super.key,
@@ -40,6 +45,7 @@ class BookingDetailsSessionActions extends StatelessWidget {
     this.showCancel = true,
     this.onStartSession,
     this.onEndSession,
+    this.sessionStartedAtLabel,
   });
 
   @override
@@ -77,7 +83,10 @@ class BookingDetailsSessionActions extends StatelessWidget {
             ),
           ),
           SizedBox(height: layout.space16),
-          _EndSessionCard(onEnd: onEndSession),
+          PFEndSessionCard(
+            onEnd: onEndSession,
+            startedAtLabel: sessionStartedAtLabel,
+          ),
         ],
         if (showCancel) ...[
           SizedBox(height: layout.space16),
@@ -128,26 +137,6 @@ const _orangeFill6 = LinearGradient(
 /// `#FF9364 -> #F25F33` @20% hairline.
 const _orangeBorder20 = LinearGradient(
   colors: [Color(0x33FF9364), Color(0x33F25F33)],
-);
-
-/// `#FE6C6C -> #FE464B` @4% fill.
-const _redFill4 = LinearGradient(
-  colors: [Color(0x0AFE6C6C), Color(0x0AFE464B)],
-);
-
-/// `#FE6C6C -> #FE464B` @6% fill.
-const _redFill6 = LinearGradient(
-  colors: [Color(0x0FFE6C6C), Color(0x0FFE464B)],
-);
-
-/// `#FE6C6C -> #FE464B` @20% hairline.
-const _redBorder20 = LinearGradient(
-  colors: [Color(0x33FE6C6C), Color(0x33FE464B)],
-);
-
-/// `#FE6C6C -> #FE464B` @50% hairline.
-const _redBorder50 = LinearGradient(
-  colors: [Color(0x80FE6C6C), Color(0x80FE464B)],
 );
 
 /// `#FFFFFF` 0.2 -> 0.1 -> 0.2 @40% hairline.
@@ -299,155 +288,6 @@ class _CancelPill extends StatelessWidget {
                 size: SportoTextStyles.size14,
                 weight: SportoTextStyles.medium,
                 color: tokens.muted,
-                letterSpacing: 0,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _EndSessionCard extends StatelessWidget {
-  final VoidCallback? onEnd;
-  const _EndSessionCard({this.onEnd});
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = context.sporto;
-    final layout = context.sportoLayout;
-    return SportoGlassSurface(
-      radius: layout.radius20,
-      gradient: _redFill4,
-      borderGradient: _redBorder50,
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            'End This Session?',
-            textAlign: TextAlign.center,
-            style: SportoTextStyles.text(
-              size: SportoTextStyles.size16,
-              weight: SportoTextStyles.bold,
-              color: Colors.white,
-              letterSpacing: 0,
-            ),
-          ),
-          SizedBox(height: layout.space10),
-          Text(
-            'Are you sure you want to end the current match session?',
-            textAlign: TextAlign.center,
-            style: SportoTextStyles.text(
-              size: SportoTextStyles.size12,
-              weight: SportoTextStyles.medium,
-              color: tokens.muted,
-              letterSpacing: 0,
-            ),
-          ),
-          SizedBox(height: layout.space14),
-          SportoGlassSurface(
-            radius: layout.radius14,
-            gradient: _redFill4,
-            padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SportoGradientText(
-                    '02:00',
-                    gradient: tokens.gradientRed,
-                    textAlign: TextAlign.center,
-                    style: SportoTextStyles.text(
-                      size: SportoTextStyles.size20,
-                      weight: SportoTextStyles.medium,
-                      color: Colors.white,
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                  Text(
-                    'Session end in',
-                    textAlign: TextAlign.center,
-                    style: SportoTextStyles.text(
-                      size: SportoTextStyles.size12,
-                      weight: SportoTextStyles.medium,
-                      color: tokens.textTertiary,
-                      letterSpacing: 0.72,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          SizedBox(height: layout.space14),
-          Center(
-            child: _YesEndButton(onTap: onEnd ?? () {}),
-          ),
-          SizedBox(height: layout.space14),
-          Center(
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: 'Session Started At  ',
-                    style: SportoTextStyles.text(
-                      size: SportoTextStyles.size12,
-                      weight: SportoTextStyles.medium,
-                      color: tokens.muted,
-                      letterSpacing: 0,
-                    ),
-                  ),
-                  TextSpan(
-                    text: '5:00 PM',
-                    style: SportoTextStyles.text(
-                      size: SportoTextStyles.size12,
-                      weight: SportoTextStyles.medium,
-                      color: Colors.white,
-                      letterSpacing: 0,
-                    ),
-                  ),
-                ],
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _YesEndButton extends StatelessWidget {
-  final VoidCallback onTap;
-  const _YesEndButton({required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = context.sporto;
-    final layout = context.sportoLayout;
-    return Semantics(
-      button: true,
-      label: 'Yes, End Session',
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: SportoGlassSurface(
-          width: 144,
-          height: 41,
-          radius: layout.radius14,
-          gradient: _redFill6,
-          borderGradient: _redBorder20,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Center(
-            child: SportoGradientText(
-              'Yes, End Session',
-              gradient: tokens.gradientRed,
-              textAlign: TextAlign.center,
-              style: SportoTextStyles.text(
-                size: SportoTextStyles.size14,
-                weight: SportoTextStyles.medium,
-                color: Colors.white,
                 letterSpacing: 0,
               ),
             ),

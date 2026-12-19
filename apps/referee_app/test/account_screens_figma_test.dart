@@ -10,8 +10,6 @@ import 'package:referee_app/features/bank/presentation/screens/add_bank_account_
 import 'package:referee_app/features/bank/presentation/screens/bank_account_details_screen.dart';
 import 'package:referee_app/features/bank/presentation/screens/bank_accounts_screen.dart';
 import 'package:referee_app/features/bank/presentation/screens/bank_onboarding_screen.dart';
-import 'package:referee_app/features/notifications/presentation/notification_models.dart';
-import 'package:referee_app/features/notifications/presentation/notification_store.dart';
 import 'package:referee_app/features/notifications/presentation/screens/notification_category_screen.dart';
 import 'package:referee_app/features/notifications/presentation/screens/notification_settings_screen.dart';
 import 'package:referee_data/referee_data.dart';
@@ -261,9 +259,55 @@ Future<void> _fillBankForm(WidgetTester tester) async {
   );
 }
 
-void main() {
-  setUp(NotificationPreferencesStore.instance.reset);
+/// Mirrors the live GET /v1/referee/notification-preferences payload.
+List<RefereeNotificationCategory> _notificationCategories() => const [
+      RefereeNotificationCategory(
+        id: 'match',
+        title: 'Matches',
+        description: 'Match invitations and match updates.',
+      ),
+      RefereeNotificationCategory(
+        id: 'tournament',
+        title: 'Tournaments',
+        description: 'Tournament updates.',
+        isEnabled: true,
+      ),
+      RefereeNotificationCategory(
+        id: 'team',
+        title: 'Teams',
+        description: 'Team updates.',
+      ),
+      RefereeNotificationCategory(
+        id: 'payments',
+        title: 'Payments',
+        description: 'Payment and earnings updates.',
+      ),
+      RefereeNotificationCategory(
+        id: 'others',
+        title: 'Others',
+        description: 'Other optional updates.',
+      ),
+    ];
 
+Widget _notificationSettings() {
+  return NotificationSettingsScreen(
+    loader: () async => _notificationCategories(),
+    saver: (_, __) async {},
+  );
+}
+
+Widget _notificationCategory(String apiId) {
+  final category = _notificationCategories().firstWhere((c) => c.id == apiId);
+  return NotificationCategoryScreen(
+    apiId: apiId,
+    title: category.title,
+    description: category.description,
+    initialEnabled: category.isEnabled,
+    saver: (_, __) async {},
+  );
+}
+
+void main() {
   group('Figma goldens at 390x844', () {
     testWidgets('114 bank onboarding', (tester) async {
       await _golden(tester, '114_onboarding_390', const BankOnboardingScreen());
@@ -359,7 +403,7 @@ void main() {
       await _golden(
         tester,
         '123_notifications_390',
-        const NotificationSettingsScreen(),
+        _notificationSettings(),
       );
       expect(find.text('Notification Settings'), findsOneWidget);
     });
@@ -368,9 +412,9 @@ void main() {
       await _golden(
         tester,
         '124_notification_category_390',
-        const NotificationCategoryScreen(category: NotificationCategory.match),
+        _notificationCategory('match'),
       );
-      expect(find.text('Match Notifications'), findsOneWidget);
+      expect(find.text('Matches'), findsWidgets);
     });
   });
 
@@ -648,7 +692,7 @@ void main() {
     testWidgets('123 list cards use Figma 10px radius and dark surface',
         (tester) async {
       _setSize(tester, const Size(390, 844));
-      await tester.pumpWidget(_app(const NotificationSettingsScreen()));
+      await tester.pumpWidget(_app(_notificationSettings()));
       await tester.pumpAndSettle();
 
       final Finder row = find.byKey(
@@ -669,13 +713,22 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('124 category toggles persist through the store at 360x800',
+    testWidgets('124 category master switch saves through the saver seam',
         (tester) async {
       _setSize(tester, const Size(360, 800));
+      final saves = <(String, bool)>[];
+      final category =
+          _notificationCategories().firstWhere((c) => c.id == 'tournament');
       await tester.pumpWidget(
         _app(
-          const NotificationCategoryScreen(
-            category: NotificationCategory.tournament,
+          NotificationCategoryScreen(
+            apiId: 'tournament',
+            title: category.title,
+            description: category.description,
+            initialEnabled: false,
+            saver: (id, enabled) async {
+              saves.add((id, enabled));
+            },
           ),
         ),
       );
@@ -684,52 +737,46 @@ void main() {
 
       await tester.tap(
         find.byKey(
-          const ValueKey<String>('notification_toggle_tournament_updates'),
+          const ValueKey<String>('notification_toggle_tournament'),
         ),
       );
       await tester.pumpAndSettle();
 
       final Semantics toggled = tester.widget<Semantics>(
         find.byKey(
-          const ValueKey<String>('notification_toggle_tournament_updates'),
+          const ValueKey<String>('notification_toggle_tournament'),
         ),
       );
       expect(toggled.properties.toggled, isTrue);
-      expect(
-        NotificationPreferencesStore.instance
-            .preferencesFor(NotificationCategory.tournament)
-            .isEnabled('tournament_updates'),
-        isTrue,
-      );
+      expect(saves, [('tournament', true)]);
       expect(
         tester
             .getSize(
               find.byKey(
                 const ValueKey<String>(
-                  'notification_pref_row_tournament_updates',
+                  'notification_pref_row_tournament',
                 ),
               ),
             )
             .height,
         greaterThanOrEqualTo(44),
       );
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('notifications fit 360x800 for every category', (tester) async {
       _setSize(tester, const Size(360, 800));
-      await tester.pumpWidget(_app(const NotificationSettingsScreen()));
+      await tester.pumpWidget(_app(_notificationSettings()));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
 
-      for (final category in NotificationCategory.values) {
-        await tester.pumpWidget(
-          _app(NotificationCategoryScreen(category: category)),
-        );
+      for (final category in _notificationCategories()) {
+        await tester.pumpWidget(_app(_notificationCategory(category.id!)));
         await tester.pumpAndSettle();
         expect(
           tester.takeException(),
           isNull,
-          reason: category.title,
+          reason: category.id,
         );
       }
     });

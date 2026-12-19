@@ -21,7 +21,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
 
     final provider = BlocProvider<BookingBloc>(
-      create: (_) => bloc ?? (BookingBloc(MockBookingRepository.instant(seed: 1))),
+      create: (_) => bloc ?? (BookingBloc(MockBookingRepository.instant(seed: 1), clock: () => DateTime(2026, 11, 16))),
       child: screen,
     );
     await tester.pumpWidget(
@@ -37,7 +37,7 @@ void main() {
   }
 
   testWidgets('Schedule - Hourly (E1-08)', (tester) async {
-    final bloc = BookingBloc(MockBookingRepository.instant(seed: 1));
+    final bloc = BookingBloc(MockBookingRepository.instant(seed: 1), clock: () => DateTime(2026, 11, 16));
     await render(tester, const BookingScheduleScreen(), bloc: bloc);
     await tester.runAsync(() async {
       await precacheImage(
@@ -55,7 +55,7 @@ void main() {
   });
 
   testWidgets('Schedule - Daily (E1-12)', (tester) async {
-    final bloc = BookingBloc(MockBookingRepository.instant(seed: 1))
+    final bloc = BookingBloc(MockBookingRepository.instant(seed: 1), clock: () => DateTime(2026, 11, 16))
       ..add(const BookingSelectScheduleMode(ScheduleMode.daily));
     await render(tester, const BookingScheduleScreen(), bloc: bloc);
     await tester.runAsync(() async {

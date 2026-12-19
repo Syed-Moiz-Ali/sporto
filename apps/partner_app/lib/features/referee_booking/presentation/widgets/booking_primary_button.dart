@@ -36,7 +36,9 @@ class BookingPrimaryButton extends StatelessWidget {
             gradient: outlined ? null : tokens.primaryGradient,
             borderGradient: outlined ? tokens.primaryGradient : null,
             borderWidth: 1.5,
-            shadows: outlined ? null : layout.buttonShadow(tokens.primaryGradient.colors.first),
+            shadows: outlined
+                ? null
+                : layout.buttonShadow(tokens.primaryGradient.colors.first),
             child: Center(
               child: Text(
                 label,

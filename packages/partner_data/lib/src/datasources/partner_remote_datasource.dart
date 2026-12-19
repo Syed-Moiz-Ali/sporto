@@ -3,6 +3,7 @@ import 'package:core/core.dart';
 import '../models/partner_api_response_models.dart';
 import '../models/partner_dashboard.dart';
 import '../models/partner_referee_booking_models.dart';
+import '../models/partner_wallet_models.dart';
 import '../models/tournament_workflow_models.dart';
 import '../models/tournament_planning_models.dart';
 
@@ -292,6 +293,24 @@ class PartnerRemoteDataSource {
     return PartnerBooking.fromJson(_mapData(response.data));
   }
 
+  /// Extends a confirmed/active partner booking
+  /// (`POST /v1/partner/referee-bookings/{id}/extend` with
+  /// `{additional_hours}`). The backend creates a linked child booking in
+  /// `PENDING_PAYMENT` with its own fee/total ("Extension created. The
+  /// linked booking requires separate payment and referee acceptance.") —
+  /// the caller must pay the returned booking next. Unpaid/unconfirmed
+  /// parents return 409.
+  Future<PartnerBooking> extendPartnerBooking(
+    Object bookingId, {
+    required int additionalHours,
+  }) async {
+    final response = await _post(
+      SportoApiEndpoints.partnerRefereeBookings.extend(bookingId),
+      body: {'additional_hours': additionalHours},
+    );
+    return PartnerBooking.fromJson(_mapData(response.data));
+  }
+
   Future<PartnerBookingPaymentResult> initiatePartnerBookingPayment(
     Object bookingId,
     PartnerBookingPaymentInitiateRequest request,
@@ -372,6 +391,12 @@ class PartnerRemoteDataSource {
     final response = await _get(SportoApiEndpoints.partnerDashboard,
         queryParameters: {'page': page, 'per_page': perPage});
     return PartnerDashboard.fromJson(_mapData(response.data));
+  }
+
+  /// `GET /v1/partner/wallet` — payer wallet + tournament balances.
+  Future<PartnerWalletSummary> getPartnerWalletData() async {
+    final response = await _get(SportoApiEndpoints.partnerWallet.wallet);
+    return PartnerWalletSummary.fromJson(_mapData(response.data));
   }
 
   Future<SportoApiResponse> getProfile() {

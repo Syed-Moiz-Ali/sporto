@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-import '../../../../application/booking_models.dart';
+import '../../../application/booking_models.dart';
 import 'pf_referee_card.dart';
 
 /// Figma 04 `Last Assigned / View all` region, driven by real referees
@@ -95,6 +95,7 @@ class PfLastAssigned extends StatelessWidget {
           for (var i = 0; i < referees.length; i++) ...[
             PfRefereeCard(
               referee: referees[i],
+              showDistance: false,
               onTap: () => onRefereeTap(referees[i]),
             ),
             if (i != referees.length - 1) SizedBox(height: layout.space10),

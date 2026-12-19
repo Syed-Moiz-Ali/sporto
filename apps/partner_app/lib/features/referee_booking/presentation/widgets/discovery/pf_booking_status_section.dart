@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-import '../../../../application/booking_models.dart';
+import '../../../application/booking_models.dart';
 import '../figma_status_pill.dart';
 
 /// Figma 04/38/45/55 status section: gold @6% card (350 wide, pad 10, r16)
@@ -160,7 +160,7 @@ class _StatusTab extends StatelessWidget {
 }
 
 /// Figma 04 booking row (328x70, r16, pad 10): avatar, name, sport + venue,
-/// status pill, duration · date · time, price. Empty date/time/price
+/// status pill, duration / date / time, price. Empty date/time/price
 /// segments are omitted rather than rendered blank.
 class _BookingRow extends StatelessWidget {
   final Booking booking;
@@ -306,7 +306,7 @@ class _BookingRow extends StatelessWidget {
                     if (booking.price > 0) ...[
                       SizedBox(width: layout.space8),
                       Text(
-                        '₹${booking.price.toInt()}',
+                        '\u20B9${booking.price.toInt()}',
                         style: SportoTextStyles.text(
                           size: SportoTextStyles.size12,
                           weight: SportoTextStyles.medium,

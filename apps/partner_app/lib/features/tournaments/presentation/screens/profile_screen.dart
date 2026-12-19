@@ -109,7 +109,10 @@ class PartnerProfileScreen extends StatelessWidget {
                           child: Text(loaded.dashboardError!)),
                     _earningsCard(
                       value: dashboard?.revenueLabel ?? '—',
-                      onTap: () => _notice(context, 'Wallet'),
+                      onTap: () => _open(
+                        context,
+                        const PartnerWalletScreen(),
+                      ),
                     ),
                     const SizedBox(height: 20),
                     const SizedBox(height: 14),
@@ -142,16 +145,25 @@ class PartnerProfileScreen extends StatelessWidget {
                       _ProfileAction(
                         'Verification & Documents',
                         Icons.notifications_none_rounded,
-                        () => _open(context, Scaffold(
-                          appBar: AppBar(title: const Text('Verification & Documents')),
-                          body: ListView(children: [
-                            if (loaded.application.documents.isEmpty)
-                              const ListTile(title: Text('No documents available')),
-                            for (final document in loaded.application.documents)
-                              ListTile(title: Text(document.documentType.replaceAll('_', ' ')),
-                                subtitle: Text(document.rejectionReason ?? document.documentPath)),
-                          ]),
-                        )),
+                        () => _open(
+                            context,
+                            Scaffold(
+                              appBar: AppBar(
+                                  title:
+                                      const Text('Verification & Documents')),
+                              body: ListView(children: [
+                                if (loaded.application.documents.isEmpty)
+                                  const ListTile(
+                                      title: Text('No documents available')),
+                                for (final document
+                                    in loaded.application.documents)
+                                  ListTile(
+                                      title: Text(document.documentType
+                                          .replaceAll('_', ' ')),
+                                      subtitle: Text(document.rejectionReason ??
+                                          document.documentPath)),
+                              ]),
+                            )),
                       ),
                     ]),
                     const SizedBox(height: 14),

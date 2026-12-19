@@ -1,13 +1,33 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ui_kit/ui_kit.dart';
 
+import '../../application/booking_bloc.dart';
+import '../../application/booking_models.dart';
 import '../widgets/booking_details_section.dart';
 import '../widgets/booking_primary_button.dart';
+import '../widgets/payment_flow/pf_amounts.dart';
 
 /// Screen 15 - Booking Summary (Figma E1-15). Choose-referee branch.
-class BookingSummaryScreen extends StatelessWidget {
+///
+/// Every value comes from bloc state: the selected referee header, the
+/// confirmed location + schedule selection, and the live quote requested
+/// on entry ([BookingLoadQuote]) via [pfAmountsFromState]. Nothing is
+/// hardcoded sample copy; unknown amounts show `—`.
+class BookingSummaryScreen extends StatefulWidget {
   const BookingSummaryScreen({super.key});
+
+  @override
+  State<BookingSummaryScreen> createState() => _BookingSummaryScreenState();
+}
+
+class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<BookingBloc>().add(const BookingLoadQuote());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,37 +42,57 @@ class BookingSummaryScreen extends StatelessWidget {
         ),
         body: SafeArea(
           top: false,
-          child: ListView(
-            padding: EdgeInsets.fromLTRB(20, gap.space10, 20, gap.space20),
-            children: [
-              const _RefereeHeaderCard(),
-              SizedBox(height: gap.space20),
-              const BookingDetailsSection(
-                tournament: 'SPOTO Random Cricket \u2014 Hyderabad',
-                venue: 'KPHB Indoor Stadium',
-                location: 'Kompally, Hyderabad',
-                date: '24 Aug 2026',
-                time: '5:00 PM',
-                duration: '2 Hours',
-                bookingType: 'Hourly',
-              ),
-              SizedBox(height: gap.space20),
-              const _NoticeCard(),
-              SizedBox(height: gap.space20),
-              const SportoPriceSummaryCard(
-                rows: [
-                  SportoPriceRow('Referee Fee', '\u20B91400'),
-                  SportoPriceRow('Platform Fee', '\u20B9140'),
+          child: BlocBuilder<BookingBloc, BookingState>(
+            builder: (context, state) {
+              final referee = state.selectedReferee;
+              final location =
+                  state.confirmedLocation ?? state.selectedLocation;
+              final amounts = pfAmountsFromState(state);
+              return ListView(
+                padding: EdgeInsets.fromLTRB(20, gap.space10, 20, gap.space20),
+                children: [
+                  _RefereeHeaderCard(referee: referee),
+                  SizedBox(height: gap.space20),
+                  BookingDetailsSection(
+                    // A standalone referee booking has no tournament until
+                    // a match is assigned later; the row is omitted.
+                    tournament: '',
+                    venue: location?.venue ?? '',
+                    location: location?.area ?? '',
+                    date: state.selectedDate,
+                    time: state.selectedTime,
+                    duration: state.selectedDuration,
+                    bookingType: state.scheduleMode == ScheduleMode.daily
+                        ? 'Daily'
+                        : 'Hourly',
+                  ),
+                  SizedBox(height: gap.space20),
+                  const _NoticeCard(),
+                  SizedBox(height: gap.space20),
+                  SportoPriceSummaryCard(
+                    rows: [
+                      SportoPriceRow(
+                        'Referee Fee',
+                        amounts?.refereeFeeLabel ?? '\u2014',
+                      ),
+                      SportoPriceRow(
+                        'Platform Fee',
+                        amounts?.platformFeeLabel ?? '\u2014',
+                      ),
+                    ],
+                    totalLabel: 'Total Paid',
+                    totalValue: amounts?.totalLabel ?? '\u2014',
+                  ),
+                  SizedBox(height: gap.space20),
+                  BookingPrimaryButton(
+                    label: amounts?.total != null
+                        ? 'Confirm & Pay ${amounts!.totalLabel}'
+                        : 'Confirm & Pay',
+                    onTap: () => context.go('/book-referee/payment'),
+                  ),
                 ],
-                totalLabel: 'Total Paid',
-                totalValue: '\u20B91440',
-              ),
-              SizedBox(height: gap.space20),
-              BookingPrimaryButton(
-                label: 'Confirm & Pay \u20B91440',
-                onTap: () => context.go('/book-referee/payment'),
-              ),
-            ],
+              );
+            },
           ),
         ),
       ),
@@ -61,7 +101,9 @@ class BookingSummaryScreen extends StatelessWidget {
 }
 
 class _RefereeHeaderCard extends StatelessWidget {
-  const _RefereeHeaderCard();
+  final Referee? referee;
+
+  const _RefereeHeaderCard({required this.referee});
 
   @override
   Widget build(BuildContext context) {
@@ -69,9 +111,16 @@ class _RefereeHeaderCard extends StatelessWidget {
     final layout = context.sportoLayout;
     final onSurface = Theme.of(context).colorScheme.onSurface;
     final pink = LinearGradient(
-      colors:
-          tokens.gradientPink.colors.map((c) => c.withValues(alpha: 0.2)).toList(),
+      colors: tokens.gradientPink.colors
+          .map((c) => c.withValues(alpha: 0.2))
+          .toList(),
     );
+    final meta = <String>[
+      if (referee?.sport.isNotEmpty ?? false) referee!.sport,
+      if (referee?.experienceYears != null && referee!.experienceYears! > 0)
+        '${referee!.experienceYears} yrs',
+      if ((referee?.level ?? 0) > 0) '${referee!.level} Level',
+    ].join('  \u2022  ');
     return SportoGlassSurface(
       radius: layout.radius20,
       blur: layout.glassBlur,
@@ -101,34 +150,39 @@ class _RefereeHeaderCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text(
-                      'Vijay Mohan',
-                      style: SportoTextStyles.text(
-                        size: SportoTextStyles.size16,
-                        weight: SportoTextStyles.semiBold,
-                        color: onSurface,
+                    Expanded(
+                      child: Text(
+                        referee?.name ?? 'Referee',
+                        style: SportoTextStyles.text(
+                          size: SportoTextStyles.size16,
+                          weight: SportoTextStyles.semiBold,
+                          color: onSurface,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    const Spacer(),
-                    Text(
-                      'Available',
-                      style: SportoTextStyles.text(
-                        size: SportoTextStyles.size12,
-                        weight: SportoTextStyles.medium,
-                        color: tokens.statusGreen,
+                    if (referee?.available ?? true)
+                      Text(
+                        'Available',
+                        style: SportoTextStyles.text(
+                          size: SportoTextStyles.size12,
+                          weight: SportoTextStyles.medium,
+                          color: tokens.statusGreen,
+                        ),
                       ),
-                    ),
                   ],
                 ),
                 SizedBox(height: layout.space2),
-                Text(
-                  'Cricket  \u2022  8 yrs  \u2022  3 Level',
-                  style: SportoTextStyles.text(
-                    size: SportoTextStyles.size12,
-                    weight: SportoTextStyles.medium,
-                    color: tokens.accentGreen,
+                if (meta.isNotEmpty)
+                  Text(
+                    meta,
+                    style: SportoTextStyles.text(
+                      size: SportoTextStyles.size12,
+                      weight: SportoTextStyles.medium,
+                      color: tokens.accentGreen,
+                    ),
                   ),
-                ),
               ],
             ),
           ),
@@ -146,12 +200,14 @@ class _NoticeCard extends StatelessWidget {
     final tokens = context.sporto;
     final layout = context.sportoLayout;
     final goldFill = LinearGradient(
-      colors:
-          tokens.gradientGold.colors.map((c) => c.withValues(alpha: 0.06)).toList(),
+      colors: tokens.gradientGold.colors
+          .map((c) => c.withValues(alpha: 0.06))
+          .toList(),
     );
     final goldBorder = LinearGradient(
-      colors:
-          tokens.gradientGold.colors.map((c) => c.withValues(alpha: 0.5)).toList(),
+      colors: tokens.gradientGold.colors
+          .map((c) => c.withValues(alpha: 0.5))
+          .toList(),
     );
     return SportoGlassSurface(
       radius: layout.radius16,
@@ -189,4 +245,3 @@ class _NoticeCard extends StatelessWidget {
     );
   }
 }
-

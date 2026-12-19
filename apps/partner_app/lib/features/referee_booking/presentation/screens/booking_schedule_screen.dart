@@ -5,20 +5,21 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../application/booking_bloc.dart';
 import '../widgets/booking_primary_button.dart';
-import '../widgets/booking_venue_card.dart';
+import '../widgets/discovery/pf_venue_summary.dart';
 
-/// Screens 8 & 12 - "Your Sponsorship" schedule (Figma E1-08 / E1-12).
+/// Schedule selection (Figma 10 / 21 / 31 "Your Sponsorship").
 ///
-/// ONE screen, two states selected via the Hourly / Daily segmented control.
+/// Venue/sport header is read from bloc state (selected sport +
+/// confirmed location) via [PfVenueSummary]; when absent the card is
+/// omitted. Hourly/Daily segmented pill (248x46 r60) dispatches
+/// [BookingSelectScheduleMode]; date/time/duration chips dispatch the
+/// existing selection events. CTA keeps `/book-referee/confirm`.
 class BookingScheduleScreen extends StatelessWidget {
   const BookingScheduleScreen({super.key});
 
-  static const List<String> _dates = [
-    '16 Nov 2026',
-    '20 Nov 2026',
-    '23 Nov 2026',
-    '27 Nov 2026',
-  ];
+  // Date options come from bloc state (next 7 days generated at bloc
+  // creation — never a fixed calendar list). Time/duration chips are
+  // slot choices the backend validates at quote/create time.
   static const List<String> _times = [
     '3:00 PM',
     '5:00 PM',
@@ -42,15 +43,23 @@ class BookingScheduleScreen extends StatelessWidget {
           top: false,
           child: BlocBuilder<BookingBloc, BookingState>(
             builder: (context, state) {
+              final location =
+                  state.confirmedLocation ?? state.selectedLocation;
+              final hasVenue = location != null ||
+                  (state.selectedSport?.name.isNotEmpty ?? false);
+              final ctaWidth =
+                  (MediaQuery.sizeOf(context).width - 40).clamp(0.0, 350.0);
               return ListView(
                 padding: EdgeInsets.fromLTRB(20, gap.space10, 20, gap.space20),
                 children: [
-                  const BookingVenueCard(
-                    sport: 'Cricket',
-                    venue: 'KPHB Indoor Stadium',
-                    area: 'Kompally, Hyderabad',
-                  ),
-                  SizedBox(height: gap.space20),
+                  if (hasVenue) ...[
+                    PfVenueSummary(
+                      sport: state.selectedSport?.name,
+                      venue: location?.venue,
+                      area: location?.area,
+                    ),
+                    SizedBox(height: gap.space20),
+                  ],
                   Center(
                     child: SportoGradientText(
                       'Booking Type',
@@ -74,7 +83,9 @@ class BookingScheduleScreen extends StatelessWidget {
                   SizedBox(height: gap.space20),
                   _ChipSection(
                     label: 'Date',
-                    options: _dates,
+                    options: state.availableDates.isNotEmpty
+                        ? state.availableDates
+                        : [state.selectedDate],
                     selected: state.selectedDate,
                     onSelect: (v) =>
                         context.read<BookingBloc>().add(BookingSelectDate(v)),
@@ -99,6 +110,7 @@ class BookingScheduleScreen extends StatelessWidget {
                   SizedBox(height: gap.space30),
                   BookingPrimaryButton(
                     label: 'Register Individually',
+                    width: ctaWidth,
                     onTap: () => context.go('/book-referee/confirm'),
                   ),
                 ],
@@ -121,20 +133,18 @@ class _Segmented extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.sporto;
     final track = _alpha(tokens.gradientBlue, 0.1);
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: SportoGlassSurface(
-        radius: 60,
-        gradient: track,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _seg(context, 'Hourly', ScheduleMode.hourly),
-            const SizedBox(width: 10),
-            _seg(context, 'Daily', ScheduleMode.daily),
-          ],
-        ),
+    return SportoGlassSurface(
+      width: 248,
+      height: 46,
+      radius: 60,
+      gradient: track,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
+      child: Row(
+        children: [
+          _seg(context, 'Hourly', ScheduleMode.hourly),
+          const SizedBox(width: 10),
+          _seg(context, 'Daily', ScheduleMode.daily),
+        ],
       ),
     );
   }
@@ -142,22 +152,35 @@ class _Segmented extends StatelessWidget {
   Widget _seg(BuildContext context, String label, ScheduleMode mode) {
     final tokens = context.sporto;
     final active = selected == mode;
-    return GestureDetector(
-      onTap: () => onChanged(mode),
-      behavior: HitTestBehavior.opaque,
-      child: SportoGlassSurface(
-        width: 109,
-        height: 30,
-        radius: 60,
-        gradient: active ? tokens.gradientBlue : null,
-        color: active ? null : tokens.canvas.withValues(alpha: 0.3),
-        child: Center(
-          child: Text(
-            label,
-            style: SportoTextStyles.text(
-              size: SportoTextStyles.size14,
-              weight: SportoTextStyles.semiBold,
-              color: active ? tokens.canvas : tokens.muted,
+    return Semantics(
+      button: true,
+      selected: active,
+      label: label,
+      child: GestureDetector(
+        onTap: () => onChanged(mode),
+        behavior: HitTestBehavior.opaque,
+        child: SizedBox(
+          width: 111,
+          height: 44,
+          child: Center(
+            child: SportoGlassSurface(
+              width: 111,
+              height: 30,
+              radius: 60,
+              gradient: active ? tokens.gradientBlue : null,
+              color: active ? null : tokens.canvas.withValues(alpha: 0.3),
+              child: Center(
+                child: Text(
+                  label,
+                  style: SportoTextStyles.text(
+                    size: SportoTextStyles.size14,
+                    weight: active
+                        ? SportoTextStyles.bold
+                        : SportoTextStyles.medium,
+                    color: active ? tokens.canvas : tokens.muted,
+                  ),
+                ),
+              ),
             ),
           ),
         ),
@@ -201,10 +224,23 @@ class _ChipSection extends StatelessWidget {
           child: Row(
             children: [
               for (var i = 0; i < options.length; i++) ...[
-                SportoChoiceChip(
-                  label: options[i],
+                Semantics(
+                  button: true,
                   selected: selected == options[i],
-                  onTap: () => onSelect(options[i]),
+                  label: options[i],
+                  child: GestureDetector(
+                    onTap: () => onSelect(options[i]),
+                    behavior: HitTestBehavior.opaque,
+                    child: SizedBox(
+                      height: 44,
+                      child: Center(
+                        child: SportoChoiceChip(
+                          label: options[i],
+                          selected: selected == options[i],
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
                 if (i != options.length - 1) SizedBox(width: gap.space10),
               ],

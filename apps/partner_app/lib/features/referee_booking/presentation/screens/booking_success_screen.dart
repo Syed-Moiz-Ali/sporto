@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../application/booking_bloc.dart';
-import '../../application/booking_models.dart';
 import '../widgets/payment_flow/pf_details_card.dart';
 import '../widgets/payment_flow/pf_gradient_cta.dart';
 

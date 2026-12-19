@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 /// Venue/sport summary card used across the booking flow
@@ -24,8 +24,9 @@ class BookingVenueCard extends StatelessWidget {
     final tokens = context.sporto;
     final layout = context.sportoLayout;
     final pink = LinearGradient(
-      colors:
-          tokens.gradientPink.colors.map((c) => c.withValues(alpha: 0.2)).toList(),
+      colors: tokens.gradientPink.colors
+          .map((c) => c.withValues(alpha: 0.2))
+          .toList(),
     );
     return SportoGlassSurface(
       radius: radius,
@@ -100,4 +101,3 @@ class BookingVenueCard extends StatelessWidget {
     );
   }
 }
-

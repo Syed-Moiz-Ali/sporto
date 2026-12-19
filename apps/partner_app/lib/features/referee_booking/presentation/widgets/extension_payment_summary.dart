@@ -3,7 +3,7 @@ import 'package:ui_kit/ui_kit.dart';
 
 import 'figma_status_pill.dart';
 
-/// Figma 12 — extension payment summary region.
+/// Figma 51 — extension payment summary region.
 ///
 /// Source of truth (node layout):
 /// * Stepper `Bars` 350x40, pad 12/10, gap 6/10, r12, pink-gradient fill
@@ -11,21 +11,38 @@ import 'figma_status_pill.dart';
 ///   labels 12/500 `#F4B41A`; pending circle stroked `#666666` with number
 ///   10/600 `#666666` and label 12/500 `#666666`; green-gradient arrows.
 /// * Referee header `DocCard` 350x151, pad 2, gap 12, r16, pink-gradient
-///   fill @10%: `Referee • REF-71910900` 12/500 `#A0A0A0` + Confirmed pill;
-///   40x40 r10.53 avatar (`#28A166` @10% + Figma `Frame 2` photo);
-///   `Suresh Reddy` 16/600 pink gradient; `Cricket` 12/600 `#2BB673`;
-///   venue block in `#090C10` @40% (346x59, pad 10/10/10/12, gap 4):
-///   venue 14/500 white + date 12/500 `#A0A0A0`, `Team:` 12/400 muted +
-///   value 12/400 `#2BB673`.
-/// * Breakdown card 350x131, pad 14, gap 10, r16, SOLID `#1C2026`:
-///   rows 12/500 (`Extension Time`/`Referee Fee x 3`/`Platform Fee 10%`
-///   muted; `7:00 PM → 10:00 PM` `#2BB673`; amounts white);
-///   white-gradient divider; `Total Paid` 14/600 white + `#F4B41A`.
+///   fill @10%: `Referee • REF-<id>` 12/500 `#A0A0A0` + Confirmed pill;
+///   referee name/sport and venue/date from the parent booking.
+/// * Breakdown card: extension window + fee rows derived from the parent
+///   booking's real rate (see [PaymentScreen]); unknown values show `—`.
 ///
-/// Extension numbers are MOCK (see `isExtensionMock` on [PaymentScreen]) —
-/// never derived from real totals.
+/// All values are passed in from the parent booking — nothing here is
+/// hardcoded sample copy.
 class ExtensionPaymentSummary extends StatelessWidget {
-  const ExtensionPaymentSummary({super.key});
+  final String? bookingRef;
+  final String refereeName;
+  final String sport;
+  final String venue;
+  final String? dateLabel;
+  final String extensionTimeLabel;
+  final String refereeFeeLabel;
+  final String platformFeeLabel;
+  final String totalLabel;
+  final int additionalHours;
+
+  const ExtensionPaymentSummary({
+    super.key,
+    required this.bookingRef,
+    required this.refereeName,
+    required this.sport,
+    required this.venue,
+    required this.dateLabel,
+    required this.extensionTimeLabel,
+    required this.refereeFeeLabel,
+    required this.platformFeeLabel,
+    required this.totalLabel,
+    required this.additionalHours,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -35,9 +52,21 @@ class ExtensionPaymentSummary extends StatelessWidget {
       children: [
         const _StepperRow(),
         SizedBox(height: layout.space16),
-        const _RefereeHeaderCard(),
+        _RefereeHeaderCard(
+          bookingRef: bookingRef,
+          refereeName: refereeName,
+          sport: sport,
+          venue: venue,
+          dateLabel: dateLabel,
+        ),
         SizedBox(height: layout.space16),
-        const _BreakdownCard(),
+        _BreakdownCard(
+          additionalHours: additionalHours,
+          extensionTimeLabel: extensionTimeLabel,
+          refereeFeeLabel: refereeFeeLabel,
+          platformFeeLabel: platformFeeLabel,
+          totalLabel: totalLabel,
+        ),
       ],
     );
   }
@@ -133,7 +162,19 @@ class _StepperRow extends StatelessWidget {
 }
 
 class _RefereeHeaderCard extends StatelessWidget {
-  const _RefereeHeaderCard();
+  final String? bookingRef;
+  final String refereeName;
+  final String sport;
+  final String venue;
+  final String? dateLabel;
+
+  const _RefereeHeaderCard({
+    required this.bookingRef,
+    required this.refereeName,
+    required this.sport,
+    required this.venue,
+    required this.dateLabel,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -160,7 +201,9 @@ class _RefereeHeaderCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Referee \u2022 REF-71910900',
+                        bookingRef == null
+                            ? 'Referee'
+                            : 'Referee \u2022 $bookingRef',
                         style: SportoTextStyles.text(
                           size: SportoTextStyles.size12,
                           weight: SportoTextStyles.medium,
@@ -196,7 +239,7 @@ class _RefereeHeaderCard extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           SportoGradientText(
-                            'Suresh Reddy',
+                            refereeName,
                             gradient: tokens.gradientPink,
                             style: SportoTextStyles.text(
                               size: SportoTextStyles.size16,
@@ -207,7 +250,7 @@ class _RefereeHeaderCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Cricket',
+                            sport,
                             style: SportoTextStyles.text(
                               size: SportoTextStyles.size12,
                               weight: SportoTextStyles.semiBold,
@@ -242,7 +285,7 @@ class _RefereeHeaderCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Kompally Turf Arena',
+                        venue,
                         style: SportoTextStyles.text(
                           size: SportoTextStyles.size14,
                           weight: SportoTextStyles.medium,
@@ -252,7 +295,7 @@ class _RefereeHeaderCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '24 Aug 2026',
+                      dateLabel ?? '',
                       style: SportoTextStyles.text(
                         size: SportoTextStyles.size12,
                         weight: SportoTextStyles.medium,
@@ -261,31 +304,6 @@ class _RefereeHeaderCard extends StatelessWidget {
                       ),
                     ),
                   ],
-                ),
-                const SizedBox(height: 4),
-                Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: 'Team: ',
-                        style: SportoTextStyles.text(
-                          size: SportoTextStyles.size12,
-                          weight: SportoTextStyles.regular,
-                          color: tokens.muted,
-                          letterSpacing: 0,
-                        ),
-                      ),
-                      TextSpan(
-                        text: 'Smash Arena',
-                        style: SportoTextStyles.text(
-                          size: SportoTextStyles.size12,
-                          weight: SportoTextStyles.regular,
-                          color: tokens.accentGreen,
-                          letterSpacing: 0,
-                        ),
-                      ),
-                    ],
-                  ),
                 ),
               ],
             ),
@@ -297,7 +315,19 @@ class _RefereeHeaderCard extends StatelessWidget {
 }
 
 class _BreakdownCard extends StatelessWidget {
-  const _BreakdownCard();
+  final int additionalHours;
+  final String extensionTimeLabel;
+  final String refereeFeeLabel;
+  final String platformFeeLabel;
+  final String totalLabel;
+
+  const _BreakdownCard({
+    required this.additionalHours,
+    required this.extensionTimeLabel,
+    required this.refereeFeeLabel,
+    required this.platformFeeLabel,
+    required this.totalLabel,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -310,12 +340,13 @@ class _BreakdownCard extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _row(context, 'Extension Time', '7:00 PM \u2192 10:00 PM',
+          _row(context, 'Extension Time', extensionTimeLabel,
               tokens.accentGreen),
           SizedBox(height: layout.space10),
-          _row(context, 'Referee Fee x 3', '\u20B91200', Colors.white),
+          _row(context, 'Referee Fee x $additionalHours', refereeFeeLabel,
+              Colors.white),
           SizedBox(height: layout.space10),
-          _row(context, 'Platform Fee 10%', '\u20B9120', Colors.white),
+          _row(context, 'Platform Fee', platformFeeLabel, Colors.white),
           SizedBox(height: layout.space10),
           Container(
               height: 1,
@@ -323,7 +354,7 @@ class _BreakdownCard extends StatelessWidget {
                 gradient: _dividerGradient,
               )),
           SizedBox(height: layout.space10),
-          _row(context, 'Total Paid', '\u20B91320', tokens.gold, big: true),
+          _row(context, 'Total Paid', totalLabel, tokens.gold, big: true),
         ],
       ),
     );

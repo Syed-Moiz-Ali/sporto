@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:partner_app/features/referee_booking/application/booking_bloc.dart';
+import 'package:partner_app/features/referee_booking/application/booking_models.dart';
 import 'package:partner_app/features/referee_booking/application/booking_repository.dart';
 import 'package:partner_app/features/referee_booking/presentation/screens/booking_details_screen.dart';
 import 'package:partner_app/features/referee_booking/presentation/screens/extension_success_screen.dart';
@@ -109,17 +110,20 @@ void main() {
       expect(find.text('Cancel Booking'), findsNothing);
     });
 
-    testWidgets('Payment extension shows Figma 12 breakdown + Pay 1320',
+    testWidgets('Payment extension shows breakdown from parent booking',
         (tester) async {
       await _pumpList(
-          tester, _wrap(_bloc(), const PaymentScreen(isExtensionMock: true)));
+          tester,
+          _wrap(_bloc(),
+              const PaymentScreen(isExtension: true, bookingId: '42')));
 
       expect(find.text('Pay For Extension'), findsOneWidget);
-      expect(find.text('Extension Time'), findsOneWidget);
+      await _scrollTo(tester, find.text('Extension Time'));
       expect(find.textContaining('7:00 PM'), findsWidgets);
       expect(find.text('Referee Fee x 3'), findsOneWidget);
-      expect(find.text('Platform Fee 10%'), findsOneWidget);
-      expect(find.textContaining('1320'), findsWidgets);
+      expect(find.text('Platform Fee'), findsOneWidget);
+      // Mock parent: 400 over 2h -> x3h = 600 (+0.6 platform).
+      expect(find.textContaining('600'), findsWidgets);
       expect(find.text('Credit Card'), findsOneWidget);
       await _scrollTo(tester, find.text('G Pay'));
       expect(find.text('G Pay'), findsOneWidget);
@@ -129,13 +133,32 @@ void main() {
       expect(find.text('Add New Wallet'), findsOneWidget);
     });
 
-    testWidgets('Extension success shows Figma 13 content', (tester) async {
+    testWidgets('Extension success shows real child booking content',
+        (tester) async {
+      final bloc = _bloc();
+      bloc.add(const BookingSetExtensionBooking(
+        Booking(
+          id: '99',
+          status: BookingStatus.upcoming,
+          refereeName: 'Suresh Reddy',
+          sport: 'Cricket',
+          level: 3,
+          durationLabel: '3 Hours',
+          dateLabel: '2026-08-24',
+          timeLabel: '19:00',
+          price: 600.6,
+          venue: 'Kompally Turf Arena',
+          refereeFee: 600,
+          platformFee: 0.6,
+          durationMinutes: 180,
+          scheduledStartAt: '2026-08-24T19:00:00+05:30',
+          scheduledEndAt: '2026-08-24T22:00:00+05:30',
+        ),
+        paidVia: 'Wallet',
+      ));
       await _pumpList(
         tester,
-        MaterialApp(
-          theme: SportoTheme.darkTheme,
-          home: const ExtensionSuccessScreen(),
-        ),
+        _wrap(bloc, const ExtensionSuccessScreen()),
       );
 
       expect(find.text('YOUR BOOKING HAS BEEN ACCEPTED'), findsOneWidget);
@@ -145,9 +168,9 @@ void main() {
       expect(find.text('View My Bookings'), findsOneWidget);
       await _scrollTo(tester, find.text('Back to Home'));
       expect(find.text('Back to Home'), findsOneWidget);
-      await _scrollTo(tester, find.text('EXT-370236'));
-      expect(find.text('EXT-370236'), findsOneWidget);
-      expect(find.textContaining('1320'), findsWidgets);
+      await _scrollTo(tester, find.text('99'));
+      expect(find.text('99'), findsOneWidget);
+      expect(find.textContaining('600.6'), findsWidgets);
     });
   });
 }

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:partner_data/partner_data.dart';
 import 'package:ui_kit/ui_kit.dart';
 
+import '../../../../core/di/dependency_injector.dart';
+import '../widgets/home_flow/home_formatters.dart';
+
 const _profileGold = Color(0xFFFFB600);
 const _profileGreen = Color(0xFF20C783);
 const _profileBlue = Color(0xFF57C8F5);
@@ -278,41 +281,38 @@ class _TournamentHistoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SportoCard(
         padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(children: [
-                const Spacer(),
-                SportoBadge(
-                    text: item.statusLabel,
-                    color: _profileGreen,
-                    radius: 12),
-              ]),
-              const SizedBox(height: 12),
-              Text(item.name,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              const Spacer(),
+              SportoBadge(
+                  text: item.statusLabel, color: _profileGreen, radius: 12),
+            ]),
+            const SizedBox(height: 12),
+            Text(item.name,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600)),
+            const SizedBox(height: 4),
+            Text('${item.venueLine}  ·  ${item.dateLine}',
+                style: const TextStyle(color: _profileMuted, fontSize: 10)),
+            const SizedBox(height: 12),
+            const Divider(color: Color(0xFF262B33), height: 1),
+            const SizedBox(height: 9),
+            Row(children: [
+              Text('${item.teams}/${item.capacity}',
                   style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600)),
-              const SizedBox(height: 4),
-              Text('${item.venueLine}  ·  ${item.dateLine}',
-                  style:
-                      const TextStyle(color: _profileMuted, fontSize: 10)),
-              const SizedBox(height: 12),
-              const Divider(color: Color(0xFF262B33), height: 1),
-              const SizedBox(height: 9),
-              Row(children: [
-                Text('${item.teams}/${item.capacity}',
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700)),
-                const Text(' Teams',
-                    style: TextStyle(color: _profileMuted, fontSize: 11)),
-                const Spacer(),
-                Text(item.feeLine,
-                    style: const TextStyle(color: _profileGold, fontSize: 12)),
-              ]),
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700)),
+              const Text(' Teams',
+                  style: TextStyle(color: _profileMuted, fontSize: 11)),
+              const Spacer(),
+              Text(item.feeLine,
+                  style: const TextStyle(color: _profileGold, fontSize: 12)),
+            ]),
             const SizedBox(height: 12),
             Row(children: [
               for (final label in const ['View', 'Manage', 'Earnings']) ...[
@@ -337,351 +337,162 @@ class _TournamentHistoryCard extends StatelessWidget {
       );
 }
 
-class PartnerScoreScreen extends StatelessWidget {
-  const PartnerScoreScreen({super.key});
+/// Partner wallet backed by `GET /v1/partner/wallet`: the payer wallet
+/// used for referee-booking `pay-wallet` payments plus per-currency
+/// tournament balances. There are no partner earnings/settlements/bank
+/// endpoints (verified 404), so no fabricated figures or dead actions
+/// are shown. [loader] is a test seam.
+class PartnerWalletScreen extends StatefulWidget {
+  const PartnerWalletScreen({super.key, this.loader});
+
+  final Future<PartnerWalletSummary> Function()? loader;
 
   @override
-  Widget build(BuildContext context) {
-    const scores = [
-      ('Tournament Quality', 94, _profileGreen),
-      ('Play Satisfaction', 91, _profileGreen),
-      ('Team Satisfaction', 89, _profileGold),
-      ('Match Management', 96, _profileGreen),
-      ('Referee Management', 88, _profileGold),
-      ('Tournament Completion Rate', 93, _profileGreen),
-    ];
-    return _ProfileDetailShell(
-      title: 'Partner Score',
-      child: Column(
-        children: [
-          SportoCard(
-            child: Column(
-              children: const [
-                Text.rich(TextSpan(children: [
-                  TextSpan(
-                      text: '80',
-                      style: TextStyle(
-                          color: _profileGold,
-                          fontSize: 28,
-                          fontWeight: FontWeight.w800)),
-                  TextSpan(
-                      text: '/100',
-                      style: TextStyle(color: _profileMuted, fontSize: 16)),
-                ])),
-                SizedBox(height: 12),
-                LinearProgressIndicator(
-                    value: .80,
-                    minHeight: 6,
-                    backgroundColor: Color(0xFF243046),
-                    color: _profileGold),
-                SizedBox(height: 11),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.check_circle_outline_rounded,
-                        color: _profileGreen, size: 13),
-                    SizedBox(width: 4),
-                    Text('Excellent Standing - Top 15% of Spoto Partners',
-                        style: TextStyle(color: _profileGreen, fontSize: 11)),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 20),
-          ...scores.map((score) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: SportoCard(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                  child: Column(children: [
-                    Row(children: [
-                      Expanded(
-                          child: Text(score.$1,
-                              style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600))),
-                      Text('${score.$2}%',
-                          style: TextStyle(
-                              color: score.$3,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700)),
-                    ]),
-                    const SizedBox(height: 8),
-                    LinearProgressIndicator(
-                        value: score.$2 / 100,
-                        minHeight: 4,
-                        backgroundColor: const Color(0xFF243046),
-                        color: score.$3),
-                  ]),
-                ),
-              )),
-        ],
-      ),
-    );
-  }
+  State<PartnerWalletScreen> createState() => _PartnerWalletScreenState();
 }
 
-class PartnerWalletScreen extends StatelessWidget {
-  const PartnerWalletScreen({super.key});
+class _PartnerWalletScreenState extends State<PartnerWalletScreen> {
+  PartnerWalletSummary? _wallet;
+  Object? _error;
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final loader = widget.loader;
+      final wallet = loader != null
+          ? await loader()
+          : await DependencyInjector.instance.partnerRemoteDataSource
+              .getPartnerWalletData();
+      if (!mounted) return;
+      setState(() {
+        _wallet = wallet;
+        _loading = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _error = error;
+        _loading = false;
+      });
+    }
+  }
+
+  String _money(num? value) => value == null ? '—' : formatInr(value);
+
+  String? _entryAmount(Map<String, dynamic> entry) {
+    for (final key in const [
+      'balance',
+      'available_balance',
+      'amount',
+      'total_balance',
+      'reserved_balance',
+    ]) {
+      final raw = entry[key];
+      final amount = raw is num ? raw : num.tryParse('${raw ?? ''}');
+      if (amount != null) return formatInr(amount);
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
+    if (_loading) {
+      return const _ProfileDetailShell(
+        title: 'Wallet',
+        child: Padding(
+          padding: EdgeInsets.only(top: 64),
+          child: Center(
+            child: CircularProgressIndicator(color: _profileGold),
+          ),
+        ),
+      );
+    }
+    if (_error != null) {
+      return _ProfileDetailShell(
+        title: 'Wallet',
+        child: Column(
+          children: [
+            const Text(
+              'Could not load your wallet.',
+              style: TextStyle(color: Colors.white, fontSize: 14),
+            ),
+            const SizedBox(height: 12),
+            TextButton(
+              onPressed: _load,
+              child: const Text('Retry', style: TextStyle(color: _profileGold)),
+            ),
+          ],
+        ),
+      );
+    }
+    final wallet = _wallet!;
+    final payer = wallet.payerWallet;
+    final balances = wallet.tournamentBalancesByCurrency;
     return _ProfileDetailShell(
       title: 'Wallet',
-      showBack: false,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _BalanceCard(
             label: 'Available Balance',
-            value: '₹ 3,800',
-            action: 'Withdraw / Settlement',
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => const PartnerSettlementsScreen(),
-            )),
+            value: _money(payer?.availableBalance),
           ),
-          const SizedBox(height: 20),
-          const Row(children: [
-            Expanded(child: _WalletStat('₹ 98,600', 'Pending Settlement')),
-            SizedBox(width: 12),
-            Expanded(child: _WalletStat('₹ 8.40L', 'Total Earnings')),
-          ]),
-          const SizedBox(height: 12),
-          const _WalletStat('₹ 43,600', 'Total Platform Fees'),
-          const SizedBox(height: 22),
-          Row(children: [
-            Expanded(
-                child: SecondaryButton(
-                    label: 'Transaction History',
-                    height: 40,
-                    radius: 14,
-                    fontSize: 11,
-                    onPressed: () {})),
-            const SizedBox(width: 10),
-            Expanded(
-                child: SecondaryButton(
-                    label: 'Download Statement',
-                    icon: Icons.download_outlined,
-                    iconSize: 15,
-                    height: 40,
-                    radius: 14,
-                    fontSize: 11,
-                    onPressed: () {})),
-          ]),
-          const SizedBox(height: 22),
-          const Text('Recent Settlements',
-              style: TextStyle(color: _profileMuted, fontSize: 13)),
-          const SizedBox(height: 10),
-          const _SettlementRow('Gachibowli Super Over Qualifier', 'Processing',
-              '₹ 3,000', _profileGold),
-          const SizedBox(height: 10),
-          const _SettlementRow('Hyd Super Over Premier League', 'Processing',
-              '₹ 95,600', _profileGold),
-          const SizedBox(height: 10),
-          const _SettlementRow(
-              'Hitech City Super Over Cup', 'Paid', '₹ 3,800', _profileGreen),
-        ],
-      ),
-    );
-  }
-}
-
-class PartnerSettlementsScreen extends StatelessWidget {
-  const PartnerSettlementsScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return _ProfileDetailShell(
-      title: 'Settlements & Transactions',
-      child: Column(
-        children: [
-          _BalanceCard(
-            label: 'Wallet balance',
-            value: '₹ 1,20,400',
-            action: 'Withdraw to bank',
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => const PartnerBankAccountScreen(),
-            )),
-          ),
-          const SizedBox(height: 20),
-          Container(
-            padding: const EdgeInsets.all(13),
-            decoration: BoxDecoration(
-              color: const Color(0xB329230F),
-              borderRadius: BorderRadius.circular(15),
-              border: Border.all(color: const Color(0x665C4700)),
+          if (payer?.status != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              'Payer wallet: ${payer!.status}',
+              style: const TextStyle(color: _profileMuted, fontSize: 12),
             ),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Settlement releases after prize dispersal',
-                    style: TextStyle(color: Colors.white, fontSize: 11)),
-                SizedBox(height: 6),
-                Text(
-                    'Spoto first disburses prize money to the winning team, then releases your partner settlement for that tournament. Your payout stays locked until winners are paid.',
-                    style: TextStyle(
-                        color: _profileMuted, fontSize: 9, height: 1.4)),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          const _SettlementSummary(),
-          const SizedBox(height: 14),
-          const _SettlementPipeline(),
-        ],
-      ),
-    );
-  }
-}
-
-class PartnerBankAccountScreen extends StatefulWidget {
-  const PartnerBankAccountScreen({super.key});
-
-  @override
-  State<PartnerBankAccountScreen> createState() =>
-      _PartnerBankAccountScreenState();
-}
-
-class _PartnerBankAccountScreenState extends State<PartnerBankAccountScreen> {
-  void _message(String message) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return _ProfileDetailShell(
-      title: 'Bank Account',
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SportoCard(
-            child: Column(children: [
-              Row(children: [
-                Expanded(
-                    child: Text('XXXX XXXX 4521',
-                        style: TextStyle(color: Colors.white, fontSize: 15))),
-                Icon(Icons.visibility_outlined, color: _profileMuted, size: 16),
-                Spacer(),
-                SportoBadge(
-                    text: 'Verified',
-                    color: _profileGreen,
-                    icon: Icons.check_circle_outline_rounded,
-                    radius: 12),
-              ]),
-              Divider(color: Color(0xFF252A31), height: 22),
-              _BankLine('Bank', 'HDFC Bank'),
-              SizedBox(height: 6),
-              _BankLine('IFSC', 'HDFC0001234'),
-              SizedBox(height: 6),
-              _BankLine('Account holder', 'Rajesh Kumar'),
-              SizedBox(height: 6),
-              _BankLine('UPI ID', 'turfenergy@okhdfcbank'),
-            ]),
-          ),
+          ],
           const SizedBox(height: 20),
           Row(children: [
             Expanded(
-                child: SecondaryButton(
-                    label: 'Add Bank Account',
-                    icon: Icons.add_rounded,
-                    iconSize: 15,
-                    height: 40,
-                    radius: 14,
-                    fontSize: 11,
-                    onPressed: () {})),
+                child: _WalletStat(
+                    _money(payer?.reservedBalance), 'Reserved Balance')),
             const SizedBox(width: 12),
             Expanded(
-                child: SecondaryButton(
-                    label: 'Change Bank Account',
-                    icon: Icons.check_circle_outline_rounded,
-                    iconSize: 15,
-                    height: 40,
-                    radius: 14,
-                    fontSize: 11,
-                    onPressed: () {})),
+                child: _WalletStat(
+                    '${wallet.tournamentsCount ?? '—'}', 'Tournaments')),
           ]),
-          const SizedBox(height: 12),
-          SecondaryButton(
-              label: 'Re-verify Bank Account',
-              icon: Icons.check_circle_outline_rounded,
-              iconSize: 15,
-              height: 40,
-              radius: 14,
-              fontSize: 11,
-              onPressed: () => _message('Bank re-verification started.')),
-          const SizedBox(height: 14),
-          const Text(
-              'Your 50% revenue share and prize settlements are paid to this account. Changing it requires re-verification.',
-              style:
-                  TextStyle(color: _profileMuted, fontSize: 11, height: 1.45)),
-        ],
-      ),
-    );
-  }
-}
-
-class PartnerVerificationScreen extends StatefulWidget {
-  const PartnerVerificationScreen({super.key});
-
-  @override
-  State<PartnerVerificationScreen> createState() =>
-      _PartnerVerificationScreenState();
-}
-
-class _PartnerVerificationScreenState extends State<PartnerVerificationScreen> {
-  bool _businessUploaded = false;
-
-  @override
-  Widget build(BuildContext context) {
-    const documents = [
-      'PAN Card',
-      'Aadhaar / Identity Proof',
-      'Business Registration',
-      'Address Proof',
-      'Bank Verification',
-    ];
-    return _ProfileDetailShell(
-      title: 'Verification & Documents',
-      showBack: false,
-      child: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: const Color(0xA8211C0F),
-              borderRadius: BorderRadius.circular(15),
-              border: Border.all(color: const Color(0x665C4700)),
-            ),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(Icons.schedule_rounded, color: _profileGold, size: 16),
-                    SizedBox(width: 6),
-                    Text('KYC In Progress',
-                        style: TextStyle(color: _profileGold, fontSize: 14)),
-                  ],
-                ),
-                SizedBox(height: 5),
-                Text('One or more documents are still under review.',
-                    style: TextStyle(color: _profileMuted, fontSize: 11)),
-              ],
-            ),
-          ),
-          const SizedBox(height: 20),
-          ...documents.map((document) => Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: _DocumentRow(document, verified: true),
-              )),
-          _DocumentRow(
-            'Business Registration',
-            verified: _businessUploaded,
-            onUpload: () => setState(() => _businessUploaded = true),
-          ),
+          const SizedBox(height: 22),
+          const Text('Tournament Balances',
+              style: TextStyle(color: _profileMuted, fontSize: 13)),
+          const SizedBox(height: 10),
+          if (balances.isEmpty)
+            const Text(
+              'No tournament balances yet.',
+              style: TextStyle(color: _profileMuted, fontSize: 12),
+            )
+          else
+            for (final entry in balances) ...[
+              SportoCard(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                child: Row(children: [
+                  Expanded(
+                    child: Text(
+                      '${entry['currency'] ?? '—'}',
+                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                    ),
+                  ),
+                  Text(
+                    _entryAmount(entry) ?? '—',
+                    style: const TextStyle(color: _profileGreen, fontSize: 12),
+                  ),
+                ]),
+              ),
+              const SizedBox(height: 10),
+            ],
         ],
       ),
     );
@@ -749,15 +560,12 @@ class PartnerAccountSettingsScreen extends StatelessWidget {
 }
 
 class _BalanceCard extends StatelessWidget {
-  const _BalanceCard(
-      {required this.label,
-      required this.value,
-      required this.action,
-      required this.onTap});
+  const _BalanceCard({
+    required this.label,
+    required this.value,
+  });
   final String label;
   final String value;
-  final String action;
-  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -784,17 +592,6 @@ class _BalanceCard extends StatelessWidget {
                       fontWeight: FontWeight.w700)),
             ],
           )),
-          SportoPillButton(
-            label: action,
-            color: const Color(0x1A000000),
-            filled: true,
-            bordered: false,
-            foregroundColor: Colors.black,
-            height: 34,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            fontSize: 11,
-            onTap: onTap,
-          ),
         ]),
       );
 }
@@ -823,214 +620,6 @@ class _WalletStat extends StatelessWidget {
           Text(label,
               textAlign: TextAlign.center,
               style: const TextStyle(color: _profileMuted, fontSize: 10)),
-        ]),
-      );
-}
-
-class _SettlementRow extends StatelessWidget {
-  const _SettlementRow(this.name, this.status, this.amount, this.color);
-  final String name;
-  final String status;
-  final String amount;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => SportoCard(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-        child: Row(children: [
-          Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                Text(name,
-                    style: const TextStyle(color: Colors.white, fontSize: 13)),
-                const SizedBox(height: 3),
-                Text(status, style: TextStyle(color: color, fontSize: 10)),
-              ])),
-          Text(amount, style: TextStyle(color: color, fontSize: 12)),
-        ]),
-      );
-}
-
-class _SettlementSummary extends StatelessWidget {
-  const _SettlementSummary();
-
-  @override
-  Widget build(BuildContext context) => const SportoCard(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Settlement',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600)),
-          SizedBox(height: 12),
-          _MoneyLine('Registration collection', '₹3,84,000'),
-          SizedBox(height: 8),
-          _MoneyLine('Prize money → winners', '-₹2,50,000'),
-          SizedBox(height: 8),
-          _MoneyLine('Platform fee (10%)', '-₹38,400'),
-          Divider(color: Color(0xFF29303A), height: 18),
-          _MoneyLine('Your settlement', '₹95,600',
-              valueColor: _profileGreen, strong: true),
-        ]),
-      );
-}
-
-class _SettlementPipeline extends StatelessWidget {
-  const _SettlementPipeline();
-
-  @override
-  Widget build(BuildContext context) => const SportoCard(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Settlement Pipeline',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600)),
-          SizedBox(height: 20),
-          _PipelineTournament(
-              'Hyderabad Super Cup',
-              'Prize disbursed to winners',
-              '₹15,000 awaiting payout',
-              'Partner settlement locked',
-              '₹3,000 until prize dispersal completes'),
-          SizedBox(height: 22),
-          _PipelineTournament(
-              'Telangana Super Over Premier League',
-              'Prize disbursed to winners',
-              '₹250,000 paid out',
-              'Partner settlement ready to release',
-              '₹3,000 until prize dispersal completes',
-              ready: true),
-          SizedBox(height: 22),
-          _PipelineTournament(
-              'Hitech City Super Over Cup',
-              'Prize disbursed to winners',
-              '₹25,000 paid out',
-              'Partner settlement released',
-              '₹3,800 credited to wallet'),
-        ]),
-      );
-}
-
-class _PipelineTournament extends StatelessWidget {
-  const _PipelineTournament(
-      this.name, this.first, this.firstNote, this.second, this.secondNote,
-      {this.ready = false});
-  final String name;
-  final String first;
-  final String firstNote;
-  final String second;
-  final String secondNote;
-  final bool ready;
-
-  @override
-  Widget build(BuildContext context) =>
-      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(name, style: const TextStyle(color: Colors.white, fontSize: 12)),
-        const SizedBox(height: 12),
-        _PipelineLine(first, firstNote),
-        const SizedBox(height: 13),
-        _PipelineLine(second, secondNote,
-            color: ready ? _profileGold : Colors.white),
-      ]);
-}
-
-class _PipelineLine extends StatelessWidget {
-  const _PipelineLine(this.label, this.note, {this.color = _profileMuted});
-  final String label;
-  final String note;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) =>
-      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(
-            width: 30,
-            height: 30,
-            decoration: const BoxDecoration(
-                shape: BoxShape.circle, color: Color(0xFF283247))),
-        const SizedBox(width: 10),
-        Expanded(
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(label, style: TextStyle(color: color, fontSize: 12)),
-          const SizedBox(height: 2),
-          Text(note, style: const TextStyle(color: _profileMuted, fontSize: 9)),
-        ])),
-      ]);
-}
-
-class _MoneyLine extends StatelessWidget {
-  const _MoneyLine(this.label, this.value,
-      {this.valueColor = Colors.white, this.strong = false});
-  final String label;
-  final String value;
-  final Color valueColor;
-  final bool strong;
-
-  @override
-  Widget build(BuildContext context) => Row(children: [
-        Expanded(
-            child: Text(label,
-                style: TextStyle(
-                    color: strong ? Colors.white : _profileMuted,
-                    fontSize: 12))),
-        Text(value,
-            style: TextStyle(
-                color: valueColor,
-                fontSize: 12,
-                fontWeight: strong ? FontWeight.w700 : FontWeight.w400)),
-      ]);
-}
-
-class _BankLine extends StatelessWidget {
-  const _BankLine(this.label, this.value);
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) => Row(children: [
-        Expanded(
-            child: Text(label,
-                style: const TextStyle(color: _profileMuted, fontSize: 11))),
-        Text(value, style: const TextStyle(color: _profileMuted, fontSize: 11)),
-      ]);
-}
-
-class _DocumentRow extends StatelessWidget {
-  const _DocumentRow(this.label, {required this.verified, this.onUpload});
-  final String label;
-  final bool verified;
-  final VoidCallback? onUpload;
-
-  @override
-  Widget build(BuildContext context) => SportoCard(
-        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 13),
-        child: Row(children: [
-          Expanded(
-              child: Text(label,
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500))),
-          if (verified)
-            const SportoBadge(
-                text: 'Verified',
-                color: _profileGreen,
-                icon: Icons.check_circle_outline_rounded,
-                radius: 12)
-          else
-            SportoPillButton(
-              label: 'Upload',
-              color: _profileGold,
-              filled: true,
-              foregroundColor: Colors.black,
-              height: 30,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-              fontSize: 11,
-              onTap: onUpload ?? () {},
-            ),
         ]),
       );
 }
@@ -1124,8 +713,7 @@ class _TournamentViewData {
       name: item.name,
       teams: item.registeredTeams ?? 0,
       capacity: item.maximumTeams ?? 0,
-      venueLine:
-          venue?.location ?? venue?.venueName ?? 'Venue not set',
+      venueLine: venue?.location ?? venue?.venueName ?? 'Venue not set',
       dateLine: _formatHistoryDate(item.tournamentStartAt),
       statusLabel: item.workflowStatus.label,
       feeLine: item.registrationFee?.trim().isNotEmpty == true
@@ -1138,8 +726,18 @@ class _TournamentViewData {
     final parsed = raw == null ? null : DateTime.tryParse(raw);
     if (parsed == null) return 'Schedule not set';
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
     ];
     return '${parsed.day} ${months[parsed.month - 1]}';
   }

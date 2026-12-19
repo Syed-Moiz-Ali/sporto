@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-import '../../../../application/booking_models.dart';
+import '../../../application/booking_models.dart';
 
-/// Referee card for the discovery flow (Figma 04 `DocCard` 350x73, Figma 22
+/// Referee card for the discovery flow (Figma 04 DocCard 350x73, Figma 22
 /// 350x94 with the distance row).
 ///
 /// Data honesty: every segment is rendered only when the [Referee] model
@@ -14,11 +14,20 @@ class PfRefereeCard extends StatelessWidget {
   final Referee referee;
   final VoidCallback? onTap;
 
-  const PfRefereeCard({super.key, required this.referee, this.onTap});
+  /// Figma 22 choose-referee cards show the distance row; Figma 04
+  /// last-assigned cards (73h) do not. Region-level choice, data intact.
+  final bool showDistance;
+
+  const PfRefereeCard({
+    super.key,
+    required this.referee,
+    this.onTap,
+    this.showDistance = true,
+  });
 
   String get _priceLabel {
     final p = referee.pricePerMatch;
-    return p == p.roundToDouble() ? '₹${p.toInt()}' : '₹$p';
+    return p == p.roundToDouble() ? '\u20B9${p.toInt()}' : '\u20B9$p';
   }
 
   @override
@@ -167,7 +176,7 @@ class PfRefereeCard extends StatelessWidget {
               ],
             ],
           ),
-          if (referee.distanceKm != null) ...[
+          if (showDistance && referee.distanceKm != null) ...[
             SizedBox(height: layout.space10),
             Row(
               children: [

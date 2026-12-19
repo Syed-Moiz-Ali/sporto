@@ -1,8 +1,19 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-/// Package 2 - Rate & Review (Figma 04). Separate screen.
+import '../../application/booking_bloc.dart';
+import '../../application/booking_models.dart';
+import '../widgets/booking_details_referee_header.dart';
+
+/// Rate & Review (Figma 43/47 — exported under the completed-details name).
+///
+/// Referee identity comes from bloc state (selected referee, the confirmed
+/// booking, or the latest completed booking); when none is known the header
+/// shows only its label/pill and the prompt stays generic. Submit dispatches
+/// [BookingRateReview] through the existing repository path, then keeps the
+/// previous navigation target.
 class RateReviewScreen extends StatefulWidget {
   const RateReviewScreen({super.key});
 
@@ -12,8 +23,11 @@ class RateReviewScreen extends StatefulWidget {
 
 class _RateReviewScreenState extends State<RateReviewScreen> {
   final Set<String> _tags = {'On Time'};
+  final TextEditingController _reviewController = TextEditingController();
+  int _rating = 5;
 
   static const List<String> _allTags = [
+    'Cancel Booking',
     'On Time',
     'Fair Decisions',
     'Good Communication',
@@ -21,9 +35,52 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
   ];
 
   @override
+  void dispose() {
+    _reviewController.dispose();
+    super.dispose();
+  }
+
+  ({String? name, String? sport, String bookingId}) _identity(
+    BookingState state,
+  ) {
+    final name = state.selectedReferee?.name ??
+        state.bookingDetails?.refereeName ??
+        state.bookings
+            .where((b) => b.status == BookingStatus.completed)
+            .firstOrNull
+            ?.refereeName;
+    final sport = state.selectedReferee?.sport ?? state.bookingDetails?.sport;
+    return (
+      name: (name != null && name.trim().isNotEmpty) ? name : null,
+      sport: (sport != null && sport.trim().isNotEmpty) ? sport : null,
+      bookingId: state.bookingDetails?.id ?? '',
+    );
+  }
+
+  void _submit(BookingState state) {
+    final identity = _identity(state);
+    final reviewText = _reviewController.text.trim();
+    context.read<BookingBloc>().add(
+          BookingRateReview(
+            identity.bookingId,
+            Rating(
+              stars: _rating,
+              tags: _allTags.where(_tags.contains).toList(),
+              review: reviewText.isEmpty ? null : reviewText,
+            ),
+          ),
+        );
+    context.go('/bookings/upcoming');
+  }
+
+  @override
   Widget build(BuildContext context) {
     final tokens = context.sporto;
     final gap = context.sportoLayout;
+    final state = context.watch<BookingBloc>().state;
+    final identity = _identity(state);
+    final refereeName = identity.name ?? '';
+
     return MediaQuery.withNoTextScaling(
       child: Scaffold(
         backgroundColor: tokens.canvas,
@@ -36,9 +93,19 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
           child: ListView(
             padding: EdgeInsets.fromLTRB(20, gap.space10, 20, gap.space20),
             children: [
-              const _RefereeHeaderCard(),
+              BookingDetailsRefereeHeader(
+                referee: refereeName,
+                sport: identity.sport,
+                status: BookingDetailsStatus.completed,
+              ),
               SizedBox(height: gap.space20),
-              const _RatingCard(),
+              _RatingCard(
+                prompt: identity.name == null
+                    ? 'How was your referee?'
+                    : 'How was ${identity.name}?',
+                rating: _rating,
+                onChanged: (value) => setState(() => _rating = value),
+              ),
               SizedBox(height: gap.space20),
               Text(
                 'Quick Tags',
@@ -46,6 +113,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
                   size: SportoTextStyles.size14,
                   weight: SportoTextStyles.medium,
                   color: tokens.textTertiary,
+                  letterSpacing: 0,
                 ),
               ),
               SizedBox(height: gap.space10),
@@ -70,14 +138,13 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
                   size: SportoTextStyles.size14,
                   weight: SportoTextStyles.medium,
                   color: tokens.textTertiary,
+                  letterSpacing: 0,
                 ),
               ),
               SizedBox(height: gap.space10),
-              const _WrittenReviewField(),
+              _WrittenReviewField(controller: _reviewController),
               SizedBox(height: gap.space30),
-              _SubmitButton(
-                onTap: () => context.go('/bookings/upcoming'),
-              ),
+              _SubmitButton(onTap: () => _submit(state)),
             ],
           ),
         ),
@@ -86,142 +153,76 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
   }
 }
 
-class _RefereeHeaderCard extends StatelessWidget {
-  const _RefereeHeaderCard();
+class _RatingCard extends StatelessWidget {
+  final String prompt;
+  final int rating;
+  final ValueChanged<int> onChanged;
 
-  @override
-  Widget build(BuildContext context) {
-    final tokens = context.sporto;
-    final layout = context.sportoLayout;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
-    final pink = LinearGradient(
-      colors:
-          tokens.gradientPink.colors.map((c) => c.withValues(alpha: 0.2)).toList(),
-    );
-    return SportoGlassSurface(
-      radius: layout.radius16,
-      blur: layout.glassBlur,
-      gradient: pink,
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              Text(
-                'Referee',
-                style: SportoTextStyles.text(
-                  size: SportoTextStyles.size14,
-                  weight: SportoTextStyles.medium,
-                  color: tokens.muted,
-                ),
-              ),
-              const Spacer(),
-              SportoStatusPill(
-                label: 'Completed',
-                gradient: SportoStatusPill.green,
-                leading: const SportoSvgIcon(
-                    SportoRefereeBookingIcons.clockGreen,
-                    size: 12),
-              ),
-            ],
-          ),
-          SizedBox(height: layout.space10),
-          Row(
-            children: [
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: tokens.avatarGreen.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(13.16),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: const SportoAssetIcon(
-                  SportoRefereeBookingIcons.avatarReferee,
-                  size: 50,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              SizedBox(width: layout.space10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Vijay Mohan',
-                      style: SportoTextStyles.text(
-                        size: SportoTextStyles.size16,
-                        weight: SportoTextStyles.semiBold,
-                        color: onSurface,
-                      ),
-                    ),
-                    Text(
-                      'Cricket',
-                      style: SportoTextStyles.text(
-                        size: SportoTextStyles.size12,
-                        weight: SportoTextStyles.medium,
-                        color: tokens.accentGreen,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _RatingCard extends StatefulWidget {
-  const _RatingCard();
-
-  @override
-  State<_RatingCard> createState() => _RatingCardState();
-}
-
-class _RatingCardState extends State<_RatingCard> {
-  int _rating = 5;
+  const _RatingCard({
+    required this.prompt,
+    required this.rating,
+    required this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.sporto;
     final layout = context.sportoLayout;
     final goldFill = LinearGradient(
-      colors:
-          tokens.gradientGold.colors.map((c) => c.withValues(alpha: 0.06)).toList(),
+      colors: tokens.gradientGold.colors
+          .map((c) => c.withValues(alpha: 0.06))
+          .toList(),
     );
     final goldBorder = LinearGradient(
-      colors:
-          tokens.gradientGold.colors.map((c) => c.withValues(alpha: 0.2)).toList(),
+      colors: tokens.gradientGold.colors
+          .map((c) => c.withValues(alpha: 0.5))
+          .toList(),
     );
     return SportoGlassSurface(
       radius: layout.radius16,
-      blur: layout.glassBlur,
       gradient: goldFill,
       borderGradient: goldBorder,
       padding: const EdgeInsets.all(14),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'How was Vijay Mohan?',
+            prompt,
+            textAlign: TextAlign.center,
             style: SportoTextStyles.text(
               size: SportoTextStyles.size12,
               weight: SportoTextStyles.medium,
-              color: Theme.of(context).colorScheme.onSurface,
+              color: Colors.white,
+              letterSpacing: 0,
             ),
           ),
           SizedBox(height: layout.space10),
-          SportoStarRating(
-            rating: _rating,
-            starSize: 30,
-            onChanged: (v) => setState(() => _rating = v),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 1; i <= 5; i++)
+                Semantics(
+                  button: true,
+                  selected: i == rating,
+                  label: 'Rate $i star${i == 1 ? '' : 's'}',
+                  child: GestureDetector(
+                    onTap: () => onChanged(i),
+                    behavior: HitTestBehavior.opaque,
+                    child: SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: Center(
+                        child: SportoSvgIcon(
+                          SportoRefereeBookingIcons.starGold,
+                          size: 30,
+                          color: i <= rating ? null : tokens.textTertiary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
         ],
       ),
@@ -230,25 +231,52 @@ class _RatingCardState extends State<_RatingCard> {
 }
 
 class _WrittenReviewField extends StatelessWidget {
-  const _WrittenReviewField();
+  final TextEditingController controller;
+
+  const _WrittenReviewField({required this.controller});
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.sporto;
     final layout = context.sportoLayout;
-    return Container(
-      height: 100,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: tokens.cardElevated,
-        borderRadius: BorderRadius.circular(layout.radius16),
-      ),
-      child: Text(
-        'Share more about your experience',
-        style: SportoTextStyles.text(
-          size: SportoTextStyles.size14,
-          weight: SportoTextStyles.medium,
-          color: tokens.muted,
+    final radius = BorderRadius.circular(layout.radius16);
+    final border = OutlineInputBorder(
+      borderRadius: radius,
+      borderSide: BorderSide.none,
+    );
+    return Semantics(
+      label: 'Written review, optional',
+      textField: true,
+      child: SizedBox(
+        height: 100,
+        child: TextField(
+          controller: controller,
+          expands: true,
+          maxLines: null,
+          minLines: null,
+          keyboardType: TextInputType.multiline,
+          textAlignVertical: TextAlignVertical.top,
+          style: SportoTextStyles.text(
+            size: SportoTextStyles.size12,
+            weight: SportoTextStyles.medium,
+            color: Colors.white,
+            letterSpacing: 0,
+          ),
+          decoration: InputDecoration(
+            hintText: 'Share more about your experience',
+            hintStyle: SportoTextStyles.text(
+              size: SportoTextStyles.size12,
+              weight: SportoTextStyles.medium,
+              color: tokens.textTertiary,
+              letterSpacing: 0,
+            ),
+            filled: true,
+            fillColor: tokens.cardElevated.withValues(alpha: 0.4),
+            border: border,
+            enabledBorder: border,
+            focusedBorder: border,
+            contentPadding: const EdgeInsets.all(14),
+          ),
         ),
       ),
     );
@@ -263,24 +291,29 @@ class _SubmitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.sporto;
     final layout = context.sportoLayout;
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Center(
-        child: SizedBox(
-          width: 270,
-          height: 48,
-          child: SportoGlassSurface(
-            radius: layout.radius16,
-            gradient: tokens.gradientBlue,
-            shadows: layout.buttonShadow(tokens.gradientBlue.colors.first),
-            child: Center(
-              child: Text(
-                'Submit Review',
-                style: SportoTextStyles.text(
-                  size: SportoTextStyles.size16,
-                  weight: SportoTextStyles.bold,
-                  color: tokens.canvas,
+    return Semantics(
+      button: true,
+      label: 'Submit Review',
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Center(
+          child: SizedBox(
+            width: 270,
+            height: 48,
+            child: SportoGlassSurface(
+              radius: layout.radius16,
+              gradient: tokens.gradientBlue,
+              shadows: layout.buttonShadow(tokens.gradientBlue.colors.first),
+              child: Center(
+                child: Text(
+                  'Submit Review',
+                  style: SportoTextStyles.text(
+                    size: SportoTextStyles.size16,
+                    weight: SportoTextStyles.bold,
+                    color: tokens.canvas,
+                    letterSpacing: 0,
+                  ),
                 ),
               ),
             ),
@@ -290,4 +323,3 @@ class _SubmitButton extends StatelessWidget {
     );
   }
 }
-

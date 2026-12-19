@@ -5,6 +5,7 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../application/booking_bloc.dart';
 import '../../application/booking_models.dart';
+import '../widgets/booking_time_format.dart';
 import '../widgets/booking_venue_card.dart';
 import '../widgets/extension_payment_summary.dart';
 import '../widgets/payment_flow/pf_amounts.dart';
@@ -17,16 +18,16 @@ import '../widgets/payment_flow/pf_referee_header.dart';
 ///
 /// Two modes in ONE screen (route-driven):
 /// * normal — existing quick/choose pay flow → `/book-referee/success`.
-///   Total comes from [pfAmountsFromState] (created-booking total, else
-///   selected-referee fee + 10%); `—` when neither exists yet.
-/// * extension — "Pay For Extension" (Figma 51): extension breakdown
-///   + the same payment-method block → extension success.
+///   Total comes from [pfAmountsFromState] (live quote, else the created
+///   booking's fee split); `—` when neither exists yet.
+/// * extension — "Pay For Extension" (Figma 51): the summary is built
+///   from the parent booking loaded via `repository.getBooking` (fee
+///   estimate = parent rate × hours). Paying calls the real
+///   `extendBooking` endpoint (`POST .../{id}/extend`), which creates a
+///   linked PENDING_PAYMENT child booking, then pays that child with
+///   the selected method → extension success with the child's values.
 ///
-/// Extension has NO backend yet: [isExtensionMock] is an explicit mock flag.
-/// TODO(extension-backend): replace [kMockExtension] with the real
-/// `POST /partner/bookings/:id/extension/quote` response before launch.
-///
-/// Payment wiring is unchanged: Wallet method calls
+/// Payment wiring: Wallet method calls
 /// `repository.payBooking(id, Payment(id: 'wallet'))` which the API
 /// repository routes to `payPartnerBookingWallet` (the only live payment
 /// route; mock initiate/verify return 404 server-side); Credit Card uses
@@ -34,31 +35,136 @@ import '../widgets/payment_flow/pf_referee_header.dart';
 /// (e.g. insufficient wallet balance, 422) surface as an honest snackbar
 /// and never navigate to success.
 class PaymentScreen extends StatefulWidget {
-  /// When true, render the Figma 51 extension variant with mock numbers.
-  final bool isExtensionMock;
+  /// When true, render the Figma 51 extension variant for [bookingId]
+  /// (or the bloc's current booking when no id is given).
+  final bool isExtension;
 
-  const PaymentScreen({super.key, this.isExtensionMock = false});
+  /// Parent booking to extend (details screen passes `?id=`).
+  final String? bookingId;
+
+  const PaymentScreen({
+    super.key,
+    this.isExtension = false,
+    this.bookingId,
+  });
 
   @override
   State<PaymentScreen> createState() => _PaymentScreenState();
 }
 
-/// Mock extension quote — Figma 51 exact values, NOT real booking amounts.
-const kMockExtension = (
-  extensionTime: '7:00 PM \u2192 10:00 PM',
-  refereeFee: '\u20B91200',
-  platformFee: '\u20B9120',
-  total: '\u20B91320',
-);
-
 class _PaymentScreenState extends State<PaymentScreen> {
   int _method = 1; // 0 = Credit Card, 1 = Wallet (G Pay default per Figma)
   bool _paying = false;
+  Booking? _parent;
+  bool _parentLoading = false;
+
+  /// Extension length from the Figma 51 frame (`Referee Fee x 3`).
+  static const int _additionalHours = 3;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.isExtension) _loadParent();
+  }
+
+  Future<void> _loadParent() async {
+    final bloc = context.read<BookingBloc>();
+    final current = bloc.state.bookingDetails;
+    final wantedId = widget.bookingId;
+    if (current != null && (wantedId == null || current.id == wantedId)) {
+      setState(() => _parent = current);
+      return;
+    }
+    if (wantedId == null) return;
+    setState(() => _parentLoading = true);
+    try {
+      final parent = await bloc.repository.getBooking(wantedId);
+      if (!mounted) return;
+      setState(() {
+        _parent = parent;
+        _parentLoading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _parentLoading = false);
+    }
+  }
+
+  ({double? fee, double? platform, double? total}) _extensionEstimate(
+    Booking? parent,
+  ) {
+    if (parent?.refereeFee == null ||
+        parent?.durationMinutes == null ||
+        parent!.durationMinutes! <= 0) {
+      return (fee: null, platform: null, total: null);
+    }
+    double round2(double v) => (v * 100).round() / 100;
+    final ratio = _additionalHours * 60 / parent.durationMinutes!;
+    final fee = round2(parent.refereeFee! * ratio);
+    final platform =
+        parent.platformFee == null ? null : round2(parent.platformFee! * ratio);
+    return (
+      fee: fee,
+      platform: platform,
+      total: platform == null ? null : round2(fee + platform),
+    );
+  }
+
+  String _extensionTimeLabel(Booking? parent) {
+    final end = parseBookingIso(parent?.scheduledEndAt);
+    if (end == null) return '\u2014';
+    final extended = end.add(const Duration(hours: _additionalHours));
+    return '${bookingClockLabel(end)} \u2192 ${bookingClockLabel(extended)}';
+  }
 
   Future<void> _pay() async {
-    if (widget.isExtensionMock) {
+    if (widget.isExtension) {
+      final bloc = context.read<BookingBloc>();
+      final parentId = widget.bookingId ??
+          bloc.state.bookingDetails?.id ??
+          (bloc.state.bookings.isNotEmpty
+              ? bloc.state.bookings.first.id
+              : null);
+      if (parentId == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Open a booking to extend it first.')),
+        );
+        return;
+      }
       setState(() => _paying = true);
-      await Future<void>.delayed(const Duration(milliseconds: 600));
+      Booking? child;
+      try {
+        child = await bloc.repository.extendBooking(
+          parentId,
+          _additionalHours,
+        );
+        await bloc.repository.payBooking(
+          child.id,
+          Payment(
+            id: _method == 0 ? 'card' : 'wallet',
+            label: _method == 0 ? 'Credit Card' : 'Wallet',
+          ),
+        );
+      } catch (error) {
+        if (!mounted) return;
+        setState(() => _paying = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              child == null
+                  ? 'Extension failed: $error'
+                  : 'Extension created but payment failed: $error',
+            ),
+          ),
+        );
+        return;
+      }
+      bloc.add(
+        BookingSetExtensionBooking(
+          child,
+          paidVia: _method == 0 ? 'Credit Card' : 'Wallet',
+        ),
+      );
       if (!mounted) return;
       context.go('/book-referee/extension-success');
       return;
@@ -96,10 +202,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
   Widget build(BuildContext context) {
     final tokens = context.sporto;
     final gap = context.sportoLayout;
-    final isExtension = widget.isExtensionMock;
+    final isExtension = widget.isExtension;
     final state = context.watch<BookingBloc>().state;
     final isReferee = state.bookingMode == BookingMode.choose;
     final amounts = isExtension ? null : pfAmountsFromState(state);
+    final estimate = _extensionEstimate(_parent);
     final refereeName = _knownRefereeName(state);
     final sport =
         state.selectedSport?.name ?? state.bookingDetails?.sport ?? 'Sport';
@@ -121,7 +228,26 @@ class _PaymentScreenState extends State<PaymentScreen> {
             padding: EdgeInsets.fromLTRB(20, gap.space10, 20, gap.space20),
             children: [
               if (isExtension)
-                const ExtensionPaymentSummary()
+                ExtensionPaymentSummary(
+                  bookingRef: _parent == null ? null : 'REF-${_parent!.id}',
+                  refereeName: _parentLoading
+                      ? 'Loading\u2026'
+                      : (_parent?.refereeName ?? 'Referee'),
+                  sport: _parent?.sport ?? '',
+                  venue: _parent?.venue ?? '',
+                  dateLabel: bookingDateLabel(_parent?.scheduledStartAt) ??
+                      _parent?.dateLabel,
+                  extensionTimeLabel: _extensionTimeLabel(_parent),
+                  refereeFeeLabel:
+                      estimate.fee == null ? '\u2014' : pfRupees(estimate.fee!),
+                  platformFeeLabel: estimate.platform == null
+                      ? '\u2014'
+                      : pfRupees(estimate.platform!),
+                  totalLabel: estimate.total == null
+                      ? '\u2014'
+                      : pfRupees(estimate.total!),
+                  additionalHours: _additionalHours,
+                )
               else if (isReferee && refereeName != null)
                 PfRefereeHeaderCard(
                   name: refereeName,
@@ -157,8 +283,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
               Center(
                 child: PfGradientCta(
                   label: isExtension
-                      ? 'Pay ${kMockExtension.total}'
-                      : (amounts != null ? 'Pay ${amounts.totalLabel}' : 'Pay'),
+                      ? (estimate.total != null
+                          ? 'Pay ${pfRupees(estimate.total!)}'
+                          : 'Pay')
+                      : (amounts?.total != null
+                          ? 'Pay ${amounts!.totalLabel}'
+                          : 'Pay'),
                   busyLabel: 'Processing\u2026',
                   busy: _paying,
                   enabled: !_paying,

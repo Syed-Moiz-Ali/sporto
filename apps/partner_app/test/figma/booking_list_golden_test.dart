@@ -15,7 +15,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
-    final bloc = BookingBloc(MockBookingRepository.instant(seed: 1))
+    final bloc = BookingBloc(MockBookingRepository.instant(seed: 1), clock: () => DateTime(2026, 11, 16))
       ..add(const BookingLoad());
 
     await tester.pumpWidget(

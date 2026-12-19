@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ui_kit/ui_kit.dart';
 
+import '../../application/booking_bloc.dart';
+import '../widgets/booking_time_format.dart';
 import '../widgets/extension_success_regions.dart';
+import '../widgets/payment_flow/pf_amounts.dart';
 
-/// Figma 13 — Cricket Match / extension success (NEW screen).
+/// Figma 52 — extension success.
 ///
-/// Mock content only — extension has no backend yet (see [PaymentScreen]
-/// `isExtensionMock` TODO). Route: `/book-referee/extension-success`,
-/// wired from the extension payment flow. Preserves the existing
-/// `/book-referee/success` + `payBooking()` flow untouched.
+/// All values come from the real extension child booking stored in bloc
+/// state ([BookingState.extensionBooking]) plus its parent; unknown
+/// values render as `—`. Route: `/book-referee/extension-success`,
+/// reached after the extension payment (`extend` + `pay-wallet`).
 ///
 /// Buttons (node layout): `View My Bookings` `Controls` 270x48, r16,
 /// transparent fill, `#ED7B00 -> #CF9E24` hairline + gradient label
@@ -24,46 +28,100 @@ class ExtensionSuccessScreen extends StatelessWidget {
     final tokens = context.sporto;
     final gap = context.sportoLayout;
     return MediaQuery.withNoTextScaling(
-      child: Scaffold(
-        backgroundColor: tokens.canvas,
-        appBar: SportoBookingAppBar(
-          title: '',
-          onBack: () => context.canPop() ? context.pop() : context.go('/'),
-        ),
-        body: SafeArea(
-          top: false,
-          child: ListView(
-            padding: EdgeInsets.fromLTRB(20, gap.space10, 20, gap.space20),
-            children: [
-              const ExtensionAcceptedHero(),
-              SizedBox(height: gap.space20),
-              const ExtensionSessionCard(),
-              SizedBox(height: gap.space20),
-              const ExtensionRemainingCard(),
-              SizedBox(height: gap.space20),
-              const ExtensionScheduledDetails(),
-              SizedBox(height: gap.space20),
-              Center(
-                child: _ViewBookingsButton(
-                  onTap: () => context.go('/book-referee/bookings'),
-                ),
-              ),
-              SizedBox(height: gap.space20),
-              Center(
-                child: SizedBox(
-                  height: 44,
-                  child: Center(
-                    child: _BackHomePill(
-                      onTap: () => context.go('/'),
+      child: BlocBuilder<BookingBloc, BookingState>(
+        builder: (context, state) {
+          final data = _dataFrom(state);
+          return Scaffold(
+            backgroundColor: tokens.canvas,
+            appBar: SportoBookingAppBar(
+              title: '',
+              onBack: () => context.canPop() ? context.pop() : context.go('/'),
+            ),
+            body: SafeArea(
+              top: false,
+              child: ListView(
+                padding: EdgeInsets.fromLTRB(20, gap.space10, 20, gap.space20),
+                children: [
+                  ExtensionAcceptedHero(data: data),
+                  SizedBox(height: gap.space20),
+                  ExtensionSessionCard(data: data),
+                  SizedBox(height: gap.space20),
+                  ExtensionRemainingCard(data: data),
+                  SizedBox(height: gap.space20),
+                  ExtensionScheduledDetails(data: data),
+                  SizedBox(height: gap.space20),
+                  Center(
+                    child: _ViewBookingsButton(
+                      onTap: () => context.go('/book-referee/bookings'),
                     ),
                   ),
-                ),
+                  SizedBox(height: gap.space20),
+                  Center(
+                    child: SizedBox(
+                      height: 44,
+                      child: Center(
+                        child: _BackHomePill(
+                          onTap: () => context.go('/'),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
+  }
+
+  static ExtensionSuccessData _dataFrom(BookingState state) {
+    final child = state.extensionBooking;
+    final parent = state.bookingDetails;
+    final refereeName = _knownName(child?.refereeName) ??
+        _knownName(parent?.refereeName) ??
+        'Your referee';
+    final durationLabel = (int? minutes) {
+      if (minutes == null || minutes <= 0) return '\u2014';
+      if (minutes % 60 == 0) {
+        final hours = minutes ~/ 60;
+        return '$hours hour${hours == 1 ? '' : 's'}';
+      }
+      return '$minutes min';
+    };
+    final totalMinutes =
+        (parent?.durationMinutes ?? 0) + (child?.durationMinutes ?? 0);
+    final childMinutes = child?.durationMinutes;
+    return ExtensionSuccessData(
+      refereeName: refereeName,
+      stayUntilLabel: bookingTimeLabel(child?.scheduledEndAt),
+      originalEndLabel: bookingTimeLabel(parent?.scheduledEndAt) ??
+          bookingTimeLabel(child?.scheduledStartAt),
+      newEndLabel: bookingTimeLabel(child?.scheduledEndAt),
+      remainingLabel: childMinutes == null
+          ? null
+          : '${(childMinutes ~/ 60).toString().padLeft(2, '0')}:${(childMinutes % 60).toString().padLeft(2, '0')}',
+      extensionHoursLabel:
+          childMinutes == null ? '\u2014' : '+${durationLabel(childMinutes)}',
+      totalBookedLabel:
+          totalMinutes > 0 ? durationLabel(totalMinutes) : '\u2014',
+      amountPaidLabel: child == null ? '\u2014' : pfRupees(child.price),
+      paidViaLabel: state.extensionPaidVia ?? '\u2014',
+      extensionId: child?.id,
+      bookingRef: parent != null
+          ? 'REF-${parent.id}'
+          : (child == null ? null : 'REF-${child.id}'),
+      sport: child?.sport.isNotEmpty == true
+          ? child!.sport
+          : (parent?.sport ?? ''),
+    );
+  }
+
+  static String? _knownName(String? name) {
+    if (name == null || name.trim().isEmpty) return null;
+    const placeholders = {'Awaiting referee', 'Assigned Referee'};
+    if (placeholders.contains(name.trim())) return null;
+    return name.trim();
   }
 }
 

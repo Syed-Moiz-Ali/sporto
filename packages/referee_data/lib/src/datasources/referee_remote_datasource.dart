@@ -565,6 +565,87 @@ class RefereeRemoteDataSource {
     );
   }
 
+  /// `GET /v1/referee/bookings/rates` — personal + shared booking rates.
+  Future<RefereeBookingRatesPage> getBookingRatesData() async {
+    final response = await _get(SportoApiEndpoints.refereeBookings.rates);
+    return RefereeBookingRatesPage.fromJson(
+      _mapDataOrThrow(response.data, 'Booking rates response data is invalid.'),
+    );
+  }
+
+  /// `POST /v1/referee/bookings/rates` — create a personal rate.
+  Future<RefereeBookingRateItem> createBookingRate({
+    required int sportId,
+    required String bookingType,
+    required double unitAmount,
+  }) async {
+    final response = await _post(
+      SportoApiEndpoints.refereeBookings.rates,
+      {
+        'sport_id': sportId,
+        'booking_type': bookingType,
+        'unit_amount': unitAmount.toStringAsFixed(2),
+      },
+    );
+    return RefereeBookingRateItem.fromJson(
+      _mapDataOrThrow(response.data, 'Created booking rate data is invalid.'),
+    );
+  }
+
+  /// `PUT /v1/referee/bookings/rates/{id}` — update amount and/or status
+  /// (status: 1 active, 2 inactive).
+  Future<RefereeBookingRateItem> updateBookingRate(
+    Object rateId, {
+    double? unitAmount,
+    int? status,
+  }) async {
+    final response = await _put(
+      SportoApiEndpoints.refereeBookings.rate(rateId),
+      {
+        if (unitAmount != null) 'unit_amount': unitAmount.toStringAsFixed(2),
+        if (status != null) 'status': status,
+      },
+    );
+    return RefereeBookingRateItem.fromJson(
+      _mapDataOrThrow(response.data, 'Updated booking rate data is invalid.'),
+    );
+  }
+
+  /// `GET /v1/referee/notification-preferences` — master category switches.
+  Future<RefereeNotificationPreferencesPage>
+      getNotificationPreferencesData() async {
+    final response =
+        await _get(SportoApiEndpoints.dashboard.notificationPreferences);
+    return RefereeNotificationPreferencesPage.fromJson(
+      _mapDataOrThrow(
+        response.data,
+        'Notification preferences response data is invalid.',
+      ),
+    );
+  }
+
+  /// `PUT /v1/referee/notification-preferences` with a single-category
+  /// `preferences` payload; returns the full updated categories list.
+  Future<RefereeNotificationPreferencesPage> updateNotificationPreference({
+    required String id,
+    required bool isEnabled,
+  }) async {
+    final response = await _put(
+      SportoApiEndpoints.dashboard.notificationPreferences,
+      {
+        'preferences': [
+          {'id': id, 'is_enabled': isEnabled},
+        ],
+      },
+    );
+    return RefereeNotificationPreferencesPage.fromJson(
+      _mapDataOrThrow(
+        response.data,
+        'Updated notification preferences data is invalid.',
+      ),
+    );
+  }
+
   Future<RefereeBookingSessionResponse> getBookingSession(
     Object bookingId,
   ) async {

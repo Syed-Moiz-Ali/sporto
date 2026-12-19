@@ -80,22 +80,37 @@ class _Body extends StatelessWidget {
     required this.onTab,
   });
 
+  Future<void> _refresh(BuildContext context) async {
+    final bloc = context.read<BookingBloc>();
+    bloc.add(const BookingRetry());
+    await bloc.stream
+        .firstWhere((state) => !state.isLoading)
+        .timeout(const Duration(seconds: 10), onTimeout: () => bloc.state);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final tokens = context.sporto;
     final gap = context.sportoLayout;
-    return ListView(
-      padding: EdgeInsets.fromLTRB(20, gap.space10, 20, gap.space20),
-      children: [
-        const BookingListHeaderBanner(),
-        SizedBox(height: gap.space20),
-        BookingListStatusSection(
-          bookings: bookings,
-          selected: tab,
-          onSelect: onTab,
-        ),
-        SizedBox(height: gap.space20),
-        const BookingListLastAssigned(),
-      ],
+    return RefreshIndicator(
+      color: tokens.accentGreen,
+      backgroundColor: tokens.cardElevated,
+      onRefresh: () => _refresh(context),
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(20, gap.space10, 20, gap.space20),
+        children: [
+          const BookingListHeaderBanner(),
+          SizedBox(height: gap.space20),
+          BookingListStatusSection(
+            bookings: bookings,
+            selected: tab,
+            onSelect: onTab,
+          ),
+          SizedBox(height: gap.space20),
+          const BookingListLastAssigned(),
+        ],
+      ),
     );
   }
 }
