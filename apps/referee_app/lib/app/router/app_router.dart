@@ -139,7 +139,6 @@ abstract final class AppRouter {
         builder: (context, state) => ConductTossWizard(
           matchId: state.uri.queryParameters['matchId'],
           bookingId: state.uri.queryParameters['bookingId'],
-          skipTossOtp: state.uri.queryParameters['skipTossOtp'] == 'true',
         ),
       ),
       GoRoute(

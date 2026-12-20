@@ -465,6 +465,51 @@ void main() {
       expect(rows.single.isDefault, isTrue);
     });
   });
+
+  group('wallet receipt and statement', () {
+    test('parses the wallet transaction receipt by id', () async {
+      final client = _FakeApiClient((path, query) async {
+        expect(path, SportoApiEndpoints.dashboard.walletTransaction(31));
+        return _envelope(<String, dynamic>{
+          'id': 31,
+          'reference': 'd64f4f19',
+          'amount': '100.25',
+          'currency': 'INR',
+          'direction': 'CREDIT',
+          'status': 2,
+          'status_label': 'Completed',
+          'booking_id': 12,
+          'match_id': 501,
+        });
+      });
+      final datasource = RefereeRemoteDataSource(apiClient: client);
+
+      final row = await datasource.getWalletTransactionData(31);
+
+      expect(row.id, 31);
+      expect(row.amount, 100.25);
+      expect(row.isCredit, isTrue);
+      expect(row.matchId, 501);
+    });
+
+    test('returns the CSV statement as raw text', () async {
+      final client = _FakeApiClient(
+        (path, query) async => throw StateError('Unexpected GET $path'),
+        textHandler: (path) async {
+          expect(path, SportoApiEndpoints.dashboard.walletStatement);
+          return 'id,amount\n31,100.25\n';
+        },
+      );
+      final datasource = RefereeRemoteDataSource(apiClient: client);
+
+      final csv = await datasource.downloadWalletStatementCsv();
+
+      expect(csv, contains('100.25'));
+      expect(client.textCalls, [
+        SportoApiEndpoints.dashboard.walletStatement,
+      ]);
+    });
+  });
 }
 
 typedef _GetHandler = Future<Map<String, dynamic>> Function(
@@ -477,15 +522,23 @@ typedef _PostHandler = Future<Map<String, dynamic>> Function(
   Map<String, dynamic>? body,
 );
 
+typedef _TextHandler = Future<String> Function(String path);
+
 class _FakeApiClient extends SportoApiClient {
-  _FakeApiClient(this._handler, {_PostHandler? postHandler})
-      : _postHandler = postHandler,
+  _FakeApiClient(
+    this._handler, {
+    _PostHandler? postHandler,
+    _TextHandler? textHandler,
+  })  : _postHandler = postHandler,
+        _textHandler = textHandler,
         super(baseUrl: 'https://example.test');
 
   final _GetHandler _handler;
   final _PostHandler? _postHandler;
+  final _TextHandler? _textHandler;
   final List<String> calls = [];
   final List<String> postCalls = [];
+  final List<String> textCalls = [];
 
   int callsFor(String path) => calls.where((call) => call == path).length;
 
@@ -507,5 +560,16 @@ class _FakeApiClient extends SportoApiClient {
     final handler = _postHandler;
     if (handler == null) throw StateError('Unexpected POST $path');
     return handler(path, body);
+  }
+
+  @override
+  Future<String> getText(
+    String path, {
+    Map<String, dynamic>? queryParameters,
+  }) {
+    textCalls.add(path);
+    final handler = _textHandler;
+    if (handler == null) throw StateError('Unexpected GET(text) $path');
+    return handler(path);
   }
 }

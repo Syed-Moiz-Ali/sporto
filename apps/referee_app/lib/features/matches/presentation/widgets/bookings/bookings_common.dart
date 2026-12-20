@@ -51,7 +51,7 @@ TextStyle bookingStyle({
   double? letterSpacing,
 }) {
   return TextStyle(
-    fontFamily: 'Quicksand',
+    fontFamily: 'packages/ui_kit/Quicksand',
     fontSize: size * scale,
     fontWeight: weight,
     color: color,

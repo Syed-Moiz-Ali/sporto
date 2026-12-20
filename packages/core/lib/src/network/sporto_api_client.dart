@@ -85,6 +85,24 @@ class SportoApiClient {
     return _request(() => dio.delete<Object?>(path));
   }
 
+  /// Raw text response for non-JSON endpoints (for example the wallet CSV
+  /// statement). Errors are mapped exactly like [getJson].
+  Future<String> getText(
+    String path, {
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    try {
+      final response = await dio.get<Object?>(
+        path,
+        queryParameters: queryParameters,
+        options: Options(responseType: ResponseType.plain),
+      );
+      return response.data?.toString() ?? '';
+    } on DioException catch (error) {
+      throw _exceptionFrom(error);
+    }
+  }
+
   Future<Map<String, dynamic>> postForm(
     String path, {
     required Map<String, dynamic> fields,
@@ -128,19 +146,23 @@ class SportoApiClient {
       final response = await send();
       return _asMap(response.data);
     } on DioException catch (error) {
-      final data = _asMap(error.response?.data);
-      final statusCode = error.response?.statusCode;
-      final message =
-          (data['message'] ?? error.message ?? 'Request failed').toString();
-      if (_isUnauthenticated(statusCode, message)) {
-        _notifyUnauthenticated();
-      }
-      throw SportoApiException(
-        message,
-        statusCode: statusCode,
-        errors: data['errors'],
-      );
+      throw _exceptionFrom(error);
     }
+  }
+
+  SportoApiException _exceptionFrom(DioException error) {
+    final data = _asMap(error.response?.data);
+    final statusCode = error.response?.statusCode;
+    final message =
+        (data['message'] ?? error.message ?? 'Request failed').toString();
+    if (_isUnauthenticated(statusCode, message)) {
+      _notifyUnauthenticated();
+    }
+    return SportoApiException(
+      message,
+      statusCode: statusCode,
+      errors: data['errors'],
+    );
   }
 
   static bool _isUnauthenticated(int? statusCode, String message) {

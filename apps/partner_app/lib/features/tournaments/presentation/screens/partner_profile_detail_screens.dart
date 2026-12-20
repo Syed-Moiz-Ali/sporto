@@ -339,13 +339,27 @@ class _TournamentHistoryCard extends StatelessWidget {
 
 /// Partner wallet backed by `GET /v1/partner/wallet`: the payer wallet
 /// used for referee-booking `pay-wallet` payments plus per-currency
-/// tournament balances. There are no partner earnings/settlements/bank
-/// endpoints (verified 404), so no fabricated figures or dead actions
-/// are shown. [loader] is a test seam.
+/// tournament balances. "Add Money" creates a top-up request
+/// (`POST /v1/partner/wallet/top-ups`) and then tries to verify/credit it
+/// (`POST /top-ups/verify`) — when verification is disabled server-side
+/// the request stays pending and the id is shown honestly. There are no
+/// partner earnings/settlements/bank endpoints (verified 404), so no
+/// fabricated figures or dead actions are shown. All network calls have
+/// test seams.
 class PartnerWalletScreen extends StatefulWidget {
-  const PartnerWalletScreen({super.key, this.loader});
+  const PartnerWalletScreen({
+    super.key,
+    this.loader,
+    this.topUpCreator,
+    this.topUpVerifier,
+    this.topUpHistoryLoader,
+  });
 
   final Future<PartnerWalletSummary> Function()? loader;
+  final Future<PartnerWalletTopUp> Function(String amount, String key)?
+      topUpCreator;
+  final Future<PartnerWalletTopUp> Function(int paymentId)? topUpVerifier;
+  final Future<PartnerWalletTopUpPage> Function()? topUpHistoryLoader;
 
   @override
   State<PartnerWalletScreen> createState() => _PartnerWalletScreenState();
@@ -353,8 +367,13 @@ class PartnerWalletScreen extends StatefulWidget {
 
 class _PartnerWalletScreenState extends State<PartnerWalletScreen> {
   PartnerWalletSummary? _wallet;
+  PartnerWalletTopUpPage? _topUps;
   Object? _error;
   bool _loading = true;
+  bool _addingMoney = false;
+
+  PartnerRemoteDataSource get _remote =>
+      DependencyInjector.instance.partnerRemoteDataSource;
 
   @override
   void initState() {
@@ -371,11 +390,18 @@ class _PartnerWalletScreenState extends State<PartnerWalletScreen> {
       final loader = widget.loader;
       final wallet = loader != null
           ? await loader()
-          : await DependencyInjector.instance.partnerRemoteDataSource
-              .getPartnerWalletData();
+          : await _remote.getPartnerWalletData();
+      PartnerWalletTopUpPage? topUps;
+      try {
+        topUps = await (widget.topUpHistoryLoader ??
+            _remote.listPartnerWalletTopUps)();
+      } catch (_) {
+        topUps = null;
+      }
       if (!mounted) return;
       setState(() {
         _wallet = wallet;
+        _topUps = topUps;
         _loading = false;
       });
     } catch (error) {
@@ -403,6 +429,64 @@ class _PartnerWalletScreenState extends State<PartnerWalletScreen> {
     }
     return null;
   }
+
+  Future<void> _addMoney() async {
+    final amount = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => const _AddMoneySheet(),
+    );
+    if (amount == null || !mounted) return;
+    setState(() => _addingMoney = true);
+    final key =
+        'partner-wallet-top-up-${DateTime.now().millisecondsSinceEpoch}';
+    try {
+      final creator = widget.topUpCreator ??
+          (String value, String idempotencyKey) =>
+              _remote.createPartnerWalletTopUp(
+                amount: value,
+                idempotencyKey: idempotencyKey,
+              );
+      final created = await creator(amount, key);
+      String message;
+      final paymentId = created.paymentId;
+      try {
+        if (paymentId != null) {
+          await (widget.topUpVerifier ?? _remote.verifyPartnerWalletTopUp)(
+            paymentId,
+          );
+        }
+        message = 'Wallet credited \u20B9${created.amount ?? amount}.';
+      } catch (_) {
+        // Verification may be disabled or need admin approval; the
+        // request still exists and is shown in history.
+        message = paymentId == null
+            ? 'Top-up request created. It will be credited after approval.'
+            : 'Top-up request #$paymentId created. It will be credited '
+                'after approval.';
+      }
+      await _load();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not add money: $error')),
+      );
+    } finally {
+      if (mounted) setState(() => _addingMoney = false);
+    }
+  }
+
+  Color _statusColor(String? status) => switch (status) {
+        'SUCCESS' => _profileGreen,
+        'PENDING' => _profileGold,
+        'REJECTED' => Colors.redAccent,
+        _ => _profileMuted,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -438,6 +522,7 @@ class _PartnerWalletScreenState extends State<PartnerWalletScreen> {
     final wallet = _wallet!;
     final payer = wallet.payerWallet;
     final balances = wallet.tournamentBalancesByCurrency;
+    final topUps = _topUps?.items ?? const <PartnerWalletTopUp>[];
     return _ProfileDetailShell(
       title: 'Wallet',
       child: Column(
@@ -454,6 +539,24 @@ class _PartnerWalletScreenState extends State<PartnerWalletScreen> {
               style: const TextStyle(color: _profileMuted, fontSize: 12),
             ),
           ],
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            height: 44,
+            child: FilledButton.icon(
+              key: const ValueKey('wallet_add_money'),
+              onPressed: _addingMoney ? null : _addMoney,
+              icon: const Icon(Icons.add_rounded, size: 18),
+              label: Text(_addingMoney ? 'Adding money…' : 'Add Money'),
+              style: FilledButton.styleFrom(
+                backgroundColor: _profileGold,
+                foregroundColor: Colors.black,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+            ),
+          ),
           const SizedBox(height: 20),
           Row(children: [
             Expanded(
@@ -493,7 +596,153 @@ class _PartnerWalletScreenState extends State<PartnerWalletScreen> {
               ),
               const SizedBox(height: 10),
             ],
+          const SizedBox(height: 22),
+          const Text('Add Money History',
+              style: TextStyle(color: _profileMuted, fontSize: 13)),
+          const SizedBox(height: 10),
+          if (topUps.isEmpty)
+            const Text(
+              'No top-up requests yet.',
+              style: TextStyle(color: _profileMuted, fontSize: 12),
+            )
+          else
+            for (final topUp in topUps) ...[
+              SportoCard(
+                key: ValueKey('wallet_topup_${topUp.paymentId}'),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                child: Row(children: [
+                  Expanded(
+                    child: Text(
+                      topUp.paymentId == null
+                          ? 'Top-up'
+                          : 'Top-up #${topUp.paymentId}',
+                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                    ),
+                  ),
+                  Text(
+                    topUp.amount == null ? '—' : '₹${topUp.amount}',
+                    style: const TextStyle(color: Colors.white, fontSize: 12),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    topUp.paymentStatus ?? '—',
+                    style: TextStyle(
+                      color: _statusColor(topUp.paymentStatus),
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ]),
+              ),
+              const SizedBox(height: 10),
+            ],
         ],
+      ),
+    );
+  }
+}
+
+/// Add-money amount entry (₹ minimum 1). Returns the amount string or null.
+class _AddMoneySheet extends StatefulWidget {
+  const _AddMoneySheet();
+
+  @override
+  State<_AddMoneySheet> createState() => _AddMoneySheetState();
+}
+
+class _AddMoneySheetState extends State<_AddMoneySheet> {
+  final _amount = TextEditingController();
+
+  @override
+  void dispose() {
+    _amount.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final value = double.tryParse(_amount.text.trim());
+    if (value == null || value < 1) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter an amount of at least ₹1.')),
+      );
+      return;
+    }
+    Navigator.of(context).pop(value.toStringAsFixed(2));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    return Padding(
+      padding: EdgeInsets.only(bottom: bottomInset),
+      child: Container(
+        decoration: const BoxDecoration(
+          color: Color(0xFF17191E),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Add Money',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Creates a wallet top-up request for your partner wallet.',
+                  style: TextStyle(color: _profileMuted, fontSize: 12),
+                ),
+                const SizedBox(height: 18),
+                TextField(
+                  key: const ValueKey('add_money_amount'),
+                  controller: _amount,
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                  style: const TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                    hintText: 'Enter amount (₹)',
+                    hintStyle: const TextStyle(color: _profileMuted),
+                    filled: true,
+                    fillColor: const Color(0xFF1C2026),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                SizedBox(
+                  height: 48,
+                  child: FilledButton(
+                    key: const ValueKey('add_money_submit'),
+                    onPressed: _submit,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: _profileGold,
+                      foregroundColor: Colors.black,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    child: const Text(
+                      'Continue',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

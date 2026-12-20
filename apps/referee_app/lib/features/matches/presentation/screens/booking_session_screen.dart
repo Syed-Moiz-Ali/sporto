@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:referee_data/referee_data.dart';
 import 'package:ui_kit/ui_kit.dart';
@@ -183,28 +182,6 @@ class _BookingSessionScreenState extends State<BookingSessionScreen> {
     }
   }
 
-  Future<void> _verifyTossOtp(RefereeBookingSessionResponse session) async {
-    final otp = await _askOtp(
-      title: 'Toss OTP',
-      message: 'Ask the organiser for the booking Toss OTP.',
-    );
-    if (otp == null || !mounted) return;
-    setState(() => _busy = true);
-    try {
-      final updated = await _remote.verifyBookingTossOtp(
-        session.bookingId,
-        otp: otp,
-      );
-      if (!mounted) return;
-      _openToss(updated.matchId ?? session.matchId);
-    } catch (error) {
-      if (!mounted) return;
-      _snack('Unable to verify Toss OTP: ${verifyErrorMessage(error)}');
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
   Future<void> _openToss(int? matchId) async {
     if (matchId == null || matchId <= 0) {
       _snack('The organiser has not configured a scoring match yet.');
@@ -212,7 +189,7 @@ class _BookingSessionScreenState extends State<BookingSessionScreen> {
     }
     await context.push(
       '${AppRouter.conductTossRoute}?matchId=$matchId'
-      '&bookingId=${widget.bookingId}&skipTossOtp=true',
+      '&bookingId=${widget.bookingId}',
     );
     if (mounted) _refresh();
   }
@@ -292,7 +269,6 @@ class _BookingSessionScreenState extends State<BookingSessionScreen> {
         session.bookingStatus == 'CANCELLED';
     final extended = session.isChildExtension ||
         session.startAuthorizationMethod == 'LINKED_EXTENSION_START';
-    final tossDone = session.tossVerifiedAt != null;
 
     final sourceLabel = _sourceLabel(session, source);
     final statusLabel = verifySessionStatusLabel(
@@ -494,7 +470,7 @@ class _BookingSessionScreenState extends State<BookingSessionScreen> {
         );
       } else if (session.isChildExtension) {
         // Child extension start is handled by the OTP-free extension card.
-      } else if (tossDone) {
+      } else if (session.canStartSession == true) {
         children.add(
           Center(
             child: VerifyPrimaryButton(
@@ -516,16 +492,7 @@ class _BookingSessionScreenState extends State<BookingSessionScreen> {
         children.add(
           Center(
             child: VerifyPrimaryButton(
-              label: 'VERIFY TOSS OTP',
-              onTap: _busy ? null : () => _verifyTossOtp(session),
-            ),
-          ),
-        );
-        children.add(SizedBox(height: 12 * scale));
-        children.add(
-          Center(
-            child: _SecondaryActionButton(
-              label: 'OPEN TOSS',
+              label: 'CONDUCT TOSS',
               onTap: matchId == null ? null : () => _openToss(matchId),
             ),
           ),
@@ -619,72 +586,6 @@ class _BookingSessionScreenState extends State<BookingSessionScreen> {
     } else {
       _snack('Phone number is not available for this booking.');
     }
-  }
-
-  Future<String?> _askOtp({
-    required String title,
-    required String message,
-  }) async {
-    final controller = TextEditingController();
-    final result = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: VerifyColors.cardRaised,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        title: Text(
-          title,
-          style: verifyText(size: 18, weight: FontWeight.w700),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              message,
-              style: verifyText(
-                size: 13,
-                weight: FontWeight.w400,
-                color: VerifyColors.muted,
-                height: 1.4,
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: controller,
-              keyboardType: TextInputType.number,
-              maxLength: 6,
-              autofocus: true,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(
-                hintText: 'Enter 6-digit OTP',
-                hintStyle: TextStyle(color: VerifyColors.muted),
-                counterText: '',
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () {
-              final text = controller.text.trim();
-              if (text.length == 6) {
-                Navigator.of(dialogContext).pop(text);
-              }
-            },
-            child: const Text('Confirm'),
-          ),
-        ],
-      ),
-    );
-    controller.dispose();
-    return result;
   }
 }
 

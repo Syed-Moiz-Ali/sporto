@@ -1,0 +1,94 @@
+{
+  "schema": "dev-export-screen-variants",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-20T11:57:57.214Z",
+  "note": "Screens that are states or tabs of the same logical screen are grouped here. Code generation creates one screen with variant handling instead of duplicate screens.",
+  "logicalScreenCount": 4,
+  "variantScreenCount": 4,
+  "screens": [
+    {
+      "id": "logical-40c003dd95",
+      "name": "Referees",
+      "width": 390,
+      "height": 1156,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/01_Referees",
+          "json": "screens/01_Referees/Referees.json",
+          "preview": "screens/01_Referees/Referees@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-3b5e533800",
+      "name": "Assign",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "state"
+      ],
+      "variants": [
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "variantType": "state",
+          "variantName": "Loading",
+          "isDefault": true,
+          "folder": "screens/02_Assign_Referee",
+          "json": "screens/02_Assign_Referee/Assign_Referee.json",
+          "preview": "screens/02_Assign_Referee/Assign_Referee@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-213f58311b",
+      "name": "Cricket",
+      "width": 390,
+      "height": 1062,
+      "variantTypes": [
+        "state"
+      ],
+      "variants": [
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "variantType": "state",
+          "variantName": "Empty",
+          "isDefault": true,
+          "folder": "screens/03_Cricket_Match",
+          "json": "screens/03_Cricket_Match/Cricket_Match.json",
+          "preview": "screens/03_Cricket_Match/Cricket_Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-b36e45c7ba",
+      "name": "Assign",
+      "width": 507,
+      "height": 234,
+      "variantTypes": [
+        "state"
+      ],
+      "variants": [
+        {
+          "screenIndex": 4,
+          "screenName": "Assign Referee",
+          "variantType": "state",
+          "variantName": "Loading",
+          "isDefault": true,
+          "folder": "screens/04_Assign_Referee",
+          "json": "screens/04_Assign_Referee/Assign_Referee.json",
+          "preview": "screens/04_Assign_Referee/Assign_Referee@2x.png"
+        }
+      ]
+    }
+  ]
+}

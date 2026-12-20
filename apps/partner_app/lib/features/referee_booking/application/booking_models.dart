@@ -172,8 +172,8 @@ class Booking extends Equatable {
       ];
 }
 
-/// Live quote from `POST /v1/partner/referee-bookings/quote`: the exact
-/// fee split the created booking will carry.
+/// Live quote from `POST /v1/partner/referee/quote`: the exact fee split
+/// the created booking will carry.
 class BookingQuote extends Equatable {
   final double refereeFee;
   final double platformFee;
@@ -189,6 +189,49 @@ class BookingQuote extends Equatable {
 
   @override
   List<Object?> get props => [refereeFee, platformFee, total, currency];
+}
+
+/// Read-only extension eligibility and price
+/// (`POST /v1/partner/referee/bookings/{booking}/extension-quote`).
+///
+/// Nothing is created or held by the quote; [available] must be true
+/// before the extension is requested. Price fields are null when the API
+/// did not send them (they are never derived locally).
+class ExtensionQuote extends Equatable {
+  final bool available;
+  final int? maxAdditionalHours;
+  final String? unavailableReason;
+  final String? startAt;
+  final String? endAt;
+  final double? refereeFee;
+  final double? platformFee;
+  final double? total;
+  final String currency;
+
+  const ExtensionQuote({
+    required this.available,
+    this.maxAdditionalHours,
+    this.unavailableReason,
+    this.startAt,
+    this.endAt,
+    this.refereeFee,
+    this.platformFee,
+    this.total,
+    this.currency = 'INR',
+  });
+
+  @override
+  List<Object?> get props => [
+        available,
+        maxAdditionalHours,
+        unavailableReason,
+        startAt,
+        endAt,
+        refereeFee,
+        platformFee,
+        total,
+        currency,
+      ];
 }
 
 /// Generic failure surfaced to the UI error state.

@@ -1,0 +1,210 @@
+{
+  "schema": "dev-export-fonts",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-20T11:57:57.214Z",
+  "familyCount": 2,
+  "fonts": [
+    {
+      "family": "Quicksand",
+      "usageCount": 113,
+      "styles": [
+        {
+          "style": "Medium",
+          "count": 74,
+          "weights": [
+            500
+          ],
+          "availableOnClient": true
+        },
+        {
+          "style": "Bold",
+          "count": 14,
+          "weights": [
+            700
+          ],
+          "availableOnClient": true
+        },
+        {
+          "style": "SemiBold",
+          "count": 19,
+          "weights": [
+            600
+          ],
+          "availableOnClient": true
+        },
+        {
+          "style": "Regular",
+          "count": 6,
+          "weights": [
+            400
+          ],
+          "availableOnClient": true
+        }
+      ],
+      "sizes": [
+        {
+          "value": 12,
+          "count": 42
+        },
+        {
+          "value": 10,
+          "count": 32
+        },
+        {
+          "value": 14,
+          "count": 31
+        },
+        {
+          "value": 16,
+          "count": 2
+        },
+        {
+          "value": 11,
+          "count": 1
+        },
+        {
+          "value": 20,
+          "count": 1
+        },
+        {
+          "value": 18,
+          "count": 1
+        },
+        {
+          "value": 64,
+          "count": 1
+        },
+        {
+          "value": 24,
+          "count": 1
+        },
+        {
+          "value": 120,
+          "count": 1
+        }
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        },
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        },
+        {
+          "index": 4,
+          "name": "Assign Referee"
+        }
+      ],
+      "samples": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6665",
+          "path": "Referees / Frame 1261154190 / Shape / Frame 1171275288 / Cashback History",
+          "characters": "Book Referee",
+          "fontSize": 14,
+          "fontWeight": 500
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6667",
+          "path": "Referees / Frame 1261154190 / Shape / Frame 1171275289 / Cashback History",
+          "characters": "Assign Referee",
+          "fontSize": 14,
+          "fontWeight": 700
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6670",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154757 / Dark Gray Wingback C",
+          "characters": "Book A Referee",
+          "fontSize": 14,
+          "fontWeight": 700
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6671",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154757 / Dark Gray Wingback C",
+          "characters": "Request a referee for your tournament.",
+          "fontSize": 11,
+          "fontWeight": 600
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6673",
+          "path": "Referees / Frame 1261154190 / SIGNATURE: MATCH TICKET / SIGNATURE: MATCH TICKET / Upto 3.5% Cashback",
+          "characters": "Book Now",
+          "fontSize": 14,
+          "fontWeight": 700
+        }
+      ],
+      "fallbackStack": [
+        "Quicksand",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    {
+      "family": "Unknown",
+      "usageCount": 1,
+      "styles": [
+        {
+          "style": "Regular",
+          "count": 1,
+          "weights": [
+            400
+          ],
+          "availableOnClient": false
+        }
+      ],
+      "sizes": [
+        {
+          "value": 14,
+          "count": 1
+        }
+      ],
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "samples": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6846",
+          "path": "Referees / Frame 1261154402 / Frame 1000003336 / Shape / Prefix",
+          "characters": "Search",
+          "fontSize": 14,
+          "fontWeight": 400
+        }
+      ],
+      "fallbackStack": [
+        "Unknown",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "code": "MISSING_FONT",
+      "family": "Unknown",
+      "style": "Regular",
+      "message": "Font Unknown Regular is not available on this machine. Provide a fallback or load the font."
+    }
+  ]
+}

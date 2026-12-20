@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:ui_kit/ui_kit.dart';
 
@@ -495,7 +495,7 @@ class _GooglePlacesClient {
           .map(_PlaceSuggestion.fromJson)
           .where((item) => item.placeId.isNotEmpty)
           .toList(growable: false);
-    } on HttpException {
+    } on http.ClientException {
       return _legacyAutocomplete(query, near: near);
     }
   }
@@ -592,16 +592,9 @@ class _GooglePlacesClient {
   }
 
   Future<Map<String, dynamic>> _getJson(Uri uri) async {
-    final client = HttpClient();
-    try {
-      final request = await client.getUrl(uri).timeout(_requestTimeout);
-      return await _decodeResponse(
-        await request.close().timeout(_requestTimeout),
-        uri,
-      );
-    } finally {
-      client.close(force: true);
-    }
+    // package:http (not dart:io HttpClient) so this works on Flutter web.
+    final response = await http.get(uri).timeout(_requestTimeout);
+    return _decodeResponse(response, uri);
   }
 
   Future<Map<String, dynamic>> _postJson(
@@ -609,30 +602,21 @@ class _GooglePlacesClient {
     required Map<String, dynamic> body,
     required Map<String, String> headers,
   }) async {
-    final client = HttpClient();
-    try {
-      final request = await client.postUrl(uri).timeout(_requestTimeout);
-      request.headers.contentType = ContentType.json;
-      headers.forEach(request.headers.set);
-      request.write(jsonEncode(body));
-      return await _decodeResponse(
-        await request.close().timeout(_requestTimeout),
-        uri,
-      );
-    } finally {
-      client.close(force: true);
-    }
+    final response = await http
+        .post(
+          uri,
+          headers: {...headers, 'Content-Type': 'application/json'},
+          body: jsonEncode(body),
+        )
+        .timeout(_requestTimeout);
+    return _decodeResponse(response, uri);
   }
 
-  Future<Map<String, dynamic>> _decodeResponse(
-    HttpClientResponse response,
-    Uri uri,
-  ) async {
-    final body = await utf8.decoder.bind(response).join();
+  Map<String, dynamic> _decodeResponse(http.Response response, Uri uri) {
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw HttpException('Google Maps request failed', uri: uri);
+      throw http.ClientException('Google Maps request failed', uri);
     }
-    final decoded = jsonDecode(body);
+    final decoded = jsonDecode(response.body);
     if (decoded is! Map<String, dynamic>) throw const FormatException();
     return decoded;
   }

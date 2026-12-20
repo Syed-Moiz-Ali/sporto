@@ -3,11 +3,15 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 /// Keeps every app screen at a phone-sized width and centres it on wide
-/// displays (web, tablet, desktop) instead of stretching to the full viewport.
+/// displays (tablet, web, desktop) instead of stretching to the full
+/// viewport.
 ///
-/// On phones narrower than [maxWidth] the frame is a no-op. The nested
-/// [MediaQuery] also reports the constrained width so proportional layout code
-/// (`MediaQuery.sizeOf(context).width`) stays consistent with the visible app.
+/// Phone windows are always full-bleed: a phone in landscape is much wider
+/// than [maxWidth] but must still fill the screen, so the cap only applies
+/// when the shortest side is tablet-sized (>= 600 dp, Material's breakpoint).
+/// The nested [MediaQuery] also reports the constrained width so proportional
+/// layout code (`MediaQuery.sizeOf(context).width`) stays consistent with the
+/// visible app.
 class SportoCenteredAppFrame extends StatelessWidget {
   const SportoCenteredAppFrame({
     super.key,
@@ -17,6 +21,9 @@ class SportoCenteredAppFrame extends StatelessWidget {
 
   final Widget child;
   final double maxWidth;
+
+  /// Material 3 medium window class: tablets and larger.
+  static const double tabletBreakpoint = 600;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +40,9 @@ class SportoCenteredAppFrame extends StatelessWidget {
           final availableHeight = constraints.maxHeight.isFinite
               ? constraints.maxHeight
               : media.size.height;
-          final width = math.min(availableWidth, maxWidth);
+          final isTablet = media.size.shortestSide >= tabletBreakpoint;
+          final width =
+              isTablet ? math.min(availableWidth, maxWidth) : availableWidth;
 
           return Center(
             child: SizedBox(

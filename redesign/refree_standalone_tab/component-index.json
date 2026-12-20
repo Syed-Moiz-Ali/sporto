@@ -1,0 +1,960 @@
+{
+  "schema": "dev-export-component-index",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-20T11:57:57.214Z",
+  "stats": {
+    "screens": 4,
+    "components": 13,
+    "figmaComponents": 6,
+    "repeatedComponents": 7,
+    "tokens": {
+      "colors": 21,
+      "typography": 34,
+      "spacing": 19,
+      "radii": 15,
+      "shadows": 12,
+      "gradients": 13,
+      "namedStyles": 14,
+      "variables": 0
+    }
+  },
+  "bySource": {
+    "figma-component": [
+      "cmp-figma-bc7abb26ec",
+      "cmp-figma-31e0bac85a",
+      "cmp-figma-e8ebc8069f",
+      "cmp-figma-9ce77a1db6",
+      "cmp-figma-54f4295c39",
+      "cmp-figma-509c997ade"
+    ],
+    "repeated-structure": [
+      "cmp-repeat-67aff0c529",
+      "cmp-repeat-717a749544",
+      "cmp-repeat-9761640c89",
+      "cmp-repeat-b967e97c64",
+      "cmp-repeat-8e1b8685b6",
+      "cmp-repeat-d37608b825",
+      "cmp-repeat-1fc7d0233a"
+    ]
+  },
+  "byScreen": {
+    "1": {
+      "screen": {
+        "index": 1,
+        "name": "Referees"
+      },
+      "components": [
+        "cmp-repeat-67aff0c529",
+        "cmp-repeat-717a749544",
+        "cmp-repeat-9761640c89",
+        "cmp-repeat-b967e97c64",
+        "cmp-repeat-d37608b825",
+        "cmp-figma-bc7abb26ec",
+        "cmp-figma-31e0bac85a",
+        "cmp-figma-e8ebc8069f",
+        "cmp-figma-9ce77a1db6",
+        "cmp-figma-54f4295c39",
+        "cmp-figma-509c997ade"
+      ]
+    },
+    "2": {
+      "screen": {
+        "index": 2,
+        "name": "Assign Referee"
+      },
+      "components": [
+        "cmp-repeat-67aff0c529",
+        "cmp-repeat-717a749544",
+        "cmp-repeat-9761640c89",
+        "cmp-repeat-b967e97c64",
+        "cmp-repeat-8e1b8685b6",
+        "cmp-repeat-d37608b825",
+        "cmp-repeat-1fc7d0233a"
+      ]
+    },
+    "3": {
+      "screen": {
+        "index": 3,
+        "name": "Cricket Match"
+      },
+      "components": [
+        "cmp-repeat-67aff0c529",
+        "cmp-repeat-717a749544",
+        "cmp-repeat-9761640c89",
+        "cmp-repeat-b967e97c64",
+        "cmp-repeat-8e1b8685b6",
+        "cmp-repeat-1fc7d0233a"
+      ]
+    }
+  },
+  "components": [
+    {
+      "id": "cmp-repeat-67aff0c529",
+      "name": "Card 1",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "67aff0c529eed671",
+      "usageCount": 5,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6710",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297",
+          "nodeName": "Frame 1261154297"
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6737",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297",
+          "nodeName": "Frame 1261154297"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:5951",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156 / Frame 1261154297",
+          "nodeName": "Frame 1261154297"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:6065",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156 / Frame 1261154297",
+          "nodeName": "Frame 1261154297"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "nodeId": "3341:6314",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755 / Frame 1000006156 / Frame 1261154297",
+          "nodeName": "Frame 1261154297"
+        }
+      ],
+      "variations": [],
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        },
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6710",
+        "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297"
+      },
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-717a749544",
+      "name": "Card 3",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "717a749544cf8e01",
+      "usageCount": 5,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6723",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6750",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:5964",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Container / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:6070",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Container / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "nodeId": "3341:6319",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755 / Container / Container",
+          "nodeName": "Container"
+        }
+      ],
+      "variations": [],
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        },
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6723",
+        "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container"
+      },
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-9761640c89",
+      "name": "Repeated section 2",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "9761640c89668908",
+      "usageCount": 5,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6722",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6749",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:5963",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:6069",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "nodeId": "3341:6318",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755 / Container",
+          "nodeName": "Container"
+        }
+      ],
+      "variations": [],
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        },
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6722",
+        "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container"
+      },
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-b967e97c64",
+      "name": "Card 5",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "b967e97c6483fc40",
+      "usageCount": 4,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3332:5578",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3332:5593",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3332:5878",
+          "path": "Assign Referee / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154801 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "nodeId": "3341:6287",
+          "path": "Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154801 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        }
+      ],
+      "variations": [],
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        },
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3332:5578",
+        "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798 / Frame 1000006156"
+      },
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-8e1b8685b6",
+      "name": "Card 7",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "8e1b8685b6237601",
+      "usageCount": 3,
+      "usages": [
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:5949",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:6063",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "nodeId": "3341:6312",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        }
+      ],
+      "variations": [],
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        }
+      ],
+      "sample": {
+        "screenIndex": 2,
+        "screenName": "Assign Referee",
+        "nodeId": "3338:5949",
+        "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156"
+      },
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-d37608b825",
+      "name": "Repeated section 4",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "d37608b825ba75d4",
+      "usageCount": 3,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3332:5576",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798",
+          "nodeName": "Frame 1261154798"
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3332:5591",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798",
+          "nodeName": "Frame 1261154798"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3332:5886",
+          "path": "Assign Referee / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154801",
+          "nodeName": "Frame 1261154801"
+        }
+      ],
+      "variations": [],
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        },
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3332:5576",
+        "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798"
+      },
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-repeat-1fc7d0233a",
+      "name": "Repeated section 6",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "1fc7d0233a291527",
+      "usageCount": 3,
+      "usages": [
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:5947",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755",
+          "nodeName": "Frame 1261154755"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:6062",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755",
+          "nodeName": "Frame 1261154755"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "nodeId": "3341:6311",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755",
+          "nodeName": "Frame 1261154755"
+        }
+      ],
+      "variations": [],
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        }
+      ],
+      "sample": {
+        "screenIndex": 2,
+        "screenName": "Assign Referee",
+        "nodeId": "3338:5947",
+        "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755"
+      },
+      "variantAxes": {}
+    },
+    {
+      "id": "cmp-figma-bc7abb26ec",
+      "name": "Icon=Home, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "figmaKey": "0741dc973c1c74d58a34d8f05b402d1bc481af3b",
+      "usageCount": 1,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6848",
+          "path": "Referees / Navbar / Home",
+          "nodeName": "Home",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Home",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Home",
+            "State": "Default"
+          },
+          "overrides": [
+            {
+              "id": "3287:6848",
+              "overriddenFields": [
+                "height",
+                "width"
+              ]
+            }
+          ]
+        }
+      ],
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6848",
+        "path": "Referees / Navbar / Home"
+      },
+      "variantAxes": {
+        "Icon": [
+          "Home"
+        ],
+        "State": [
+          "Default"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-31e0bac85a",
+      "name": "Icon=Home, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "figmaKey": "29541033dcf45a2581c5e6954ff20ed7e5a580ec",
+      "usageCount": 1,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6854",
+          "path": "Referees / Navbar / Profile",
+          "nodeName": "Profile",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Home",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Home",
+            "State": "Default"
+          },
+          "overrides": [
+            {
+              "id": "3287:6854",
+              "overriddenFields": [
+                "height",
+                "width"
+              ]
+            }
+          ]
+        }
+      ],
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6854",
+        "path": "Referees / Navbar / Profile"
+      },
+      "variantAxes": {
+        "Icon": [
+          "Home"
+        ],
+        "State": [
+          "Default"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-e8ebc8069f",
+      "name": "Icon=Matches, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "figmaKey": "494d350e9f7c81bd1ae1bc03c0bb12b847be879e",
+      "usageCount": 1,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6852",
+          "path": "Referees / Navbar / Matches",
+          "nodeName": "Matches",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Matches",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Matches",
+            "State": "Default"
+          },
+          "overrides": [
+            {
+              "id": "3287:6852",
+              "overriddenFields": [
+                "height",
+                "width"
+              ]
+            },
+            {
+              "id": "I3287:6852;178:167",
+              "overriddenFields": [
+                "characters",
+                "styledTextSegments"
+              ]
+            }
+          ]
+        }
+      ],
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6852",
+        "path": "Referees / Navbar / Matches"
+      },
+      "variantAxes": {
+        "Icon": [
+          "Matches"
+        ],
+        "State": [
+          "Default"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-9ce77a1db6",
+      "name": "Icon=Scoring, State=Active",
+      "source": "figma-component",
+      "confidence": "high",
+      "figmaKey": "f8072740fa6236e259425a2484ece39be761d2bc",
+      "usageCount": 1,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6853",
+          "path": "Referees / Navbar / Scoring",
+          "nodeName": "Scoring",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Scoring",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Active",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Scoring",
+            "State": "Active"
+          },
+          "overrides": [
+            {
+              "id": "3287:6853",
+              "overriddenFields": [
+                "height",
+                "width"
+              ]
+            },
+            {
+              "id": "I3287:6853;178:174",
+              "overriddenFields": [
+                "characters",
+                "styledTextSegments"
+              ]
+            }
+          ]
+        }
+      ],
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6853",
+        "path": "Referees / Navbar / Scoring"
+      },
+      "variantAxes": {
+        "Icon": [
+          "Scoring"
+        ],
+        "State": [
+          "Active"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-54f4295c39",
+      "name": "Icon=Tournaments, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "figmaKey": "4a1ad745e1904255b646dafb8a8f8edc75e778e3",
+      "usageCount": 1,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6851",
+          "path": "Referees / Navbar / Tournaments",
+          "nodeName": "Tournaments",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Tournaments",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Tournaments",
+            "State": "Default"
+          },
+          "overrides": [
+            {
+              "id": "3287:6851",
+              "overriddenFields": [
+                "height",
+                "width"
+              ]
+            }
+          ]
+        }
+      ],
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6851",
+        "path": "Referees / Navbar / Tournaments"
+      },
+      "variantAxes": {
+        "Icon": [
+          "Tournaments"
+        ],
+        "State": [
+          "Default"
+        ]
+      }
+    },
+    {
+      "id": "cmp-figma-509c997ade",
+      "name": "Style=linear",
+      "source": "figma-component",
+      "confidence": "high",
+      "figmaKey": "7d26f6fb2b356b9c6db3198092f2c90f24f0c708",
+      "usageCount": 1,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3295:6955",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2",
+          "nodeName": "calendar-2",
+          "props": {
+            "Style": {
+              "value": "linear",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Style": "linear"
+          },
+          "overrides": [
+            {
+              "id": "3295:6955",
+              "overriddenFields": [
+                "height",
+                "targetAspectRatio",
+                "width"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37733",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37734",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37735",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37736",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37738",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37739",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37740",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            }
+          ]
+        }
+      ],
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3295:6955",
+        "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2"
+      },
+      "variantAxes": {
+        "Style": [
+          "linear"
+        ]
+      }
+    }
+  ]
+}

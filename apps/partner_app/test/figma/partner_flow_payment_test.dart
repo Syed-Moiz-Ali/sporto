@@ -85,6 +85,29 @@ class _FakeRepo implements BookingRepository {
 
   String? extendedBookingId;
   int? extendedHours;
+  bool extensionAvailable = true;
+  String? extensionUnavailableReason;
+  int extensionQuoteCalls = 0;
+  int? extensionQuoteHours;
+
+  @override
+  Future<ExtensionQuote> fetchExtensionQuote(
+    String bookingId,
+    int additionalHours,
+  ) async {
+    extensionQuoteCalls++;
+    extensionQuoteHours = additionalHours;
+    return ExtensionQuote(
+      available: extensionAvailable,
+      maxAdditionalHours: 12,
+      unavailableReason: extensionUnavailableReason,
+      refereeFee: 600,
+      platformFee: 0.6,
+      total: 600.6,
+      startAt: '2026-08-24T19:00:00+05:30',
+      endAt: '2026-08-24T22:00:00+05:30',
+    );
+  }
 
   @override
   Future<Booking> extendBooking(String bookingId, int additionalHours) async {
@@ -368,7 +391,7 @@ void main() {
   });
 
   group('Payment (Figma 12)', () {
-    testWidgets('method toggle: Credit Card = external, Wallet/G Pay = wallet',
+    testWidgets('Credit Card is honestly unavailable; Wallet/G Pay pays',
         (tester) async {
       final repo = _FakeRepo();
       final bloc = _bloc(repo);
@@ -380,20 +403,27 @@ void main() {
       await _settle(tester);
       await tester.tap(find.text('Pay \u20B9385'));
       await _settle(tester);
-      expect(repo.paidMethod?.id, 'card');
-      expect(repo.paidBookingId, 'REF-61307662');
-      expect(find.byType(BookingSuccessScreen), findsOneWidget);
+
+      // Card is Figma-only: nothing is charged and no success is shown.
+      expect(repo.payCalls, 0);
+      expect(find.byType(PaymentScreen), findsOneWidget);
+      expect(find.byType(BookingSuccessScreen), findsNothing);
+      expect(
+        find.textContaining('Credit Card payments are not available yet'),
+        findsOneWidget,
+      );
+
+      // Let the snackbar clear so it cannot cover the wallet controls.
+      await tester.pump(const Duration(seconds: 5));
+      await _settle(tester);
 
       // Wallet via G Pay row.
-      final repo2 = _FakeRepo();
-      final bloc2 = _bloc(repo2);
-      await _seedBooking(tester, bloc2);
-      await _pumpRouter(tester, bloc2, initial: '/book-referee/payment');
       await tester.tap(find.text('G Pay'));
       await _settle(tester);
       await tester.tap(find.text('Pay \u20B9385'));
       await _settle(tester);
-      expect(repo2.paidMethod?.id, 'wallet');
+      expect(repo.payCalls, 1);
+      expect(repo.paidMethod?.id, 'wallet');
       expect(find.byType(BookingSuccessScreen), findsOneWidget);
       expect(find.text('REFEREE FOUND!'), findsOneWidget);
     });
@@ -489,11 +519,40 @@ void main() {
       await tester.tap(find.text('Pay \u20B9600.6'));
       await _settle(tester);
 
+      expect(repo.extensionQuoteHours, 3);
       expect(repo.extendedHours, 3);
       expect(repo.extendedBookingId, 'REF-61307662');
       expect(repo.paidBookingId, '99');
+      expect(repo.paidMethod?.id, 'wallet');
       expect(find.byType(ExtensionSuccessScreen), findsOneWidget);
       expect(find.text('YOUR BOOKING HAS BEEN ACCEPTED'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+        'unavailable extension shows the reason, extends and pays nothing',
+        (tester) async {
+      final repo = _FakeRepo()
+        ..extensionAvailable = false
+        ..extensionUnavailableReason = 'Maximum extension duration reached';
+      final bloc = _bloc(repo);
+      await _seedBooking(tester, bloc);
+      await _pumpRouter(tester, bloc,
+          initial: '/book-referee/payment-extension');
+
+      await tester.ensureVisible(find.text('Pay \u20B9600.6'));
+      await tester.tap(find.text('Pay \u20B9600.6'));
+      await _settle(tester);
+
+      expect(repo.extensionQuoteCalls, 1);
+      expect(repo.extendedHours, isNull);
+      expect(repo.payCalls, 0);
+      expect(
+        find.text('Maximum extension duration reached'),
+        findsOneWidget,
+      );
+      expect(find.byType(PaymentScreen), findsOneWidget);
+      expect(find.byType(ExtensionSuccessScreen), findsNothing);
       expect(tester.takeException(), isNull);
     });
 

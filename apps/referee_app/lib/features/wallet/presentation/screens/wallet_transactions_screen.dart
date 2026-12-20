@@ -194,13 +194,23 @@ class _WalletTransactionsScreenState extends State<WalletTransactionsScreen> {
     );
   }
 
-  void _openDetails(
+  Future<void> _openDetails(
     BuildContext context,
     RefereeWalletTransaction transaction,
-  ) {
+  ) async {
+    var receipt = transaction;
+    final id = transaction.id;
+    if (id != null) {
+      try {
+        receipt = await _remote.getWalletTransactionData(id);
+      } catch (_) {
+        // Keep the list row when the receipt endpoint is unavailable.
+      }
+    }
+    if (!context.mounted) return;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => TransactionDetailsScreen(transaction: transaction),
+        builder: (_) => TransactionDetailsScreen(transaction: receipt),
       ),
     );
   }

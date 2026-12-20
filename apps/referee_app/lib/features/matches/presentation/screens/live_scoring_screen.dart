@@ -45,6 +45,10 @@ class _LiveScoringScreenState extends State<LiveScoringScreen> {
   final ValueNotifier<String> _finalHeaderTitle =
       ValueNotifier<String>('Cricket Score Entry');
 
+  /// Latest match readiness for service authorization. Null until loaded and
+  /// for matches where the Partner-specific fields are not applicable.
+  RefereeMatchSessionResponse? _serviceState;
+
   RefereeRemoteDataSource get _remote =>
       DependencyInjector.instance.refereeRemoteDataSource;
 
@@ -52,6 +56,7 @@ class _LiveScoringScreenState extends State<LiveScoringScreen> {
   void initState() {
     super.initState();
     _scoreFuture = _loadScoreConfig();
+    _loadServiceState();
   }
 
   @override
@@ -69,6 +74,17 @@ class _LiveScoringScreenState extends State<LiveScoringScreen> {
       return await _remote.getMatchScoreData(numericMatchId);
     } catch (_) {
       return null;
+    }
+  }
+
+  Future<void> _loadServiceState() async {
+    final numericMatchId = int.tryParse(widget.matchId ?? '');
+    if (numericMatchId == null) return;
+    try {
+      final readiness = await _remote.getMatchReadiness(numericMatchId);
+      if (mounted) setState(() => _serviceState = readiness);
+    } catch (_) {
+      // Not applicable / unavailable: never block on a missing field.
     }
   }
 
@@ -245,6 +261,7 @@ class _LiveScoringScreenState extends State<LiveScoringScreen> {
             matchCode: widget.matchCode ?? 'Match ${widget.matchId}',
             bookingId: widget.bookingId,
             scoreConfig: scoreConfig,
+            serviceState: _serviceState,
             finalHeaderTitle: _finalHeaderTitle,
           ),
         );
@@ -296,6 +313,7 @@ class _LiveScoringView extends StatelessWidget {
   final String matchCode;
   final String? bookingId;
   final RefereeScoreResponse? scoreConfig;
+  final RefereeMatchSessionResponse? serviceState;
   final ValueNotifier<String> finalHeaderTitle;
   final ValueNotifier<bool> _scoreApiLoading = ValueNotifier<bool>(false);
 
@@ -304,6 +322,7 @@ class _LiveScoringView extends StatelessWidget {
     required this.matchCode,
     this.bookingId,
     required this.scoreConfig,
+    this.serviceState,
     required this.finalHeaderTitle,
   });
 
@@ -349,6 +368,14 @@ class _LiveScoringView extends StatelessWidget {
     if (_readOnly) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('This match is read-only.')),
+      );
+      return false;
+    }
+    if (serviceState?.serviceAuthorized == false) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('The booked service is not active right now.'),
+        ),
       );
       return false;
     }
@@ -736,55 +763,11 @@ class _LiveScoringView extends StatelessWidget {
     return true;
   }
 
-  Future<bool> _endSession(BuildContext context, String otp) async {
-    final numericMatchId = _numericMatchId;
-    if (numericMatchId == null) return false;
-    final bookingId = this.bookingId?.trim();
-    try {
-      if (bookingId != null && bookingId.isNotEmpty) {
-        await _remote.verifyBookingEndOtp(bookingId, otp: otp);
-      } else {
-        await _remote.endMatchSession(numericMatchId, otp: otp);
-      }
-      if (!context.mounted) return true;
-      context.read<LiveScoringBloc>().add(SubmitFinalResultEvent());
-      try {
-        final fresh = await _remote.getMatchScoreData(numericMatchId);
-        if (context.mounted) _applyServerScoreState(context, fresh);
-      } catch (_) {}
-      return true;
-    } catch (error) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Unable to end session: $error')),
-        );
-      }
-      return false;
-    }
-  }
-
-  Future<bool> _withdrawFinalScore(BuildContext context) async {
-    final numericMatchId = _numericMatchId;
-    if (numericMatchId == null) return false;
-    try {
-      await _remote.withdrawMatchSession(numericMatchId);
-      if (!context.mounted) return true;
-      await _reload(context);
-      return true;
-    } catch (error) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Unable to withdraw score: $error')),
-        );
-      }
-      return false;
-    }
-  }
-
-  Future<void> _complete(BuildContext context) async {
+  Future<bool> _complete(BuildContext context) async {
     final ok = await _submitFinalScore(context);
-    if (!context.mounted || !ok) return;
+    if (!context.mounted || !ok) return false;
     context.read<LiveScoringBloc>().add(SubmitFinalResultEvent());
+    return true;
   }
 
   @override
@@ -1462,11 +1445,7 @@ class _LiveScoringView extends StatelessWidget {
           ? 'Over ${state.regulationOvers}/${state.regulationOvers}'
           : 'Over ${state.displayOver}',
       scoreBallText: 'Ball 6/6',
-      sessionStartedText: _sessionStartedText(),
-      expectedOtp: _expectedEndOtp(),
-      onSubmit: () => _submitFinalScore(context),
-      onComplete: (otp) => _endSession(context, otp),
-      onWithdraw: bookingId == null ? () => _withdrawFinalScore(context) : null,
+      onSubmit: () => _complete(context),
       onHeaderTitle: (title) => finalHeaderTitle.value = title,
     );
   }
@@ -1729,15 +1708,11 @@ class _LiveScoringView extends StatelessWidget {
       winner: state.superOverWinner ?? 'Match Tied',
       scoreOverText: 'Over 1/1',
       scoreBallText: 'Ball 6/6',
-      sessionStartedText: _sessionStartedText(),
-      expectedOtp: _expectedEndOtp(),
       superOverLeftTeam: firstSuperOver.battingTeamName,
       superOverRightTeam: secondSuperOver.battingTeamName,
       superOverLeftScore: firstSuperOver.scoreText,
       superOverRightScore: secondSuperOver.scoreText,
-      onSubmit: () => _submitFinalScore(context),
-      onComplete: (otp) => _endSession(context, otp),
-      onWithdraw: bookingId == null ? () => _withdrawFinalScore(context) : null,
+      onSubmit: () => _complete(context),
       onHeaderTitle: (title) => finalHeaderTitle.value = title,
     );
   }
@@ -1778,77 +1753,6 @@ class _LiveScoringView extends StatelessWidget {
           hasSuperOver ? state.secondSuperOverInnings!.scoreText : null,
       onViewHistory: () => context.go(AppRouter.matchHistoryPath),
     );
-  }
-
-  String? _expectedEndOtp() {
-    const keys = ['match_otp', 'session_otp', 'end_otp', 'otp'];
-    String? read(Map<String, dynamic> raw) {
-      for (final key in keys) {
-        final value = raw[key];
-        if (value is String && value.trim().isNotEmpty) return value.trim();
-        if (value is num) return value.toString();
-      }
-      for (final nestedKey in ['match', 'booking', 'assignment', 'session']) {
-        final nested = raw[nestedKey];
-        if (nested is Map) {
-          final found = read(Map<String, dynamic>.from(nested));
-          if (found != null) return found;
-        }
-      }
-      return null;
-    }
-
-    return read(scoreConfig?.raw ?? const {});
-  }
-
-  String _sessionStartedText() {
-    final raw = scoreConfig?.raw ?? const {};
-    const keys = [
-      'session_started_at',
-      'started_at',
-      'started_time',
-      'start_time',
-    ];
-    Object? value;
-    for (final key in keys) {
-      value = raw[key];
-      if (value != null) break;
-    }
-    if (value == null) {
-      for (final nestedKey in ['match', 'schedule']) {
-        final nested = raw[nestedKey];
-        if (nested is Map) {
-          for (final key in keys) {
-            value = nested[key];
-            if (value != null) break;
-          }
-        }
-        if (value != null) break;
-      }
-    }
-    final text = value?.toString().trim() ?? '';
-    if (text.isEmpty) return 'Session Started via OTP';
-    String? formatted;
-    final parsed = DateTime.tryParse(text.replaceFirst(' ', 'T'));
-    if (parsed != null) {
-      final hour = parsed.hour % 12 == 0 ? 12 : parsed.hour % 12;
-      final minute = parsed.minute.toString().padLeft(2, '0');
-      final period = parsed.hour >= 12 ? 'PM' : 'AM';
-      formatted = '$hour:$minute $period';
-    } else {
-      final match = RegExp(r'(\d{1,2}):(\d{2})').firstMatch(text);
-      if (match != null) {
-        var hour = int.tryParse(match.group(1)!) ?? 0;
-        final minute = match.group(2)!;
-        final period = hour >= 12 ? 'PM' : 'AM';
-        if (hour > 12) hour -= 12;
-        if (hour == 0) hour = 12;
-        formatted = '$hour:$minute $period';
-      }
-    }
-    return formatted == null
-        ? 'Session Started via OTP'
-        : 'Session Started via OTP at $formatted';
   }
 }
 

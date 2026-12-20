@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:partner_app/features/referee_booking/application/booking_bloc.dart';
+import 'package:partner_app/features/referee_booking/application/booking_models.dart';
 import 'package:partner_app/features/referee_booking/application/booking_repository.dart';
 import 'package:partner_app/features/referee_booking/presentation/screens/booking_details_screen.dart';
 import 'package:partner_app/features/referee_booking/presentation/screens/booking_list_screen.dart';
@@ -17,6 +18,7 @@ import 'package:partner_app/features/referee_booking/presentation/screens/paymen
 import 'package:partner_app/features/referee_booking/presentation/screens/rate_review_screen.dart';
 import 'package:partner_app/features/referee_booking/presentation/screens/referee_profile_screen.dart';
 import 'package:partner_app/features/referee_booking/presentation/screens/select_sport_screen.dart';
+import 'package:partner_app/features/referee_booking/presentation/widgets/location/booking_location_service.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 /// End-to-end walkthrough of both booking flows via routed navigation.
@@ -36,7 +38,9 @@ void main() {
                   builder: (c, s) => const SelectSportScreen()),
               GoRoute(
                   path: '/book-referee/location',
-                  builder: (c, s) => const BookingLocationScreen()),
+                  builder: (c, s) => const BookingLocationScreen(
+                        locationService: _FakeBookingLocationService(),
+                      )),
               GoRoute(
                   path: '/book-referee/schedule',
                   builder: (c, s) => const BookingScheduleScreen()),
@@ -100,19 +104,10 @@ void main() {
     await settle(tester);
   }
 
-  /// Enters a venue through the manual entry sheet (both the GPS field
-  /// and the search field open it; there is no venue catalogue API).
+  /// Selects a venue through the injected location service (the real
+  /// service resolves GPS + reverse geocode, which tests must not touch).
   Future<void> enterVenue(WidgetTester tester) async {
     await tap(tester, find.text('Use My Current Location'));
-    await tester.enterText(
-      find.byKey(const ValueKey('venue_name_field')),
-      'KPHB Indoor Stadium',
-    );
-    await tester.enterText(
-      find.byKey(const ValueKey('venue_area_field')),
-      'Kompally, Hyderabad',
-    );
-    await tap(tester, find.byKey(const ValueKey('venue_submit')));
   }
 
   testWidgets(
@@ -228,6 +223,20 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+}
+
+class _FakeBookingLocationService implements BookingLocationService {
+  const _FakeBookingLocationService();
+
+  @override
+  Future<Location?> currentLocation() async => const Location(
+        id: 'current',
+        venue: 'KPHB Indoor Stadium',
+        area: 'Kompally, Hyderabad',
+      );
+
+  @override
+  Future<Location?> searchPlaces(BuildContext context) async => null;
 }
 
 Future<void> _loadFonts() async {

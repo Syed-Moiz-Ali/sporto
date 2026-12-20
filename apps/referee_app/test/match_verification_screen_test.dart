@@ -44,6 +44,7 @@ void main() {
     return MaterialApp(
       theme: SportoTheme.darkTheme,
       home: StartMatchScreen(
+        offline: true,
         match: BeforeTossMatch(
           tournament: data.tournament,
           venue: data.venue,

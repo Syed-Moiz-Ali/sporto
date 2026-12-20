@@ -307,21 +307,41 @@ void main() {
       expect(find.text('Recent Transactions'), findsNothing);
     });
 
-    testWidgets('download statement shows an honest snackbar', (tester) async {
+    testWidgets('download statement shows the real CSV sheet', (tester) async {
       setSurface(tester);
       await pumpScreen(
         tester,
         WalletScreen(
           walletFuture: Future.value(walletSummary()),
           transactionsFuture: Future.value(transactionsPage(const [])),
+          statementLoader: () async => 'id,amount\n1,500.00\n',
         ),
       );
 
       await tester.tap(find.text('Download Statement'));
-      await tester.pump();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Wallet Statement'), findsOneWidget);
+      expect(find.text('Copy CSV'), findsOneWidget);
+      expect(find.textContaining('1,500.00'), findsOneWidget);
+    });
+
+    testWidgets('statement failure surfaces the API error', (tester) async {
+      setSurface(tester);
+      await pumpScreen(
+        tester,
+        WalletScreen(
+          walletFuture: Future.value(walletSummary()),
+          transactionsFuture: Future.value(transactionsPage(const [])),
+          statementLoader: () async => throw Exception('boom'),
+        ),
+      );
+
+      await tester.tap(find.text('Download Statement'));
+      await tester.pumpAndSettle();
 
       expect(
-        find.text('Statement downloads are not available yet.'),
+        find.textContaining('Unable to download statement'),
         findsOneWidget,
       );
     });

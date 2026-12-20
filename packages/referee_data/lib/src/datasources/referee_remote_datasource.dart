@@ -70,6 +70,29 @@ class RefereeRemoteDataSource {
     return _walletTransactionsPageFromData(response.data);
   }
 
+  /// `GET /v1/referee/wallet/transactions/{id}` receipt for an own ledger row.
+  Future<RefereeWalletTransaction> getWalletTransactionData(
+    Object transactionId,
+  ) async {
+    final response = await _get(
+      SportoApiEndpoints.dashboard.walletTransaction(transactionId),
+    );
+    final data = response.data;
+    if (data is! Map) {
+      throw const SportoApiException(
+        'Wallet transaction response data is invalid.',
+      );
+    }
+    return RefereeWalletTransaction.fromJson(
+      Map<String, dynamic>.from(data),
+    );
+  }
+
+  /// `GET /v1/referee/wallet/statement` CSV download (text/csv response).
+  Future<String> downloadWalletStatementCsv() {
+    return _apiClient.getText(SportoApiEndpoints.dashboard.walletStatement);
+  }
+
   /// Loads both pending tournament assignments and booking invitations.
   ///
   /// One failing endpoint is tolerated. When both lists are empty (or both
@@ -655,34 +678,12 @@ class RefereeRemoteDataSource {
     return _bookingSessionFromData(response.data);
   }
 
-  Future<RefereeBookingSessionResponse> verifyBookingTossOtp(
-    Object bookingId, {
-    required String otp,
-  }) async {
-    final response = await _post(
-      SportoApiEndpoints.refereeBookings.verifyToss(bookingId),
-      {'otp': otp.trim()},
-    );
-    return _bookingSessionFromData(response.data);
-  }
-
   Future<RefereeBookingSessionResponse> verifyBookingStartOtp(
     Object bookingId, {
     required String otp,
   }) async {
     final response = await _post(
       SportoApiEndpoints.refereeBookings.verifyStart(bookingId),
-      {'otp': otp.trim()},
-    );
-    return _bookingSessionFromData(response.data);
-  }
-
-  Future<RefereeBookingSessionResponse> verifyBookingEndOtp(
-    Object bookingId, {
-    required String otp,
-  }) async {
-    final response = await _post(
-      SportoApiEndpoints.refereeBookings.verifyEnd(bookingId),
       {'otp': otp.trim()},
     );
     return _bookingSessionFromData(response.data);
@@ -859,36 +860,20 @@ class RefereeRemoteDataSource {
 
   /// `POST /v1/referee/matches/{matchId}/session/start`.
   ///
-  /// Match Start does not take an OTP; when [otp] is supplied by a legacy
-  /// caller it is still forwarded unchanged for backward compatibility.
-  Future<RefereeMatchSessionResponse> startMatchSession(
-    Object matchId, {
-    String? otp,
-  }) async {
-    final trimmed = otp?.trim() ?? '';
+  /// Match Start is OTP-free; the backend rechecks readiness and service
+  /// authorization on every call.
+  Future<RefereeMatchSessionResponse> startMatchSession(Object matchId) async {
     final response = await _post(
       SportoApiEndpoints.refereeMatches.sessionStart(matchId),
-      trimmed.isEmpty ? const {} : {'otp': trimmed},
+      const {},
     );
     return _sessionFromData(response.data);
   }
 
-  Future<RefereeMatchSessionResponse> endMatchSession(
-    Object matchId, {
-    required String otp,
-  }) async {
+  /// Match End is OTP-free and does not end the customer's booking session.
+  Future<RefereeMatchSessionResponse> endMatchSession(Object matchId) async {
     final response = await _post(
       SportoApiEndpoints.refereeMatches.sessionEnd(matchId),
-      {'otp': otp.trim()},
-    );
-    return _sessionFromData(response.data);
-  }
-
-  Future<RefereeMatchSessionResponse> withdrawMatchSession(
-    Object matchId,
-  ) async {
-    final response = await _post(
-      SportoApiEndpoints.refereeMatches.sessionWithdraw(matchId),
       const {},
     );
     return _sessionFromData(response.data);

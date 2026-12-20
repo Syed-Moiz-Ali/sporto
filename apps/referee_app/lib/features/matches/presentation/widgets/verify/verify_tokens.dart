@@ -105,7 +105,7 @@ TextStyle verifyText({
   double letterSpacing = 0,
 }) =>
     TextStyle(
-      fontFamily: 'Quicksand',
+      fontFamily: 'packages/ui_kit/Quicksand',
       fontSize: size,
       fontWeight: weight,
       color: color,

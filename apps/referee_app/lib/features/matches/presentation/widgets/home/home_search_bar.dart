@@ -65,7 +65,7 @@ class HomeSearchBar extends StatelessWidget {
                           fontSize: 14 * scale,
                           fontWeight: FontWeight.w400,
                           color: HomeTokens.textMuted,
-                          fontFamily: 'Quicksand',
+                          fontFamily: 'packages/ui_kit/Quicksand',
                         ),
                       ),
                     ),

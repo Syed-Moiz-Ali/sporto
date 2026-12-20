@@ -22,18 +22,20 @@ import '../widgets/payment_flow/pf_referee_header.dart';
 ///   booking's fee split); `—` when neither exists yet.
 /// * extension — "Pay For Extension" (Figma 51): the summary is built
 ///   from the parent booking loaded via `repository.getBooking` (fee
-///   estimate = parent rate × hours). Paying calls the real
-///   `extendBooking` endpoint (`POST .../{id}/extend`), which creates a
-///   linked PENDING_PAYMENT child booking, then pays that child with
-///   the selected method → extension success with the child's values.
+///   estimate = parent rate × hours). Paying first asks the read-only
+///   extension quote (`POST .../{id}/extension-quote`), refuses honestly
+///   when the backend reports the duration unavailable, and only then
+///   calls the real `extendBooking` endpoint (`POST .../{id}/extend`),
+///   which creates a linked PENDING_PAYMENT child booking, and pays that
+///   child from the wallet → extension success with the child's values.
 ///
-/// Payment wiring: Wallet method calls
+/// Payment wiring: wallet is the only implemented method. Wallet calls
 /// `repository.payBooking(id, Payment(id: 'wallet'))` which the API
-/// repository routes to `payPartnerBookingWallet` (the only live payment
-/// route; mock initiate/verify return 404 server-side); Credit Card uses
-/// the external initiate+verify path inside the repository. Failures
-/// (e.g. insufficient wallet balance, 422) surface as an honest snackbar
-/// and never navigate to success.
+/// repository routes to `payPartnerBookingWallet`. Selecting Credit Card
+/// shows an honest "not available" message instead of attempting an
+/// external payment the backend cannot process. Failures (e.g.
+/// insufficient wallet balance, 422) surface as an honest snackbar and
+/// never navigate to success.
 class PaymentScreen extends StatefulWidget {
   /// When true, render the Figma 51 extension variant for [bookingId]
   /// (or the bloc's current booking when no id is given).
@@ -118,6 +120,20 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   Future<void> _pay() async {
+    // Wallet is the only implemented referee payment method; card/UPI/G Pay
+    // are Figma-only and must fail honestly instead of pretending.
+    if (_method != 1) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Credit Card payments are not available yet. '
+            'Please pay from your wallet.',
+          ),
+        ),
+      );
+      return;
+    }
+    const wallet = Payment(id: 'wallet', label: 'Wallet');
     if (widget.isExtension) {
       final bloc = context.read<BookingBloc>();
       final parentId = widget.bookingId ??
@@ -134,17 +150,30 @@ class _PaymentScreenState extends State<PaymentScreen> {
       setState(() => _paying = true);
       Booking? child;
       try {
+        // Read-only eligibility/price first: never create an extension the
+        // backend already reports as unavailable.
+        final quote = await bloc.repository.fetchExtensionQuote(
+          parentId,
+          _additionalHours,
+        );
+        if (!quote.available) {
+          if (!mounted) return;
+          setState(() => _paying = false);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                quote.unavailableReason ??
+                    'This extension is not available for this booking.',
+              ),
+            ),
+          );
+          return;
+        }
         child = await bloc.repository.extendBooking(
           parentId,
           _additionalHours,
         );
-        await bloc.repository.payBooking(
-          child.id,
-          Payment(
-            id: _method == 0 ? 'card' : 'wallet',
-            label: _method == 0 ? 'Credit Card' : 'Wallet',
-          ),
-        );
+        await bloc.repository.payBooking(child.id, wallet);
       } catch (error) {
         if (!mounted) return;
         setState(() => _paying = false);
@@ -162,7 +191,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       bloc.add(
         BookingSetExtensionBooking(
           child,
-          paidVia: _method == 0 ? 'Credit Card' : 'Wallet',
+          paidVia: wallet.label,
         ),
       );
       if (!mounted) return;
@@ -180,13 +209,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     }
     setState(() => _paying = true);
     try {
-      await bloc.repository.payBooking(
-        bookingId,
-        Payment(
-          id: _method == 0 ? 'card' : 'wallet',
-          label: _method == 0 ? 'Credit Card' : 'Wallet',
-        ),
-      );
+      await bloc.repository.payBooking(bookingId, wallet);
       if (!mounted) return;
       context.go('/book-referee/success');
     } catch (error) {

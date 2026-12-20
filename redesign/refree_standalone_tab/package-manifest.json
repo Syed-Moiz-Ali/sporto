@@ -1,0 +1,240 @@
+{
+  "schema": "dev-export-multiscreen-package",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-20T11:57:57.214Z",
+  "source": {
+    "editorType": "figma",
+    "fileName": "🏏 SPOTO (Copy)",
+    "page": {
+      "id": "359:508",
+      "name": "Partner App"
+    }
+  },
+  "ordering": "Screens are ordered top-to-bottom, then left-to-right by their position on the Figma page.",
+  "nestedSelectionBehavior": "If both a selected screen and one of its descendants are selected, only the outermost selected node is packaged.",
+  "screenCount": 4,
+  "failedScreenCount": 0,
+  "failedScreens": [],
+  "totals": {
+    "serializedNodes": 394,
+    "assets": 129,
+    "individualSvg": 91,
+    "composedSvg": 35,
+    "raster": 3,
+    "pngAssetPreviews": 129,
+    "assetBytes": 604617,
+    "previewBytes": 1010970,
+    "sharedAssets": 8,
+    "sharedAssetBytes": 143532,
+    "centralComponents": 13,
+    "centralTokens": {
+      "colors": 21,
+      "typography": 34,
+      "spacing": 19,
+      "radii": 15,
+      "shadows": 12,
+      "gradients": 13,
+      "namedStyles": 14,
+      "variables": 0
+    }
+  },
+  "sharedAssets": {
+    "folder": "shared/assets",
+    "manifest": "shared/assets/manifest.json",
+    "guide": "shared/SHARED_ASSETS.md",
+    "assetCount": 8,
+    "totalBytes": 143532
+  },
+  "centralUi": {
+    "manifest": "central-ui/central-ui.json",
+    "readme": "central-ui/README.md",
+    "architecture": "centralized-ui",
+    "componentCount": 13,
+    "figmaComponents": 6,
+    "repeatedComponents": 7,
+    "tokenCounts": {
+      "colors": 21,
+      "typography": 34,
+      "spacing": 19,
+      "radii": 15,
+      "shadows": 12,
+      "gradients": 13,
+      "namedStyles": 14,
+      "variables": 0
+    }
+  },
+  "nodeIndex": "node-index.json",
+  "designTokens": {
+    "json": "tokens/tokens.json",
+    "css": "tokens/tokens.css",
+    "tailwind": "tokens/tailwind.config.js",
+    "counts": {
+      "colors": 21,
+      "typography": 34,
+      "spacing": 19,
+      "radii": 15,
+      "shadows": 12,
+      "gradients": 13,
+      "namedStyles": 14,
+      "variables": 0
+    }
+  },
+  "componentIndex": "component-index.json",
+  "screenGroups": "screen-groups.json",
+  "screenVariants": {
+    "manifest": "screen-variants.json",
+    "logicalScreenCount": 4,
+    "variantScreenCount": 4
+  },
+  "verification": {
+    "enabled": false
+  },
+  "output": {
+    "mode": "design",
+    "target": null,
+    "codeFolder": null
+  },
+  "codeGeneration": {
+    "enabled": false
+  },
+  "fonts": {
+    "manifest": "fonts.json",
+    "familyCount": 2,
+    "warningCount": 1
+  },
+  "coverage": {
+    "manifest": "coverage.json",
+    "warningCount": 63,
+    "summary": {
+      "GRADIENT_APPROXIMATION": 16,
+      "MULTIPLE_FILLS": 6,
+      "IMAGE_TRANSFORM": 5,
+      "CONSTRAINT_LAYOUT": 34,
+      "MISSING_FONT": 1,
+      "HEURISTIC_COMPONENTS": 1
+    }
+  },
+  "aiPrompt": "AI_AGENT_PROMPT.md",
+  "aiScreensFolder": "ai/",
+  "recommendedReadOrder": [
+    "package-manifest.json",
+    "central-ui/central-ui.json",
+    "FRONTEND_IMPLEMENTATION_GUIDE.md",
+    "AI_AGENT_PROMPT.md",
+    "fonts.json",
+    "coverage.json",
+    "node-index.json",
+    "tokens/tokens.json",
+    "tokens/tokens.css",
+    "tokens/tailwind.config.js",
+    "component-index.json",
+    "screen-groups.json",
+    "screen-variants.json",
+    "verify/README.md",
+    "verify/expected/manifest.json",
+    "code/<target>/README.md",
+    "screens/<screen>/<screen>.json -> developerSummary",
+    "screens/<screen>/<screen>.json -> assetIndex",
+    "screens/<screen>/<screen>.json -> centralUi",
+    "screens/<screen>/<screen>.json -> nodes",
+    "screens/<screen>/<screen>@2x.png",
+    "screens/<screen>/assets/ASSET_CATALOG.html",
+    "shared/assets/manifest.json",
+    "shared/SHARED_ASSETS.md",
+    "ai/<screen>.md"
+  ],
+  "screens": [
+    {
+      "index": 1,
+      "nodeId": "3287:6661",
+      "name": "Referees",
+      "nodeType": "FRAME",
+      "width": 390,
+      "height": 1156,
+      "folder": "screens/01_Referees",
+      "json": "screens/01_Referees/Referees.json",
+      "preview": "screens/01_Referees/Referees@2x.png",
+      "preview1x": "screens/01_Referees/Referees@1x.png",
+      "assetsFolder": "screens/01_Referees/assets",
+      "assetsManifest": "screens/01_Referees/assets/manifest.json",
+      "serializedNodeCount": 209,
+      "assetCount": 81,
+      "individualSvgCount": 53,
+      "composedSvgCount": 27,
+      "rasterCount": 1,
+      "pngAssetPreviewCount": 81,
+      "assetCatalog": "screens/01_Referees/assets/ASSET_CATALOG.html",
+      "assetBytes": 250128,
+      "previewBytes": 392500
+    },
+    {
+      "index": 2,
+      "nodeId": "1799:894",
+      "name": "Assign Referee",
+      "nodeType": "FRAME",
+      "width": 390,
+      "height": 844,
+      "folder": "screens/02_Assign_Referee",
+      "json": "screens/02_Assign_Referee/Assign_Referee.json",
+      "preview": "screens/02_Assign_Referee/Assign_Referee@2x.png",
+      "preview1x": "screens/02_Assign_Referee/Assign_Referee@1x.png",
+      "assetsFolder": "screens/02_Assign_Referee/assets",
+      "assetsManifest": "screens/02_Assign_Referee/assets/manifest.json",
+      "serializedNodeCount": 68,
+      "assetCount": 11,
+      "individualSvgCount": 10,
+      "composedSvgCount": 0,
+      "rasterCount": 1,
+      "pngAssetPreviewCount": 11,
+      "assetCatalog": "screens/02_Assign_Referee/assets/ASSET_CATALOG.html",
+      "assetBytes": 148002,
+      "previewBytes": 226908
+    },
+    {
+      "index": 3,
+      "nodeId": "3339:6093",
+      "name": "Cricket Match",
+      "nodeType": "FRAME",
+      "width": 390,
+      "height": 1062,
+      "folder": "screens/03_Cricket_Match",
+      "json": "screens/03_Cricket_Match/Cricket_Match.json",
+      "preview": "screens/03_Cricket_Match/Cricket_Match@2x.png",
+      "preview1x": "screens/03_Cricket_Match/Cricket_Match@1x.png",
+      "assetsFolder": "screens/03_Cricket_Match/assets",
+      "assetsManifest": "screens/03_Cricket_Match/assets/manifest.json",
+      "serializedNodeCount": 116,
+      "assetCount": 37,
+      "individualSvgCount": 28,
+      "composedSvgCount": 8,
+      "rasterCount": 1,
+      "pngAssetPreviewCount": 37,
+      "assetCatalog": "screens/03_Cricket_Match/assets/ASSET_CATALOG.html",
+      "assetBytes": 206487,
+      "previewBytes": 291517
+    },
+    {
+      "index": 4,
+      "nodeId": "3295:7329",
+      "name": "Assign Referee",
+      "nodeType": "TEXT",
+      "width": 507,
+      "height": 234,
+      "folder": "screens/04_Assign_Referee",
+      "json": "screens/04_Assign_Referee/Assign_Referee.json",
+      "preview": "screens/04_Assign_Referee/Assign_Referee@2x.png",
+      "preview1x": "screens/04_Assign_Referee/Assign_Referee@1x.png",
+      "assetsFolder": "screens/04_Assign_Referee/assets",
+      "assetsManifest": "screens/04_Assign_Referee/assets/manifest.json",
+      "serializedNodeCount": 1,
+      "assetCount": 0,
+      "individualSvgCount": 0,
+      "composedSvgCount": 0,
+      "rasterCount": 0,
+      "pngAssetPreviewCount": 0,
+      "assetCatalog": "screens/04_Assign_Referee/assets/ASSET_CATALOG.html",
+      "assetBytes": 0,
+      "previewBytes": 100045
+    }
+  ]
+}

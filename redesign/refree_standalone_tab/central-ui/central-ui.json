@@ -1,0 +1,3202 @@
+{
+  "schema": "dev-export-central-ui",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-20T11:57:57.214Z",
+  "architecture": "centralized-ui",
+  "note": "One token set and one component library are shared by all screens. Screens reference components and keep fallback nodes when a match is uncertain.",
+  "tokens": {
+    "colors": [
+      {
+        "id": "color-01",
+        "value": "#A0A0A0",
+        "count": 72
+      },
+      {
+        "id": "color-02",
+        "value": "#FFFFFF",
+        "count": 57
+      },
+      {
+        "id": "color-03",
+        "value": "#F4B41A",
+        "count": 19
+      },
+      {
+        "id": "color-04",
+        "value": "#2BB673",
+        "count": 15
+      },
+      {
+        "id": "color-05",
+        "value": "#666666",
+        "count": 13
+      },
+      {
+        "id": "color-06",
+        "value": "#090C10",
+        "count": 11
+      },
+      {
+        "id": "color-07",
+        "value": "#1C2026",
+        "count": 9
+      },
+      {
+        "id": "color-08",
+        "value": "#28A1661A",
+        "count": 5
+      },
+      {
+        "id": "color-09",
+        "value": "#AAAAAA",
+        "count": 4
+      },
+      {
+        "id": "color-10",
+        "value": "#17191E",
+        "count": 2
+      },
+      {
+        "id": "color-11",
+        "value": "#0A0E12",
+        "count": 2
+      },
+      {
+        "id": "color-12",
+        "value": "#FFFFFF1A",
+        "count": 2
+      },
+      {
+        "id": "color-13",
+        "value": "#0E0C084D",
+        "count": 1
+      },
+      {
+        "id": "color-14",
+        "value": "#0E0C08",
+        "count": 1
+      },
+      {
+        "id": "color-15",
+        "value": "#F4B41A0F",
+        "count": 1
+      },
+      {
+        "id": "color-16",
+        "value": "#7676801F",
+        "count": 1
+      },
+      {
+        "id": "color-17",
+        "value": "#2C2C2A80",
+        "count": 1
+      },
+      {
+        "id": "color-18",
+        "value": "#F4B41A1A",
+        "count": 1
+      },
+      {
+        "id": "color-19",
+        "value": "#00D816",
+        "count": 1
+      },
+      {
+        "id": "color-20",
+        "value": "#12161C",
+        "count": 1
+      },
+      {
+        "id": "color-21",
+        "value": "#28304080",
+        "count": 1
+      }
+    ],
+    "typography": [
+      {
+        "id": "type-01",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 10,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 20
+      },
+      {
+        "id": "type-02",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 12,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 12
+      },
+      {
+        "id": "type-03",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 12,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 11
+      },
+      {
+        "id": "type-04",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 10,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 6
+      },
+      {
+        "id": "type-05",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 14,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 6
+      },
+      {
+        "id": "type-06",
+        "fontFamily": "Quicksand",
+        "fontStyle": "SemiBold",
+        "fontSize": 14,
+        "fontWeight": 600,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 5
+      },
+      {
+        "id": "type-07",
+        "fontFamily": "Quicksand",
+        "fontStyle": "SemiBold",
+        "fontSize": 10,
+        "fontWeight": 600,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 5
+      },
+      {
+        "id": "type-08",
+        "fontFamily": "Quicksand",
+        "fontStyle": "SemiBold",
+        "fontSize": 12,
+        "fontWeight": 600,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 5
+      },
+      {
+        "id": "type-09",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Bold",
+        "fontSize": 14,
+        "fontWeight": 700,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "CENTER",
+        "count": 4
+      },
+      {
+        "id": "type-10",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 14,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "RIGHT",
+        "count": 4
+      },
+      {
+        "id": "type-11",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 12,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "CENTER",
+        "count": 4
+      },
+      {
+        "id": "type-12",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 12,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "RIGHT",
+        "count": 3
+      },
+      {
+        "id": "type-13",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Bold",
+        "fontSize": 14,
+        "fontWeight": 700,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 3
+      },
+      {
+        "id": "type-14",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Regular",
+        "fontSize": 12,
+        "fontWeight": 400,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 3
+      },
+      {
+        "id": "type-15",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 14,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "CENTER",
+        "count": 2
+      },
+      {
+        "id": "type-16",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 14,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 2
+      },
+      {
+        "id": "type-17",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 12,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "RIGHT",
+        "count": 2
+      },
+      {
+        "id": "type-18",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Bold",
+        "fontSize": 14,
+        "fontWeight": 700,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 1
+      },
+      {
+        "id": "type-19",
+        "fontFamily": "Quicksand",
+        "fontStyle": "SemiBold",
+        "fontSize": 11,
+        "fontWeight": 600,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 1
+      },
+      {
+        "id": "type-20",
+        "fontFamily": "Quicksand",
+        "fontStyle": "SemiBold",
+        "fontSize": 14,
+        "fontWeight": 600,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 1
+      },
+      {
+        "id": "type-21",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Regular",
+        "fontSize": 12,
+        "fontWeight": 400,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "RIGHT",
+        "count": 1
+      },
+      {
+        "id": "type-22",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Bold",
+        "fontSize": 20,
+        "fontWeight": 700,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 1
+      },
+      {
+        "id": "type-23",
+        "fontSize": 14,
+        "fontWeight": 400,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 1
+      },
+      {
+        "id": "type-24",
+        "fontFamily": "Quicksand",
+        "fontStyle": "SemiBold",
+        "fontSize": 12,
+        "fontWeight": 600,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "CENTER",
+        "count": 1
+      },
+      {
+        "id": "type-25",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Bold",
+        "fontSize": 18,
+        "fontWeight": 700,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "LEFT",
+        "count": 1
+      },
+      {
+        "id": "type-26",
+        "fontFamily": "Quicksand",
+        "fontStyle": "SemiBold",
+        "fontSize": 16,
+        "fontWeight": 600,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "CENTER",
+        "count": 1
+      },
+      {
+        "id": "type-27",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Regular",
+        "fontSize": 14,
+        "fontWeight": 400,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "CENTER",
+        "count": 1
+      },
+      {
+        "id": "type-28",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 14,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "CENTER",
+        "count": 1
+      },
+      {
+        "id": "type-29",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Regular",
+        "fontSize": 14,
+        "fontWeight": 400,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textAlign": "CENTER",
+        "count": 1
+      },
+      {
+        "id": "type-30",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Bold",
+        "fontSize": 64,
+        "fontWeight": 700,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "CENTER",
+        "count": 1
+      },
+      {
+        "id": "type-31",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Bold",
+        "fontSize": 24,
+        "fontWeight": 700,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "CENTER",
+        "count": 1
+      },
+      {
+        "id": "type-32",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Medium",
+        "fontSize": 10,
+        "fontWeight": 500,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "RIGHT",
+        "count": 1
+      },
+      {
+        "id": "type-33",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Bold",
+        "fontSize": 16,
+        "fontWeight": 700,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "CENTER",
+        "count": 1
+      },
+      {
+        "id": "type-34",
+        "fontFamily": "Quicksand",
+        "fontStyle": "Bold",
+        "fontSize": 120,
+        "fontWeight": 700,
+        "lineHeight": {
+          "unit": "AUTO"
+        },
+        "letterSpacing": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "textAlign": "RIGHT",
+        "count": 1
+      }
+    ],
+    "spacing": [
+      {
+        "id": "space-01",
+        "value": 10,
+        "count": 98
+      },
+      {
+        "id": "space-02",
+        "value": 6,
+        "count": 42
+      },
+      {
+        "id": "space-03",
+        "value": 2,
+        "count": 32
+      },
+      {
+        "id": "space-04",
+        "value": 20,
+        "count": 26
+      },
+      {
+        "id": "space-05",
+        "value": 4,
+        "count": 23
+      },
+      {
+        "id": "space-06",
+        "value": 12,
+        "count": 22
+      },
+      {
+        "id": "space-07",
+        "value": 5,
+        "count": 16
+      },
+      {
+        "id": "space-08",
+        "value": 8,
+        "count": 13
+      },
+      {
+        "id": "space-09",
+        "value": 14,
+        "count": 11
+      },
+      {
+        "id": "space-10",
+        "value": 7.8947367668151855,
+        "count": 10
+      },
+      {
+        "id": "space-11",
+        "value": 2.6315789222717285,
+        "count": 10
+      },
+      {
+        "id": "space-12",
+        "value": 3,
+        "count": 7
+      },
+      {
+        "id": "space-13",
+        "value": 5.263157844543457,
+        "count": 5
+      },
+      {
+        "id": "space-14",
+        "value": 1,
+        "count": 3
+      },
+      {
+        "id": "space-15",
+        "value": 7,
+        "count": 2
+      },
+      {
+        "id": "space-16",
+        "value": 30,
+        "count": 2
+      },
+      {
+        "id": "space-17",
+        "value": 16,
+        "count": 2
+      },
+      {
+        "id": "space-18",
+        "value": 209,
+        "count": 1
+      },
+      {
+        "id": "space-19",
+        "value": 40,
+        "count": 1
+      }
+    ],
+    "radii": [
+      {
+        "id": "radius-01",
+        "value": 12,
+        "count": 9
+      },
+      {
+        "id": "radius-02",
+        "value": 14,
+        "count": 9
+      },
+      {
+        "id": "radius-03",
+        "value": 16,
+        "count": 8
+      },
+      {
+        "id": "radius-04",
+        "value": 13.157894134521484,
+        "count": 5
+      },
+      {
+        "id": "radius-05",
+        "value": 20,
+        "count": 4
+      },
+      {
+        "id": "radius-06",
+        "value": 60,
+        "count": 3
+      },
+      {
+        "id": "radius-07",
+        "value": 3,
+        "count": 3
+      },
+      {
+        "id": "radius-08",
+        "value": 50,
+        "count": 2
+      },
+      {
+        "id": "radius-09",
+        "value": 40,
+        "count": 2
+      },
+      {
+        "id": "radius-10",
+        "value": 10,
+        "count": 2
+      },
+      {
+        "id": "radius-11",
+        "value": 4.44444465637207,
+        "count": 1
+      },
+      {
+        "id": "radius-12",
+        "value": 5,
+        "count": 1
+      },
+      {
+        "id": "radius-13",
+        "value": 1,
+        "count": 1
+      },
+      {
+        "id": "radius-14",
+        "value": 30,
+        "count": 1
+      },
+      {
+        "id": "radius-15",
+        "value": 0.800000011920929,
+        "count": 1
+      }
+    ],
+    "shadows": [
+      {
+        "id": "shadow-01",
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 2,
+        "radius": 6,
+        "spread": 0,
+        "color": "rgba(0, 0, 0, 0.01)",
+        "count": 3
+      },
+      {
+        "id": "shadow-02",
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 2,
+        "radius": 6,
+        "spread": 0,
+        "color": "rgba(79, 14, 0, 0.01)",
+        "count": 3
+      },
+      {
+        "id": "shadow-03",
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 2,
+        "radius": 4,
+        "spread": 0,
+        "color": "rgba(0, 0, 0, 0.014)",
+        "count": 2
+      },
+      {
+        "id": "shadow-04",
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 1,
+        "radius": 2,
+        "spread": 0,
+        "color": "rgba(0, 0, 0, 0.04)",
+        "count": 2
+      },
+      {
+        "id": "shadow-05",
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 4,
+        "radius": 4,
+        "spread": 0,
+        "color": "rgba(100, 198, 247, 0.04)",
+        "count": 1
+      },
+      {
+        "id": "shadow-06",
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 1,
+        "radius": 3,
+        "spread": 0,
+        "color": "rgba(100, 198, 247, 0.01)",
+        "count": 1
+      },
+      {
+        "id": "shadow-07",
+        "type": "DROP_SHADOW",
+        "x": 1,
+        "y": 2,
+        "radius": 10,
+        "spread": 0,
+        "color": "rgba(9, 12, 16, 0.04)",
+        "count": 1
+      },
+      {
+        "id": "shadow-08",
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 1,
+        "radius": 4,
+        "spread": 0,
+        "color": "rgba(9, 12, 16, 0.09)",
+        "count": 1
+      },
+      {
+        "id": "shadow-09",
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 0.4444444477558136,
+        "radius": 0.8888888955116272,
+        "spread": 0,
+        "color": "rgba(0, 0, 0, 0.04)",
+        "count": 1
+      },
+      {
+        "id": "shadow-10",
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 0,
+        "radius": 3,
+        "spread": 0,
+        "color": "rgba(0, 0, 0, 0.01)",
+        "count": 1
+      },
+      {
+        "id": "shadow-11",
+        "type": "DROP_SHADOW",
+        "x": 3,
+        "y": 4,
+        "radius": 4,
+        "spread": 0,
+        "color": "rgba(255, 255, 255, 0)",
+        "count": 1
+      },
+      {
+        "id": "shadow-12",
+        "type": "DROP_SHADOW",
+        "x": 0,
+        "y": 1,
+        "radius": 4,
+        "spread": 0,
+        "color": "rgba(43, 182, 115, 0.04)",
+        "count": 1
+      }
+    ],
+    "gradients": [
+      {
+        "id": "gradient-01",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 0.4791666865348816,
+              "g": 0.8263888359069824,
+              "b": 1,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.30980393290519714,
+              "g": 0.729411780834198,
+              "b": 0.9411764740943909,
+              "a": 1
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "count": 12
+      },
+      {
+        "id": "gradient-02",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 0.10000000149011612
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "position": 0.5,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 0.10000000149011612
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "count": 7
+      },
+      {
+        "id": "gradient-03",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 0.1568627506494522,
+              "g": 0.1882352977991104,
+              "b": 0.250980406999588,
+              "a": 0.10000000149011612
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.1568627506494522,
+              "g": 0.1882352977991104,
+              "b": 0.250980406999588,
+              "a": 1
+            },
+            "position": 0.5,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.1568627506494522,
+              "g": 0.1882352977991104,
+              "b": 0.250980406999588,
+              "a": 0.10000000149011612
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "count": 6
+      },
+      {
+        "id": "gradient-04",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 0.9999624490737915,
+              "g": 0.3437183201313019,
+              "b": 0.8665794730186462,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.861741304397583,
+              "g": 0.39460331201553345,
+              "b": 0.6754592657089233,
+              "a": 1
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "count": 5
+      },
+      {
+        "id": "gradient-05",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 1,
+              "g": 0.5783827304840088,
+              "b": 0.3916666507720947,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.949999988079071,
+              "g": 0.3733961582183838,
+              "b": 0.2018749713897705,
+              "a": 1
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "count": 5
+      },
+      {
+        "id": "gradient-06",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 0.20000000298023224
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 0.10000000149011612
+            },
+            "position": 0.4753224849700928,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 0.20000000298023224
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "count": 4
+      },
+      {
+        "id": "gradient-07",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 0.16862745583057404,
+              "g": 0.7137255072593689,
+              "b": 0.45098039507865906,
+              "a": 0.05999999865889549
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.16862745583057404,
+              "g": 0.7137255072593689,
+              "b": 0.45098039507865906,
+              "a": 0.20000000298023224
+            },
+            "position": 0.5247678756713867,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.16862745583057404,
+              "g": 0.7137255072593689,
+              "b": 0.45098039507865906,
+              "a": 0.05999999865889549
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "count": 3
+      },
+      {
+        "id": "gradient-08",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 0.9301945567131042,
+              "g": 0.480600506067276,
+              "b": 0,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.8100022673606873,
+              "g": 0.6210288405418396,
+              "b": 0.1430373191833496,
+              "a": 1
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "count": 3
+      },
+      {
+        "id": "gradient-09",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 1,
+              "g": 0.7764708399772644,
+              "b": 0.2549020051956177,
+              "a": 0.05999999865889549
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 1,
+              "g": 0.7764706015586853,
+              "b": 0.2549019753932953,
+              "a": 0.20000000298023224
+            },
+            "position": 0.5247678756713867,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 1,
+              "g": 0.7764708399772644,
+              "b": 0.2549020051956177,
+              "a": 0.05999999865889549
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "count": 2
+      },
+      {
+        "id": "gradient-10",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 0.37490609288215637,
+              "g": 0.458251953125,
+              "b": 1,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.1517590880393982,
+              "g": 0.30032891035079956,
+              "b": 0.3028470575809479,
+              "a": 1
+            },
+            "position": 0.699999988079071,
+            "boundVariables": {}
+          }
+        ],
+        "count": 2
+      },
+      {
+        "id": "gradient-11",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 0.95686274766922,
+              "g": 0.7058823704719543,
+              "b": 0.10196078568696976,
+              "a": 0.05999999865889549
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.95686274766922,
+              "g": 0.7058823704719543,
+              "b": 0.10196078568696976,
+              "a": 0.20000000298023224
+            },
+            "position": 0.5247678756713867,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.95686274766922,
+              "g": 0.7058823704719543,
+              "b": 0.10196078568696976,
+              "a": 0.05999999865889549
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "count": 1
+      },
+      {
+        "id": "gradient-12",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 0.8980392217636108,
+              "g": 0.95686274766922,
+              "b": 0.8509804010391235,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.8980392217636108,
+              "g": 0.95686274766922,
+              "b": 0.8509804010391235,
+              "a": 1
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "count": 1
+      },
+      {
+        "id": "gradient-13",
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "color": {
+              "r": 1,
+              "g": 0.8352941274642944,
+              "b": 0.4470588266849518,
+              "a": 1
+            },
+            "position": 0,
+            "boundVariables": {}
+          },
+          {
+            "color": {
+              "r": 0.9958333373069763,
+              "g": 0.7413647770881653,
+              "b": 0.21991324424743652,
+              "a": 1
+            },
+            "position": 1,
+            "boundVariables": {}
+          }
+        ],
+        "count": 1
+      }
+    ],
+    "namedStyles": [
+      {
+        "id": "S:2fbc025174f242ba2fd6dd97eb766f719416df58,",
+        "name": "Black",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.054901961237192154,
+              "g": 0.0470588244497776,
+              "b": 0.0313725508749485
+            },
+            "boundVariables": {},
+            "hex": "#0E0C08"
+          }
+        ]
+      },
+      {
+        "id": "S:f2f4000030f401e5dcdb38da46d5ec110e6eed3a,",
+        "name": "Black Bg",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.03529411926865578,
+              "g": 0.0470588244497776,
+              "b": 0.062745101749897
+            },
+            "boundVariables": {},
+            "hex": "#090C10"
+          }
+        ]
+      },
+      {
+        "id": "S:061dca5c9cbfd9ca151e002f2c8d7642d842b2df,",
+        "name": "Green Stroke",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.16862745583057404,
+                  "g": 0.7137255072593689,
+                  "b": 0.45098039507865906,
+                  "a": 0.05999999865889549
+                },
+                "position": 0,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.16862745583057404,
+                  "g": 0.7137255072593689,
+                  "b": 0.45098039507865906,
+                  "a": 0.20000000298023224
+                },
+                "position": 0.5247678756713867,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.16862745583057404,
+                  "g": 0.7137255072593689,
+                  "b": 0.45098039507865906,
+                  "a": 0.05999999865889549
+                },
+                "position": 1,
+                "boundVariables": {}
+              }
+            ],
+            "gradientTransform": [
+              [
+                0.52646803855896,
+                0.5939639210700989,
+                -0.02632339671254158
+              ],
+              [
+                -0.5939639210700989,
+                0.52646803855896,
+                0.5296981930732727
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:da8ec200b58d23b935b90bba53b0ad65364199f5,",
+        "name": "Light Grey",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.6274510025978088,
+              "g": 0.6274510025978088,
+              "b": 0.6274510025978088
+            },
+            "boundVariables": {},
+            "hex": "#A0A0A0"
+          }
+        ]
+      },
+      {
+        "id": "S:0f7c36ea724378149899b97aa5f21d2938d88d81,",
+        "name": "O Gradient",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 1,
+                  "g": 0.5783827304840088,
+                  "b": 0.3916666507720947,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.949999988079071,
+                  "g": 0.3733961582183838,
+                  "b": 0.2018749713897705,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {}
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:6c52cb9e2625f6b7a3784ca5546ef9aebd0f2295,",
+        "name": "P Grey",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.4000000059604645,
+              "g": 0.4000000059604645,
+              "b": 0.4000000059604645
+            },
+            "boundVariables": {},
+            "hex": "#666666"
+          }
+        ]
+      },
+      {
+        "id": "S:0ee60680ee908491f660e39099dd3d5441c1ee8a,",
+        "name": "PP Gra",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.9301945567131042,
+                  "g": 0.480600506067276,
+                  "b": 0,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.8100022673606873,
+                  "g": 0.6210288405418396,
+                  "b": 0.1430373191833496,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {}
+              }
+            ],
+            "gradientTransform": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:046592f316fdb2b51952852b3caa616e0dff1c89,",
+        "name": "PrimaryYellow",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.95686274766922,
+              "g": 0.7058823704719543,
+              "b": 0.10196078568696976
+            },
+            "boundVariables": {},
+            "hex": "#F4B41A"
+          }
+        ]
+      },
+      {
+        "id": "S:8f3cc684f872cd306180f6640c733c58979d61ab,",
+        "name": "SB Gradient",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.4791666865348816,
+                  "g": 0.8263888359069824,
+                  "b": 1,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.30980393290519714,
+                  "g": 0.729411780834198,
+                  "b": 0.9411764740943909,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {}
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:846da5453afe67e730142ec753fb6849c1cacb4b,",
+        "name": "Secondary  Green",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 0.16862745583057404,
+              "g": 0.7137255072593689,
+              "b": 0.45098039507865906
+            },
+            "boundVariables": {},
+            "hex": "#2BB673"
+          }
+        ]
+      },
+      {
+        "id": "S:655d11e059894c3a9c4e92774e5b579b3743802b,",
+        "name": "White",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "boundVariables": {},
+            "hex": "#FFFFFF"
+          }
+        ]
+      },
+      {
+        "id": "S:dc71b484ff1e4f97b4e730d1668490e93a66d571,6:10",
+        "name": "White",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "boundVariables": {},
+            "hex": "#FFFFFF"
+          }
+        ]
+      },
+      {
+        "id": "S:475e5478e17265c918a23302ffbc0f47a4c614f0,",
+        "name": "Y Gradient",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 1,
+                  "g": 0.8352941274642944,
+                  "b": 0.4470588266849518,
+                  "a": 1
+                },
+                "position": 0,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.9958333373069763,
+                  "g": 0.7413647770881653,
+                  "b": 0.21991324424743652,
+                  "a": 1
+                },
+                "position": 1,
+                "boundVariables": {}
+              }
+            ],
+            "gradientTransform": [
+              [
+                6.123234262925839e-17,
+                1,
+                0
+              ],
+              [
+                -1,
+                6.123234262925839e-17,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S:f6d66622f9e3f160333da69ef90c58cf19adcc28,",
+        "name": "Yellow Stroke",
+        "type": "PAINT",
+        "paints": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "visible": true,
+            "opacity": 1,
+            "blendMode": "NORMAL",
+            "gradientStops": [
+              {
+                "color": {
+                  "r": 0.95686274766922,
+                  "g": 0.7058823704719543,
+                  "b": 0.10196078568696976,
+                  "a": 0.05999999865889549
+                },
+                "position": 0,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.95686274766922,
+                  "g": 0.7058823704719543,
+                  "b": 0.10196078568696976,
+                  "a": 0.20000000298023224
+                },
+                "position": 0.5247678756713867,
+                "boundVariables": {}
+              },
+              {
+                "color": {
+                  "r": 0.95686274766922,
+                  "g": 0.7058823704719543,
+                  "b": 0.10196078568696976,
+                  "a": 0.05999999865889549
+                },
+                "position": 1,
+                "boundVariables": {}
+              }
+            ],
+            "gradientTransform": [
+              [
+                0.52646803855896,
+                0.5939639210700989,
+                -0.02632339671254158
+              ],
+              [
+                -0.5939639210700989,
+                0.52646803855896,
+                0.5296981930732727
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "variables": {},
+    "counts": {
+      "colors": 21,
+      "typography": 34,
+      "spacing": 19,
+      "radii": 15,
+      "shadows": 12,
+      "gradients": 13,
+      "namedStyles": 14,
+      "variables": 0
+    }
+  },
+  "fonts": {
+    "manifest": "fonts.json",
+    "familyCount": 2,
+    "missingWarnings": 1
+  },
+  "components": [
+    {
+      "id": "cmp-repeat-67aff0c529",
+      "name": "Card 1",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "67aff0c529eed671",
+      "usageCount": 5,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6710",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297",
+          "nodeName": "Frame 1261154297"
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6737",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297",
+          "nodeName": "Frame 1261154297"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:5951",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156 / Frame 1261154297",
+          "nodeName": "Frame 1261154297"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:6065",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156 / Frame 1261154297",
+          "nodeName": "Frame 1261154297"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "nodeId": "3341:6314",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755 / Frame 1000006156 / Frame 1261154297",
+          "nodeName": "Frame 1261154297"
+        }
+      ],
+      "variations": [],
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        },
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6710",
+        "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297"
+      }
+    },
+    {
+      "id": "cmp-repeat-717a749544",
+      "name": "Card 3",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "717a749544cf8e01",
+      "usageCount": 5,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6723",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6750",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:5964",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Container / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:6070",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Container / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "nodeId": "3341:6319",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755 / Container / Container",
+          "nodeName": "Container"
+        }
+      ],
+      "variations": [],
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        },
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6723",
+        "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container"
+      }
+    },
+    {
+      "id": "cmp-repeat-9761640c89",
+      "name": "Repeated section 2",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "9761640c89668908",
+      "usageCount": 5,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6722",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6749",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:5963",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:6069",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Container",
+          "nodeName": "Container"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "nodeId": "3341:6318",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755 / Container",
+          "nodeName": "Container"
+        }
+      ],
+      "variations": [],
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        },
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6722",
+        "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container"
+      }
+    },
+    {
+      "id": "cmp-repeat-b967e97c64",
+      "name": "Card 5",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "b967e97c6483fc40",
+      "usageCount": 4,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3332:5578",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3332:5593",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3332:5878",
+          "path": "Assign Referee / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154801 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "nodeId": "3341:6287",
+          "path": "Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154801 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        }
+      ],
+      "variations": [],
+      "screenCount": 3,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        },
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3332:5578",
+        "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798 / Frame 1000006156"
+      }
+    },
+    {
+      "id": "cmp-repeat-8e1b8685b6",
+      "name": "Card 7",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "8e1b8685b6237601",
+      "usageCount": 3,
+      "usages": [
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:5949",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:6063",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "nodeId": "3341:6312",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755 / Frame 1000006156",
+          "nodeName": "Frame 1000006156"
+        }
+      ],
+      "variations": [],
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        }
+      ],
+      "sample": {
+        "screenIndex": 2,
+        "screenName": "Assign Referee",
+        "nodeId": "3338:5949",
+        "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156"
+      }
+    },
+    {
+      "id": "cmp-repeat-d37608b825",
+      "name": "Repeated section 4",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "d37608b825ba75d4",
+      "usageCount": 3,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3332:5576",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798",
+          "nodeName": "Frame 1261154798"
+        },
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3332:5591",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798",
+          "nodeName": "Frame 1261154798"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3332:5886",
+          "path": "Assign Referee / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154801",
+          "nodeName": "Frame 1261154801"
+        }
+      ],
+      "variations": [],
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        },
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3332:5576",
+        "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798"
+      }
+    },
+    {
+      "id": "cmp-repeat-1fc7d0233a",
+      "name": "Repeated section 6",
+      "source": "repeated-structure",
+      "confidence": "medium",
+      "hash": "1fc7d0233a291527",
+      "usageCount": 3,
+      "usages": [
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:5947",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755",
+          "nodeName": "Frame 1261154755"
+        },
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "nodeId": "3338:6062",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755",
+          "nodeName": "Frame 1261154755"
+        },
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "nodeId": "3341:6311",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755",
+          "nodeName": "Frame 1261154755"
+        }
+      ],
+      "variations": [],
+      "screenCount": 2,
+      "screens": [
+        {
+          "index": 2,
+          "name": "Assign Referee"
+        },
+        {
+          "index": 3,
+          "name": "Cricket Match"
+        }
+      ],
+      "sample": {
+        "screenIndex": 2,
+        "screenName": "Assign Referee",
+        "nodeId": "3338:5947",
+        "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755"
+      }
+    },
+    {
+      "id": "cmp-figma-bc7abb26ec",
+      "name": "Icon=Home, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "figmaKey": "0741dc973c1c74d58a34d8f05b402d1bc481af3b",
+      "usageCount": 1,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6848",
+          "path": "Referees / Navbar / Home",
+          "nodeName": "Home",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Home",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Home",
+            "State": "Default"
+          },
+          "overrides": [
+            {
+              "id": "3287:6848",
+              "overriddenFields": [
+                "height",
+                "width"
+              ]
+            }
+          ]
+        }
+      ],
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6848",
+        "path": "Referees / Navbar / Home"
+      }
+    },
+    {
+      "id": "cmp-figma-31e0bac85a",
+      "name": "Icon=Home, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "figmaKey": "29541033dcf45a2581c5e6954ff20ed7e5a580ec",
+      "usageCount": 1,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6854",
+          "path": "Referees / Navbar / Profile",
+          "nodeName": "Profile",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Home",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Home",
+            "State": "Default"
+          },
+          "overrides": [
+            {
+              "id": "3287:6854",
+              "overriddenFields": [
+                "height",
+                "width"
+              ]
+            }
+          ]
+        }
+      ],
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6854",
+        "path": "Referees / Navbar / Profile"
+      }
+    },
+    {
+      "id": "cmp-figma-e8ebc8069f",
+      "name": "Icon=Matches, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "figmaKey": "494d350e9f7c81bd1ae1bc03c0bb12b847be879e",
+      "usageCount": 1,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6852",
+          "path": "Referees / Navbar / Matches",
+          "nodeName": "Matches",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Matches",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Matches",
+            "State": "Default"
+          },
+          "overrides": [
+            {
+              "id": "3287:6852",
+              "overriddenFields": [
+                "height",
+                "width"
+              ]
+            },
+            {
+              "id": "I3287:6852;178:167",
+              "overriddenFields": [
+                "characters",
+                "styledTextSegments"
+              ]
+            }
+          ]
+        }
+      ],
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6852",
+        "path": "Referees / Navbar / Matches"
+      }
+    },
+    {
+      "id": "cmp-figma-9ce77a1db6",
+      "name": "Icon=Scoring, State=Active",
+      "source": "figma-component",
+      "confidence": "high",
+      "figmaKey": "f8072740fa6236e259425a2484ece39be761d2bc",
+      "usageCount": 1,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6853",
+          "path": "Referees / Navbar / Scoring",
+          "nodeName": "Scoring",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Scoring",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Active",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Scoring",
+            "State": "Active"
+          },
+          "overrides": [
+            {
+              "id": "3287:6853",
+              "overriddenFields": [
+                "height",
+                "width"
+              ]
+            },
+            {
+              "id": "I3287:6853;178:174",
+              "overriddenFields": [
+                "characters",
+                "styledTextSegments"
+              ]
+            }
+          ]
+        }
+      ],
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6853",
+        "path": "Referees / Navbar / Scoring"
+      }
+    },
+    {
+      "id": "cmp-figma-54f4295c39",
+      "name": "Icon=Tournaments, State=Default",
+      "source": "figma-component",
+      "confidence": "high",
+      "figmaKey": "4a1ad745e1904255b646dafb8a8f8edc75e778e3",
+      "usageCount": 1,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3287:6851",
+          "path": "Referees / Navbar / Tournaments",
+          "nodeName": "Tournaments",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Tournaments",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Tournaments",
+            "State": "Default"
+          },
+          "overrides": [
+            {
+              "id": "3287:6851",
+              "overriddenFields": [
+                "height",
+                "width"
+              ]
+            }
+          ]
+        }
+      ],
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3287:6851",
+        "path": "Referees / Navbar / Tournaments"
+      }
+    },
+    {
+      "id": "cmp-figma-509c997ade",
+      "name": "Style=linear",
+      "source": "figma-component",
+      "confidence": "high",
+      "figmaKey": "7d26f6fb2b356b9c6db3198092f2c90f24f0c708",
+      "usageCount": 1,
+      "usages": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "nodeId": "3295:6955",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2",
+          "nodeName": "calendar-2",
+          "props": {
+            "Style": {
+              "value": "linear",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Style": "linear"
+          },
+          "overrides": [
+            {
+              "id": "3295:6955",
+              "overriddenFields": [
+                "height",
+                "targetAspectRatio",
+                "width"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37733",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37734",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37735",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37736",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37738",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37739",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            },
+            {
+              "id": "I3295:6955;1:37740",
+              "overriddenFields": [
+                "strokeStyleId",
+                "strokeWeight"
+              ]
+            }
+          ]
+        }
+      ],
+      "screenCount": 1,
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees"
+        }
+      ],
+      "sample": {
+        "screenIndex": 1,
+        "screenName": "Referees",
+        "nodeId": "3295:6955",
+        "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2"
+      }
+    }
+  ],
+  "screens": [
+    {
+      "index": 1,
+      "name": "Referees",
+      "folder": "screens/01_Referees",
+      "json": "screens/01_Referees/Referees.json",
+      "componentCount": 16,
+      "fallbackTopLevelNodeIds": [
+        "3287:6662",
+        "3287:6811",
+        "3287:6847"
+      ],
+      "components": [
+        {
+          "componentId": "cmp-repeat-67aff0c529",
+          "componentName": "Card 1",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3287:6710",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297"
+        },
+        {
+          "componentId": "cmp-repeat-9761640c89",
+          "componentName": "Repeated section 2",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3287:6722",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container"
+        },
+        {
+          "componentId": "cmp-repeat-717a749544",
+          "componentName": "Card 3",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3287:6723",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container"
+        },
+        {
+          "componentId": "cmp-repeat-67aff0c529",
+          "componentName": "Card 1",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3287:6737",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1000006156 / Frame 1261154297"
+        },
+        {
+          "componentId": "cmp-repeat-9761640c89",
+          "componentName": "Repeated section 2",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3287:6749",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container"
+        },
+        {
+          "componentId": "cmp-repeat-717a749544",
+          "componentName": "Card 3",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3287:6750",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Container / Container"
+        },
+        {
+          "componentId": "cmp-figma-509c997ade",
+          "componentName": "Style=linear",
+          "source": "figma-component",
+          "confidence": "high",
+          "nodeId": "3295:6955",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2",
+          "props": {
+            "Style": {
+              "value": "linear",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Style": "linear"
+          }
+        },
+        {
+          "componentId": "cmp-repeat-d37608b825",
+          "componentName": "Repeated section 4",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3332:5576",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798"
+        },
+        {
+          "componentId": "cmp-repeat-b967e97c64",
+          "componentName": "Card 5",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3332:5578",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798 / Frame 1000006156"
+        },
+        {
+          "componentId": "cmp-repeat-d37608b825",
+          "componentName": "Repeated section 4",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3332:5591",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798"
+        },
+        {
+          "componentId": "cmp-repeat-b967e97c64",
+          "componentName": "Card 5",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3332:5593",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 1261154756 / Section / Frame 1261154797 / Frame 1261154798 / Frame 1000006156"
+        },
+        {
+          "componentId": "cmp-figma-bc7abb26ec",
+          "componentName": "Icon=Home, State=Default",
+          "source": "figma-component",
+          "confidence": "high",
+          "nodeId": "3287:6848",
+          "path": "Referees / Navbar / Home",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Home",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Home",
+            "State": "Default"
+          }
+        },
+        {
+          "componentId": "cmp-figma-54f4295c39",
+          "componentName": "Icon=Tournaments, State=Default",
+          "source": "figma-component",
+          "confidence": "high",
+          "nodeId": "3287:6851",
+          "path": "Referees / Navbar / Tournaments",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Tournaments",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Tournaments",
+            "State": "Default"
+          }
+        },
+        {
+          "componentId": "cmp-figma-e8ebc8069f",
+          "componentName": "Icon=Matches, State=Default",
+          "source": "figma-component",
+          "confidence": "high",
+          "nodeId": "3287:6852",
+          "path": "Referees / Navbar / Matches",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Matches",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Matches",
+            "State": "Default"
+          }
+        },
+        {
+          "componentId": "cmp-figma-9ce77a1db6",
+          "componentName": "Icon=Scoring, State=Active",
+          "source": "figma-component",
+          "confidence": "high",
+          "nodeId": "3287:6853",
+          "path": "Referees / Navbar / Scoring",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Scoring",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Active",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Scoring",
+            "State": "Active"
+          }
+        },
+        {
+          "componentId": "cmp-figma-31e0bac85a",
+          "componentName": "Icon=Home, State=Default",
+          "source": "figma-component",
+          "confidence": "high",
+          "nodeId": "3287:6854",
+          "path": "Referees / Navbar / Profile",
+          "props": {
+            "Label#6:1": {
+              "type": "BOOLEAN",
+              "value": true
+            },
+            "Icon": {
+              "value": "Home",
+              "type": "VARIANT",
+              "boundVariables": {}
+            },
+            "State": {
+              "value": "Default",
+              "type": "VARIANT",
+              "boundVariables": {}
+            }
+          },
+          "variantProperties": {
+            "Icon": "Home",
+            "State": "Default"
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Assign Referee",
+      "folder": "screens/02_Assign_Referee",
+      "json": "screens/02_Assign_Referee/Assign_Referee.json",
+      "componentCount": 12,
+      "fallbackTopLevelNodeIds": [
+        "1799:1032",
+        "3332:5689"
+      ],
+      "components": [
+        {
+          "componentId": "cmp-repeat-d37608b825",
+          "componentName": "Repeated section 4",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3332:5886",
+          "path": "Assign Referee / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154801"
+        },
+        {
+          "componentId": "cmp-repeat-b967e97c64",
+          "componentName": "Card 5",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3332:5878",
+          "path": "Assign Referee / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154801 / Frame 1000006156"
+        },
+        {
+          "componentId": "cmp-repeat-1fc7d0233a",
+          "componentName": "Repeated section 6",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3338:5947",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755"
+        },
+        {
+          "componentId": "cmp-repeat-8e1b8685b6",
+          "componentName": "Card 7",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3338:5949",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156"
+        },
+        {
+          "componentId": "cmp-repeat-67aff0c529",
+          "componentName": "Card 1",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3338:5951",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156 / Frame 1261154297"
+        },
+        {
+          "componentId": "cmp-repeat-9761640c89",
+          "componentName": "Repeated section 2",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3338:5963",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Container"
+        },
+        {
+          "componentId": "cmp-repeat-717a749544",
+          "componentName": "Card 3",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3338:5964",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Container / Container"
+        },
+        {
+          "componentId": "cmp-repeat-1fc7d0233a",
+          "componentName": "Repeated section 6",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3338:6062",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755"
+        },
+        {
+          "componentId": "cmp-repeat-8e1b8685b6",
+          "componentName": "Card 7",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3338:6063",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156"
+        },
+        {
+          "componentId": "cmp-repeat-67aff0c529",
+          "componentName": "Card 1",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3338:6065",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Frame 1000006156 / Frame 1261154297"
+        },
+        {
+          "componentId": "cmp-repeat-9761640c89",
+          "componentName": "Repeated section 2",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3338:6069",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Container"
+        },
+        {
+          "componentId": "cmp-repeat-717a749544",
+          "componentName": "Card 3",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3338:6070",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 1261154755 / Container / Container"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Cricket Match",
+      "folder": "screens/03_Cricket_Match",
+      "json": "screens/03_Cricket_Match/Cricket_Match.json",
+      "componentCount": 6,
+      "fallbackTopLevelNodeIds": [
+        "3339:6094",
+        "3339:6122"
+      ],
+      "components": [
+        {
+          "componentId": "cmp-repeat-b967e97c64",
+          "componentName": "Card 5",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3341:6287",
+          "path": "Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET / Frame 1261154801 / Frame 1000006156"
+        },
+        {
+          "componentId": "cmp-repeat-1fc7d0233a",
+          "componentName": "Repeated section 6",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3341:6311",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755"
+        },
+        {
+          "componentId": "cmp-repeat-8e1b8685b6",
+          "componentName": "Card 7",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3341:6312",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755 / Frame 1000006156"
+        },
+        {
+          "componentId": "cmp-repeat-67aff0c529",
+          "componentName": "Card 1",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3341:6314",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755 / Frame 1000006156 / Frame 1261154297"
+        },
+        {
+          "componentId": "cmp-repeat-9761640c89",
+          "componentName": "Repeated section 2",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3341:6318",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755 / Container"
+        },
+        {
+          "componentId": "cmp-repeat-717a749544",
+          "componentName": "Card 3",
+          "source": "repeated-structure",
+          "confidence": "medium",
+          "nodeId": "3341:6319",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 1261154755 / Container / Container"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Assign Referee",
+      "folder": "screens/04_Assign_Referee",
+      "json": "screens/04_Assign_Referee/Assign_Referee.json",
+      "componentCount": 0,
+      "fallbackTopLevelNodeIds": [],
+      "components": []
+    }
+  ],
+  "stats": {
+    "screens": 4,
+    "components": 13,
+    "figmaComponents": 6,
+    "repeatedComponents": 7,
+    "tokens": {
+      "colors": 21,
+      "typography": 34,
+      "spacing": 19,
+      "radii": 15,
+      "shadows": 12,
+      "gradients": 13,
+      "namedStyles": 14,
+      "variables": 0
+    }
+  },
+  "logicalScreens": [
+    {
+      "id": "logical-40c003dd95",
+      "name": "Referees",
+      "width": 390,
+      "height": 1156,
+      "variantTypes": [
+        "default"
+      ],
+      "variants": [
+        {
+          "screenIndex": 1,
+          "screenName": "Referees",
+          "variantType": "default",
+          "variantName": "Default",
+          "isDefault": true,
+          "folder": "screens/01_Referees",
+          "json": "screens/01_Referees/Referees.json",
+          "preview": "screens/01_Referees/Referees@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-3b5e533800",
+      "name": "Assign",
+      "width": 390,
+      "height": 844,
+      "variantTypes": [
+        "state"
+      ],
+      "variants": [
+        {
+          "screenIndex": 2,
+          "screenName": "Assign Referee",
+          "variantType": "state",
+          "variantName": "Loading",
+          "isDefault": true,
+          "folder": "screens/02_Assign_Referee",
+          "json": "screens/02_Assign_Referee/Assign_Referee.json",
+          "preview": "screens/02_Assign_Referee/Assign_Referee@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-213f58311b",
+      "name": "Cricket",
+      "width": 390,
+      "height": 1062,
+      "variantTypes": [
+        "state"
+      ],
+      "variants": [
+        {
+          "screenIndex": 3,
+          "screenName": "Cricket Match",
+          "variantType": "state",
+          "variantName": "Empty",
+          "isDefault": true,
+          "folder": "screens/03_Cricket_Match",
+          "json": "screens/03_Cricket_Match/Cricket_Match.json",
+          "preview": "screens/03_Cricket_Match/Cricket_Match@2x.png"
+        }
+      ]
+    },
+    {
+      "id": "logical-b36e45c7ba",
+      "name": "Assign",
+      "width": 507,
+      "height": 234,
+      "variantTypes": [
+        "state"
+      ],
+      "variants": [
+        {
+          "screenIndex": 4,
+          "screenName": "Assign Referee",
+          "variantType": "state",
+          "variantName": "Loading",
+          "isDefault": true,
+          "folder": "screens/04_Assign_Referee",
+          "json": "screens/04_Assign_Referee/Assign_Referee.json",
+          "preview": "screens/04_Assign_Referee/Assign_Referee@2x.png"
+        }
+      ]
+    }
+  ]
+}

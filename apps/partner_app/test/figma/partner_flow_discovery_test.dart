@@ -15,6 +15,7 @@ import 'package:partner_app/features/referee_booking/presentation/screens/choose
 import 'package:partner_app/features/referee_booking/presentation/screens/referee_profile_screen.dart';
 import 'package:partner_app/features/referee_booking/presentation/screens/select_sport_screen.dart';
 import 'package:partner_app/features/referee_booking/presentation/widgets/discovery/pf_skeletons.dart';
+import 'package:partner_app/features/referee_booking/presentation/widgets/location/booking_location_service.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 /// Discovery-flow rebuild tests (Figma 04/05/06-09/10/22/23).
@@ -41,7 +42,9 @@ void main() {
         debugShowCheckedModeBanner: false,
         theme: SportoTheme.darkTheme,
         home: BlocProvider<BookingBloc>.value(
-          value: bloc ?? BookingBloc(MockBookingRepository.instant(seed: 1), clock: _fixedClock),
+          value: bloc ??
+              BookingBloc(MockBookingRepository.instant(seed: 1),
+                  clock: _fixedClock),
           child: child,
         ),
       ),
@@ -67,16 +70,17 @@ void main() {
       BookingBloc(MockBookingRepository.instant(seed: 1), clock: _fixedClock)
         ..add(const BookingLoad());
 
-  BookingBloc flowBloc() => BookingBloc(MockBookingRepository.instant(seed: 1), clock: _fixedClock)
-    ..add(const BookingSelectSport(Sport(id: 'cricket', name: 'Cricket')))
-    ..add(const BookingSelectLocation(
-      Location(
-        id: 'l1',
-        venue: 'KPHB Indoor Stadium',
-        area: 'Kompally, Hyderabad',
-      ),
-    ))
-    ..add(const BookingConfirmLocation());
+  BookingBloc flowBloc() =>
+      BookingBloc(MockBookingRepository.instant(seed: 1), clock: _fixedClock)
+        ..add(const BookingSelectSport(Sport(id: 'cricket', name: 'Cricket')))
+        ..add(const BookingSelectLocation(
+          Location(
+            id: 'l1',
+            venue: 'KPHB Indoor Stadium',
+            area: 'Kompally, Hyderabad',
+          ),
+        ))
+        ..add(const BookingConfirmLocation());
 
   Future<void> pumpWithBlocRouter(
     WidgetTester tester,
@@ -202,7 +206,8 @@ void main() {
   group('Select Sport (Figma 05)', () {
     testWidgets('grid renders sports, selected semantics, 44px+ cards',
         (tester) async {
-      final bloc = BookingBloc(MockBookingRepository.instant(seed: 1), clock: _fixedClock)
+      final bloc = BookingBloc(MockBookingRepository.instant(seed: 1),
+          clock: _fixedClock)
         ..add(const BookingSelectSport(Sport(id: 'cricket', name: 'Cricket')));
       await pumpScreen(tester, const SelectSportScreen(), bloc: bloc);
       expect(find.text('Which sport needs an official?'), findsOneWidget);
@@ -223,7 +228,8 @@ void main() {
     });
 
     testWidgets('tapping a sport continues to location', (tester) async {
-      final bloc = BookingBloc(MockBookingRepository.instant(seed: 1), clock: _fixedClock);
+      final bloc = BookingBloc(MockBookingRepository.instant(seed: 1),
+          clock: _fixedClock);
       await pumpWithBlocRouter(tester, bloc, '/book-referee/sport');
       await tester.tap(find.text('Football'));
       await tester.pump();
@@ -235,32 +241,141 @@ void main() {
   });
 
   group('Location (Figma 06-09)', () {
-    testWidgets('venue entry sheet enters venue manually and selects',
-        (tester) async {
-      final bloc = BookingBloc(MockBookingRepository.instant(seed: 1), clock: _fixedClock)
-        ..add(const BookingSelectSport(Sport(id: '1', name: 'Cricket')));
-      await pumpScreen(tester, const BookingLocationScreen(), bloc: bloc);
+    BookingBloc locationBloc() =>
+        BookingBloc(MockBookingRepository.instant(seed: 1), clock: _fixedClock)
+          ..add(const BookingSelectSport(Sport(id: '1', name: 'Cricket')));
+
+    testWidgets('empty state hides the game location card', (tester) async {
+      await pumpScreen(
+        tester,
+        BookingLocationScreen(locationService: _FakeBookingLocationService()),
+        bloc: locationBloc(),
+      );
       expect(find.text('Game Location'), findsOneWidget);
       expect(find.text('Where is your game?'), findsOneWidget);
+      expect(find.text('Your Game Location'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('current location fills the game location card',
+        (tester) async {
+      final bloc = locationBloc();
+      await pumpScreen(
+        tester,
+        BookingLocationScreen(
+          locationService: const _FakeBookingLocationService(
+            currentLocationResult: Location(
+              id: 'current',
+              venue: 'Kompally Turf Arena',
+              area: 'Kompally, Hyderabad, Telangana 500014, India',
+            ),
+          ),
+        ),
+        bloc: bloc,
+      );
+      await tester.tap(find.text('Use My Current Location'));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Your Game Location'), findsOneWidget);
+      expect(
+        find.text('Kompally, Hyderabad, Telangana 500014, India'),
+        findsOneWidget,
+      );
+      expect(bloc.state.selectedLocation?.id, 'current');
+      expect(bloc.state.locationStep, LocationStep.detected);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('current location shows a spinner while resolving',
+        (tester) async {
+      final bloc = locationBloc();
+      final service = _PendingBookingLocationService();
+      await pumpScreen(
+        tester,
+        BookingLocationScreen(locationService: service),
+        bloc: bloc,
+      );
+      await tester.tap(find.text('Use My Current Location'));
+      await tester.pump();
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+      service.completer.complete(const Location(
+        id: 'current',
+        venue: 'Kompally Turf Arena',
+        area: 'Kompally, Hyderabad',
+      ));
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.text('Your Game Location'), findsOneWidget);
+      expect(bloc.state.locationStep, LocationStep.detected);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('denied location permission warns and keeps card hidden',
+        (tester) async {
+      final bloc = locationBloc();
+      await pumpScreen(
+        tester,
+        BookingLocationScreen(locationService: _FakeBookingLocationService()),
+        bloc: bloc,
+      );
+      await tester.tap(find.text('Use My Current Location'));
+      await tester.pump();
+      await tester.pump();
+      expect(
+        find.text(
+          'Location permission is required to use your current location.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Your Game Location'), findsNothing);
+      expect(bloc.state.selectedLocation, isNull);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('search selection sets the location', (tester) async {
+      final bloc = locationBloc();
+      await pumpScreen(
+        tester,
+        BookingLocationScreen(
+          locationService: const _FakeBookingLocationService(
+            searchResult: Location(
+              id: 'maps',
+              venue: 'Gachibowli Stadium',
+              area: 'Gachibowli, Hyderabad',
+            ),
+          ),
+        ),
+        bloc: bloc,
+      );
       await tester.tap(find.text('Select Current Location'));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
       await tester.pump();
-      expect(find.text('Enter Venue'), findsOneWidget);
-      await tester.enterText(
-        find.byKey(const ValueKey('venue_name_field')),
-        'Kompally Turf Arena',
-      );
-      await tester.enterText(
-        find.byKey(const ValueKey('venue_area_field')),
-        'Kompally, Hyderabad',
-      );
-      await tester.tap(find.byKey(const ValueKey('venue_submit')));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      expect(bloc.state.selectedLocation?.venue, 'Gachibowli Stadium');
       expect(find.text('Your Game Location'), findsOneWidget);
-      expect(bloc.state.selectedLocation?.venue, 'Kompally Turf Arena');
-      expect(bloc.state.selectedLocation?.area, 'Kompally, Hyderabad');
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('no overflow at 360x800', (tester) async {
+      await pumpScreen(
+        tester,
+        BookingLocationScreen(
+          locationService: const _FakeBookingLocationService(
+            currentLocationResult: Location(
+              id: 'current',
+              venue: 'Kompally Turf Arena',
+              area: 'Kompally, Hyderabad, Telangana 500014, India',
+            ),
+          ),
+        ),
+        bloc: locationBloc(),
+        size: const Size(360, 800),
+      );
+      await tester.tap(find.text('Use My Current Location'));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Your Game Location'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -383,7 +498,8 @@ void main() {
       await pumpScreen(
         tester,
         const RefereeProfileScreen(),
-        bloc: BookingBloc(MockBookingRepository.instant(seed: 1), clock: _fixedClock),
+        bloc: BookingBloc(MockBookingRepository.instant(seed: 1),
+            clock: _fixedClock),
       );
       expect(find.text('No referee selected'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -405,7 +521,8 @@ void main() {
     });
 
     testWidgets('pf05 select sport', (tester) async {
-      final bloc = BookingBloc(MockBookingRepository.instant(seed: 1), clock: _fixedClock)
+      final bloc = BookingBloc(MockBookingRepository.instant(seed: 1),
+          clock: _fixedClock)
         ..add(const BookingSelectSport(Sport(id: 'cricket', name: 'Cricket')));
       await pumpScreen(tester, const SelectSportScreen(), bloc: bloc);
       await expectLater(
@@ -466,6 +583,35 @@ void main() {
       );
     });
   });
+}
+
+class _FakeBookingLocationService implements BookingLocationService {
+  const _FakeBookingLocationService({
+    this.currentLocationResult,
+    this.searchResult,
+  });
+
+  /// Resolved device location; null mimics denied permission.
+  final Location? currentLocationResult;
+
+  /// What the place search returns; null mimics the user cancelling.
+  final Location? searchResult;
+
+  @override
+  Future<Location?> currentLocation() async => currentLocationResult;
+
+  @override
+  Future<Location?> searchPlaces(BuildContext context) async => searchResult;
+}
+
+class _PendingBookingLocationService implements BookingLocationService {
+  final completer = Completer<Location?>();
+
+  @override
+  Future<Location?> currentLocation() => completer.future;
+
+  @override
+  Future<Location?> searchPlaces(BuildContext context) async => null;
 }
 
 class _PendingRepo extends MockBookingRepository {

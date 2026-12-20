@@ -133,9 +133,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('final result flow shows OTP and verifies 6 digits',
-      (tester) async {
-    var completed = false;
+  testWidgets('final result flow submits without an End OTP', (tester) async {
+    var submitted = false;
     var header = '';
     await tester.pumpWidget(
       _wrap(
@@ -153,11 +152,8 @@ void main() {
           winner: 'Hyd Highlanders',
           scoreOverText: 'Over 5/5',
           scoreBallText: 'Ball 6/6',
-          sessionStartedText: 'Session Started via OTP at 5:00 PM',
-          expectedOtp: null,
-          onSubmit: () async => true,
-          onComplete: (otp) async {
-            completed = true;
+          onSubmit: () async {
+            submitted = true;
             return true;
           },
           onHeaderTitle: (title) => header = title,
@@ -175,18 +171,9 @@ void main() {
     await tester.tap(find.text('Submit Final Result'));
     await tester.pumpAndSettle();
 
-    expect(find.text('End Match?'), findsOneWidget);
-    expect(find.text('Verify OTP & End Match'), findsOneWidget);
-    expect(find.text('Session Started via OTP at 5:00 PM'), findsOneWidget);
-
-    await tester.tap(find.text('Verify OTP & End Match'));
-    await tester.pump();
-    expect(find.text('Enter the 6-digit End OTP.'), findsOneWidget);
-
-    await tester.enterText(find.byType(TextField), '123456');
-    await tester.tap(find.text('Verify OTP & End Match'));
-    await tester.pump();
-    expect(completed, isTrue);
+    expect(submitted, isTrue);
+    expect(find.text('End Match?'), findsNothing);
+    expect(find.text('Verify OTP & End Match'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

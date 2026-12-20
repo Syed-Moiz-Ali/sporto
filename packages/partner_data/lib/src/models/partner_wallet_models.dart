@@ -34,6 +34,76 @@ int? _int(dynamic value) {
   return int.tryParse('${value ?? ''}');
 }
 
+/// One add-money request (`POST /v1/partner/wallet/top-ups`), its verified
+/// result, or a history row.
+class PartnerWalletTopUp {
+  const PartnerWalletTopUp({
+    this.paymentId,
+    this.amount,
+    this.currency,
+    this.paymentStatus,
+    this.availableBalance,
+    this.reservedBalance,
+  });
+
+  final int? paymentId;
+  final String? amount;
+  final String? currency;
+
+  /// PENDING, SUCCESS or REJECTED.
+  final String? paymentStatus;
+
+  /// Wallet balances returned by the verify call (null on create/history).
+  final String? availableBalance;
+  final String? reservedBalance;
+
+  bool get isPending => paymentStatus == 'PENDING';
+  bool get isSuccess => paymentStatus == 'SUCCESS';
+
+  factory PartnerWalletTopUp.fromJson(Map<String, dynamic> json) {
+    final wallet = json['wallet'] is Map
+        ? Map<String, dynamic>.from(json['wallet'] as Map)
+        : const <String, dynamic>{};
+    return PartnerWalletTopUp(
+      paymentId: _int(json['payment_id']),
+      amount: _text(json['amount']),
+      currency: _text(json['currency']),
+      paymentStatus: _text(json['payment_status']),
+      availableBalance: _text(wallet['available_balance']),
+      reservedBalance: _text(wallet['reserved_balance']),
+    );
+  }
+}
+
+/// `GET /v1/partner/wallet/top-ups` history page.
+class PartnerWalletTopUpPage {
+  const PartnerWalletTopUpPage({
+    this.currentPage = 1,
+    this.total = 0,
+    this.items = const [],
+  });
+
+  final int currentPage;
+  final int total;
+  final List<PartnerWalletTopUp> items;
+
+  factory PartnerWalletTopUpPage.fromJson(Map<String, dynamic> json) {
+    final rows = json['data'];
+    return PartnerWalletTopUpPage(
+      currentPage: _int(json['current_page']) ?? 1,
+      total: _int(json['total']) ?? 0,
+      items: rows is List
+          ? rows
+              .whereType<Map>()
+              .map((e) => PartnerWalletTopUp.fromJson(
+                    Map<String, dynamic>.from(e),
+                  ))
+              .toList()
+          : const [],
+    );
+  }
+}
+
 /// The partner payer wallet used for referee-booking `pay-wallet`.
 class PartnerPayerWallet {
   const PartnerPayerWallet({

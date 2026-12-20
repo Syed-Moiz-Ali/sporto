@@ -53,4 +53,47 @@ void main() {
       expect(wallet.tournamentBalancesByCurrency, isEmpty);
     });
   });
+
+  group('PartnerWalletTopUp', () {
+    test('parses create/verify/history rows', () {
+      final created = PartnerWalletTopUp.fromJson({
+        'payment_id': 131,
+        'amount': '500.00',
+        'currency': 'INR',
+        'payment_status': 'PENDING',
+      });
+      expect(created.paymentId, 131);
+      expect(created.isPending, isTrue);
+      expect(created.availableBalance, isNull);
+
+      final verified = PartnerWalletTopUp.fromJson({
+        'payment_id': 131,
+        'amount': '500.00',
+        'currency': 'INR',
+        'payment_status': 'SUCCESS',
+        'wallet': {
+          'available_balance': '1500.00',
+          'reserved_balance': '0.00',
+        },
+      });
+      expect(verified.isSuccess, isTrue);
+      expect(verified.availableBalance, '1500.00');
+      expect(verified.reservedBalance, '0.00');
+    });
+
+    test('parses the history page', () {
+      final page = PartnerWalletTopUpPage.fromJson({
+        'current_page': 1,
+        'total': 3,
+        'data': [
+          {'payment_id': 93, 'amount': '500.00', 'payment_status': 'REJECTED'},
+          {'payment_id': 92, 'amount': '500.00', 'payment_status': 'SUCCESS'},
+          {'payment_id': 91, 'amount': '500.00', 'payment_status': 'PENDING'},
+        ],
+      });
+      expect(page.total, 3);
+      expect(page.items.map((e) => e.paymentStatus),
+          ['REJECTED', 'SUCCESS', 'PENDING']);
+    });
+  });
 }

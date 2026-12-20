@@ -499,7 +499,7 @@ class _MatchesHeader extends StatelessWidget {
                               ? const Color(0xFFA0A0A0)
                               : const Color(0xFFFFFFFF),
                           height: 18 / 14,
-                          fontFamily: 'Mulish',
+                          fontFamily: 'packages/ui_kit/Mulish',
                         ),
                       ),
                     ),

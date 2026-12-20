@@ -1,0 +1,1871 @@
+{
+  "info": {
+    "name": "Sporto Partner - partner.php",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Partner authentication, profile, sports, documents, application and wallet top-ups. Referee directory and independent bookings are in Partner/referee.php."
+  },
+  "item": [
+    {
+      "name": "Partner",
+      "item": [
+        {
+          "name": "Authentication",
+          "item": [
+            {
+              "name": "send-otp",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/send-otp",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "send-otp"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"mobile_number\": \"example_value\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "verify-otp",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/verify-otp",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "verify-otp"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"mobile_number\": \"example_value\",\n    \"otp\": 1,\n    \"session_key\": \"example_value\",\n    \"device_id\": \"example_value\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "logout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/logout",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "logout"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/logout",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "logout"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Logged out successfully.\",\n  \"data\": []\n}"
+                },
+                {
+                  "name": "401 Unauthorized",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/logout",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "logout"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
+                },
+                {
+                  "name": "401 Already Logged Out",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{revoked_token}}"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/logout",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "logout"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "item": [
+            {
+              "name": "profile",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/profile",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "profile"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "profile",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/profile",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "profile"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"first_name\": \"Example Name\",\n    \"last_name\": \"Example Name\",\n    \"email\": \"user@example.com\",\n    \"date_of_birth\": \"example_value\",\n    \"gender\": \"example_value\",\n    \"address_line_1\": \"example_value\",\n    \"address_line_2\": \"example_value\",\n    \"city\": \"example_value\",\n    \"state\": \"example_value\",\n    \"country\": \"example_value\",\n    \"pincode\": \"example_value\",\n    \"highest_qualification\": \"example_value\",\n    \"present_occupation\": \"example_value\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "profile",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/profile",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "profile"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"first_name\": \"Example Name\",\n    \"last_name\": \"Example Name\",\n    \"email\": \"user@example.com\",\n    \"date_of_birth\": \"example_value\",\n    \"gender\": \"example_value\",\n    \"address_line_1\": \"example_value\",\n    \"address_line_2\": \"example_value\",\n    \"city\": \"example_value\",\n    \"state\": \"example_value\",\n    \"country\": \"example_value\",\n    \"pincode\": \"example_value\",\n    \"highest_qualification\": \"example_value\",\n    \"present_occupation\": \"example_value\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Sports",
+          "item": [
+            {
+              "name": "available",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/sports/available",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "sports",
+                    "available"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "sports",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/sports",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "sports"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "sports",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/sports",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "sports"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"sport_ids\": {\n        \"*\": 1\n    },\n    \"experience_years\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "{id}",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/sports/{{id}}",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "sports",
+                    "{{id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "{id}",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/sports/{{id}}",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "sports",
+                    "{{id}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Documents",
+          "item": [
+            {
+              "name": "documents",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/documents",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "documents"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "documents",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/documents",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "documents"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"document_type\": \"example_value\",\n    \"document_path\": \"example_value\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "{id}",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/documents/{{id}}",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "documents",
+                    "{{id}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Application",
+          "item": [
+            {
+              "name": "submit",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/submit",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "submit"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "application",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/application",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "application"
+                  ],
+                  "variable": [
+                    {
+                      "key": "partner_base_url",
+                      "value": "1",
+                      "description": "Partner base url"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Wallet Top-ups",
+          "item": [
+            {
+              "name": "Create Wallet Top-up",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Top-up payment created or replayed\", () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
+                      "pm.test(\"Top-up amount and public payment fields\", () => {",
+                      "  const payment = pm.response.json().data;",
+                      "  const [whole, fraction = \"\"] = String(JSON.parse(pm.request.body.raw).amount).split(\".\");",
+                      "  pm.expect(payment.payment_id).to.be.a(\"number\");",
+                      "  pm.expect(payment.amount).to.equal(whole + \".\" + fraction.padEnd(2, \"0\"));",
+                      "  pm.expect(payment.currency).to.equal(\"INR\");",
+                      "  pm.expect(payment).to.have.all.keys(\"payment_id\", \"amount\", \"currency\", \"payment_status\");",
+                      "  if (pm.response.code === 201) pm.expect(payment.payment_status).to.equal(\"PENDING\");",
+                      "  pm.collectionVariables.set(\"top_up_payment_id\", String(payment.payment_id));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "wallet",
+                    "top-ups"
+                  ]
+                },
+                "description": "Create a pending INR wallet top-up without changing the balance. Send amount as a decimal from 0.01 to 99999999.99 with up to two fractional digits. Use one stable idempotency_key of 8 to 100 characters per payment. A retry with the same amount returns the existing payment and its current status. Reusing the key with a different amount returns 409. On an authorized development deployment, submit the returned payment_id to Verify Wallet Top-up. When Verify is unavailable, the request stays pending. Admin Payment Requests displays top-up history only.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": \"500.00\",\n  \"idempotency_key\": \"partner-wallet-top-up-{{top_up_key}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "201 Pending top-up payment created",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups"
+                      ]
+                    },
+                    "description": "Create a pending INR wallet top-up without changing the balance. Send amount as a decimal from 0.01 to 99999999.99 with up to two fractional digits. Use one stable idempotency_key of 8 to 100 characters per payment. A retry with the same amount returns the existing payment and its current status. Reusing the key with a different amount returns 409. On an authorized development deployment, submit the returned payment_id to Verify Wallet Top-up.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"amount\": \"500.00\",\n  \"idempotency_key\": \"partner-wallet-top-up-{{top_up_key}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Wallet top-up payment created.\",\n  \"data\": {\n    \"payment_id\": 91,\n    \"amount\": \"500.00\",\n    \"currency\": \"INR\",\n    \"payment_status\": \"PENDING\"\n  }\n}"
+                },
+                {
+                  "name": "200 Idempotent replay",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups"
+                      ]
+                    },
+                    "description": "Create a pending INR wallet top-up without changing the balance. Send amount as a decimal from 0.01 to 99999999.99 with up to two fractional digits. Use one stable idempotency_key of 8 to 100 characters per payment. A retry with the same amount returns the existing payment and its current status. Reusing the key with a different amount returns 409. On an authorized development deployment, submit the returned payment_id to Verify Wallet Top-up.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"amount\": \"500.00\",\n  \"idempotency_key\": \"partner-wallet-top-up-{{top_up_key}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Wallet top-up payment created.\",\n  \"data\": {\n    \"payment_id\": 91,\n    \"amount\": \"500.00\",\n    \"currency\": \"INR\",\n    \"payment_status\": \"PENDING\"\n  }\n}"
+                },
+                {
+                  "name": "401 Unauthenticated",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups"
+                      ]
+                    },
+                    "description": "Create a pending INR wallet top-up without changing the balance. Send amount as a decimal from 0.01 to 99999999.99 with up to two fractional digits. Use one stable idempotency_key of 8 to 100 characters per payment. A retry with the same amount returns the existing payment and its current status. Reusing the key with a different amount returns 409. On an authorized development deployment, submit the returned payment_id to Verify Wallet Top-up.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"amount\": \"500.00\",\n  \"idempotency_key\": \"partner-wallet-top-up-{{top_up_key}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Unauthenticated.\",\n  \"errors\": null\n}"
+                },
+                {
+                  "name": "409 Key reused for a different amount",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups"
+                      ]
+                    },
+                    "description": "Create a pending INR wallet top-up without changing the balance. Send amount as a decimal from 0.01 to 99999999.99 with up to two fractional digits. Use one stable idempotency_key of 8 to 100 characters per payment. A retry with the same amount returns the existing payment and its current status. Reusing the key with a different amount returns 409. On an authorized development deployment, submit the returned payment_id to Verify Wallet Top-up.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"amount\": \"700.00\",\n  \"idempotency_key\": \"partner-wallet-top-up-{{top_up_key}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"This key was used for a different amount.\",\n  \"errors\": null\n}"
+                },
+                {
+                  "name": "422 Missing amount",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups"
+                      ]
+                    },
+                    "description": "Create a pending INR wallet top-up without changing the balance. Send amount as a decimal from 0.01 to 99999999.99 with up to two fractional digits. Use one stable idempotency_key of 8 to 100 characters per payment. A retry with the same amount returns the existing payment and its current status. Reusing the key with a different amount returns 409. On an authorized development deployment, submit the returned payment_id to Verify Wallet Top-up.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"idempotency_key\": \"partner-wallet-top-up-{{top_up_key}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Unprocessable Entity",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed.\",\n  \"errors\": {\n    \"amount\": [\n      \"The amount field is required.\"\n    ]\n  }\n}"
+                },
+                {
+                  "name": "422 Invalid amount (zero)",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups"
+                      ]
+                    },
+                    "description": "Create a pending INR wallet top-up without changing the balance. Send amount as a decimal from 0.01 to 99999999.99 with up to two fractional digits. Use one stable idempotency_key of 8 to 100 characters per payment. A retry with the same amount returns the existing payment and its current status. Reusing the key with a different amount returns 409. On an authorized development deployment, submit the returned payment_id to Verify Wallet Top-up.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"amount\": \"0.00\",\n  \"idempotency_key\": \"partner-wallet-top-up-{{top_up_key}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Unprocessable Entity",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed.\",\n  \"errors\": {\n    \"amount\": [\n      \"The amount must be greater than 0.\"\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Verify Wallet Top-up",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Wallet top-up verified\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const payment = pm.response.json().data;",
+                      "  pm.expect(payment.payment_id).to.equal(Number(pm.variables.get(\"top_up_payment_id\")));",
+                      "  pm.expect(payment.payment_status).to.equal(\"SUCCESS\");",
+                      "  pm.expect(payment.wallet.available_balance).to.match(/^\\d+\\.\\d{2}$/);",
+                      "  pm.expect(payment.wallet.reserved_balance).to.match(/^\\d+\\.\\d{2}$/);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups/verify",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "wallet",
+                    "top-ups",
+                    "verify"
+                  ]
+                },
+                "description": "Submit only the payment_id from Create Wallet Top-up. The authenticated payer can verify their own top-up created in the authorized development environment. The first successful verification credits the wallet once. Retrying returns the payment and current balances. Refresh the wallet and transaction history after Verify. The credit is internal development funding. On the isolated development server, set APP_ENV=development, DEVELOPMENT_PAYMENT_DATABASE to its DB_DATABASE, and EXTERNAL_PAYOUTS_ENABLED=false. Local and testing environments also require the database binding.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"payment_id\": {{top_up_payment_id}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [
+                {
+                  "name": "200 Verified and credited",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups/verify",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups",
+                        "verify"
+                      ]
+                    },
+                    "description": "Submit only the payment_id from Create Wallet Top-up. The authenticated payer can verify their own top-up created in the authorized development environment. The first successful verification credits the wallet once. Retrying returns the payment and current balances. Refresh the wallet and transaction history after Verify. The credit is internal development funding. On the isolated development server, set APP_ENV=development, DEVELOPMENT_PAYMENT_DATABASE to its DB_DATABASE, and EXTERNAL_PAYOUTS_ENABLED=false. Local and testing environments also require the database binding.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"payment_id\": 91\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Wallet top-up verified successfully.\",\n  \"data\": {\n    \"payment_id\": 91,\n    \"amount\": \"500.00\",\n    \"currency\": \"INR\",\n    \"payment_status\": \"SUCCESS\",\n    \"wallet\": {\n      \"available_balance\": \"1500.00\",\n      \"reserved_balance\": \"0.00\"\n    }\n  }\n}"
+                },
+                {
+                  "name": "200 Retry returns the verified payment without a second credit",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups/verify",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups",
+                        "verify"
+                      ]
+                    },
+                    "description": "Submit only the payment_id from Create Wallet Top-up. The authenticated payer can verify their own top-up created in the authorized development environment. The first successful verification credits the wallet once. Retrying returns the payment and current balances. Refresh the wallet and transaction history after Verify. The credit is internal development funding. On the isolated development server, set APP_ENV=development, DEVELOPMENT_PAYMENT_DATABASE to its DB_DATABASE, and EXTERNAL_PAYOUTS_ENABLED=false. Local and testing environments also require the database binding.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"payment_id\": 91\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Wallet top-up verified successfully.\",\n  \"data\": {\n    \"payment_id\": 91,\n    \"amount\": \"500.00\",\n    \"currency\": \"INR\",\n    \"payment_status\": \"SUCCESS\",\n    \"wallet\": {\n      \"available_balance\": \"1500.00\",\n      \"reserved_balance\": \"0.00\"\n    }\n  }\n}"
+                },
+                {
+                  "name": "401 Unauthenticated",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups/verify",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups",
+                        "verify"
+                      ]
+                    },
+                    "description": "Submit only the payment_id from Create Wallet Top-up. The authenticated payer can verify their own top-up created in the authorized development environment. The first successful verification credits the wallet once. Retrying returns the payment and current balances. Refresh the wallet and transaction history after Verify. The credit is internal development funding. On the isolated development server, set APP_ENV=development, DEVELOPMENT_PAYMENT_DATABASE to its DB_DATABASE, and EXTERNAL_PAYOUTS_ENABLED=false. Local and testing environments also require the database binding.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"payment_id\": 91\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Unauthenticated.\",\n  \"errors\": null\n}"
+                },
+                {
+                  "name": "403 Internal verification unavailable",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups/verify",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups",
+                        "verify"
+                      ]
+                    },
+                    "description": "Submit only the payment_id from Create Wallet Top-up. The authenticated payer can verify their own top-up created in the authorized development environment. The first successful verification credits the wallet once. Retrying returns the payment and current balances. Refresh the wallet and transaction history after Verify. The credit is internal development funding. On the isolated development server, set APP_ENV=development, DEVELOPMENT_PAYMENT_DATABASE to its DB_DATABASE, and EXTERNAL_PAYOUTS_ENABLED=false. Local and testing environments also require the database binding.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"payment_id\": 91\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Internal wallet top-up verification is disabled in this environment.\",\n  \"errors\": null\n}"
+                },
+                {
+                  "name": "404 Payment belongs to another payer or is unavailable",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups/verify",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups",
+                        "verify"
+                      ]
+                    },
+                    "description": "Submit only the payment_id from Create Wallet Top-up. The authenticated payer can verify their own top-up created in the authorized development environment. The first successful verification credits the wallet once. Retrying returns the payment and current balances. Refresh the wallet and transaction history after Verify. The credit is internal development funding. On the isolated development server, set APP_ENV=development, DEVELOPMENT_PAYMENT_DATABASE to its DB_DATABASE, and EXTERNAL_PAYOUTS_ENABLED=false. Local and testing environments also require the database binding.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"payment_id\": 9999\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Wallet top-up payment not found.\",\n  \"errors\": null\n}"
+                },
+                {
+                  "name": "422 Payment ID required",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups/verify",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups",
+                        "verify"
+                      ]
+                    },
+                    "description": "Submit only the payment_id from Create Wallet Top-up. The authenticated payer can verify their own top-up created in the authorized development environment. The first successful verification credits the wallet once. Retrying returns the payment and current balances. Refresh the wallet and transaction history after Verify. The credit is internal development funding. On the isolated development server, set APP_ENV=development, DEVELOPMENT_PAYMENT_DATABASE to its DB_DATABASE, and EXTERNAL_PAYOUTS_ENABLED=false. Local and testing environments also require the database binding.",
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Unprocessable Entity",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed.\",\n  \"errors\": {\n    \"payment_id\": [\n      \"The payment id field is required.\"\n    ]\n  }\n}"
+                }
+              ]
+            },
+            {
+              "name": "Wallet Top-up History",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Top-up history is authorized and paginated\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "  const data = pm.response.json().data;",
+                      "  pm.expect(data.data).to.be.an(\"array\");",
+                      "  pm.expect(data.total).to.be.a(\"number\");",
+                      "  data.data.forEach(payment => pm.expect(payment).to.have.all.keys(\"payment_id\", \"amount\", \"currency\", \"payment_status\"));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups?page=1&per_page=20",
+                  "host": [
+                    "{{partner_base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "partner",
+                    "wallet",
+                    "top-ups"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "per_page",
+                      "value": "20"
+                    }
+                  ]
+                },
+                "description": "Read top-up payment history for the authenticated payer. Use page (1 through 1000000) and per_page (1 through 100). Payments appear newest first. Each row includes payment_id, amount, currency and payment_status. The payment status can be PENDING, SUCCESS, REJECTED, CANCELLED or REVERSED. SUCCESS indicates that the wallet credit was posted."
+              },
+              "response": [
+                {
+                  "name": "200 Successful, pending and rejected payments",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups?page=1&per_page=20",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "per_page",
+                          "value": "20"
+                        }
+                      ]
+                    },
+                    "description": "Read top-up payment history for the authenticated payer. Use page (1 through 1000000) and per_page (1 through 100). Payments appear newest first. Each row includes payment_id, amount, currency and payment_status. The payment status can be PENDING, SUCCESS, REJECTED, CANCELLED or REVERSED. SUCCESS indicates that the wallet credit was posted."
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Wallet top-up requests.\",\n  \"data\": {\n    \"current_page\": 1,\n    \"data\": [\n      {\n        \"payment_id\": 93,\n        \"amount\": \"500.00\",\n        \"currency\": \"INR\",\n        \"payment_status\": \"REJECTED\"\n      },\n      {\n        \"payment_id\": 92,\n        \"amount\": \"500.00\",\n        \"currency\": \"INR\",\n        \"payment_status\": \"SUCCESS\"\n      },\n      {\n        \"payment_id\": 91,\n        \"amount\": \"500.00\",\n        \"currency\": \"INR\",\n        \"payment_status\": \"PENDING\"\n      }\n    ],\n    \"first_page_url\": \"http://127.0.0.1:8000/api/v1/partner/wallet/top-ups?page=1\",\n    \"from\": 1,\n    \"last_page\": 1,\n    \"last_page_url\": \"http://127.0.0.1:8000/api/v1/partner/wallet/top-ups?page=1\",\n    \"links\": [\n      {\n        \"url\": null,\n        \"label\": \"&laquo; Previous\",\n        \"active\": false,\n        \"page\": null\n      },\n      {\n        \"url\": \"http://127.0.0.1:8000/api/v1/partner/wallet/top-ups?page=1\",\n        \"label\": \"1\",\n        \"active\": true,\n        \"page\": 1\n      },\n      {\n        \"url\": null,\n        \"label\": \"Next &raquo;\",\n        \"active\": false,\n        \"page\": null\n      }\n    ],\n    \"next_page_url\": null,\n    \"path\": \"http://127.0.0.1:8000/api/v1/partner/wallet/top-ups\",\n    \"per_page\": 20,\n    \"prev_page_url\": null,\n    \"to\": 3,\n    \"total\": 3\n  }\n}"
+                },
+                {
+                  "name": "200 Successful top-ups",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups?page=1&per_page=20",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "per_page",
+                          "value": "20"
+                        }
+                      ]
+                    },
+                    "description": "Read top-up payment history for the authenticated payer. Use page (1 through 1000000) and per_page (1 through 100). Payments appear newest first. Each row includes payment_id, amount, currency and payment_status. The payment status can be PENDING, SUCCESS, REJECTED, CANCELLED or REVERSED. SUCCESS indicates that the wallet credit was posted."
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Wallet top-up requests.\",\n  \"data\": {\n    \"current_page\": 1,\n    \"data\": [\n      {\n        \"payment_id\": 3,\n        \"amount\": \"500.00\",\n        \"currency\": \"INR\",\n        \"payment_status\": \"SUCCESS\"\n      },\n      {\n        \"payment_id\": 2,\n        \"amount\": \"500.00\",\n        \"currency\": \"INR\",\n        \"payment_status\": \"SUCCESS\"\n      }\n    ],\n    \"first_page_url\": \"http://127.0.0.1:8000/api/v1/partner/wallet/top-ups?page=1\",\n    \"from\": 1,\n    \"last_page\": 1,\n    \"last_page_url\": \"http://127.0.0.1:8000/api/v1/partner/wallet/top-ups?page=1\",\n    \"links\": [\n      {\n        \"url\": null,\n        \"label\": \"&laquo; Previous\",\n        \"page\": null,\n        \"active\": false\n      },\n      {\n        \"url\": \"http://127.0.0.1:8000/api/v1/partner/wallet/top-ups?page=1\",\n        \"label\": \"1\",\n        \"page\": 1,\n        \"active\": true\n      },\n      {\n        \"url\": null,\n        \"label\": \"Next &raquo;\",\n        \"page\": null,\n        \"active\": false\n      }\n    ],\n    \"next_page_url\": null,\n    \"path\": \"http://127.0.0.1:8000/api/v1/partner/wallet/top-ups\",\n    \"per_page\": 20,\n    \"prev_page_url\": null,\n    \"to\": 2,\n    \"total\": 2\n  }\n}"
+                },
+                {
+                  "name": "200 Empty history",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups?page=1&per_page=20",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "per_page",
+                          "value": "20"
+                        }
+                      ]
+                    },
+                    "description": "Read top-up payment history for the authenticated payer. Use page (1 through 1000000) and per_page (1 through 100). Payments appear newest first. Each row includes payment_id, amount, currency and payment_status. The payment status can be PENDING, SUCCESS, REJECTED, CANCELLED or REVERSED. SUCCESS indicates that the wallet credit was posted."
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": true,\n  \"message\": \"Wallet top-up requests.\",\n  \"data\": {\n    \"current_page\": 1,\n    \"data\": [],\n    \"first_page_url\": \"http://127.0.0.1:8000/api/v1/partner/wallet/top-ups?page=1\",\n    \"from\": null,\n    \"last_page\": 1,\n    \"last_page_url\": \"http://127.0.0.1:8000/api/v1/partner/wallet/top-ups?page=1\",\n    \"links\": [\n      {\n        \"url\": null,\n        \"label\": \"&laquo; Previous\",\n        \"active\": false,\n        \"page\": null\n      },\n      {\n        \"url\": \"http://127.0.0.1:8000/api/v1/partner/wallet/top-ups?page=1\",\n        \"label\": \"1\",\n        \"active\": true,\n        \"page\": 1\n      },\n      {\n        \"url\": null,\n        \"label\": \"Next &raquo;\",\n        \"active\": false,\n        \"page\": null\n      }\n    ],\n    \"next_page_url\": null,\n    \"path\": \"http://127.0.0.1:8000/api/v1/partner/wallet/top-ups\",\n    \"per_page\": 20,\n    \"prev_page_url\": null,\n    \"to\": null,\n    \"total\": 0\n  }\n}"
+                },
+                {
+                  "name": "401 Unauthenticated",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups?page=1&per_page=20",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "per_page",
+                          "value": "20"
+                        }
+                      ]
+                    },
+                    "description": "Read top-up payment history for the authenticated payer. Use page (1 through 1000000) and per_page (1 through 100). Payments appear newest first. Each row includes payment_id, amount, currency and payment_status. The payment status can be PENDING, SUCCESS, REJECTED, CANCELLED or REVERSED. SUCCESS indicates that the wallet credit was posted."
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Unauthenticated.\",\n  \"errors\": null\n}"
+                },
+                {
+                  "name": "422 Invalid page size",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{partner_base_url}}/api/v1/partner/wallet/top-ups?page=1&per_page=0",
+                      "host": [
+                        "{{partner_base_url}}"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "partner",
+                        "wallet",
+                        "top-ups"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1"
+                        },
+                        {
+                          "key": "per_page",
+                          "value": "0"
+                        }
+                      ]
+                    },
+                    "description": "Read top-up payment history for the authenticated payer. Use page (1 through 1000000) and per_page (1 through 100). Payments appear newest first. Each row includes payment_id, amount, currency and payment_status. The payment status can be PENDING, SUCCESS, REJECTED, CANCELLED or REVERSED. SUCCESS indicates that the wallet credit was posted."
+                  },
+                  "status": "Unprocessable Entity",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed.\",\n  \"errors\": {\n    \"per_page\": [\n      \"The per page field must be between 1 and 100.\"\n    ]\n  }\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": null,
+  "event": [],
+  "variable": [
+    {
+      "key": "top_up_key",
+      "value": "001",
+      "type": "string"
+    },
+    {
+      "key": "top_up_payment_id",
+      "value": "91",
+      "type": "string"
+    }
+  ]
+}

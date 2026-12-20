@@ -259,7 +259,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
       await tester.pump();
-      expect(remote.issuePhases, ['end']);
+      expect(remote.issuePhases, isEmpty);
+      expect(remote.endSessionCalls, 1);
 
       await tester.pumpWidget(const SizedBox.shrink());
     });
@@ -772,6 +773,19 @@ class _FakeRepo implements BookingRepository {
       bookings.isNotEmpty ? bookings.first : throw StateError('no booking');
 
   @override
+  Future<ExtensionQuote> fetchExtensionQuote(
+    String bookingId,
+    int additionalHours,
+  ) async =>
+      const ExtensionQuote(
+        available: true,
+        maxAdditionalHours: 12,
+        refereeFee: 400,
+        platformFee: 0.4,
+        total: 400.4,
+      );
+
+  @override
   Future<List<Referee>> fetchReferees() async => const [];
 
   @override
@@ -822,6 +836,7 @@ class _FakeRemote extends Fake implements PartnerRemoteDataSource {
 
   int getCalls = 0;
   final List<String> issuePhases = [];
+  int endSessionCalls = 0;
   final List<String> cancelledReasons = [];
   final List<PartnerAssignMatchRequest> assignRequests = [];
   int payWalletCalls = 0;
@@ -851,6 +866,12 @@ class _FakeRemote extends Fake implements PartnerRemoteDataSource {
   }) async {
     issuePhases.add(phase);
     return PartnerBookingSessionOtp(otp: '220788', phase: phase);
+  }
+
+  @override
+  Future<PartnerBooking> endPartnerBookingSession(Object bookingId) async {
+    endSessionCalls++;
+    return booking;
   }
 
   @override

@@ -3,6 +3,7 @@ import 'package:core/core.dart';
 import '../models/partner_api_response_models.dart';
 import '../models/partner_dashboard.dart';
 import '../models/partner_referee_booking_models.dart';
+import '../models/partner_referee_api_models.dart';
 import '../models/partner_wallet_models.dart';
 import '../models/tournament_workflow_models.dart';
 import '../models/tournament_planning_models.dart';
@@ -160,6 +161,9 @@ class PartnerRemoteDataSource {
     return PartnerMatchSessionOtp.fromJson(_mapData(response['data']));
   }
 
+  /// `POST /v1/partner/referee/search` (MD06): eligible referee discovery
+  /// with paging and sorting. Parameters travel as a JSON body (the old
+  /// GET query-string route was removed server-side).
   Future<PartnerAvailableRefereesPage> discoverAvailableReferees({
     required int sportId,
     required String bookingMethod,
@@ -171,23 +175,29 @@ class PartnerRemoteDataSource {
     required String venueName,
     String? addressLine,
     String timezone = 'Asia/Kolkata',
+    String sort = 'best_match',
     int page = 1,
     int perPage = 20,
+    int? refereeId,
   }) async {
-    final response = await _get(
-      SportoApiEndpoints.partnerRefereeBookings.discoverReferees,
-      queryParameters: {
+    final response = await _post(
+      SportoApiEndpoints.partnerRefereeBookings.search,
+      body: {
         'sport_id': sportId,
         'booking_method': bookingMethod,
         'booking_type': bookingType,
         'booking_date': bookingDate,
         'start_time': startTime,
         'duration_minutes': durationMinutes,
+        'venue_name': venueName,
         'city': city,
         'timezone': timezone,
-        'venue_name': venueName,
         if (addressLine != null && addressLine.trim().isNotEmpty)
           'address_line': addressLine.trim(),
+        // DIRECT requires the named referee; QUICK must omit it.
+        if (refereeId != null && bookingMethod.toUpperCase() == 'DIRECT')
+          'referee_id': refereeId,
+        'sort': sort,
         'page': page,
         'per_page': perPage,
       },
@@ -195,6 +205,8 @@ class PartnerRemoteDataSource {
     return PartnerAvailableRefereesPage.fromJson(_mapData(response.data));
   }
 
+  /// `POST /v1/partner/referee/{referee}/slot-quote`: named DIRECT
+  /// referee availability and price.
   Future<PartnerAvailableReferee> getAvailableReferee(
     Object refereeId, {
     required int sportId,
@@ -208,24 +220,118 @@ class PartnerRemoteDataSource {
     String? addressLine,
     String timezone = 'Asia/Kolkata',
   }) async {
-    final response = await _get(
-      SportoApiEndpoints.partnerRefereeBookings.referee(refereeId),
-      queryParameters: {
+    final response = await _post(
+      SportoApiEndpoints.partnerRefereeBookings.slotQuote(refereeId),
+      body: {
         'sport_id': sportId,
         'booking_method': bookingMethod,
         'booking_type': bookingType,
         'booking_date': bookingDate,
         'start_time': startTime,
         'duration_minutes': durationMinutes,
+        'venue_name': venueName,
         'city': city,
         'timezone': timezone,
-        'venue_name': venueName,
         if (addressLine != null && addressLine.trim().isNotEmpty)
           'address_line': addressLine.trim(),
-        if (bookingMethod.toUpperCase() == 'DIRECT') 'referee_id': refereeId,
       },
     );
     return PartnerAvailableReferee.fromJson(_mapData(response.data));
+  }
+
+  /// `POST /v1/partner/referee/rates`: sport rates (optional named
+  /// referee rate via [refereeId]).
+  Future<PartnerRefereeRates> getPartnerRefereeRatesData({
+    required int sportId,
+    int? refereeId,
+  }) async {
+    final response = await _post(
+      SportoApiEndpoints.partnerRefereeBookings.rates,
+      body: {
+        'sport_id': sportId,
+        if (refereeId != null) 'referee_id': refereeId,
+      },
+    );
+    return PartnerRefereeRates.fromJson(_mapData(response.data));
+  }
+
+  /// `POST /v1/partner/referee/availability`: seven day chips and the
+  /// available start slots for [bookingDate] (a snapshot, not a hold).
+  Future<PartnerRefereeAvailability> getPartnerRefereeAvailabilityData({
+    required int sportId,
+    required String bookingMethod,
+    required String bookingType,
+    required String bookingDate,
+    required int durationMinutes,
+    required String city,
+    String timezone = 'Asia/Kolkata',
+    int? refereeId,
+    int days = 7,
+    double? latitude,
+    double? longitude,
+  }) async {
+    final response = await _post(
+      SportoApiEndpoints.partnerRefereeBookings.availability,
+      body: {
+        'sport_id': sportId,
+        'booking_method': bookingMethod,
+        if (refereeId != null) 'referee_id': refereeId,
+        'booking_type': bookingType,
+        'booking_date': bookingDate,
+        'duration_minutes': durationMinutes,
+        'days': days,
+        'city': city,
+        'timezone': timezone,
+        if (latitude != null) 'latitude': latitude,
+        if (longitude != null) 'longitude': longitude,
+      },
+    );
+    return PartnerRefereeAvailability.fromJson(_mapData(response.data));
+  }
+
+  /// `POST /v1/partner/referee/{referee}/profile`: public profile,
+  /// actual ratings, certification and rates.
+  Future<PartnerRefereePublicProfile> getPartnerRefereeProfileData(
+    Object refereeId, {
+    int? sportId,
+    String? city,
+  }) async {
+    final response = await _post(
+      SportoApiEndpoints.partnerRefereeBookings.profile(refereeId),
+      body: {
+        if (sportId != null) 'sport_id': sportId,
+        if (city != null && city.trim().isNotEmpty) 'city': city.trim(),
+      },
+    );
+    return PartnerRefereePublicProfile.fromJson(_mapData(response.data));
+  }
+
+  /// `GET /v1/partner/referee/{referee}/reviews`: verified review history.
+  Future<PartnerRefereeReviewPage> listPartnerRefereeReviewsData(
+    Object refereeId, {
+    int page = 1,
+    int perPage = 20,
+  }) async {
+    final response = await _get(
+      SportoApiEndpoints.partnerRefereeBookings.reviews(refereeId),
+      queryParameters: {'page': page, 'per_page': perPage},
+    );
+    return PartnerRefereeReviewPage.fromJson(_mapData(response.data));
+  }
+
+  /// `GET /v1/partner/referee/directory`: global eligible referee list.
+  Future<List<PartnerDirectoryReferee>>
+      listPartnerRefereeDirectoryData() async {
+    final response =
+        await _get(SportoApiEndpoints.partnerRefereeBookings.directory);
+    final data = response.data;
+    final list = data is List ? data : _mapData(data)['data'];
+    return (list is List ? list : const [])
+        .whereType<Map>()
+        .map((e) => PartnerDirectoryReferee.fromJson(
+              Map<String, dynamic>.from(e),
+            ))
+        .toList();
   }
 
   Future<PartnerBookingQuote> calculateBookingQuote(
@@ -293,13 +399,23 @@ class PartnerRemoteDataSource {
     return PartnerBooking.fromJson(_mapData(response.data));
   }
 
-  /// Extends a confirmed/active partner booking
-  /// (`POST /v1/partner/referee-bookings/{id}/extend` with
-  /// `{additional_hours}`). The backend creates a linked child booking in
-  /// `PENDING_PAYMENT` with its own fee/total ("Extension created. The
-  /// linked booking requires separate payment and referee acceptance.") —
-  /// the caller must pay the returned booking next. Unpaid/unconfirmed
-  /// parents return 409.
+  /// `POST /bookings/{booking}/extension-quote` with `{additional_hours}`:
+  /// read-only eligibility and price (creates nothing, holds no slot).
+  Future<PartnerBookingExtensionQuote> getPartnerBookingExtensionQuote(
+    Object bookingId, {
+    required int additionalHours,
+  }) async {
+    final response = await _post(
+      SportoApiEndpoints.partnerRefereeBookings.extensionQuote(bookingId),
+      body: {'additional_hours': additionalHours},
+    );
+    return PartnerBookingExtensionQuote.fromJson(_mapData(response.data));
+  }
+
+  /// `POST /bookings/{booking}/extend` with `{additional_hours}`: creates a
+  /// linked unpaid child booking that must be paid and accepted separately.
+  /// Call [getPartnerBookingExtensionQuote] first and only extend when it
+  /// reports `available`.
   Future<PartnerBooking> extendPartnerBooking(
     Object bookingId, {
     required int additionalHours,
@@ -311,34 +427,9 @@ class PartnerRemoteDataSource {
     return PartnerBooking.fromJson(_mapData(response.data));
   }
 
-  Future<PartnerBookingPaymentResult> initiatePartnerBookingPayment(
-    Object bookingId,
-    PartnerBookingPaymentInitiateRequest request,
-  ) async {
-    final response = await _post(
-      SportoApiEndpoints.partnerRefereeBookings.initiatePayment(bookingId),
-      body: request.toJson(),
-    );
-    return PartnerBookingPaymentResult.fromJson(_mapData(response.data));
-  }
-
-  Future<PartnerBookingPaymentResult> verifyPartnerBookingPayment(
-    Object bookingId,
-    PartnerBookingPaymentVerifyRequest request,
-  ) async {
-    final response = await _post(
-      SportoApiEndpoints.partnerRefereeBookings.verifyPayment(bookingId),
-      body: request.toJson(),
-    );
-    return PartnerBookingPaymentResult.fromJson(_mapData(response.data));
-  }
-
-  /// Pays a partner booking from the payer wallet
-  /// (`POST /v1/partner/referee-bookings/{id}/pay-wallet`).
-  ///
-  /// The documented mock `payment/initiate` + `payment/verify` routes return
-  /// 404 on the live backend (verified 2026-12-15), so wallet payment is the
-  /// working path; it requires a funded payer wallet.
+  /// `POST /bookings/{booking}/pay-wallet`: debits the actual payer wallet.
+  /// Wallet is the only implemented referee payment method (card/UPI/G Pay
+  /// are not backend-supported).
   Future<PartnerBookingPaymentResult> payPartnerBookingWallet(
     Object bookingId, {
     required String idempotencyKey,
@@ -362,6 +453,17 @@ class PartnerRemoteDataSource {
     return PartnerBookingPaymentPage.fromJson(_mapData(response.data));
   }
 
+  /// `GET /bookings/{booking}/session`: session state and server time.
+  Future<PartnerBookingSession> getPartnerBookingSessionData(
+    Object bookingId,
+  ) async {
+    final response = await _get(
+      SportoApiEndpoints.partnerRefereeBookings.session(bookingId),
+    );
+    return PartnerBookingSession.fromJson(_mapData(response.data));
+  }
+
+  /// `POST /bookings/{booking}/session/otp` `{phase}`: owner-issued OTP.
   Future<PartnerBookingSessionOtp> issuePartnerBookingSessionOtp(
     Object bookingId, {
     String phase = 'start',
@@ -371,6 +473,20 @@ class PartnerRemoteDataSource {
       body: {'phase': phase},
     );
     return PartnerBookingSessionOtp.fromJson(_mapData(response.data));
+  }
+
+  /// `POST /bookings/{booking}/session/end` `{}`: owner ends the verified
+  /// service after match completion.
+  Future<PartnerBooking> endPartnerBookingSession(Object bookingId) async {
+    final response = await _post(
+      SportoApiEndpoints.partnerRefereeBookings.sessionEnd(bookingId),
+      body: const <String, dynamic>{},
+    );
+    final data = _mapData(response.data);
+    final booking = data['booking'];
+    return PartnerBooking.fromJson(
+      booking is Map ? Map<String, dynamic>.from(booking) : data,
+    );
   }
 
   Future<PartnerBooking> assignBookingMatch(
@@ -386,6 +502,24 @@ class PartnerRemoteDataSource {
     );
   }
 
+  /// `POST /bookings/{booking}/review` `{rating, comment}`: one review per
+  /// funded, completed booking. Returns the review payload when present.
+  Future<Map<String, dynamic>> submitPartnerBookingReview(
+    Object bookingId, {
+    required int rating,
+    String? comment,
+  }) async {
+    final response = await _post(
+      SportoApiEndpoints.partnerRefereeBookings.review(bookingId),
+      body: {
+        'rating': rating,
+        if (comment != null && comment.trim().isNotEmpty)
+          'comment': comment.trim(),
+      },
+    );
+    return _mapData(response.data);
+  }
+
   Future<PartnerDashboard> getDashboardData(
       {int page = 1, int perPage = 15}) async {
     final response = await _get(SportoApiEndpoints.partnerDashboard,
@@ -397,6 +531,42 @@ class PartnerRemoteDataSource {
   Future<PartnerWalletSummary> getPartnerWalletData() async {
     final response = await _get(SportoApiEndpoints.partnerWallet.wallet);
     return PartnerWalletSummary.fromJson(_mapData(response.data));
+  }
+
+  /// `POST /v1/partner/wallet/top-ups` — creates a PENDING add-money payment.
+  /// [idempotencyKey] makes retries return the same payment.
+  Future<PartnerWalletTopUp> createPartnerWalletTopUp({
+    required String amount,
+    required String idempotencyKey,
+  }) async {
+    final response = await _post(
+      SportoApiEndpoints.partnerWallet.topUps,
+      body: {'amount': amount, 'idempotency_key': idempotencyKey},
+    );
+    return PartnerWalletTopUp.fromJson(_mapData(response.data));
+  }
+
+  /// `POST /v1/partner/wallet/top-ups/verify` — verifies and credits the
+  /// wallet. May be disabled in an environment (403) or require admin
+  /// approval; errors propagate to the caller.
+  Future<PartnerWalletTopUp> verifyPartnerWalletTopUp(int paymentId) async {
+    final response = await _post(
+      SportoApiEndpoints.partnerWallet.verifyTopUp,
+      body: {'payment_id': paymentId},
+    );
+    return PartnerWalletTopUp.fromJson(_mapData(response.data));
+  }
+
+  /// `GET /v1/partner/wallet/top-ups` — add-money history.
+  Future<PartnerWalletTopUpPage> listPartnerWalletTopUps({
+    int page = 1,
+    int perPage = 20,
+  }) async {
+    final response = await _get(
+      SportoApiEndpoints.partnerWallet.topUps,
+      queryParameters: {'page': page, 'per_page': perPage},
+    );
+    return PartnerWalletTopUpPage.fromJson(_mapData(response.data));
   }
 
   Future<SportoApiResponse> getProfile() {

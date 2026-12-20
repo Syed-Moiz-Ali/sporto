@@ -54,6 +54,10 @@ class PartnerWalletApiEndpoints {
   PartnerWalletApiEndpoints._();
 
   String get wallet => '/v1/partner/wallet';
+
+  /// Add-money requests: POST create, POST verify (credit), GET history.
+  String get topUps => '/v1/partner/wallet/top-ups';
+  String get verifyTopUp => '/v1/partner/wallet/top-ups/verify';
 }
 
 class RefereeApplicationApiEndpoints {
@@ -98,8 +102,6 @@ class RefereeMatchApiEndpoints {
       '/v1/referee/matches/$matchId/session/start';
   String sessionEnd(Object matchId) =>
       '/v1/referee/matches/$matchId/session/end';
-  String sessionWithdraw(Object matchId) =>
-      '/v1/referee/matches/$matchId/session/withdraw';
   String status(Object matchId) => '/v1/referee/matches/$matchId/status';
   String result(Object matchId) => '/v1/referee/matches/$matchId/result';
   String playerOfMatch(Object matchId) =>
@@ -119,7 +121,12 @@ class RefereeDashboardApiEndpoints {
   String get earnings => '/v1/referee/earnings';
   String get statistics => '/v1/referee/statistics';
   String get tournaments => '/v1/referee/tournaments';
+  String tournamentById(Object tournamentId) =>
+      '/v1/referee/tournaments/$tournamentId';
   String get walletTransactions => '/v1/referee/wallet/transactions';
+  String walletTransaction(Object transactionId) =>
+      '/v1/referee/wallet/transactions/$transactionId';
+  String get walletStatement => '/v1/referee/wallet/statement';
   String get notificationPreferences => '/v1/referee/notification-preferences';
 }
 
@@ -161,42 +168,64 @@ class RefereeBookingApiEndpoints {
   String rate(Object rateId) => '/v1/referee/bookings/rates/$rateId';
   String booking(Object bookingId) => '/v1/referee/bookings/$bookingId';
   String session(Object bookingId) => '/v1/referee/bookings/$bookingId/session';
-  String verifyToss(Object bookingId) =>
-      '/v1/referee/bookings/$bookingId/session/toss/verify';
   String verifyStart(Object bookingId) =>
       '/v1/referee/bookings/$bookingId/session/start/verify';
   String startExtension(Object bookingId) =>
       '/v1/referee/bookings/$bookingId/session/start-extension';
-  String verifyEnd(Object bookingId) =>
-      '/v1/referee/bookings/$bookingId/session/end/verify';
 }
 
+/// Partner referee-booking APIs. Canonical root is
+/// `/api/v1/partner/referee` (MD06 integration doc): the old
+/// `/partner/referee-bookings` paths were removed server-side with no
+/// compatibility aliases (verified live 2026-12-19: old paths 404).
 class PartnerRefereeBookingApiEndpoints {
   PartnerRefereeBookingApiEndpoints._();
 
-  String get bookings => '/v1/partner/referee-bookings';
-  String get quote => '/v1/partner/referee-bookings/quote';
-  String get discoverReferees => '/v1/partner/referee-bookings/referees';
-  String referee(Object refereeId) =>
-      '/v1/partner/referee-bookings/referees/$refereeId';
-  String get lastAssigned => '/v1/partner/referee-bookings/last-assigned';
-  String booking(Object bookingId) => '/v1/partner/referee-bookings/$bookingId';
-  String cancel(Object bookingId) =>
-      '/v1/partner/referee-bookings/$bookingId/cancel';
-  String initiatePayment(Object bookingId) =>
-      '/v1/partner/referee-bookings/$bookingId/payment/initiate';
-  String verifyPayment(Object bookingId) =>
-      '/v1/partner/referee-bookings/$bookingId/payment/verify';
-  String payWallet(Object bookingId) =>
-      '/v1/partner/referee-bookings/$bookingId/pay-wallet';
-  String extend(Object bookingId) =>
-      '/v1/partner/referee-bookings/$bookingId/extend';
-  String payments(Object bookingId) =>
-      '/v1/partner/referee-bookings/$bookingId/payments';
-  String sessionOtp(Object bookingId) =>
-      '/v1/partner/referee-bookings/$bookingId/session/otp';
+  String get root => '/v1/partner/referee';
+
+  /// Global referee directory (GET).
+  String get directory => '$root/directory';
+
+  /// Sport rates, optional named referee rate (POST `{sport_id}`).
+  String get rates => '$root/rates';
+
+  /// Date chips + available start slots (POST).
+  String get availability => '$root/availability';
+
+  /// Eligible referee discovery, paging and sorting (POST JSON body).
+  String get search => '$root/search';
+
+  /// Named DIRECT referee availability and price (POST).
+  String slotQuote(Object refereeId) => '$root/$refereeId/slot-quote';
+
+  /// Public referee profile, ratings, certification, rates (POST).
+  String profile(Object refereeId) => '$root/$refereeId/profile';
+
+  /// Visible verified review history (GET, paginated).
+  String reviews(Object refereeId) => '$root/$refereeId/reviews';
+
+  /// Previously accepted referees (GET; history, not availability).
+  String get lastAssigned => '$root/last-assigned';
+
+  /// Current server-calculated price and eligibility (POST).
+  String get quote => '$root/quote';
+
+  String get bookings => '$root/bookings';
+  String booking(Object bookingId) => '$root/bookings/$bookingId';
+  String payWallet(Object bookingId) => '$root/bookings/$bookingId/pay-wallet';
+  String payments(Object bookingId) => '$root/bookings/$bookingId/payments';
   String assignMatch(Object bookingId) =>
-      '/v1/partner/referee-bookings/$bookingId/assign-match';
+      '$root/bookings/$bookingId/assign-match';
+  String session(Object bookingId) => '$root/bookings/$bookingId/session';
+  String sessionOtp(Object bookingId) =>
+      '$root/bookings/$bookingId/session/otp';
+  String sessionEnd(Object bookingId) =>
+      '$root/bookings/$bookingId/session/end';
+  String cancel(Object bookingId) => '$root/bookings/$bookingId/cancel';
+  String extensionQuote(Object bookingId) =>
+      '$root/bookings/$bookingId/extension-quote';
+  String extend(Object bookingId) => '$root/bookings/$bookingId/extend';
+  String review(Object bookingId) => '$root/bookings/$bookingId/review';
 }
 
 class CommonApiEndpoints {
@@ -247,7 +276,10 @@ class PartnerApplicationApiEndpoints {
 class PartnerRefereeApiEndpoints {
   PartnerRefereeApiEndpoints._();
 
-  String get referees => '/v1/partner/referees';
+  /// Global referee directory. The old `/v1/partner/referees` path was
+  /// removed server-side (verified live: 404) when the partner referee
+  /// APIs moved under `/v1/partner/referee` (MD06).
+  String get referees => '/v1/partner/referee/directory';
 }
 
 class PartnerTournamentApiEndpoints {
@@ -279,9 +311,11 @@ class PartnerTournamentApiEndpoints {
       '/v1/partner/tournaments/$tournamentId/matches/$matchId';
   // NOTE: Postman still lists `/tournaments/{id}/matches/referees`, but the
   // live backend currently routes that through `{matchId}` and returns 500.
-  // Backend-provided working route for eligible/listable referees:
-  // `/v1/partner/referees`.
-  String eligibleReferees(Object tournamentId) => '/v1/partner/referees';
+  // The old `/v1/partner/referees` route was removed (404 live) when the
+  // partner referee APIs moved under `/v1/partner/referee` (MD06); the
+  // canonical eligible-referee list is the global directory.
+  String eligibleReferees(Object tournamentId) =>
+      '/v1/partner/referee/directory';
   String matchReferees(Object tournamentId, Object matchId) =>
       '/v1/partner/tournaments/$tournamentId/matches/$matchId/referees';
   String matchRefereeAssignment(

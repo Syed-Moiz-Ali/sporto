@@ -215,7 +215,11 @@ Future<void> _pumpHome(
   addTearDown(tester.view.resetDevicePixelRatio);
   addTearDown(tester.view.resetPhysicalSize);
 
-  final child = PartnerMainScreen(isLoading: isLoading);
+  final child = PartnerMainScreen(
+    isLoading: isLoading,
+    // Fixed clock so the time-aware greeting never flakes the golden.
+    clock: () => DateTime(2026, 11, 16, 9, 30),
+  );
   await tester.pumpWidget(
     MultiBlocProvider(
       providers: [

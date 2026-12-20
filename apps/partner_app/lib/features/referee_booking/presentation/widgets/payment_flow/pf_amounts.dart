@@ -4,7 +4,7 @@ import '../../../application/booking_bloc.dart';
 /// in bloc state:
 ///
 /// * [BookingState.quote] — the live quote from
-///   `POST /v1/partner/referee-bookings/quote` (exact fee split).
+///   `POST /v1/partner/referee/quote` (exact fee split).
 /// * [BookingState.bookingDetails] fees — `referee_fee` / `platform_fee`
 ///   mapped from the created booking response.
 /// * [BookingState.selectedReferee] `pricePerMatch` — the discover price

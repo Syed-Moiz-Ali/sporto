@@ -9,9 +9,10 @@ import '../widgets/wallet_shared_widgets.dart';
 
 /// Screen 04 - full transaction receipt (Figma `04_Transaction-Details`).
 ///
-/// There is no transaction-detail endpoint yet, so the screen renders the row
-/// that was tapped. Fields the backend did not send are hidden; opening the
-/// screen without data shows an explicit "not available yet" state.
+/// The row is rendered from live ledger data; callers refresh it through
+/// `GET /v1/referee/wallet/transactions/{id}` before opening. Fields the
+/// backend did not send are hidden; opening the screen without data shows an
+/// explicit "not available yet" state.
 class TransactionDetailsScreen extends StatelessWidget {
   final RefereeWalletTransaction? transaction;
 

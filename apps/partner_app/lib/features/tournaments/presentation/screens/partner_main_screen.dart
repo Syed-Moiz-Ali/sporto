@@ -36,10 +36,14 @@ class PartnerMainScreen extends StatefulWidget {
   final bool? isLoading;
   static int activeTabIndex = 0;
 
+  /// Test seam for the time-aware greeting; production uses [DateTime.now].
+  final DateTime Function()? clock;
+
   const PartnerMainScreen({
     super.key,
     this.initialIndex = 0,
     this.isLoading,
+    this.clock,
   });
 
   @override
@@ -260,7 +264,7 @@ class _PartnerMainScreenState extends State<PartnerMainScreen> {
   }
 
   String _greeting() {
-    final hour = DateTime.now().hour;
+    final hour = (widget.clock ?? DateTime.now)().hour;
     if (hour < 12) return 'Good Morning';
     if (hour < 17) return 'Good Afternoon';
     return 'Good Evening';

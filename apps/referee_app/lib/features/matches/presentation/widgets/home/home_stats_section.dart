@@ -142,7 +142,7 @@ class _ActionButton extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                         color: textColor,
                         height: 1.0,
-                        fontFamily: 'Quicksand',
+                        fontFamily: 'packages/ui_kit/Quicksand',
                       ),
                     ),
                   ),
@@ -289,7 +289,7 @@ class _StatTile extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     color: valueColor ?? HomeTokens.textPrimary,
                     height: 1.0,
-                    fontFamily: 'Quicksand',
+                    fontFamily: 'packages/ui_kit/Quicksand',
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
@@ -327,7 +327,7 @@ class _StatTile extends StatelessWidget {
       fontSize: 12 * scale,
       fontWeight: FontWeight.w500,
       height: 1.2,
-      fontFamily: 'Quicksand',
+      fontFamily: 'packages/ui_kit/Quicksand',
     );
     if (labelGradient != null) {
       return RefereeGradientText(

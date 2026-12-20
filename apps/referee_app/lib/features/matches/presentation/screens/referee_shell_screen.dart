@@ -213,7 +213,7 @@ class _FigmaRefereeNavBar extends StatelessWidget {
                                       ? const Color(0xFFF4B41A)
                                       : const Color(0xFFA0A0A0),
                                   height: 1.0,
-                                  fontFamily: 'Quicksand',
+                                  fontFamily: 'packages/ui_kit/Quicksand',
                                 ),
                               ),
                             ),

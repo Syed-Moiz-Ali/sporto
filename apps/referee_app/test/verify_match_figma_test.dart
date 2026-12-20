@@ -321,7 +321,6 @@ class _FakeRemote extends RefereeRemoteDataSource {
   final List<String> calls = [];
   String? lastCaptainSlot;
   String? lastCaptainOtp;
-  String? lastStartOtp;
   int? teamsVerifiedArg;
   int? groundReadyArg;
   bool? teamsVerifiedParam;
@@ -395,7 +394,6 @@ class _FakeRemote extends RefereeRemoteDataSource {
     String? otp,
   }) async {
     calls.add('startMatchSession:$matchId');
-    lastStartOtp = otp;
     return startResponse ??
         _session(
             _readinessJson(sessionStatus: 'STARTED', captainRequired: false));
@@ -435,15 +433,6 @@ class _FakeRemote extends RefereeRemoteDataSource {
         remainingSeconds: 3600,
       ),
     );
-  }
-
-  @override
-  Future<RefereeBookingSessionResponse> verifyBookingTossOtp(
-    Object bookingId, {
-    required String otp,
-  }) async {
-    calls.add('verifyBookingTossOtp:$bookingId');
-    return bookingSessions['$bookingId'] ?? _booking(_originalSessionJson());
   }
 
   @override
@@ -726,7 +715,6 @@ void main() {
 
       await tester.tap(find.text('START MATCH'));
       await tester.pumpAndSettle();
-      expect(remote.lastStartOtp, isNull);
       expect(find.text('LIVE SCORING SCREEN'), findsOneWidget);
     });
   });
@@ -826,7 +814,6 @@ void main() {
       await tester.ensureVisible(find.text('Verify OTP & Start Match'));
       await tester.tap(find.text('Verify OTP & Start Match'));
       await tester.pumpAndSettle();
-      expect(remote.lastStartOtp, isNull);
       expect(find.text('LIVE SCORING SCREEN'), findsOneWidget);
     });
 
@@ -1141,7 +1128,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('original booking keeps Toss/Start OTP actions',
+    testWidgets('original booking shows Start OTP when can_start_session',
         (tester) async {
       final original = _booking(
         _bookingSessionJson(
@@ -1163,8 +1150,35 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Start Extended Session'), findsNothing);
-      expect(find.text('VERIFY TOSS OTP'), findsOneWidget);
-      expect(find.text('OPEN TOSS'), findsOneWidget);
+      expect(find.text('START SESSION (START OTP)'), findsOneWidget);
+      expect(find.text('CONDUCT TOSS'), findsOneWidget);
+      expect(find.text('VERIFY TOSS OTP'), findsNothing);
+    });
+
+    testWidgets('original booking without Start eligibility offers Toss only',
+        (tester) async {
+      final original = _booking(
+        _bookingSessionJson(
+          bookingId: 101,
+          bookingStatus: 'CONFIRMED',
+          sessionStatus: 'NOT_STARTED',
+          durationMinutes: 120,
+          canStartSession: false,
+          scheduledStartAt: '2026-10-12T12:00:00+00:00',
+          scheduledEndAt: '2026-10-12T14:00:00+00:00',
+        ),
+      );
+      final remote = _FakeRemote()..bookingSessions = {'101': original};
+
+      await _pumpSimple(
+        tester,
+        BookingSessionScreen(bookingId: '101', remoteDataSource: remote),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('START SESSION (START OTP)'), findsNothing);
+      expect(find.text('CONDUCT TOSS'), findsOneWidget);
+      expect(find.text('VERIFY TOSS OTP'), findsNothing);
     });
   });
 

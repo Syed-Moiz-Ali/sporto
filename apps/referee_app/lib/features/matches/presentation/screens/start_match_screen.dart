@@ -75,6 +75,10 @@ class StartMatchScreen extends StatefulWidget {
   final String? matchId;
   final String? bookingId;
 
+  /// Explicit offline-entity mode (local match object, no server id).
+  /// Tests set this; production always talks to the API via DI.
+  final bool offline;
+
   /// Optional injection point for tests; production resolves DI.
   final RefereeRemoteDataSource? remoteDataSource;
 
@@ -83,6 +87,7 @@ class StartMatchScreen extends StatefulWidget {
     this.match,
     this.matchId,
     this.bookingId,
+    this.offline = false,
     this.remoteDataSource,
   });
 
@@ -122,8 +127,7 @@ class _StartMatchScreenState extends State<StartMatchScreen> {
       widget.remoteDataSource ??
       DependencyInjector.instance.refereeRemoteDataSource;
 
-  bool get _isOfflineEntityFlow =>
-      widget.match != null && widget.remoteDataSource == null;
+  bool get _isOfflineEntityFlow => widget.offline;
 
   bool get _requiresCaptains => _readiness?.captainVerificationRequired == true;
   bool get _captainAVerified => _readiness?.captainA?.verified == true;

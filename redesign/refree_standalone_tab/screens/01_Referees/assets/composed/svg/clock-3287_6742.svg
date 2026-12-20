@@ -1,0 +1,20 @@
+<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="clock">
+<g id="vuesax/linear/clock">
+<g id="clock_2">
+<path id="Vector" d="M11.0005 6C11.0005 8.76 8.76049 11 6.00049 11C3.24049 11 1.00049 8.76 1.00049 6C1.00049 3.24 3.24049 1 6.00049 1C8.76049 1 11.0005 3.24 11.0005 6Z" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_3287_6742)"/>
+<path id="Vector_2" d="M7.85543 7.58891L6.30543 6.66391C6.03543 6.50391 5.81543 6.11891 5.81543 5.80391V3.75391" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_3287_6742)"/>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_3287_6742" x1="6.00049" y1="1" x2="6.00049" y2="11" gradientUnits="userSpaceOnUse">
+<stop stop-color="#7AD3FF"/>
+<stop offset="1" stop-color="#4FBAF0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_3287_6742" x1="6.83543" y1="3.75391" x2="6.83543" y2="7.58891" gradientUnits="userSpaceOnUse">
+<stop stop-color="#7AD3FF"/>
+<stop offset="1" stop-color="#4FBAF0"/>
+</linearGradient>
+</defs>
+</svg>

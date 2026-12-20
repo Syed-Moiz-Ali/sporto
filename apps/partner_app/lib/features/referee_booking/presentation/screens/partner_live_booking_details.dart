@@ -25,8 +25,9 @@ import '../widgets/details_flow/pf_status_pill.dart';
 /// [PartnerBooking] model/raw payload; fields the API did not send are
 /// omitted rather than invented.
 ///
-/// All live behaviour is preserved exactly: start/toss/end OTP issue,
-/// assign-match dialog, cancel-with-reason dialog, and wallet payment
+/// All live behaviour is preserved exactly: start/toss OTP issue,
+/// owner-ended session (`session/end`), assign-match dialog,
+/// cancel-with-reason dialog, and wallet payment
 /// (`payPartnerBookingWallet`). Extend Booking navigates to the existing
 /// payment-extension route. There is no rebook flow in the app today
 /// (Figma 36 is a title graphic only), so completed bookings show no
@@ -93,12 +94,29 @@ class _PartnerLiveBookingDetailsState extends State<PartnerLiveBookingDetails> {
     }
   }
 
+  Future<void> _endSession() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      // `session/end` is the owner ending the verified service; it is not
+      // an OTP phase. Start (and toss) OTP issuance keep their own path.
+      await _remote.endPartnerBookingSession(widget.bookingId);
+      _refresh();
+      _snack('Session ended.');
+    } catch (error) {
+      if (!mounted) return;
+      _snack('Unable to end session: $error');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _pay(PartnerBooking booking) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      // Live backend: mock payment/initiate returns 404; pay-wallet is the
-      // working payer-wallet path (requires a funded partner wallet).
+      // Wallet is the only implemented referee payment method; it debits
+      // the partner payer wallet (requires a funded wallet).
       await _remote.payPartnerBookingWallet(
         widget.bookingId,
         idempotencyKey:
@@ -440,7 +458,7 @@ class _PartnerLiveBookingDetailsState extends State<PartnerLiveBookingDetails> {
       ));
       gap();
       children.add(PFEndSessionCard(
-        onEnd: busy ? null : () => _issueOtp('end'),
+        onEnd: busy ? null : _endSession,
         startedAtLabel: startedAtLabel,
         remainingSeconds: remainingSeconds,
         serverTime: serverTime,

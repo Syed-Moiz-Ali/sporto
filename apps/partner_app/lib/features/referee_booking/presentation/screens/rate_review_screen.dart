@@ -1,4 +1,6 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'dart:async';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ui_kit/ui_kit.dart';
@@ -12,8 +14,10 @@ import '../widgets/booking_details_referee_header.dart';
 /// Referee identity comes from bloc state (selected referee, the confirmed
 /// booking, or the latest completed booking); when none is known the header
 /// shows only its label/pill and the prompt stays generic. Submit dispatches
-/// [BookingRateReview] through the existing repository path, then keeps the
-/// previous navigation target.
+/// [BookingRateReview] (stars + written review; quick tags stay UI-only
+/// because the API does not store them) through the existing repository
+/// path and only navigates once the bloc reports success. A failed call
+/// keeps the screen open with an honest snackbar.
 class RateReviewScreen extends StatefulWidget {
   const RateReviewScreen({super.key});
 
@@ -43,33 +47,67 @@ class _RateReviewScreenState extends State<RateReviewScreen> {
   ({String? name, String? sport, String bookingId}) _identity(
     BookingState state,
   ) {
+    final completed = state.bookings
+        .where((b) => b.status == BookingStatus.completed)
+        .firstOrNull;
     final name = state.selectedReferee?.name ??
         state.bookingDetails?.refereeName ??
-        state.bookings
-            .where((b) => b.status == BookingStatus.completed)
-            .firstOrNull
-            ?.refereeName;
+        completed?.refereeName;
     final sport = state.selectedReferee?.sport ?? state.bookingDetails?.sport;
     return (
       name: (name != null && name.trim().isNotEmpty) ? name : null,
       sport: (sport != null && sport.trim().isNotEmpty) ? sport : null,
-      bookingId: state.bookingDetails?.id ?? '',
+      bookingId: state.bookingDetails?.id ?? completed?.id ?? '',
     );
   }
 
-  void _submit(BookingState state) {
+  Future<void> _submit(BookingState state) async {
     final identity = _identity(state);
+    if (identity.bookingId.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Open a completed booking to review it.'),
+        ),
+      );
+      return;
+    }
     final reviewText = _reviewController.text.trim();
-    context.read<BookingBloc>().add(
-          BookingRateReview(
-            identity.bookingId,
-            Rating(
-              stars: _rating,
-              tags: _allTags.where(_tags.contains).toList(),
-              review: reviewText.isEmpty ? null : reviewText,
-            ),
-          ),
-        );
+    final bloc = context.read<BookingBloc>();
+    final outcome = bloc.stream.firstWhere(
+      (s) => s.ratings != null || s.hasError,
+    );
+    bloc.add(
+      BookingRateReview(
+        identity.bookingId,
+        Rating(
+          stars: _rating,
+          // Tags are kept in the UI only: the API stores rating + comment.
+          tags: _allTags.where(_tags.contains).toList(),
+          review: reviewText.isEmpty ? null : reviewText,
+        ),
+      ),
+    );
+    final BookingState result;
+    try {
+      result = await outcome.timeout(const Duration(seconds: 15));
+    } on TimeoutException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Review submission timed out. Please try again.'),
+        ),
+      );
+      return;
+    }
+    if (!mounted) return;
+    if (result.hasError) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(result.error?.message ?? 'Unable to submit review.'),
+        ),
+      );
+      return;
+    }
     context.go('/bookings/upcoming');
   }
 

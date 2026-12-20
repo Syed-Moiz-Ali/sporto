@@ -1,3 +1,4 @@
+import 'package:core/core.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -264,6 +265,7 @@ class BookingState extends Equatable {
     bool clearQuote = false,
     bool clearSportsError = false,
     bool clearQuoteError = false,
+    bool clearRatings = false,
   }) {
     return BookingState(
       isLoading: isLoading ?? this.isLoading,
@@ -275,7 +277,7 @@ class BookingState extends Equatable {
       confirmedLocation: confirmedLocation ?? this.confirmedLocation,
       selectedReferee: selectedReferee ?? this.selectedReferee,
       bookingDetails: bookingDetails ?? this.bookingDetails,
-      ratings: ratings ?? this.ratings,
+      ratings: clearRatings ? null : (ratings ?? this.ratings),
       locationStep: locationStep ?? this.locationStep,
       bookingMode: bookingMode ?? this.bookingMode,
       scheduleMode: scheduleMode ?? this.scheduleMode,
@@ -324,6 +326,31 @@ class BookingState extends Equatable {
         extensionBooking,
         extensionPaidVia,
       ];
+}
+
+/// Human-readable message from an API failure: the backend field errors
+/// first (e.g. "No eligible available referee matches this sport, location
+/// and time."), then the exception message. Never a bare `Instance of ...`.
+String apiErrorMessage(Object error) {
+  if (error is SportoApiException) {
+    final errors = error.errors;
+    if (errors is Map) {
+      final messages = <String>[];
+      for (final value in errors.values) {
+        if (value is List) {
+          messages.addAll(
+            value.map((v) => '$v').where((v) => v.trim().isNotEmpty),
+          );
+        } else if (value != null && '$value'.trim().isNotEmpty) {
+          messages.add('$value');
+        }
+      }
+      if (messages.isNotEmpty) return messages.join('\n');
+    }
+    return error.message;
+  }
+  final text = '$error';
+  return text.startsWith('Exception: ') ? text.substring(11) : text;
 }
 
 /// Booking date options: the next 7 days from [from] (today by default),
@@ -400,8 +427,19 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
       await repository.payBooking(event.bookingId, event.method);
     });
     on<BookingRateReview>((event, emit) async {
-      await repository.submitReview(event.bookingId, event.rating);
-      emit(state.copyWith(ratings: event.rating));
+      // Never fake success: surface a failed submission as error state so
+      // the review screen can stay put and show the message.
+      emit(state.copyWith(
+        clearRatings: true,
+        hasError: false,
+        clearError: true,
+      ));
+      try {
+        await repository.submitReview(event.bookingId, event.rating);
+        emit(state.copyWith(ratings: event.rating));
+      } catch (error) {
+        emit(state.copyWith(hasError: true, error: Failure('$error')));
+      }
     });
   }
 
@@ -456,7 +494,7 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     } catch (error) {
       emit(state.copyWith(
         sportsLoading: false,
-        sportsError: error.toString(),
+        sportsError: apiErrorMessage(error),
       ));
     }
   }
@@ -481,7 +519,8 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
       );
       emit(state.copyWith(quoteLoading: false, quote: quote));
     } catch (error) {
-      emit(state.copyWith(quoteLoading: false, quoteError: '$error'));
+      emit(state.copyWith(
+          quoteLoading: false, quoteError: apiErrorMessage(error)));
     }
   }
 
@@ -561,12 +600,44 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     return hours * 60;
   }
 
-  /// First comma segment of an area string (the API city value).
+  /// City value sent to the API from an area string. The backend matches
+  /// `city` exactly against the referee's `preferred_city` (verified live:
+  /// `hyd` matches, `Hyderabad` returns none). Google addresses end with
+  /// country/state/postal segments, so those are skipped from the end and
+  /// the first remaining segment (the city) is used.
   static String cityOf(String? area) {
     final text = area?.trim() ?? '';
     if (text.isEmpty) return 'Hyderabad';
-    return text.split(',').first.trim();
+    final segments = text
+        .split(',')
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toList();
+    for (var i = segments.length - 1; i >= 0; i--) {
+      final segment = segments[i];
+      if (RegExp(r'\d').hasMatch(segment)) continue; // postal / door numbers
+      if (_nonCitySegments.contains(segment.toLowerCase())) continue;
+      return segment;
+    }
+    return segments.isEmpty ? text : segments.last;
   }
+
+  /// Country/state names that appear after the city in Indian addresses.
+  static const Set<String> _nonCitySegments = {
+    'india',
+    'ind',
+    'telangana',
+    'andhra pradesh',
+    'karnataka',
+    'maharashtra',
+    'tamil nadu',
+    'kerala',
+    'gujarat',
+    'rajasthan',
+    'uttar pradesh',
+    'madhya pradesh',
+    'west bengal',
+  };
 
   Future<void> _onLoad(BookingEvent event, Emitter<BookingState> emit) async {
     emit(state.copyWith(isLoading: true, hasError: false, clearError: true));

@@ -1,0 +1,87 @@
+{
+  "schema": "dev-export-screen-groups",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-20T11:57:57.214Z",
+  "note": "Groups are inferred from frame dimensions and screen names. Use them to plan breakpoints and variants.",
+  "suggestedBreakpoints": [
+    390,
+    507
+  ],
+  "dimensions": [
+    {
+      "key": "390x1156",
+      "width": 390,
+      "height": 1156,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 1,
+          "name": "Referees",
+          "folder": "screens/01_Referees",
+          "json": "screens/01_Referees/Referees.json"
+        }
+      ]
+    },
+    {
+      "key": "390x844",
+      "width": 390,
+      "height": 844,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 2,
+          "name": "Assign Referee",
+          "folder": "screens/02_Assign_Referee",
+          "json": "screens/02_Assign_Referee/Assign_Referee.json"
+        }
+      ]
+    },
+    {
+      "key": "390x1062",
+      "width": 390,
+      "height": 1062,
+      "device": "mobile",
+      "screens": [
+        {
+          "index": 3,
+          "name": "Cricket Match",
+          "folder": "screens/03_Cricket_Match",
+          "json": "screens/03_Cricket_Match/Cricket_Match.json"
+        }
+      ]
+    },
+    {
+      "key": "507x234",
+      "width": 507,
+      "height": 234,
+      "device": "tablet",
+      "screens": [
+        {
+          "index": 4,
+          "name": "Assign Referee",
+          "folder": "screens/04_Assign_Referee",
+          "json": "screens/04_Assign_Referee/Assign_Referee.json"
+        }
+      ]
+    }
+  ],
+  "byName": [
+    {
+      "key": "assign referee",
+      "screens": [
+        {
+          "index": 2,
+          "name": "Assign Referee",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "index": 4,
+          "name": "Assign Referee",
+          "width": 507,
+          "height": 234
+        }
+      ]
+    }
+  ]
+}

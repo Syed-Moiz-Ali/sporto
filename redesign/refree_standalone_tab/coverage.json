@@ -1,0 +1,433 @@
+{
+  "schema": "dev-export-coverage",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-20T11:57:57.214Z",
+  "summary": {
+    "GRADIENT_APPROXIMATION": 16,
+    "MULTIPLE_FILLS": 6,
+    "IMAGE_TRANSFORM": 5,
+    "CONSTRAINT_LAYOUT": 34,
+    "MISSING_FONT": 1,
+    "HEURISTIC_COMPONENTS": 1
+  },
+  "globalWarnings": [
+    {
+      "code": "MISSING_FONT",
+      "family": "Unknown",
+      "style": "Regular",
+      "message": "Font Unknown Regular is not available on this machine. Provide a fallback or load the font."
+    },
+    {
+      "code": "HEURISTIC_COMPONENTS",
+      "message": "7 repeated structures were detected heuristically. Review their props and variants in central-ui.json."
+    }
+  ],
+  "screens": [
+    {
+      "index": 1,
+      "name": "Referees",
+      "folder": "screens/01_Referees",
+      "json": "screens/01_Referees/Referees.json",
+      "warningCount": 46,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3287:6663",
+          "path": "Referees / Frame 1261154190 / Shape",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3287:6666",
+          "path": "Referees / Frame 1261154190 / Shape / Frame 1171275289",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "3287:6705",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "IMAGE_TRANSFORM",
+          "nodeId": "3287:6705",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Image fill has a crop transform. Verify the rendered crop."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3287:6714",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "3287:6718",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "3287:6719",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "3287:6720",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3287:6721",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 1261154583 / Upcoming",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "3287:6732",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "IMAGE_TRANSFORM",
+          "nodeId": "3287:6732",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 2",
+          "message": "Image fill has a crop transform. Verify the rendered crop."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3287:6741",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "3287:6745",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "3287:6746",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "3287:6747",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / clock / vuesax/linear/clock / clock / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3287:6748",
+          "path": "Referees / Frame 1261154190 / Frame 1261154489 / Frame 1261154716 / DocCard / Frame 1261154258 / Frame 1261154755 / Frame 1261154754 / Frame 29 / Ongoing",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3295:6955;1:37733",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2 / vuesax/linear/calendar-2 / calendar-2 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3295:6955;1:37734",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2 / vuesax/linear/calendar-2 / calendar-2 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3295:6955;1:37735",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2 / vuesax/linear/calendar-2 / calendar-2 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3295:6955;1:37736",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2 / vuesax/linear/calendar-2 / calendar-2 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3295:6955;1:37737",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2 / vuesax/linear/calendar-2 / calendar-2 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3295:6955;1:37738",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2 / vuesax/linear/calendar-2 / calendar-2 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3295:6955;1:37739",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2 / vuesax/linear/calendar-2 / calendar-2 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3295:6955;1:37740",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154192 / Frame 1261154424 / calendar-2 / vuesax/linear/calendar-2 / calendar-2 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3287:6761",
+          "path": "Referees / Frame 1261154190 / Frame 1261154799 / Frame 1261154716 / Frame 43932 / Frame 1261154430 / Upto 3.5% Cashback",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "3287:6811",
+          "path": "Referees / Frame 1261154402",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3287:6811",
+          "path": "Referees / Frame 1261154402",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "3287:6843",
+          "path": "Referees / Frame 1261154402 / Frame 1000003336 / Shape / search-normal / vuesax/twotone/search-normal / search-normal / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "3287:6844",
+          "path": "Referees / Frame 1261154402 / Frame 1000003336 / Shape / search-normal / vuesax/twotone/search-normal / search-normal / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "3287:6845",
+          "path": "Referees / Frame 1261154402 / Frame 1000003336 / Shape / search-normal / vuesax/twotone/search-normal / search-normal / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6848;26:467",
+          "path": "Referees / Navbar / Home / Home / Group 1000006146 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6848;26:468",
+          "path": "Referees / Navbar / Home / Home / Group 1000006146 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6851;765:883",
+          "path": "Referees / Navbar / Tournaments / Tournaments / Group / Vector (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6851;765:884",
+          "path": "Referees / Navbar / Tournaments / Tournaments / Group / Vector (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6851;765:886",
+          "path": "Referees / Navbar / Tournaments / Tournaments / Group / Vector (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6851;765:887",
+          "path": "Referees / Navbar / Tournaments / Tournaments / Group / Vector (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6851;765:888",
+          "path": "Referees / Navbar / Tournaments / Tournaments / Group / Vector (Stroke)",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6852;186:359",
+          "path": "Referees / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6852;186:360",
+          "path": "Referees / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6852;186:361",
+          "path": "Referees / Navbar / Matches / Matches / Calendar / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6852;186:364",
+          "path": "Referees / Navbar / Matches / Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6852;186:365",
+          "path": "Referees / Navbar / Matches / Matches / Calendar / Group 220 / Group 219 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6852;186:368",
+          "path": "Referees / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6852;186:369",
+          "path": "Referees / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6852;186:370",
+          "path": "Referees / Navbar / Matches / Matches / Calendar / Group 220 / Group 220 / Line",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "I3287:6854;189:262",
+          "path": "Referees / Navbar / Profile / Profile / Group 1000006151 / Selected Profile / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Assign Referee",
+      "folder": "screens/02_Assign_Referee",
+      "json": "screens/02_Assign_Referee/Assign_Referee.json",
+      "warningCount": 6,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3332:5832",
+          "path": "Assign Referee / Frame 1261154190 / SIGNATURE: MATCH TICKET",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3332:5888",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154773 / Eligible Referees",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "3338:5946",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "IMAGE_TRANSFORM",
+          "nodeId": "3338:5946",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 2",
+          "message": "Image fill has a crop transform. Verify the rendered crop."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "3338:6061",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "IMAGE_TRANSFORM",
+          "nodeId": "3338:6061",
+          "path": "Assign Referee / Frame 1261154190 / Frame 1261154756 / DocCard / Frame 2",
+          "message": "Image fill has a crop transform. Verify the rendered crop."
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Cricket Match",
+      "folder": "screens/03_Cricket_Match",
+      "json": "screens/03_Cricket_Match/Cricket_Match.json",
+      "warningCount": 8,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "CONSTRAINT_LAYOUT",
+          "nodeId": "3339:6112",
+          "path": "Cricket Match / Frame 1000003334 / Frame 1000003335 / Group 1000003334 / Group 3 / Vector",
+          "message": "Stretch/scale constraints need responsive checks."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3339:6124",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 29",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3341:6280",
+          "path": "Cricket Match / Frame 1261154190 / SIGNATURE: MATCH TICKET",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "MULTIPLE_FILLS",
+          "nodeId": "3341:6310",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 2",
+          "message": "Multiple fills are stacked; verify background layering."
+        },
+        {
+          "code": "IMAGE_TRANSFORM",
+          "nodeId": "3341:6310",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154804 / Frame 2",
+          "message": "Image fill has a crop transform. Verify the rendered crop."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3341:6344",
+          "path": "Cricket Match / Frame 1261154190 / DocCard / Frame 1261154805 / Frame 1261154297 / Frame 1261154565 / Vector",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3339:6167",
+          "path": "Cricket Match / Frame 1261154190 / Section / Frame 1261154781 / Frame 1261154663",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        },
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3339:6184",
+          "path": "Cricket Match / Frame 1261154190 / Frame 1261154688 / Controls / SCAN ANY QR",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Assign Referee",
+      "folder": "screens/04_Assign_Referee",
+      "json": "screens/04_Assign_Referee/Assign_Referee.json",
+      "warningCount": 1,
+      "truncated": false,
+      "warnings": [
+        {
+          "code": "GRADIENT_APPROXIMATION",
+          "nodeId": "3295:7329",
+          "path": "Assign Referee",
+          "message": "Gradient CSS is approximated; use the raw gradient transform for pixel-perfect direction."
+        }
+      ]
+    }
+  ]
+}

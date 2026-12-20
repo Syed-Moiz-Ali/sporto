@@ -70,20 +70,20 @@ abstract final class RefereeFigmaTheme {
         fontSize: 18 * scale,
         fontWeight: FontWeight.w700,
         color: textPrimary,
-        fontFamily: 'Quicksand',
+        fontFamily: 'packages/ui_kit/Quicksand',
       );
 
   static TextStyle sectionLabel(double scale) => TextStyle(
         fontSize: 12 * scale,
         fontWeight: FontWeight.w500,
         color: textMuted,
-        fontFamily: 'Quicksand',
+        fontFamily: 'packages/ui_kit/Quicksand',
       );
 
   static TextStyle goldValue(double scale, {double size = 14}) => TextStyle(
         fontSize: size * scale,
         fontWeight: FontWeight.w500,
         color: goldB,
-        fontFamily: 'Quicksand',
+        fontFamily: 'packages/ui_kit/Quicksand',
       );
 }

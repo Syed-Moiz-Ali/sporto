@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import 'referee_request_widgets.dart';
@@ -1597,262 +1596,6 @@ class ScoringRedesignInningsCompletedCard extends StatelessWidget {
 }
 
 // =============================================================================
-// End-match OTP
-// =============================================================================
-class ScoringRedesignEndOtpCard extends StatelessWidget {
-  final double scale;
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final VoidCallback onChanged;
-  final VoidCallback onSubmitted;
-  final String sessionStartedText;
-
-  const ScoringRedesignEndOtpCard({
-    super.key,
-    required this.scale,
-    required this.controller,
-    required this.focusNode,
-    required this.onChanged,
-    required this.onSubmitted,
-    this.sessionStartedText = '',
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.fromLTRB(
-        16 * scale,
-        20 * scale,
-        16 * scale,
-        16 * scale,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20 * scale),
-        color: const Color(0x0DFE464B),
-        border: Border.all(color: const Color(0x80FE464B), width: 0.8),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0x33FE464B),
-            blurRadius: 10 * scale,
-            offset: Offset(1 * scale, 4 * scale),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          RefereeGradientText(
-            'End Match?',
-            gradient: const LinearGradient(
-              colors: [Color(0xFFFE6C6C), Color(0xFFFE464B)],
-            ),
-            style: TextStyle(
-              fontSize: 18 * scale,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          SizedBox(height: 10 * scale),
-          Text(
-            'Enter the End OTP issued by the organiser after final score submission.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 12 * scale,
-              fontWeight: FontWeight.w500,
-              color: const Color(0xFFA0A0A0),
-              height: 1.3,
-            ),
-          ),
-          if (sessionStartedText.isNotEmpty) ...[
-            SizedBox(height: 8 * scale),
-            Text(
-              sessionStartedText,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 12 * scale,
-                fontWeight: FontWeight.w500,
-                color: const Color(0xFFA0A0A0),
-              ),
-            ),
-          ],
-          SizedBox(height: 16 * scale),
-          RefereeGradientText(
-            'Enter 6-digit match OTP',
-            gradient: const LinearGradient(
-              colors: [Color(0xFF7AD3FF), Color(0xFF4FBAF0)],
-            ),
-            style: TextStyle(
-              fontSize: 14 * scale,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          SizedBox(height: 10 * scale),
-          _OtpBoxes(
-            scale: scale,
-            controller: controller,
-            focusNode: focusNode,
-            onChanged: onChanged,
-            onSubmitted: onSubmitted,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _OtpBoxes extends StatelessWidget {
-  final double scale;
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final VoidCallback onChanged;
-  final VoidCallback onSubmitted;
-
-  const _OtpBoxes({
-    required this.scale,
-    required this.controller,
-    required this.focusNode,
-    required this.onChanged,
-    required this.onSubmitted,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final text = controller.text;
-    final activeIndex = text.isEmpty ? 0 : (text.length - 1).clamp(0, 5);
-    return SizedBox(
-      height: 46 * scale,
-      child: Stack(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: List.generate(6, (index) {
-              final active = index == activeIndex;
-              final hasDigit = index < text.length;
-              return Container(
-                width: 44 * scale,
-                height: 46 * scale,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14 * scale),
-                  color: active ? null : const Color(0xFF1C2026),
-                  gradient: active
-                      ? const LinearGradient(
-                          colors: [Color(0x0F7AD3FF), Color(0x0F4FBAF0)],
-                        )
-                      : null,
-                  border: Border.all(
-                    color: active
-                        ? const Color(0xFF7AD3FF)
-                        : const Color(0x80666666),
-                    width: 0.8,
-                  ),
-                ),
-                child: Text(
-                  hasDigit ? text[index] : '|',
-                  style: TextStyle(
-                    fontSize: 16 * scale,
-                    fontWeight: FontWeight.w700,
-                    color: hasDigit
-                        ? const Color(0xFFFFFFFF)
-                        : const Color(0xFFA0A0A0),
-                  ),
-                ),
-              );
-            }),
-          ),
-          Positioned.fill(
-            child: TextField(
-              controller: controller,
-              focusNode: focusNode,
-              autofocus: false,
-              showCursor: false,
-              enableInteractiveSelection: false,
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.done,
-              maxLength: 6,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(6),
-              ],
-              style: const TextStyle(
-                color: Colors.transparent,
-                fontSize: 1,
-                height: 1,
-              ),
-              cursorColor: Colors.transparent,
-              decoration: const InputDecoration(
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                counterText: '',
-                contentPadding: EdgeInsets.zero,
-                isCollapsed: true,
-              ),
-              onChanged: (_) => onChanged(),
-              onSubmitted: (_) => onSubmitted(),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class ScoringRedesignHelpCard extends StatelessWidget {
-  final double scale;
-
-  const ScoringRedesignHelpCard({super.key, required this.scale});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(10 * scale),
-      decoration: BoxDecoration(
-        color: const Color(0x6612161C),
-        borderRadius: BorderRadius.circular(14 * scale),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            Icons.info_outline_rounded,
-            size: 18 * scale,
-            color: const Color(0xFF2BB673),
-          ),
-          SizedBox(width: 8 * scale),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Haven't received the OTP?",
-                  style: TextStyle(
-                    fontSize: 14 * scale,
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFFFFFFFF),
-                  ),
-                ),
-                SizedBox(height: 4 * scale),
-                Text(
-                  'Ask the user or partner who booked you to open their '
-                  'booking and show you the match OTP.',
-                  style: TextStyle(
-                    fontSize: 12 * scale,
-                    fontWeight: FontWeight.w400,
-                    color: const Color(0xFFA0A0A0),
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// =============================================================================
 // Primary button
 // =============================================================================
 class ScoringRedesignPrimaryButton extends StatelessWidget {
@@ -2281,11 +2024,7 @@ class ScoringRedesignFinalFlow extends StatefulWidget {
   final String winner;
   final String scoreOverText;
   final String scoreBallText;
-  final String sessionStartedText;
-  final String? expectedOtp;
   final Future<bool> Function() onSubmit;
-  final Future<bool> Function(String otp) onComplete;
-  final Future<bool> Function()? onWithdraw;
   final ValueChanged<String> onHeaderTitle;
 
   /// When present, the flow renders the regulation + super-over tickets
@@ -2310,11 +2049,7 @@ class ScoringRedesignFinalFlow extends StatefulWidget {
     required this.winner,
     required this.scoreOverText,
     required this.scoreBallText,
-    required this.sessionStartedText,
-    required this.expectedOtp,
     required this.onSubmit,
-    required this.onComplete,
-    this.onWithdraw,
     required this.onHeaderTitle,
     this.source = '',
     this.superOverLeftTeam,
@@ -2328,12 +2063,10 @@ class ScoringRedesignFinalFlow extends StatefulWidget {
       _ScoringRedesignFinalFlowState();
 }
 
-enum _FinalFlowStage { summary, result, otp }
+enum _FinalFlowStage { summary, result }
 
 class _ScoringRedesignFinalFlowState extends State<ScoringRedesignFinalFlow> {
   _FinalFlowStage _stage = _FinalFlowStage.summary;
-  final TextEditingController _otpController = TextEditingController();
-  final FocusNode _otpFocus = FocusNode();
   bool _submitting = false;
 
   @override
@@ -2344,35 +2077,10 @@ class _ScoringRedesignFinalFlowState extends State<ScoringRedesignFinalFlow> {
     });
   }
 
-  @override
-  void dispose() {
-    _otpController.dispose();
-    _otpFocus.dispose();
-    super.dispose();
-  }
-
   void _snack(String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
-  }
-
-  Future<void> _verify() async {
-    final code = _otpController.text.trim();
-    if (code.length != 6) {
-      _snack('Enter the 6-digit End OTP.');
-      _otpFocus.requestFocus();
-      return;
-    }
-    setState(() => _submitting = true);
-    final ok = await widget.onComplete(code);
-    if (!mounted) return;
-    setState(() => _submitting = false);
-    if (!ok) {
-      _otpController.clear();
-      _otpFocus.requestFocus();
-      _snack('Unable to end the session. Check the OTP and try again.');
-    }
   }
 
   Future<void> _submit() async {
@@ -2383,55 +2091,7 @@ class _ScoringRedesignFinalFlowState extends State<ScoringRedesignFinalFlow> {
     setState(() => _submitting = false);
     if (!ok) {
       _snack('Unable to submit the final score. Please retry.');
-      return;
     }
-    setState(() => _stage = _FinalFlowStage.otp);
-    widget.onHeaderTitle('Final Result');
-  }
-
-  Future<void> _withdraw() async {
-    final withdraw = widget.onWithdraw;
-    if (_submitting || withdraw == null) return;
-    setState(() => _submitting = true);
-    final ok = await withdraw();
-    if (!mounted) return;
-    setState(() {
-      _submitting = false;
-      if (ok) _stage = _FinalFlowStage.result;
-    });
-    if (!ok) {
-      _snack('Unable to withdraw the submitted score.');
-    }
-  }
-
-  void _showHelp() {
-    showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1C2026),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        title: const Text(
-          'Having trouble?',
-          style: TextStyle(
-            color: Color(0xFFFFFFFF),
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        content: const Text(
-          'Ask the organiser to open the match in the partner app, issue the '
-          'End OTP, and share the 6 digits with you.',
-          style: TextStyle(color: Color(0xFFA0A0A0), height: 1.4),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Got it'),
-          ),
-        ],
-      ),
-    );
   }
 
   @override
@@ -2536,81 +2196,12 @@ class _ScoringRedesignFinalFlowState extends State<ScoringRedesignFinalFlow> {
           ],
           SizedBox(height: 20 * scale),
           ScoringRedesignWinnerCard(scale: scale, winner: widget.winner),
-          if (_stage == _FinalFlowStage.result) ...[
-            SizedBox(height: 20 * scale),
-            ScoringRedesignPrimaryButton(
-              scale: scale,
-              label: _submitting ? 'Submitting…' : 'Submit Final Result',
-              onTap: _submitting ? null : _submit,
-            ),
-          ] else ...[
-            SizedBox(height: 20 * scale),
-            ScoringRedesignEndOtpCard(
-              scale: scale,
-              controller: _otpController,
-              focusNode: _otpFocus,
-              onChanged: () => setState(() {}),
-              onSubmitted: _verify,
-              sessionStartedText: widget.sessionStartedText,
-            ),
-            SizedBox(height: 20 * scale),
-            ScoringRedesignHelpCard(scale: scale),
-            SizedBox(height: 20 * scale),
-            ScoringRedesignPrimaryButton(
-              scale: scale,
-              label: _submitting ? 'Verifying…' : 'Verify OTP & End Match',
-              onTap: _submitting ? null : _verify,
-              width: 330 * scale,
-              gradient: const LinearGradient(
-                colors: [Color(0xFFFE6C6C), Color(0xFFFE464B)],
-              ),
-              textColor: const Color(0xFFFFFFFF),
-            ),
-            if (widget.onWithdraw != null) ...[
-              SizedBox(height: 6 * scale),
-              Center(
-                child: TextButton(
-                  onPressed: _submitting ? null : _withdraw,
-                  child: const Text('Withdraw score & edit'),
-                ),
-              ),
-            ],
-            SizedBox(height: 20 * scale),
-            Center(
-              child: Semantics(
-                button: true,
-                label: 'Having trouble?',
-                excludeSemantics: true,
-                child: GestureDetector(
-                  onTap: _showHelp,
-                  behavior: HitTestBehavior.opaque,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: 44 * scale < 44 ? 44.0 : 44 * scale,
-                      minWidth: 44 * scale < 44 ? 44.0 : 44 * scale,
-                    ),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 12 * scale,
-                        vertical: 12 * scale,
-                      ),
-                      child: Center(
-                        widthFactor: 1,
-                        child: Text(
-                          'Having trouble?',
-                          style: TextStyle(
-                            fontSize: 14 * scale,
-                            fontWeight: FontWeight.w500,
-                            color: const Color(0xFFA0A0A0),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
+          SizedBox(height: 20 * scale),
+          ScoringRedesignPrimaryButton(
+            scale: scale,
+            label: _submitting ? 'Submitting…' : 'Submit Final Result',
+            onTap: _submitting ? null : _submit,
+          ),
         ],
       ],
     );

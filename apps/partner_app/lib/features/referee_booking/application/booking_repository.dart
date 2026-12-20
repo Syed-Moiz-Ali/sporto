@@ -16,7 +16,7 @@ abstract class BookingRepository {
   /// Last-assigned referees (overview "Last Assigned" section).
   Future<List<Referee>> fetchReferees();
 
-  /// Eligible referees for a slot (`GET /referee-bookings/referees`).
+  /// Eligible referees for a slot (`POST /referee/search`).
   Future<List<Referee>> discoverReferees({
     required int sportId,
     required String bookingType,
@@ -27,7 +27,7 @@ abstract class BookingRepository {
     required String city,
   });
 
-  /// Exact price for a slot (`POST /referee-bookings/quote`).
+  /// Exact price for a slot (`POST /referee/quote`).
   Future<BookingQuote> fetchQuote({
     required int sportId,
     required String bookingMethod,
@@ -43,12 +43,27 @@ abstract class BookingRepository {
   Future<Booking> getBooking(String bookingId);
 
   /// Creates the linked extension booking for [bookingId]
-  /// (`POST /referee-bookings/{id}/extend`); the returned booking is in
+  /// (`POST /referee/bookings/{id}/extend`); the returned booking is in
   /// PENDING_PAYMENT and must be paid via [payBooking].
   Future<Booking> extendBooking(String bookingId, int additionalHours);
 
+  /// Read-only extension eligibility and price
+  /// (`POST /referee/bookings/{id}/extension-quote`). Call this before
+  /// [extendBooking] and only extend when [ExtensionQuote.available].
+  Future<ExtensionQuote> fetchExtensionQuote(
+    String bookingId,
+    int additionalHours,
+  );
+
   Future<Booking> confirmBooking(Booking draft);
+
+  /// Pays [bookingId]. Wallet is the only implemented method; any other
+  /// [Payment] throws an honest "not available" error.
   Future<void> payBooking(String bookingId, Payment method);
+
+  /// Submits a rating + written review for [bookingId]
+  /// (`POST /referee/bookings/{id}/review`). Tags are UI-only and are not
+  /// stored by the API.
   Future<void> submitReview(String bookingId, Rating rating);
 
   Future<Booking> createBooking({
@@ -223,6 +238,25 @@ class MockBookingRepository implements BookingRepository {
   }
 
   @override
+  Future<ExtensionQuote> fetchExtensionQuote(
+    String bookingId,
+    int additionalHours,
+  ) async {
+    await _delay();
+    final fee = 200.0 * additionalHours;
+    final platform = (fee * 0.001 * 100).round() / 100;
+    return ExtensionQuote(
+      available: true,
+      maxAdditionalHours: 12,
+      refereeFee: fee,
+      platformFee: platform,
+      total: fee + platform,
+      startAt: '2026-12-15T19:00:00+05:30',
+      endAt: '2026-12-15T22:00:00+05:30',
+    );
+  }
+
+  @override
   Future<List<Referee>> fetchReferees() async {
     await _delay();
     return const [
@@ -258,6 +292,12 @@ class MockBookingRepository implements BookingRepository {
   @override
   Future<void> payBooking(String bookingId, Payment method) async {
     await _delay();
+    if (method.id != 'wallet') {
+      throw StateError(
+        '${method.label} payments are not available yet. '
+        'Please pay from your wallet.',
+      );
+    }
   }
 
   @override
@@ -410,6 +450,28 @@ class ApiBookingRepository implements BookingRepository {
   }
 
   @override
+  Future<ExtensionQuote> fetchExtensionQuote(
+    String bookingId,
+    int additionalHours,
+  ) async {
+    final quote = await remote.getPartnerBookingExtensionQuote(
+      bookingId,
+      additionalHours: additionalHours,
+    );
+    return ExtensionQuote(
+      available: quote.available,
+      maxAdditionalHours: quote.maxAdditionalHours,
+      unavailableReason: quote.unavailableReason,
+      startAt: quote.startAt,
+      endAt: quote.endAt,
+      refereeFee: double.tryParse(quote.refereeFee ?? ''),
+      platformFee: double.tryParse(quote.platformFee ?? ''),
+      total: double.tryParse(quote.totalAmount ?? ''),
+      currency: quote.currency ?? 'INR',
+    );
+  }
+
+  @override
   Future<List<Referee>> fetchReferees() async {
     try {
       final page = await remote.listLastAssignedReferees(perPage: 50);
@@ -437,38 +499,31 @@ class ApiBookingRepository implements BookingRepository {
 
   @override
   Future<void> payBooking(String bookingId, Payment method) async {
-    // Live backend: mock payment/initiate routes return 404, while
-    // pay-wallet works against the partner payer wallet. Use pay-wallet for
-    // the wallet method; external mock initiate is kept for when the
-    // documented routes are deployed server-side.
-    if (method.id == 'wallet') {
-      await remote.payPartnerBookingWallet(
-        bookingId,
-        idempotencyKey:
-            'partner-pay-$bookingId-${DateTime.now().millisecondsSinceEpoch}',
+    // Wallet is the only referee payment method the backend implements;
+    // card/UPI/G Pay are Figma-only. Fail honestly instead of pretending.
+    if (method.id != 'wallet') {
+      throw StateError(
+        '${method.label} payments are not available yet. '
+        'Please pay from your wallet.',
       );
-      return;
     }
-    final initiate = await remote.initiatePartnerBookingPayment(
+    await remote.payPartnerBookingWallet(
       bookingId,
-      PartnerBookingPaymentInitiateRequest(
-        idempotencyKey:
-            'partner-pay-$bookingId-${DateTime.now().millisecondsSinceEpoch}',
-        paymentMethod: 'MOCK_EXTERNAL',
-      ),
-    );
-    final payment = initiate.payment;
-    await remote.verifyPartnerBookingPayment(
-      bookingId,
-      PartnerBookingPaymentVerifyRequest(
-        paymentId: payment.gatewayPaymentId ?? '${payment.id ?? ''}',
-        transactionId: payment.gatewayTransactionId ?? '${payment.id ?? ''}',
-      ),
+      idempotencyKey:
+          'partner-pay-$bookingId-${DateTime.now().millisecondsSinceEpoch}',
     );
   }
 
   @override
-  Future<void> submitReview(String bookingId, Rating rating) async {}
+  Future<void> submitReview(String bookingId, Rating rating) async {
+    // The API stores the star rating and written comment only; quick tags
+    // are UI-only and are intentionally not sent.
+    await remote.submitPartnerBookingReview(
+      bookingId,
+      rating: rating.stars,
+      comment: rating.review,
+    );
+  }
 
   Booking _toBooking(PartnerBooking booking) {
     final raw = booking.raw;

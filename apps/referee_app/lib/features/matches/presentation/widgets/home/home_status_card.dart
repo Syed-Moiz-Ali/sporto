@@ -116,7 +116,7 @@ class HomeStatusCard extends StatelessWidget {
                                   ? HomeTokens.textMuted
                                   : HomeTokens.textPrimary,
                               height: 1.15,
-                              fontFamily: 'Quicksand',
+                              fontFamily: 'packages/ui_kit/Quicksand',
                             ),
                           ),
                         ),
@@ -129,7 +129,7 @@ class HomeStatusCard extends StatelessWidget {
                                 ? HomeTokens.textMuted
                                 : const Color(0xFF283040),
                             height: 1.15,
-                            fontFamily: 'Quicksand',
+                            fontFamily: 'packages/ui_kit/Quicksand',
                           ),
                         ),
                         SizedBox(width: 6 * scale),
@@ -155,7 +155,7 @@ class HomeStatusCard extends StatelessWidget {
                               ? HomeTokens.textPrimary
                               : const Color(0xFF0E0C08),
                           height: 1.25,
-                          fontFamily: 'Quicksand',
+                          fontFamily: 'packages/ui_kit/Quicksand',
                         ),
                       ),
                     ),
@@ -179,7 +179,7 @@ class HomeStatusCard extends StatelessWidget {
                                   ? HomeTokens.textMuted
                                   : const Color(0xFF373435),
                               height: 15 / 12,
-                              fontFamily: 'Quicksand',
+                              fontFamily: 'packages/ui_kit/Quicksand',
                             ),
                           ),
                         ),
@@ -195,7 +195,7 @@ class HomeStatusCard extends StatelessWidget {
                                       fontSize: 12 * scale,
                                       fontWeight: FontWeight.w600,
                                       height: 15 / 12,
-                                      fontFamily: 'Quicksand',
+                                      fontFamily: 'packages/ui_kit/Quicksand',
                                     ),
                                   )
                                 : Text(
@@ -205,7 +205,7 @@ class HomeStatusCard extends StatelessWidget {
                                       fontWeight: FontWeight.w600,
                                       color: const Color(0xFF1B2335),
                                       height: 15 / 12,
-                                      fontFamily: 'Quicksand',
+                                      fontFamily: 'packages/ui_kit/Quicksand',
                                     ),
                                   ),
                             SizedBox(width: 2 * scale),

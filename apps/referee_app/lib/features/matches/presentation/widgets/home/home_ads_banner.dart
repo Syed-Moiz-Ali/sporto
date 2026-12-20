@@ -43,7 +43,7 @@ class HomeAdsBanner extends StatelessWidget {
                 fontWeight: FontWeight.w700,
                 color: HomeTokens.textPrimary,
                 height: 1.0,
-                fontFamily: 'Quicksand',
+                fontFamily: 'packages/ui_kit/Quicksand',
                 shadows: [
                   Shadow(
                     color: const Color(0x33000000),

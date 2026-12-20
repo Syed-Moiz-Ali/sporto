@@ -24,7 +24,7 @@ import '../widgets/payment_flow/pf_referee_header.dart';
 ///   `Confirm & Pay ₹<total>`.
 ///
 /// Amounts come from [pfAmountsFromState]: the live quote requested on
-/// screen entry (`POST /v1/partner/referee-bookings/quote`), then the
+/// screen entry (`POST /v1/partner/referee/quote`), then the
 /// created booking's fee split. When the quote cannot load (e.g. no
 /// eligible referee for the slot) the breakdown shows honest `—` rows and
 /// a retry; the CTA still creates the booking (which surfaces the real
@@ -147,10 +147,11 @@ class _ConfirmBookingScreenState extends State<ConfirmBookingScreen> {
                   if (state.quoteError != null) ...[
                     SizedBox(height: gap.space10),
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
                           child: Text(
-                            'Price could not be loaded for this slot.',
+                            state.quoteError!,
                             style: SportoTextStyles.text(
                               size: SportoTextStyles.size12,
                               weight: SportoTextStyles.regular,

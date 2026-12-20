@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:referee_app/core/di/dependency_injector.dart';
 import 'package:referee_app/features/bank/presentation/screens/bank_accounts_screen.dart';
 import 'package:referee_data/referee_data.dart';
@@ -19,10 +20,14 @@ class WalletScreen extends StatefulWidget {
   final Future<RefereeWalletSummary>? walletFuture;
   final Future<RefereeWalletTransactionsPage>? transactionsFuture;
 
+  /// Test seam: returns the CSV statement without network.
+  final Future<String> Function()? statementLoader;
+
   const WalletScreen({
     super.key,
     this.walletFuture,
     this.transactionsFuture,
+    this.statementLoader,
   });
 
   @override
@@ -192,9 +197,7 @@ class _WalletScreenState extends State<WalletScreen> {
                 label: 'Download Statement',
                 icon: WalletIcons.download,
                 scale: scale,
-                onTap: () => _showComingSoon(
-                  'Statement downloads are not available yet.',
-                ),
+                onTap: _downloadStatement,
               ),
             ),
           ],
@@ -244,12 +247,48 @@ class _WalletScreenState extends State<WalletScreen> {
     );
   }
 
-  void _openDetails(RefereeWalletTransaction transaction) {
+  Future<void> _openDetails(RefereeWalletTransaction transaction) async {
+    var receipt = transaction;
+    final id = transaction.id;
+    if (id != null) {
+      try {
+        receipt = await _remote.getWalletTransactionData(id);
+      } catch (_) {
+        // Keep the list row when the receipt endpoint is unavailable.
+      }
+    }
+    if (!mounted) return;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => TransactionDetailsScreen(transaction: transaction),
+        builder: (_) => TransactionDetailsScreen(transaction: receipt),
       ),
     );
+  }
+
+  bool _downloadingStatement = false;
+
+  /// Fetches the real CSV statement and shows it with a copy action. Saving to
+  /// the device happens from the shared/export sheet once a file plugin is
+  /// added; the CSV itself is genuine backend data.
+  Future<void> _downloadStatement() async {
+    if (_downloadingStatement) return;
+    setState(() => _downloadingStatement = true);
+    try {
+      final csv = await (widget.statementLoader ??
+          _remote.downloadWalletStatementCsv)();
+      if (!mounted) return;
+      await showModalBottomSheet<void>(
+        context: context,
+        backgroundColor: context.sporto.section,
+        isScrollControlled: true,
+        builder: (_) => _StatementSheet(csv: csv),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      _showComingSoon('Unable to download statement: $error');
+    } finally {
+      if (mounted) setState(() => _downloadingStatement = false);
+    }
   }
 
   void _showComingSoon(String message) {
@@ -608,6 +647,100 @@ class _RecentHeader extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Bottom sheet showing the genuine CSV statement returned by
+/// `GET /v1/referee/wallet/statement` with a copy-to-clipboard action.
+class _StatementSheet extends StatelessWidget {
+  final String csv;
+
+  const _StatementSheet({required this.csv});
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = context.sportoScale;
+    final tokens = context.sporto;
+    final text = csv.trim().isEmpty ? 'The statement is empty.' : csv;
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          20 * scale,
+          18 * scale,
+          20 * scale,
+          16 * scale,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Wallet Statement',
+              style: TextStyle(
+                fontSize: 16 * scale,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+            SizedBox(height: 4 * scale),
+            Text(
+              'CSV from the referee wallet ledger.',
+              style: TextStyle(
+                fontSize: 12 * scale,
+                color: tokens.muted,
+              ),
+            ),
+            SizedBox(height: 12 * scale),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: 320 * scale),
+              child: Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(12 * scale),
+                decoration: BoxDecoration(
+                  color: tokens.canvas,
+                  borderRadius: BorderRadius.circular(14 * scale),
+                ),
+                child: SingleChildScrollView(
+                  child: SelectableText(
+                    text,
+                    style: TextStyle(
+                      fontSize: 11 * scale,
+                      height: 1.4,
+                      fontFamily: 'monospace',
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 12 * scale),
+            SizedBox(
+              width: double.infinity,
+              height: 44 * scale,
+              child: FilledButton.icon(
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: text));
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      const SnackBar(content: Text('Statement copied.')),
+                    );
+                },
+                icon: Icon(Icons.copy_rounded, size: 16 * scale),
+                label: Text(
+                  'Copy CSV',
+                  style: TextStyle(
+                    fontSize: 14 * scale,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

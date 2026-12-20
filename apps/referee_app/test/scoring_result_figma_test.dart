@@ -830,14 +830,11 @@ void main() {
                   winner: 'Hyd Highlanders',
                   scoreOverText: 'Over 1/1',
                   scoreBallText: 'Ball 6/6',
-                  sessionStartedText: 'Session Started via OTP at 5:00 PM',
-                  expectedOtp: null,
                   superOverLeftTeam: 'Hyd Highlanders',
                   superOverRightTeam: 'Delhi Warriors',
                   superOverLeftScore: '10/0',
                   superOverRightScore: '9/0',
                   onSubmit: () async => true,
-                  onComplete: (otp) async => true,
                   onHeaderTitle: (_) {},
                 ),
               ),
@@ -856,8 +853,8 @@ void main() {
       expect(find.text('Submit Final Result'), findsOneWidget);
       await tester.tap(find.text('Submit Final Result'));
       await tester.pumpAndSettle();
-      expect(find.text('End Match?'), findsOneWidget);
-      expect(find.text('Enter 6-digit match OTP'), findsOneWidget);
+      expect(find.text('End Match?'), findsNothing);
+      expect(find.text('Verify OTP & End Match'), findsNothing);
       expect(tester.takeException(), isNull);
     });
   });

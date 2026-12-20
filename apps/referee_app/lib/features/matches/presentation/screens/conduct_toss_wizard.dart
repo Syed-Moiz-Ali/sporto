@@ -25,10 +25,6 @@ class ConductTossWizard extends StatefulWidget {
   /// Independent booking id when this toss belongs to a partner booking.
   final String? bookingId;
 
-  /// Booking Toss OTP is verified by the booking session screen before this
-  /// wizard opens, so the wizard must not ask for another OTP.
-  final bool skipTossOtp;
-
   /// For screenshot or deterministic testing.
   final TossCoinSide? debugForcedCoinSide;
   final RefereeMatchResponse? initialMatch;
@@ -40,7 +36,6 @@ class ConductTossWizard extends StatefulWidget {
     this.matchId,
     this.matchCode,
     this.bookingId,
-    this.skipTossOtp = false,
     this.debugForcedCoinSide,
     this.initialMatch,
     this.bloc,
@@ -151,7 +146,6 @@ class _ConductTossWizardState extends State<ConductTossWizard> {
               widget.matchCode ?? 'SPT-${widget.initialMatch?.id ?? 20481}',
           matchId: widget.matchId ?? widget.initialMatch?.id.toString(),
           bookingId: widget.bookingId,
-          skipTossOtp: widget.skipTossOtp,
           onNavigateToScoring: widget.onNavigateToScoring,
         ),
       );
@@ -197,7 +191,6 @@ class _ConductTossWizardState extends State<ConductTossWizard> {
               matchCode: widget.matchCode ?? 'SPT-${match.id}',
               matchId: match.id.toString(),
               bookingId: widget.bookingId,
-              skipTossOtp: widget.skipTossOtp,
               onNavigateToScoring: widget.onNavigateToScoring,
             ),
           );
@@ -242,7 +235,6 @@ class _ConductTossWizardState extends State<ConductTossWizard> {
             matchCode: widget.matchCode ?? 'SPT-${match.id}',
             matchId: match.id.toString(),
             bookingId: widget.bookingId,
-            skipTossOtp: widget.skipTossOtp,
             onNavigateToScoring: widget.onNavigateToScoring,
           ),
         );
@@ -310,14 +302,12 @@ class _ConductTossView extends StatelessWidget {
   final String matchCode;
   final String? matchId;
   final String? bookingId;
-  final bool skipTossOtp;
   final VoidCallback? onNavigateToScoring;
 
   const _ConductTossView({
     required this.matchCode,
     this.matchId,
     this.bookingId,
-    this.skipTossOtp = false,
     this.onNavigateToScoring,
   });
 
@@ -881,14 +871,9 @@ class _ConductTossView extends StatelessWidget {
             scale: scale,
             disabled: state.manualWinnerTeamId == null || state.isSavingToss,
             loading: state.isSavingToss,
-            onPressed: () async {
+            onPressed: () {
               final bloc = context.read<ConductTossBloc>();
-              String? otp;
-              if (!skipTossOtp && bloc.refereeRemoteDataSource != null) {
-                otp = await _showTossOtpDialog(context);
-                if (otp == null || !context.mounted) return;
-              }
-              bloc.add(ConfirmManualTossResult(otp: otp));
+              bloc.add(const ConfirmManualTossResult());
             },
           ),
         ],
@@ -1003,14 +988,9 @@ class _ConductTossView extends StatelessWidget {
           scale: scale,
           loading: state.isFlipping,
           disabled: state.isFlipping,
-          onPressed: () async {
+          onPressed: () {
             final bloc = context.read<ConductTossBloc>();
-            String? otp;
-            if (!skipTossOtp && bloc.refereeRemoteDataSource != null) {
-              otp = await _showTossOtpDialog(context);
-              if (otp == null || !context.mounted) return;
-            }
-            bloc.add(FlipCoinRequested(otp: otp));
+            bloc.add(const FlipCoinRequested());
           },
         ),
       ],
@@ -2128,63 +2108,6 @@ class _ConductTossView extends StatelessWidget {
       ),
     );
   }
-}
-
-// ============================================================
-// FIGMA PLAYER SELECTOR (Inline Role Accordion Card)
-// ============================================================
-
-Future<String?> _showTossOtpDialog(BuildContext context) async {
-  final controller = TextEditingController();
-  final result = await showDialog<String>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      backgroundColor: const Color(0xFF1C2026),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      title: const Text(
-        'Toss OTP',
-        style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
-      ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Ask the organiser for the 6-digit Toss OTP.',
-            style: TextStyle(color: Color(0xFFA0A0A0), height: 1.4),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: controller,
-            keyboardType: TextInputType.number,
-            maxLength: 6,
-            autofocus: true,
-            style: const TextStyle(color: Colors.white),
-            decoration: const InputDecoration(
-              hintText: 'Enter 6-digit OTP',
-              hintStyle: TextStyle(color: Color(0xFFA0A0A0)),
-              counterText: '',
-            ),
-          ),
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(dialogContext).pop(),
-          child: const Text('Cancel'),
-        ),
-        TextButton(
-          onPressed: () {
-            final text = controller.text.trim();
-            if (text.length == 6) Navigator.of(dialogContext).pop(text);
-          },
-          child: const Text('Confirm'),
-        ),
-      ],
-    ),
-  );
-  controller.dispose();
-  return result;
 }
 
 class _FigmaPlayerSelector extends StatefulWidget {

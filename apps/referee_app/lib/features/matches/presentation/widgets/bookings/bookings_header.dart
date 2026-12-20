@@ -176,7 +176,7 @@ class _BookingsSearchBar extends StatelessWidget {
                   textInputAction: TextInputAction.search,
                   cursorColor: const Color(0xFFF4B41A),
                   style: TextStyle(
-                    fontFamily: 'Mulish',
+                    fontFamily: 'packages/ui_kit/Mulish',
                     fontSize: 14 * scale,
                     fontWeight: FontWeight.w400,
                     color: const Color(0xFFFFFFFF),
@@ -193,7 +193,7 @@ class _BookingsSearchBar extends StatelessWidget {
                     focusedErrorBorder: InputBorder.none,
                     hintText: 'Search cricket, football..',
                     hintStyle: TextStyle(
-                      fontFamily: 'Mulish',
+                      fontFamily: 'packages/ui_kit/Mulish',
                       fontSize: 14 * scale,
                       fontWeight: FontWeight.w400,
                       color: const Color(0xFFA0A0A0),
