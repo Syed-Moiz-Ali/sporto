@@ -17,17 +17,6 @@ import '../widgets/discovery/pf_venue_summary.dart';
 class BookingScheduleScreen extends StatelessWidget {
   const BookingScheduleScreen({super.key});
 
-  // Date options come from bloc state (next 7 days generated at bloc
-  // creation — never a fixed calendar list). Time/duration chips are
-  // slot choices the backend validates at quote/create time.
-  static const List<String> _times = [
-    '3:00 PM',
-    '5:00 PM',
-    '6:30 PM',
-    '8:00 PM'
-  ];
-  static const List<String> _durations = ['1 Hour', '2 Hours'];
-
   @override
   Widget build(BuildContext context) {
     final tokens = context.sporto;
@@ -93,7 +82,9 @@ class BookingScheduleScreen extends StatelessWidget {
                   SizedBox(height: gap.space20),
                   _ChipSection(
                     label: 'Start Time',
-                    options: _times,
+                    options: state.availableTimes.isNotEmpty
+                        ? state.availableTimes
+                        : [state.selectedTime],
                     selected: state.selectedTime,
                     onSelect: (v) =>
                         context.read<BookingBloc>().add(BookingSelectTime(v)),
@@ -101,7 +92,7 @@ class BookingScheduleScreen extends StatelessWidget {
                   SizedBox(height: gap.space20),
                   _ChipSection(
                     label: 'Duration',
-                    options: _durations,
+                    options: state.availableDurations,
                     selected: state.selectedDuration,
                     onSelect: (v) => context
                         .read<BookingBloc>()

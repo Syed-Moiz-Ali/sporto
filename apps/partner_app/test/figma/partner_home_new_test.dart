@@ -137,16 +137,21 @@ void main() {
     expect(find.text('By Match'), findsWidgets);
   });
 
-  testWidgets('shell has the 4 Figma tabs and switching updates index',
+  testWidgets('shell has the 5 Figma tabs and switching updates index',
       (tester) async {
     await _pumpHome(tester, state: _loadedState());
     final nav = find.byType(SportoBottomNav);
     Finder navText(String label) =>
         find.descendant(of: nav, matching: find.text(label));
-    for (final label in ['Home', 'Tournaments', 'Schedules', 'Profile']) {
+    for (final label in [
+      'Home',
+      'Tournaments',
+      'Schedules',
+      'Referees',
+      'Profile',
+    ]) {
       expect(navText(label), findsOneWidget, reason: label);
     }
-    expect(navText('Referees'), findsNothing);
 
     await tester.tap(navText('Schedules'));
     await tester.pump();
@@ -154,7 +159,7 @@ void main() {
 
     await tester.tap(navText('Profile'));
     await tester.pump();
-    expect(PartnerMainScreen.activeTabIndex, 3);
+    expect(PartnerMainScreen.activeTabIndex, 4);
   });
 
   testWidgets('loading hook shows shimmers and no amounts', (tester) async {

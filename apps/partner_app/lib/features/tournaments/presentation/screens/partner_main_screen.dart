@@ -17,6 +17,7 @@ import 'tournaments_redesign_screen.dart';
 import 'partner_profile_detail_screens.dart';
 import 'profile_screen.dart';
 import 'referee_management_screen.dart';
+import 'referee_tab/referee_tab_screen.dart';
 import 'schedule_screen.dart';
 
 /// Partner shell + home tab.
@@ -28,8 +29,9 @@ import 'schedule_screen.dart';
 /// backing data or route (Earnings quick action, Withdraw pill, Admin Run
 /// Mega card, Ads Banner) are omitted rather than fabricated.
 ///
-/// The shell has the Figma's 4 tabs (Home / Tournaments / Schedules /
-/// Profile). Referee management stays reachable from the "Assign" quick
+/// The shell has the Figma's 5 tabs (Home / Tournaments / Schedules /
+/// Referees / Profile). The Referees tab is the standalone `referee_tab`
+/// screen; referee management also stays reachable from the "Assign" quick
 /// action (no route exists for it, so it is pushed with Navigator).
 class PartnerMainScreen extends StatefulWidget {
   final int initialIndex;
@@ -51,14 +53,18 @@ class PartnerMainScreen extends StatefulWidget {
 }
 
 class _PartnerMainScreenState extends State<PartnerMainScreen> {
+  /// The Referees tab loads its own data, so it is only built once visited -
+  /// hidden IndexedStack tabs are otherwise built (and would fetch) eagerly.
+  late bool _refereeTabVisited = PartnerMainScreen.activeTabIndex == 3;
+
   @override
   void initState() {
     super.initState();
     if (widget.initialIndex != 0) {
       // Legacy deep links may pass 4 (profile) from the old 5-tab shell;
-      // the new shell has 4 tabs, so clamp into range (profile lands last).
+      // the 5-tab shell keeps profile at index 4, so clamp into range.
       PartnerMainScreen.activeTabIndex =
-          widget.initialIndex.clamp(0, 3).toInt();
+          widget.initialIndex.clamp(0, 4).toInt();
     }
     context.read<TournamentBloc>().add(const LoadTournamentsEvent());
     context.read<PartnerApiBloc>().add(const LoadPartnerApiBootstrapEvent());
@@ -70,11 +76,18 @@ class _PartnerMainScreenState extends State<PartnerMainScreen> {
       initialIndex: PartnerMainScreen.activeTabIndex,
       onIndexChanged: (index) {
         PartnerMainScreen.activeTabIndex = index;
+        if (index == 3 && !_refereeTabVisited) {
+          setState(() => _refereeTabVisited = true);
+        }
       },
       tabs: [
         _buildHomeTab(context),
         TournamentsRedesignScreen(embedded: true, isLoading: widget.isLoading),
         ScheduleScreen(embedded: true, isLoading: widget.isLoading),
+        if (_refereeTabVisited)
+          RefereeTabScreen(loadRemote: !(widget.isLoading ?? false))
+        else
+          const SizedBox.shrink(),
         const PartnerProfileScreen(),
       ],
       items: const [
@@ -90,6 +103,9 @@ class _PartnerMainScreenState extends State<PartnerMainScreen> {
           asset: SportoAssets.matches,
           label: 'Schedules',
         ),
+        // The Figma Referees tab reuses the "Scoring" whistle glyph, which
+        // has no exported partner asset; Material's whistle icon stands in.
+        SportoNavItem(Icons.sports_rounded, 'Referees'),
         SportoNavItem.asset(
           asset: SportoAssets.profile,
           label: 'Profile',

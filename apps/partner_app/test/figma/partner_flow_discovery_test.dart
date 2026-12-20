@@ -54,13 +54,17 @@ void main() {
     await tester.pump();
     if (precache) {
       await tester.runAsync(() async {
-        await precacheImage(
-          const AssetImage(
-            'assets/referee_booking/images/avatar_referee.png',
-            package: 'ui_kit',
-          ),
-          tester.element(find.byType(MaterialApp)),
-        );
+        // Both avatars: the illustrated placeholder and the photo used by
+        // the referee cards (avatar_referee_photo.jpg).
+        for (final asset in const [
+          'assets/referee_booking/images/avatar_referee.png',
+          'assets/referee_booking/images/avatar_referee_photo.jpg',
+        ]) {
+          await precacheImage(
+            AssetImage(asset, package: 'ui_kit'),
+            tester.element(find.byType(MaterialApp)),
+          );
+        }
       });
       await tester.pump();
     }
@@ -399,9 +403,12 @@ void main() {
       await tester.tap(find.text('Daily'));
       await tester.pump();
       expect(bloc.state.scheduleMode, ScheduleMode.daily);
-      await tester.tap(find.text('5:00 PM'));
+      // Start times are generated from the bloc clock (fixed in this test),
+      // so select the second option instead of a hardcoded label.
+      final secondTime = bloc.state.availableTimes[1];
+      await tester.tap(find.text(secondTime));
       await tester.pump();
-      expect(bloc.state.selectedTime, '5:00 PM');
+      expect(bloc.state.selectedTime, secondTime);
       final daily = tester.getSize(
         find
             .ancestor(

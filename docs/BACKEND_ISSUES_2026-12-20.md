@@ -2,90 +2,94 @@
 
 Environment: live `https://app.spotoapp.in/api` - partner app + referee app (Flutter).
 Accounts: partner profile 12 / referee user 12447 (same mobile, role-scoped tokens).
-All items below were reproduced live today unless marked otherwise.
+Rechecked live on 2026-12-20 evening. Items marked **(verified)** were reproduced today.
 
 ---
 
-## P0 - blocks the partner referee booking flow
+## P0 - blocks linking a booking to a match
 
-### 1. `city` is matched exactly against the referee's stored `preferred_city`
+### 1. `assign-match` (booking -> match) always rejects **(verified)**
 
-- Endpoints: `POST /v1/partner/referee/search`, `POST /v1/partner/referee/quote`
-- Steps: body with `sport_id: 1, booking_date: 2026-12-22, start_time: 10:00, duration_minutes: 120, venue_name, timezone`.
-  - `city: "hyd"` -> `200`, 1 eligible referee (referee 12447, `preferred_city: "hyd"`), quote `₹400.40`.
-  - `city: "Hyderabad"` -> `200` with `total: 0` (search) and `422` `{"referee_id": ["No eligible available referee matches this sport, location and time."]}` (quote).
-- Impact: the app sends the city taken from a real Google address ("Hyderabad"), so no referee is ever found. Any referee whose stored city differs in spelling/case/alias is invisible.
-- Expected: normalize matching (case-insensitive, alias/like match), or return a canonical city and accept it.
-
-### 2. Zero-fee registration stays payment-pending and blocks scheduling
-
-- Tournament with `registration_fee = 0.00` (set via `PUT /partner/tournaments/{id}/budget`).
-- Team registration `POST /v1/user/tournaments/{id}/register` -> `201`, but `payment_status = PENDING`.
-- Admin panel refuses to generate the schedule while registration payment is pending.
-- There is **no** endpoint on the user or partner side to settle a registration payment (checked all Postman collections), and `PUT /partner/tournaments/{id}/registrations/{rid}/approve` succeeds but does not change `payment_status`.
-- Expected: auto-settle registrations when the fee is 0/null, or expose a registration payment endpoint.
-
-### 3. Published schedule is still reported as unpublished
-
-- Tournament 441: admin generated and published the schedule; matches exist with teams and times.
-- `POST /v1/partner/tournaments/441/matches/4218/referees` -> `409 "Publish the schedule before assigning referees."`
-- The partner app Matches tab shows the same message ("Publish the schedule before assigning referees.").
-- Expected: confirm what the admin "publish" action sets (`schedule_is_published`), or document the exact publish call the app should use.
+- Endpoint: `POST /v1/partner/referee/bookings/{booking}/assign-match`
+- Tried `{"match_id": 4218}`, `4219`, `4220` (tournament 441, published), `4204`, `4205` (tournament 431), `4208` (unassigned after removing the referee).
+- Every call: `409 {"message": "Select an unassigned, pending match in your tournament with two resolved teams of the booked sport."}`
+- The matches are in the partner's tournaments, scheduled, with two resolved teams, cricket, and (for 4218/4208) no referee.
+- Impact: a referee booking can never be attached to a scoring match, so the booking service and the match run as separate tracks.
+- Expected: either accept these matches or document the exact eligibility rule (e.g. match time must overlap the booking service window) and return it in the message.
 
 ---
 
-## P1 - partner booking lifecycle
+## P1 - match timing / assignment
 
-### 4. Standalone matches cannot be scored
+### 2. Match time appears in two different timezones **(verified)**
 
-- Booking match created via `POST /partner/referee/bookings/{id}/assign-match` with `{"sport_format_id": 4, "team_ids": [...]}` -> match created.
-- `GET /referee/matches/{id}/score` -> `scoring.enabled = false`, `method: EVENT_BASED` (tournament matches return `BALL_BY_BALL`, enabled).
-- `POST /referee/matches/{id}/session/start` -> `409 "Scoring is disabled for this match."`
-- The match-start OTP endpoint only exists under a tournament (`/partner/tournaments/{tournament}/matches/{match}/session/otp`), so a standalone match can never start a scoring session.
-- Expected: enable scoring for standalone booking matches, or document the limitation in MD06.
+- Tournament 441 match 4218 is rendered `Today, 02:36 PM` on the tournament matches list and `Today, 02:36 AM` in the Referees tab / assign screen / referee app.
+- The referee working-hours check then rejects the 3 AM interpretation: `409 This match is outside the referee enabled working hours.`
+- Expected: one consistent timezone (Asia/Kolkata) across schedule generation and every list/detail DTO, or explicit `*_local` fields everywhere.
 
-### 5. `session/end` returns 404 for an ONGOING booking
+### 3. Referee assignment conflicts **(verified)**
 
-- `POST /v1/partner/referee/bookings/26/session/end {}` while booking 26 is `ONGOING` -> `404 Resource not found`.
-- Same call on an EXPIRED booking 21 -> `409 "An ongoing, verified booking session is required."` (correct shape).
-- Expected: lifecycle `409` with a reason (e.g. "match must be completed"), not `404`.
+- `POST /v1/partner/tournaments/441/matches/4218/referees {"referee_id":12447,"role":"Main Referee"}` -> `409 This referee has an overlapping confirmed assignment.`
+- Other matches/referees -> `409 This match is outside the referee enabled working hours.`
+- Assignment itself works (4219 and 4220 -> `201 Referee assigned successfully`), so this is the conflict/working-hours rule - see issue 2 for the timezone root cause.
 
-### 6. One active token per user - second login invalidates the first session
+### 4. Standalone match scoring is disabled **(verified)**
+
+- Match created via `assign-match {sport_format_id, team_ids}`: `GET /referee/matches/{id}/score` -> `scoring.enabled=false`, `method: EVENT_BASED` (tournament matches: `BALL_BY_BALL`, enabled).
+- `POST /referee/matches/{id}/session/start` -> `409 Scoring is disabled for this match.`
+- The match-start OTP endpoint exists only under a tournament (`/partner/tournaments/{t}/matches/{m}/session/otp`), so a standalone match can never start scoring.
+- Expected: enable scoring for standalone booking matches, or document the limitation.
+
+### 5. `session/end` returns 404 for an ONGOING booking **(verified)**
+
+- `POST /v1/partner/referee/bookings/26/session/end {}` while booking 26 was `ONGOING` -> `404 Resource not found`.
+- Same call on an EXPIRED booking -> `409 An ongoing, verified booking session is required.` (correct shape).
+- Expected: lifecycle `409` with a reason, not `404`.
+
+---
+
+## P2 - labels, sessions, missing fields
+
+### 6. New booking labeled "Extend Request" in the referee app **(verified)**
+
+- Booking 32 was created fresh from the partner app (new booking, no extension), but the referee app request list shows `Extend Request ... Extension Details` and the details screen offers `Accept Extended Session`.
+- Expected: a normal booking invitation ("Booking Request", "Accept Session").
+
+### 7. One active token per user **(verified)**
 
 - Logging in via `POST /v1/{role}/verify-otp` from a script while the app was logged in made the app's token return `401` on every request.
-- If this is intended, document it; otherwise allow multiple active tokens per user/device.
+- If intended, document it; otherwise allow multiple active tokens per user/device.
 
----
-
-## P2 - missing fields / APIs (UI shows "—" or omits sections)
-
-### 7. Referee directory has no useful fields
+### 8. Referee directory returns no useful fields **(verified)**
 
 - `GET /v1/partner/referee/directory` returns only `id, name, profile_photo_url, status`.
-- The Assign Referee picker shows Level "—", rating "—", matches "—", "Assigned to — matches" and a derived "Available Now" for every referee.
-- Expected: include level, rating, matches handled and current availability - or the UI must call `POST /referee/{id}/profile` per referee (expensive).
+- The Assign Referee picker shows Level "—", rating "—", matches "—", "Assigned to — matches" and a derived "Available Now" for everyone.
+- Expected: include level, rating, matches handled and current availability (or document that the UI must call `/referee/{id}/profile` per referee).
 
-### 8. Partner tournament match detail is sparse
+### 9. Partner tournament match detail DTO is sparse **(verified)**
 
-- `GET /v1/partner/tournaments/{id}/matches/{matchId}` returns only `id` and `status` - no teams, schedule time, venue or referee assignment.
-- Expected: the same fields as the list DTO (teams, scheduled time, assignment).
+- `GET /v1/partner/tournaments/{id}/matches/{matchId}` returns only `id` and `status` - no teams, schedule time, venue or referee assignment (the list DTO has them).
+- Expected: the same fields as the list DTO.
 
-### 9. Partner money APIs missing
+### 10. Partner money APIs missing **(verified)**
 
-- `GET /v1/partner/wallet` works (payer wallet + tournament balances).
+- `GET /v1/partner/wallet` works (payer wallet + tournament balances, top-ups work).
 - `GET /v1/partner/wallet/transactions`, `/v1/partner/earnings`, `/v1/partner/settlements`, `/v1/partner/bank/*` -> `404`.
-- Expected: wallet ledger / earnings / settlements / bank APIs, or an explicit "not planned" note so the app can show honest unavailable states.
+- Expected: wallet ledger / earnings / settlements / bank APIs, or an explicit "not planned" note.
 
 ---
 
-## Verified working (no action needed)
+## Fixed / verified working (no action needed)
 
-- Wallet top-up: `POST /v1/partner/wallet/top-ups` (idempotent) + `POST /top-ups/verify` + `GET /top-ups` - credit applied correctly.
-- New canonical booking root `/v1/partner/referee/*`: search, quote, bookings, booking detail, pay-wallet, last-assigned, directory, rates, profile, reviews, extension-quote, extend, session, session OTP, review (lifecycle 409s are correct).
-- Booking chain: create -> pay -> referee accept -> assign standalone match -> verify teams/ground -> captain OTPs -> toss -> scoring -> result -> POTM on a tournament match.
-- Extension chain: `extension-quote` -> `extend` -> pay child -> referee accepts extension invitation.
+- City matching: `POST /partner/referee/search` + `/quote` now accept both `city: "hyd"` and `city: "Hyderabad"` (previously exact-match only).
+- Wallet top-ups: `POST /partner/wallet/top-ups` (idempotent) + `/verify` + `GET /top-ups` credit correctly.
+- Schedule publish: after publishing, `POST /partner/tournaments/{id}/matches/{mid}/referees` succeeds (`201`).
+- Zero-fee tournament registrations settle as paid for new registrations.
+- Full partner->referee booking loop works in both app UIs (booking 32: created + paid in the partner app, accepted in the referee app).
+- Canonical `/v1/partner/referee/*` root (MD06): search, quote, bookings, pay-wallet, rates, profile, reviews, extension-quote, extend, session, review.
+- Toss wizard, live scoring pad, match completion, result and POTM on tournament matches.
 
-## Notes for the reader
+## Notes
 
-- The old partner booking root `/v1/partner/referee-bookings` and `/v1/partner/referees` now return `404`; both apps were migrated.
-- Test IDs referenced above: bookings 21/25/26/29/30, child 27, matches 4207/4208/4213/4214/4218, tournaments 439/440/441.
+- The old partner booking root `/v1/partner/referee-bookings` and `/v1/partner/referees` return `404`; both apps were migrated.
+- Test IDs: bookings 21/25/26/29/30/31/32, matches 4205/4207/4208/4214/4218/4219/4220, tournaments 439/440/441.

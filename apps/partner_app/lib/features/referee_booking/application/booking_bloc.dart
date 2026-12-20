@@ -191,6 +191,13 @@ class BookingState extends Equatable {
   /// Selectable booking dates (next 7 days from bloc creation).
   final List<String> availableDates;
 
+  /// Selectable start times for [selectedDate] (30-minute slots from the
+  /// current time for today, from 06:00 for later dates).
+  final List<String> availableTimes;
+
+  /// Duration choices in 30-minute steps.
+  final List<String> availableDurations;
+
   /// Sport catalogue for the Select Sport screen.
   final List<Sport> sports;
   final bool sportsLoading;
@@ -224,6 +231,8 @@ class BookingState extends Equatable {
     this.selectedDuration = '1 Hour',
     this.detailsStatus = BookingDetailsStatus.upcoming,
     this.availableDates = const [],
+    this.availableTimes = const [],
+    this.availableDurations = bookingDurationOptions,
     this.sports = const [],
     this.sportsLoading = false,
     this.sportsError,
@@ -253,6 +262,8 @@ class BookingState extends Equatable {
     String? selectedDuration,
     BookingDetailsStatus? detailsStatus,
     List<String>? availableDates,
+    List<String>? availableTimes,
+    List<String>? availableDurations,
     List<Sport>? sports,
     bool? sportsLoading,
     String? sportsError,
@@ -286,6 +297,8 @@ class BookingState extends Equatable {
       selectedDuration: selectedDuration ?? this.selectedDuration,
       detailsStatus: detailsStatus ?? this.detailsStatus,
       availableDates: availableDates ?? this.availableDates,
+      availableTimes: availableTimes ?? this.availableTimes,
+      availableDurations: availableDurations ?? this.availableDurations,
       sports: sports ?? this.sports,
       sportsLoading: sportsLoading ?? this.sportsLoading,
       sportsError: clearSportsError ? null : (sportsError ?? this.sportsError),
@@ -317,6 +330,8 @@ class BookingState extends Equatable {
         selectedDuration,
         detailsStatus,
         availableDates,
+        availableTimes,
+        availableDurations,
         sports,
         sportsLoading,
         sportsError,
@@ -353,6 +368,45 @@ String apiErrorMessage(Object error) {
   return text.startsWith('Exception: ') ? text.substring(11) : text;
 }
 
+/// Start-time options for the schedule screen: 30-minute slots.
+///
+/// For today the slots begin at the next half-hour after [from] and stop at
+/// the end of the day; for other dates they run from 06:00. Eight options.
+List<String> bookingTimeOptions(DateTime from, {bool sameDay = true}) {
+  String label(DateTime t) {
+    final hour12 = t.hour == 0 ? 12 : (t.hour > 12 ? t.hour - 12 : t.hour);
+    final period = t.hour >= 12 ? 'PM' : 'AM';
+    return '$hour12:${t.minute.toString().padLeft(2, '0')} $period';
+  }
+
+  DateTime cursor;
+  if (sameDay) {
+    // First 30-minute boundary at or after now (never a past time).
+    final m = from.minute;
+    final add = m == 0 || m == 30 ? 0 : (m < 30 ? 30 - m : 60 - m);
+    cursor = DateTime(from.year, from.month, from.day, from.hour, m + add);
+  } else {
+    cursor = DateTime(from.year, from.month, from.day, 6);
+  }
+
+  final slots = <String>[];
+  for (var i = 0; i < 8; i++) {
+    final t = cursor.add(Duration(minutes: 30 * i));
+    if (sameDay && t.day != from.day)
+      break; // never offer a time in the past day
+    slots.add(label(t));
+  }
+  return slots;
+}
+
+/// Duration options in 30-minute steps.
+const List<String> bookingDurationOptions = [
+  '30 Mins',
+  '1 Hour',
+  '1 Hour 30 Mins',
+  '2 Hours',
+];
+
 /// Booking date options: the next 7 days from [from] (today by default),
 /// formatted like the schedule chips (`16 Nov 2026`).
 List<String> bookingDateOptions([DateTime? from]) {
@@ -381,9 +435,11 @@ List<String> bookingDateOptions([DateTime? from]) {
 /// [BookingRepository]; no business logic lives in screens.
 class BookingBloc extends Bloc<BookingEvent, BookingState> {
   final BookingRepository repository;
+  final DateTime Function() _clock;
 
   BookingBloc(this.repository, {DateTime Function()? clock})
-      : super(_initialState(clock ?? DateTime.now)) {
+      : _clock = clock ?? DateTime.now,
+        super(_initialState(clock ?? DateTime.now)) {
     on<BookingLoad>(_onLoad);
     on<BookingRetry>(_onLoad);
     on<BookingLoadSports>(_onLoadSports);
@@ -412,8 +468,15 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
         (event, emit) => emit(state.copyWith(bookingMode: event.mode)));
     on<BookingSelectScheduleMode>((event, emit) =>
         emit(state.copyWith(scheduleMode: event.mode, clearQuote: true)));
-    on<BookingSelectDate>((event, emit) =>
-        emit(state.copyWith(selectedDate: event.date, clearQuote: true)));
+    on<BookingSelectDate>((event, emit) {
+      final times = _timesFor(event.date);
+      emit(state.copyWith(
+        selectedDate: event.date,
+        availableTimes: times,
+        selectedTime: times.isNotEmpty ? times.first : state.selectedTime,
+        clearQuote: true,
+      ));
+    });
     on<BookingSelectTime>((event, emit) =>
         emit(state.copyWith(selectedTime: event.time, clearQuote: true)));
     on<BookingSelectDuration>((event, emit) => emit(
@@ -444,11 +507,27 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
   }
 
   static BookingState _initialState(DateTime Function() clock) {
-    final dates = bookingDateOptions(clock());
+    final now = clock();
+    final dates = bookingDateOptions(now);
+    final times = bookingTimeOptions(now);
     return BookingState(
       availableDates: dates,
       selectedDate: dates.first,
+      availableTimes: times,
+      selectedTime: times.isNotEmpty ? times.first : '3:00 PM',
     );
+  }
+
+  /// Start-time options for [date]: from now when it is today, otherwise a
+  /// full-day list starting at 06:00.
+  List<String> _timesFor(String date) {
+    final now = _clock();
+    final parsed = DateTime.tryParse(apiDate(date));
+    final sameDay = parsed == null ||
+        (parsed.year == now.year &&
+            parsed.month == now.month &&
+            parsed.day == now.day);
+    return bookingTimeOptions(now, sameDay: sameDay);
   }
 
   ({
@@ -592,12 +671,15 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     return '${hour.toString().padLeft(2, '0')}:$minute';
   }
 
-  /// Selected duration label -> minutes (daily = 480).
+  /// Selected duration label -> minutes (daily = 480). Handles both
+  /// `30 Mins` and `1 Hour 30 Mins` shapes.
   static int durationMinutesFor(String value, ScheduleMode mode) {
     if (mode == ScheduleMode.daily) return 480;
-    final match = RegExp(r'(\d+)').firstMatch(value);
-    final hours = int.tryParse(match?.group(1) ?? '') ?? 1;
-    return hours * 60;
+    final hours = RegExp(r'(\d+)\s*Hour').firstMatch(value);
+    final mins = RegExp(r'(\d+)\s*Min').firstMatch(value);
+    final total = (int.tryParse(hours?.group(1) ?? '') ?? 0) * 60 +
+        (int.tryParse(mins?.group(1) ?? '') ?? 0);
+    return total > 0 ? total : 60;
   }
 
   /// City value sent to the API from an area string. The backend matches
